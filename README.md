@@ -21,11 +21,8 @@
     <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&amp;logoColor=white" alt="Docker">
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-green.svg" alt="License: AGPL-3.0-only"></a>
   </p>
+  <img src="docs/assets/adpulse-attribution.gif" width="640" alt="Pixel-art animation of ad traffic flowing through websites, Instagram, and apps to payment providers, with a fictional attributed revenue counter">
 </div>
-
-[![AdPulse Flow Overview showing campaign spend, lead channels and payment sources, including unattributed revenue](docs/assets/screenshots/funnel.webp)](docs/assets/screenshots/funnel.webp)
-
-*Screenshots use synthetic demo data.*
 
 ## Features
 
@@ -35,7 +32,7 @@ Trace connections between campaigns, lead channels, and payment sources. Compare
 
 [Attribution models](docs/attribution-models.md) · [Financial reporting](docs/financial-reporting-contract.md)
 
-[![Focused Flow Overview highlighting a lead channel and its connected campaigns and payment sources](docs/assets/screenshots/attribution.webp)](docs/assets/screenshots/attribution.webp)
+[![AdPulse Flow Overview showing campaign spend, lead channels and payment sources, including unattributed revenue](docs/assets/screenshots/funnel.webp)](docs/assets/screenshots/funnel.webp)
 
 ### Marketing overview
 
