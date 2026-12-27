@@ -1,0 +1,1098 @@
+.audience-impact-report {
+  display: grid;
+  gap: 16px;
+}
+
+.audience-impact-report .business-report-section__header {
+  padding: 0 2px;
+}
+
+.audience-impact-report .business-report-section__header h2,
+.audience-subsection-header h3,
+.audience-impact-panel h3,
+.audience-impact-info-card h3,
+.audience-ratio-card h4 {
+  margin: 0;
+  color: #f8fbff;
+  letter-spacing: -0.02em;
+}
+
+.audience-impact-report .business-report-section__header h2 {
+  font-size: 1.05rem;
+}
+
+.audience-impact-report .business-report-section__header p,
+.audience-subsection-header p,
+.audience-impact-panel p,
+.audience-impact-info-card p,
+.audience-ratio-card p,
+.audience-source-card__header p,
+.audience-impact-footnote {
+  color: rgba(203, 213, 225, 0.62);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.audience-impact-info-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) minmax(260px, 1.45fr) minmax(220px, 1.08fr);
+  gap: 7px;
+}
+
+.audience-impact-info-card,
+.audience-impact-panel,
+.audience-ratio-card {
+  min-width: 0;
+  border: 1px solid rgba(68, 87, 118, 0.42);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(15, 25, 43, 0.8), rgba(6, 14, 27, 0.9)),
+    rgba(6, 13, 25, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.audience-impact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 86px;
+  padding: 12px;
+}
+
+.audience-impact-info-card h3,
+.audience-impact-panel h3,
+.audience-subsection-header h3 {
+  font-size: 0.88rem;
+}
+
+.audience-impact-info-card strong {
+  display: block;
+  margin-top: 12px;
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.audience-impact-icon {
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  border-radius: 8px;
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.1);
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.16);
+  font-size: 0.58rem;
+  font-weight: 850;
+}
+
+.audience-impact-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.35;
+}
+
+.audience-impact-icon--blue {
+  color: #7dd3fc;
+  border-color: rgba(96, 165, 250, 0.36);
+  background: rgba(14, 165, 233, 0.1);
+}
+
+.audience-impact-icon--purple {
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.36);
+  background: rgba(192, 132, 252, 0.1);
+}
+
+.audience-impact-icon--green {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.audience-impact-icon--orange {
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.36);
+  background: rgba(251, 146, 60, 0.1);
+}
+
+.audience-inline-legend,
+.audience-telegram-flags,
+.audience-telegram-latest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.audience-inline-legend {
+  margin-top: 13px;
+}
+
+.audience-inline-legend span,
+.audience-telegram-flags span,
+.audience-telegram-latest span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(226, 232, 240, 0.76);
+  font-size: 0.68rem;
+}
+
+.audience-inline-legend span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--legend-color);
+  box-shadow: 0 0 10px var(--legend-color);
+}
+
+.audience-card-metric-row,
+.audience-ratio-mini-grid,
+.audience-attribution-metrics {
+  display: grid;
+  gap: 8px;
+}
+
+.audience-card-metric-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.audience-metric-pair {
+  min-width: 0;
+}
+
+.audience-metric-pair span {
+  display: block;
+  color: rgba(203, 213, 225, 0.58);
+  font-size: 0.68rem;
+}
+
+.audience-metric-pair strong {
+  display: block;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 780;
+  line-height: 1.1;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart {
+  gap: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(68, 87, 118, 0.42);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(12, 25, 43, 0.78), rgba(5, 13, 25, 0.88)),
+    rgba(6, 13, 25, 0.88);
+  padding: 12px;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip {
+  display: grid;
+  gap: 8px;
+  border-color: rgba(68, 87, 118, 0.32);
+  border-radius: 10px;
+  background: rgba(4, 12, 24, 0.4);
+  padding: 10px 12px;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__header strong {
+  color: #f8fbff;
+  font-size: 0.8rem;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__header .table-secondary {
+  margin-top: 3px;
+  color: rgba(203, 213, 225, 0.56);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__rows {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row {
+  gap: 4px;
+  border: 1px solid rgba(68, 87, 118, 0.24);
+  border-radius: 8px;
+  background: rgba(10, 20, 36, 0.58);
+  padding: 8px;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row-label,
+.audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row-values strong {
+  font-size: 0.7rem;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .section-header {
+  gap: 8px;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .section-header h4 {
+  margin: 0;
+  color: #f8fbff;
+  font-size: 0.86rem;
+  letter-spacing: -0.02em;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .section-header p {
+  margin-top: 4px;
+  color: rgba(203, 213, 225, 0.62);
+  font-size: 0.7rem;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .report-chart-legend {
+  margin: 0 0 2px;
+  gap: 16px;
+  font-size: 0.7rem;
+}
+
+.audience-impact-report .funnel-acquisition-churn-chart .report-line-chart__canvas {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(59, 130, 246, 0.055), rgba(15, 23, 42, 0)),
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: auto, 100% 42px;
+  padding: 0;
+}
+
+.audience-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(360px, 1.08fr) minmax(240px, 0.72fr);
+  gap: 7px;
+}
+
+.audience-insight-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.audience-efficiency-section {
+  display: grid;
+  gap: 7px;
+}
+
+.audience-insight-card-grid .audience-live-metrics-card {
+  min-height: 154px;
+}
+
+.audience-impact-panel {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 12px;
+}
+
+.audience-channel-panel {
+  gap: 12px;
+}
+
+.audience-channel-table-shell {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.audience-channel-table {
+  width: max-content;
+  max-width: none;
+  min-width: 0;
+  table-layout: auto;
+  font-size: 0.72rem;
+}
+
+.audience-channel-table th,
+.audience-channel-table td {
+  padding: 9px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.audience-channel-table th {
+  white-space: nowrap;
+}
+
+.audience-channel-table th:first-child,
+.audience-channel-table td:first-child,
+.audience-channel-table th:nth-child(2),
+.audience-channel-table td:nth-child(2) {
+  width: 1%;
+}
+
+.audience-channel-table td:first-child {
+  text-align: left;
+}
+
+.audience-channel-table__source-cell {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.audience-channel-table__source-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: clamp(120px, 16vw, 220px);
+  line-height: 1.25;
+}
+
+.audience-channel-table__source-cell .table-secondary {
+  display: block;
+}
+
+.audience-channel-table__source-cell .ads-campaign-table__platform {
+  line-height: 0;
+}
+
+.audience-channel-table__handle-line {
+  margin-top: 2px;
+}
+
+.audience-channel-table__network-name {
+  display: block;
+  color: currentColor;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audience-channel-table__trend-cell {
+  min-width: 0;
+}
+
+.audience-channel-table__trend-cell .business-mini-sparkline {
+  width: 118px;
+  height: 34px;
+  margin-top: 3px;
+  margin-inline: auto;
+}
+
+.audience-channel-table .adpulse-campaign-metric-cell {
+  justify-items: center;
+}
+
+.audience-channel-table__trend-cell .business-metric-delta {
+  margin-top: 1px;
+  font-size: 0.66rem;
+}
+
+.audience-channel-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.business-report-page .audience-channel-trend-card.business-metric-card--secondary {
+  min-height: 150px;
+  gap: 9px;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.business-report-page .audience-channel-growth-card.business-metric-card--secondary {
+  min-height: 184px;
+}
+
+.business-report-page .audience-channel-trend-card .business-metric-card__heading {
+  gap: 9px;
+}
+
+.business-report-page .audience-channel-trend-card .business-metric-card__icon {
+  width: 30px;
+  height: 30px;
+}
+
+.business-report-page .audience-channel-trend-card .business-metric-card__label {
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.business-report-page .audience-channel-trend-card strong {
+  font-size: 1.16rem;
+}
+
+.business-report-page .audience-channel-trend-card p {
+  font-size: 0.68rem;
+}
+
+.audience-channel-growth-card__score-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.audience-channel-growth-card__status {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.52);
+  padding: 3px 8px;
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.audience-channel-growth-card__status--green {
+  border-color: rgba(31, 209, 139, 0.32);
+  color: #a7f3d0;
+}
+
+.audience-channel-growth-card__status--blue {
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #bae6fd;
+}
+
+.audience-channel-growth-card__status--orange {
+  border-color: rgba(251, 146, 60, 0.32);
+  color: #fed7aa;
+}
+
+.audience-channel-growth-card__status--purple {
+  border-color: rgba(168, 85, 247, 0.32);
+  color: #ddd6fe;
+}
+
+.audience-channel-growth-card__status--pink {
+  border-color: rgba(244, 114, 182, 0.32);
+  color: #fbcfe8;
+}
+
+.audience-channel-growth-card__supporting {
+  overflow: hidden;
+  color: rgba(203, 213, 225, 0.76);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audience-live-metrics-card {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 58% 100%, rgba(31, 209, 139, 0.2), transparent 42%),
+    linear-gradient(180deg, rgba(15, 25, 43, 0.8), rgba(6, 14, 27, 0.9));
+}
+
+.audience-live-metrics-card strong {
+  color: #fff;
+  font-size: 0.84rem;
+}
+
+.audience-live-metrics-card .business-mini-sparkline {
+  width: 100%;
+  height: 56px;
+  margin-top: 8px;
+}
+
+.audience-ladder-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.audience-ladder-steps > div,
+.audience-ratio-mini-grid .audience-metric-pair {
+  border: 1px solid rgba(68, 87, 118, 0.28);
+  border-radius: 8px;
+  background: rgba(10, 20, 36, 0.72);
+  padding: 9px;
+}
+
+.audience-ladder-steps > span {
+  color: rgba(203, 213, 225, 0.52);
+  font-size: 0.8rem;
+}
+
+.audience-ladder-steps strong {
+  display: block;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.audience-ladder-steps span,
+.audience-ratio-mini-grid span {
+  color: rgba(203, 213, 225, 0.58);
+  font-size: 0.66rem;
+}
+
+.audience-ratio-mini-grid,
+.audience-attribution-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.audience-meaning-card strong {
+  color: #fff;
+  font-size: 0.78rem;
+}
+
+.audience-directional-ratios,
+.audience-conversion-breakdown {
+  display: grid;
+  gap: 10px;
+}
+
+.audience-subsection-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.audience-subsection-header > div {
+  display: grid;
+  gap: 4px;
+}
+
+.audience-ratio-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.audience-ratio-card {
+  display: flex;
+  gap: 9px;
+  padding: 12px;
+}
+
+.audience-ratio-card h4 {
+  font-size: 0.8rem;
+}
+
+.audience-ratio-card strong {
+  display: block;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.audience-ratio-card > div > span:last-child {
+  display: block;
+  margin-top: 3px;
+  color: rgba(203, 213, 225, 0.5);
+  font-size: 0.66rem;
+}
+
+.audience-ratio-card--blue .audience-impact-icon {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.36);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.audience-ratio-card--orange .audience-impact-icon {
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.36);
+  background: rgba(251, 146, 60, 0.1);
+}
+
+.audience-ratio-card--green .audience-impact-icon {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.audience-ratio-card--purple .audience-impact-icon {
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.36);
+  background: rgba(192, 132, 252, 0.1);
+}
+
+.audience-source-grid,
+.audience-attribution-grid {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.audience-source-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.audience-source-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.audience-source-card__header h3 {
+  white-space: nowrap;
+}
+
+.audience-table-shell {
+  overflow-x: auto;
+  border: 1px solid rgba(68, 87, 118, 0.28);
+  border-radius: 8px;
+  background: rgba(4, 12, 24, 0.36);
+}
+
+.audience-mini-table,
+.audience-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+
+.audience-mini-table th,
+.audience-mini-table td,
+.audience-breakdown-table th,
+.audience-breakdown-table td {
+  border-top: 1px solid rgba(68, 87, 118, 0.22);
+  padding: 7px 9px;
+  color: rgba(241, 245, 249, 0.86);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.audience-mini-table th,
+.audience-breakdown-table th {
+  border-top: 0;
+  color: rgba(203, 213, 225, 0.52);
+  font-size: 0.66rem;
+  font-weight: 680;
+}
+
+.audience-source-name,
+.audience-conversion-name,
+.audience-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(248, 250, 252, 0.92);
+  white-space: nowrap;
+}
+
+.audience-source-secondary {
+  display: block;
+  margin-top: 2px;
+  color: rgba(203, 213, 225, 0.5);
+  font-size: 0.66rem;
+}
+
+.audience-table-shell--wide {
+  max-width: 100%;
+}
+
+.audience-breakdown-table {
+  min-width: 920px;
+}
+
+.audience-breakdown-table tbody tr:nth-child(odd) {
+  background: rgba(59, 130, 246, 0.035);
+}
+
+.audience-share-bar {
+  display: grid;
+  grid-template-columns: 46px minmax(72px, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.audience-share-bar__track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.audience-share-bar__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6366f1, #60a5fa);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.34);
+}
+
+.audience-platform-pill {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.audience-attribution-grid {
+  grid-template-columns: minmax(300px, 0.84fr) minmax(420px, 1.56fr);
+}
+
+.audience-attribution-card {
+  min-height: 168px;
+}
+
+.audience-attribution-metrics--mobile {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 8px;
+}
+
+.audience-attribution-metrics .audience-metric-pair {
+  border-left: 1px solid rgba(68, 87, 118, 0.34);
+  padding-left: 12px;
+}
+
+.audience-attribution-metrics .audience-metric-pair:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.audience-telegram-flags span {
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+  padding: 4px 8px;
+}
+
+.audience-telegram-latest {
+  margin-top: 6px;
+  border-top: 1px solid rgba(68, 87, 118, 0.24);
+  padding-top: 10px;
+}
+
+.audience-impact-footnote {
+  margin: 0;
+  padding: 0 2px;
+}
+
+.audience-impact-report--loading .audience-impact-info-card,
+.audience-impact-report--loading .audience-impact-panel,
+.audience-impact-report--loading .audience-ratio-card {
+  pointer-events: none;
+}
+
+.audience-skeleton-card > div,
+.audience-skeleton-panel > div:not(.audience-subsection-header):not(.audience-source-card__header):not(.audience-attribution-metrics):not(.audience-telegram-flags),
+.audience-skeleton-metric {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.audience-skeleton-icon {
+  border-color: transparent;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(149, 246, 255, 0.16), rgba(255, 255, 255, 0.07));
+  background-size: 220% 100%;
+  animation: integration-skeleton-flow 2.4s linear infinite, integration-skeleton-pulse 1.6s ease-in-out infinite;
+  box-shadow: none;
+}
+
+.audience-skeleton-panel .table-skeleton {
+  margin-top: 0;
+}
+
+.audience-skeleton-chart-panel {
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(68, 87, 118, 0.42);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(12, 25, 43, 0.78), rgba(5, 13, 25, 0.88)),
+    rgba(6, 13, 25, 0.88);
+  padding: 14px;
+}
+
+.audience-skeleton-chart-panel .chart-skeleton {
+  overflow: hidden;
+  border: 1px solid rgba(68, 87, 118, 0.24);
+  border-radius: 8px;
+  background: rgba(4, 12, 24, 0.36);
+}
+
+.audience-skeleton-metric {
+  display: grid;
+  gap: 8px;
+}
+
+.audience-ladder-steps--skeleton > div {
+  display: grid;
+  gap: 8px;
+}
+
+.loading-skeleton--audience-sparkline {
+  width: 100%;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.audience-table-shell.table-skeleton .table-shell__scroll {
+  overflow-x: auto;
+}
+
+.audience-table-shell.table-skeleton table {
+  width: 100%;
+}
+
+.audience-table-shell.table-skeleton th,
+.audience-table-shell.table-skeleton td {
+  min-width: 84px;
+}
+
+@media (max-width: 1280px) {
+  .audience-impact-info-grid,
+  .audience-middle-grid,
+  .audience-insight-card-grid,
+  .audience-ratio-card-grid,
+  .audience-channel-card-grid,
+  .audience-source-grid,
+  .audience-attribution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audience-conversion-ratios-card,
+  .audience-telegram-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .audience-impact-info-grid,
+  .audience-middle-grid,
+  .audience-insight-card-grid,
+  .audience-ratio-card-grid,
+  .audience-channel-card-grid,
+  .audience-source-grid,
+  .audience-attribution-grid,
+  .audience-card-metric-row,
+  .audience-ratio-mini-grid,
+  .audience-attribution-metrics,
+  .audience-attribution-metrics--mobile,
+  .audience-ladder-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-conversion-ratios-card,
+  .audience-telegram-card {
+    grid-column: auto;
+  }
+
+  .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__rows {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-ladder-steps > span {
+    display: none;
+  }
+
+  .audience-source-card__header,
+  .audience-ratio-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .audience-attribution-metrics .audience-metric-pair {
+    border-top: 1px solid rgba(68, 87, 118, 0.34);
+    border-left: 0;
+    padding-top: 10px;
+    padding-left: 0;
+  }
+
+  .audience-attribution-metrics .audience-metric-pair:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .audience-impact-info-card,
+:root[data-theme='light'] .audience-impact-panel,
+:root[data-theme='light'] .audience-ratio-card,
+:root[data-theme='light'] .audience-ladder-steps > div,
+:root[data-theme='light'] .audience-ratio-mini-grid .audience-metric-pair {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: var(--editorial-card);
+  box-shadow: 0 18px 44px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .audience-skeleton-chart-panel,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart {
+  border-color: var(--editorial-border);
+  background: linear-gradient(180deg, rgba(255, 248, 239, 0.96), rgba(246, 230, 214, 0.74));
+  box-shadow: 0 16px 38px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .audience-table-shell,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(246, 230, 214, 0.58);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-impact-report .business-report-section__header p,
+:root[data-theme='light'] .audience-subsection-header p,
+:root[data-theme='light'] .audience-impact-panel p,
+:root[data-theme='light'] .audience-impact-info-card p,
+:root[data-theme='light'] .audience-ratio-card p,
+:root[data-theme='light'] .audience-source-card__header p,
+:root[data-theme='light'] .audience-impact-footnote,
+:root[data-theme='light'] .audience-ladder-steps span,
+:root[data-theme='light'] .audience-ratio-mini-grid span,
+:root[data-theme='light'] .audience-ratio-card > div > span:last-child,
+:root[data-theme='light'] .audience-breakdown-table th,
+:root[data-theme='light'] .audience-platform-pill {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .audience-impact-report .business-report-section__header h2,
+:root[data-theme='light'] .audience-subsection-header h3,
+:root[data-theme='light'] .audience-impact-panel h3,
+:root[data-theme='light'] .audience-impact-info-card h3,
+:root[data-theme='light'] .audience-ratio-card h4,
+:root[data-theme='light'] .audience-impact-info-card strong,
+:root[data-theme='light'] .audience-live-metrics-card strong,
+:root[data-theme='light'] .audience-ladder-steps strong,
+:root[data-theme='light'] .audience-meaning-card strong,
+:root[data-theme='light'] .audience-ratio-card strong,
+:root[data-theme='light'] .audience-breakdown-table td,
+:root[data-theme='light'] .audience-conversion-name {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .audience-breakdown-table th,
+:root[data-theme='light'] .audience-breakdown-table td,
+:root[data-theme='light'] .audience-attribution-metrics .audience-metric-pair,
+:root[data-theme='light'] .audience-telegram-latest {
+  border-color: var(--editorial-border);
+}
+
+:root[data-theme='light'] .audience-share-bar__track {
+  background: rgba(47, 41, 35, 0.1);
+}
+
+:root[data-theme='light'] .audience-share-bar__track span {
+  background: linear-gradient(90deg, var(--editorial-claret), var(--editorial-teal));
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .section-header h4,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__header strong {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .section-header p,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__header .table-secondary,
+:root[data-theme='light'] .audience-inline-legend span {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .report-line-chart__canvas {
+  border-color: var(--editorial-border);
+  background: rgba(255, 248, 239, 0.72);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip,
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: #fffaf3;
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row-label {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .trend-chart-tooltip__row-values strong {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .audience-impact-icon {
+  border-color: color-mix(in srgb, currentColor 34%, rgba(47, 41, 35, 0.12));
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .report-chart-legend__item {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page .audience-live-metrics-card,
+:root[data-theme='light'] .business-report-page .audience-meaning-card,
+:root[data-theme='light'] .business-report-page .audience-attribution-card {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page .audience-live-metrics-card h3,
+:root[data-theme='light'] .business-report-page .audience-live-metrics-card strong,
+:root[data-theme='light'] .business-report-page .audience-meaning-card h3,
+:root[data-theme='light'] .business-report-page .audience-meaning-card strong {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-report-page .audience-live-metrics-card p,
+:root[data-theme='light'] .business-report-page .audience-meaning-card p,
+:root[data-theme='light'] .business-report-page .audience-attribution-card .muted-text {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page .audience-telegram-flags span,
+:root[data-theme='light'] .business-report-page .audience-telegram-latest span {
+  color: var(--editorial-muted);
+  background: rgba(13, 118, 128, 0.08);
+  box-shadow: 0 0 0 1px rgba(13, 118, 128, 0.14);
+}
+
+:root[data-theme='light'] .audience-impact-report .funnel-acquisition-churn-chart .report-chart-legend__swatch {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--report-color) 14%, transparent);
+}
+
+:root[data-theme='light'] .audience-impact-icon--blue {
+  color: var(--palette-ad-spend);
+}
+
+:root[data-theme='light'] .audience-impact-icon--purple {
+  color: var(--palette-audience);
+}
+
+:root[data-theme='light'] .audience-impact-icon--green {
+  color: var(--palette-sales);
+}
+
+:root[data-theme='light'] .audience-impact-icon--orange {
+  color: var(--palette-leads);
+}
+
+:root[data-theme='light'] .audience-inline-legend span::before {
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .audience-skeleton-icon {
+  background: linear-gradient(90deg, rgba(47, 41, 35, 0.14), rgba(153, 15, 61, 0.22), rgba(13, 118, 128, 0.16), rgba(153, 15, 61, 0.22), rgba(47, 41, 35, 0.14));
+  background-size: 220% 100%;
+}
+
+:root[data-theme='light'] .audience-source-card {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: var(--editorial-card);
+  box-shadow: 0 14px 34px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .audience-source-card p {
+  color: var(--editorial-muted);
+}

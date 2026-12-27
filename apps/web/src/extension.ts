@@ -1,0 +1,18 @@
+// The only module that a commercial edition imports. It lists what such an edition needs today, and nothing for later.
+// Changing or removing an export breaks that edition, so treat it like a public API.
+
+export { renderAdPulse } from './renderAdPulse';
+export type { WebExtension, WebTelemetry } from './webExtension';
+export { lazyPage } from './lib/lazyPage';
+
+export { useAuth } from './context/AuthContext';
+export { useWorkspace } from './context/WorkspaceContext';
+export { StatusBadge } from './components/StatusBadge';
+
+/** Sends JSON and empty-response requests with the app session, workspace, and token refresh. */
+export { request, requestEmpty } from './lib/api';
+export { getStoredAttributionContext } from './lib/attribution';
+export { browserRoute } from './lib/browserRoutes';
+export { formatMoney, formatRelativeDate } from './lib/formatters';
+export { captureFrontendException, clearLegacyAnalyticsStorage, privatePostHogOptions, trackEvent } from './lib/telemetry';
+export type { AttributionContext, AttributionData } from './lib/types';

@@ -1,0 +1,73 @@
+{
+  "origin": "simulated",
+  "apiVersion": "2026-10",
+  "documentation": "https://shopify.dev/docs/api/admin-rest/2026-10/resources/order",
+  "token": {
+    "access_token": "simulated-access",
+    "scope": "read_orders,read_customers,read_products",
+    "expires_in": 3600,
+    "refresh_token": "simulated-refresh",
+    "refresh_token_expires_in": 7776000
+  },
+  "orders": {
+    "orders": [
+      {
+        "id": 1001,
+        "admin_graphql_api_id": "gid://shopify/Order/1001",
+        "name": "#1001",
+        "order_number": 1001,
+        "email": "buyer@example.com",
+        "currency": "EUR",
+        "presentment_currency": "USD",
+        "total_price": "149.99",
+        "total_price_set": {
+          "shop_money": {
+            "amount": "149.99",
+            "currency_code": "EUR"
+          },
+          "presentment_money": {
+            "amount": "162.10",
+            "currency_code": "USD"
+          }
+        },
+        "processed_at": "2026-12-01T12:00:00+01:00",
+        "financial_status": "partially_refunded",
+        "landing_site": "/",
+        "note_attributes": [],
+        "customer": {
+          "id": 501,
+          "email": "buyer@example.com",
+          "first_name": "Ada",
+          "last_name": "Example"
+        },
+        "line_items": [
+          {
+            "id": 1,
+            "product_id": 200,
+            "variant_id": 300,
+            "title": "Course",
+            "variant_title": null,
+            "selling_plan_id": null,
+            "quantity": 1
+          }
+        ],
+        "refunds": [
+          {
+            "id": 7001,
+            "order_id": 1001,
+            "created_at": "2026-12-02T12:00:00+01:00",
+            "transactions": [
+              {
+                "id": 9001,
+                "kind": "refund",
+                "status": "success",
+                "amount": "20.00",
+                "currency": "EUR"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

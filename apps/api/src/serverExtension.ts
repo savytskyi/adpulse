@@ -1,0 +1,121 @@
+import type { Request, Router } from 'express';
+import type { Prisma } from './generated/prisma/client';
+import { isSelfHosted } from './config/deployment';
+
+export type WorkspaceRef = { id: string; ownerUserId: string };
+
+export type AccessCheckOptions = {
+  /** Whether the check may ask a remote service about an overdue payment. A read-only guest must not trigger that. */
+  refreshPastDue?: boolean;
+};
+
+export type AccessSummary = {
+  isActive: boolean;
+  status: string;
+  planName: string | null;
+  renewsAt: string | null;
+};
+
+/** Decides what a workspace may use. The community policy allows everything. */
+export interface EntitlementPolicy {
+  /** What the person reads after a refusal. The response also carries the code ENTITLEMENT_REQUIRED. */
+  readonly deniedMessage: string;
+  /** An extra first step in the dashboard checklist, done once the workspace has access. */
+  readonly onboardingStep?: { id: string; label: string };
+  hasAccess(workspace: WorkspaceRef, options?: AccessCheckOptions): Promise<boolean>;
+  describeAccess(workspace: WorkspaceRef, options?: AccessCheckOptions): Promise<AccessSummary>;
+  /** Which of these workspaces get the scheduled X sync. Its API is paid per request. */
+  filterScheduledXSync(workspaces: readonly WorkspaceRef[]): Promise<ReadonlySet<string>>;
+  /** Throws if this account or workspace must not be deleted yet. It runs again inside the deletion transaction. */
+  assertDeletable(db: Prisma.TransactionClient, target: { workspaceId: string } | { userId: string }): Promise<void>;
+}
+
+/** Follows how the operator's own customers found the service. Unrelated to the attribution reports of a workspace. */
+export interface SignupTracking {
+  recordTouch(scope: { userId: string; workspaceId: string }, touch: { attribution?: unknown; attributionContext?: unknown }): Promise<void>;
+  signedUp(event: AuthenticationEvent & { verificationEmailSent?: boolean }): void;
+  loggedIn(event: AuthenticationEvent & { isNewUser?: boolean }): void;
+  /** The value of `attribution` in the settings profile. */
+  describe(scope: { userId: string; workspaceId?: string }): Promise<unknown>;
+}
+
+export type AuthenticationEvent = { userId: string; workspaceId: string; req: Request; authMethod: string };
+
+export type ProductEvent = { distinctId: string; event: string; properties?: Record<string, unknown>; req?: Request };
+
+export type ObservedUser = {
+  id: string;
+  emailVerified?: boolean | null;
+  isStaff?: boolean | null;
+  googleId?: string | null;
+  appleId?: string | null;
+  facebookId?: string | null;
+};
+
+/** Receives product events of the operator's own service. Without it they go nowhere. */
+export interface ProductTelemetry {
+  capture(event: ProductEvent): Promise<void>;
+  identify(user: ObservedUser): Promise<void>;
+}
+
+export type ConfigurationProblems = { missing: string[]; invalid: string[] };
+
+/**
+ * Everything that a commercial edition may add. It is fixed when the server starts. Each field has one caller in this
+ * repository, so a new need gets a new field here instead of access to internals.
+ */
+export interface ServerExtension {
+  readonly entitlements: EntitlementPolicy;
+  /** Mounted between the account routes and the reporting routes, in this order. */
+  readonly routes?: ReadonlyArray<{ path: `/api/${string}`; router: Router }>;
+  /** Signed webhooks. They get the raw body and the webhook rate limit instead of the general one. */
+  readonly rawBodyWebhooks?: readonly `/api/${string}`[];
+  readonly telemetry?: ProductTelemetry;
+  readonly signupTracking?: SignupTracking;
+  /** Added to the production configuration check. */
+  validateConfig?(env: NodeJS.ProcessEnv): ConfigurationProblems;
+  /** Runs after the database connection opens and before the server accepts requests. */
+  onStartup?(): Promise<void>;
+}
+
+const communityEntitlements: EntitlementPolicy = {
+  deniedMessage: 'This workspace has no access',
+  hasAccess: () => Promise.resolve(true),
+  describeAccess: () => Promise.resolve({ isActive: true, status: 'SELF_HOSTED', planName: 'Self-hosted', renewsAt: null }),
+  filterScheduledXSync: (workspaces) => Promise.resolve(new Set(workspaces.map(({ id }) => id))),
+  assertDeletable: () => Promise.resolve(),
+};
+
+export const communityExtension: ServerExtension = { entitlements: communityEntitlements };
+
+let installed: { source: ServerExtension; active: Readonly<ServerExtension> } | null = null;
+
+/**
+ * Fixes the extension for the lifetime of the process. A second, different one is refused, so access rules cannot
+ * change while the server runs. Hosted mode never falls back to the community rules, which would give paid access away.
+ */
+export function installServerExtension(extension: ServerExtension = communityExtension): Readonly<ServerExtension> {
+  if (installed) {
+    if (installed.source !== extension) throw new Error('The server extension is already fixed for this process');
+    return installed.active;
+  }
+
+  const isCommunity = extension === communityExtension || extension.entitlements === communityEntitlements;
+  if (!isSelfHosted() && isCommunity) {
+    throw new Error('ADPULSE_DEPLOYMENT=hosted needs the commercial extension, which is not part of this repository. Use ADPULSE_DEPLOYMENT=self-hosted.');
+  }
+  if (isSelfHosted() && !isCommunity) {
+    throw new Error('The commercial extension needs ADPULSE_DEPLOYMENT=hosted');
+  }
+
+  installed = {
+    source: extension,
+    active: Object.freeze({ ...extension, entitlements: Object.freeze(extension.entitlements) }),
+  };
+  return installed.active;
+}
+
+/** The first use fixes the community extension if the server did not install another one before. */
+export function serverExtension(): Readonly<ServerExtension> {
+  return installed ? installed.active : installServerExtension();
+}

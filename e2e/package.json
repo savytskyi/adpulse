@@ -1,0 +1,16 @@
+{
+  "name": "ad-pulse-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "description": "Browser test of the paired AdPulse release against the synthetic demo",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

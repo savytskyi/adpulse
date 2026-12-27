@@ -1,0 +1,110 @@
+.date-range-picker__trigger {
+  width: fit-content;
+}
+
+.date-range-picker__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.date-range-picker__popover {
+  width: min(360px, calc(100vw - 32px));
+}
+
+.date-range-picker__weekdays {
+  margin-top: 14px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  color: #8ea0bc;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.date-range-picker__grid {
+  margin-top: 10px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.date-range-picker__day {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #d9e4f5;
+  background: transparent;
+  cursor: pointer;
+}
+
+.date-range-picker__day[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.date-range-picker__day.is-outside-month {
+  color: rgba(142, 160, 188, 0.48);
+}
+
+.date-range-picker__day.is-in-range {
+  background: rgba(149, 246, 255, 0.12);
+}
+
+.date-range-picker__day.is-range-start,
+.date-range-picker__day.is-range-end {
+  color: #07111f;
+  background: linear-gradient(135deg, #95f6ff, #9e83ff);
+}
+
+.date-range-picker button:focus-visible {
+  outline: 2px solid #95f6ff;
+  outline-offset: 2px;
+}
+
+.date-range-picker__day[aria-current='date'] {
+  border-color: currentColor;
+}
+
+.date-range-picker__summary {
+  margin-top: 14px;
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .date-range-picker__trigger {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .date-range-picker__popover {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 253, 249, 0.98);
+}
+
+:root[data-theme='light'] .date-range-picker__popover :is(.date-range-picker__quick-actions, .date-range-picker__header, .date-range-picker__footer-actions) button {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+}
+
+:root[data-theme='light'] .date-range-picker__weekdays,
+:root[data-theme='light'] .date-range-picker__day.is-outside-month {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .date-range-picker__day {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .date-range-picker__day.is-in-range {
+  background: rgba(153, 15, 61, 0.1);
+}
+
+:root[data-theme='light'] .date-range-picker__day.is-range-start,
+:root[data-theme='light'] .date-range-picker__day.is-range-end {
+  color: #fff8ef;
+  background: var(--editorial-claret);
+}
+
+:root[data-theme='light'] .date-range-picker button:focus-visible {
+  outline-color: var(--editorial-claret);
+}

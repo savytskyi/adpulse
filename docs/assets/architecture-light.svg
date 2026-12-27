@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="526" viewBox="0 0 900 526" role="img" aria-labelledby="title description">
+  <title id="title">AdPulse architecture</title>
+  <desc id="description">Advertising, social and community, and payment providers connect to the Express backend via provider APIs and inbound webhooks. Adapters and handlers feed data normalization and sync. The backend handles attribution and financial reports and runs background jobs. It uses Prisma to store workspace data and coordinate jobs with PostgreSQL leases. The React frontend calls the Express API over HTTP.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .heading { font-size: 23px; font-weight: 680; fill: #20312c; }
+    .backend-heading { font-size: 28px; font-weight: 740; fill: #20312c; }
+    .subheading { font-size: 20px; font-weight: 680; fill: #20312c; }
+    .detail { font-size: 18px; font-weight: 500; fill: #455951; }
+    .connection-label { font-size: 17px; font-weight: 570; fill: #225d47; }
+    .card { fill: #fffdf7; stroke: #93a49a; }
+    .connections { fill: none; stroke: #225d47; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="524" rx="23" fill="#f7f5ee" stroke="#e8e4d8"/>
+
+  <g class="connections">
+    <!-- The provider categories share one integration connection. -->
+    <path d="M164 106v22h572v-22M450 106v51m-6-6 6 6 6-6"/>
+    <!-- Both connections terminate at the backend boundary. -->
+    <path d="M235 380v49m-6-6 6 6 6-6M665 429v-49m-6 6 6-6 6 6"/>
+  </g>
+  <text class="connection-label" x="466" y="147">Provider APIs · inbound webhooks</text>
+  <text class="connection-label" x="250" y="411">Prisma</text>
+  <text class="connection-label" x="680" y="411">HTTP /api</text>
+
+  <g>
+    <rect class="card" x="30" y="25" width="268" height="81" rx="12"/>
+    <text class="heading" x="48" y="59">Advertising</text>
+    <text class="detail" x="48" y="85">Meta Ads · Google Ads</text>
+
+    <rect class="card" x="316" y="25" width="268" height="81" rx="12"/>
+    <text class="heading" x="334" y="59">Social &amp; community</text>
+    <text class="detail" x="334" y="85">Instagram · Telegram · Slack</text>
+
+    <rect class="card" x="602" y="25" width="268" height="81" rx="12"/>
+    <text class="heading" x="620" y="59">Payments</text>
+    <text class="detail" x="620" y="85">Stripe · Shopify · Paddle</text>
+  </g>
+
+  <rect x="30" y="157" width="840" height="223" rx="14" fill="#d8eddd" stroke="#225d47"/>
+  <text class="backend-heading" x="48" y="199">Express backend</text>
+
+  <g>
+    <rect class="card" x="48" y="217" width="252" height="93" rx="10"/>
+    <text class="subheading" x="64" y="247">Provider adapters</text>
+    <text class="detail" x="64" y="273">API clients and webhook</text>
+    <text class="detail" x="64" y="295">handlers</text>
+
+    <rect class="card" x="324" y="217" width="252" height="93" rx="10"/>
+    <text class="subheading" x="340" y="247">Normalization &amp; sync</text>
+    <text class="detail" x="340" y="273">Ad metrics, audience data,</text>
+    <text class="detail" x="340" y="295">payments and touchpoints</text>
+
+    <rect class="card" x="600" y="217" width="252" height="93" rx="10"/>
+    <text class="subheading" x="616" y="247">Attribution &amp; reporting</text>
+    <text class="detail" x="616" y="273">Campaign credit, revenue</text>
+    <text class="detail" x="616" y="295">and refunds</text>
+  </g>
+
+  <path class="connections" d="M300 264h24m-5-5 5 5-5 5"/>
+
+  <rect class="card" x="48" y="322" width="804" height="42" rx="10"/>
+  <text class="subheading" x="64" y="350">Background jobs</text>
+  <text class="detail" x="252" y="350">Sync, attribution, scheduled reports and retention</text>
+
+  <g>
+    <rect class="card" x="30" y="429" width="410" height="72" rx="12"/>
+    <text class="heading" x="48" y="459">PostgreSQL</text>
+    <text class="detail" x="48" y="484">Workspace data · job leases</text>
+
+    <rect class="card" x="460" y="429" width="410" height="72" rx="12"/>
+    <text class="heading" x="478" y="459">React frontend</text>
+    <text class="detail" x="478" y="484">Dashboards and integration settings</text>
+  </g>
+</svg>

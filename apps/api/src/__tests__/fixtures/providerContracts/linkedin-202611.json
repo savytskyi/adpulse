@@ -1,0 +1,112 @@
+{
+  "origin": "simulated",
+  "apiVersion": "202611",
+  "documentation": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/ads-reporting?view=li-lms-2026-11",
+  "adAccounts": {
+    "elements": [
+      {
+        "id": 321,
+        "name": "Example LinkedIn account",
+        "currency": "EUR",
+        "status": "ACTIVE",
+        "type": "ENTERPRISE",
+        "servingStatuses": [
+          "RUNNABLE"
+        ],
+        "test": false,
+        "version": {
+          "versionTag": "4"
+        },
+        "productType": "ENTERPRISE_PRODUCT",
+        "billingReference": "PO-17"
+      }
+    ],
+    "metadata": {}
+  },
+  "adCampaigns": {
+    "elements": [
+      {
+        "id": 901,
+        "name": "Pipeline",
+        "status": "ACTIVE",
+        "type": "SPONSORED_UPDATES",
+        "costType": "CPM",
+        "creativeSelection": "OPTIMIZED",
+        "politicalIntent": "NOT_POLITICAL",
+        "account": "urn:li:sponsoredAccount:321",
+        "campaignGroup": "urn:li:sponsoredCampaignGroup:77",
+        "dailyBudget": {
+          "amount": "50",
+          "currencyCode": "EUR"
+        },
+        "runSchedule": {
+          "start": 1764547200000
+        }
+      }
+    ],
+    "metadata": {}
+  },
+  "campaignAnalytics": {
+    "elements": [
+      {
+        "pivotValues": [
+          "urn:li:sponsoredCampaign:901"
+        ],
+        "dateRange": {
+          "start": {
+            "year": 2026,
+            "month": 12,
+            "day": 1
+          },
+          "end": {
+            "year": 2026,
+            "month": 12,
+            "day": 1
+          }
+        },
+        "impressions": 1000,
+        "clicks": 40,
+        "costInLocalCurrency": "120.5",
+        "externalWebsiteConversions": 3,
+        "conversionValueInLocalCurrency": "250"
+      }
+    ],
+    "paging": {
+      "count": 10,
+      "start": 0,
+      "links": []
+    }
+  },
+  "conversionAnalytics": {
+    "elements": [
+      {
+        "pivotValues": [
+          "urn:li:sponsoredCampaign:901",
+          "urn:lla:llaPartnerConversion:333"
+        ],
+        "externalWebsiteConversions": 3,
+        "conversionValueInLocalCurrency": "250"
+      }
+    ],
+    "paging": {
+      "count": 10,
+      "start": 0,
+      "links": []
+    }
+  },
+  "conversions": {
+    "results": {
+      "333": {
+        "id": 333,
+        "name": "Qualified lead",
+        "type": "MARKETING_QUALIFIED_LEAD",
+        "postClickAttributionWindowSize": 180,
+        "viewThroughAttributionWindowSize": 7,
+        "ownershipType": "OWNED",
+        "enabled": true
+      }
+    },
+    "statuses": {},
+    "errors": {}
+  }
+}

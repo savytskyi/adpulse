@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "ReportRun" ALTER COLUMN "status" SET DEFAULT 'PENDING';

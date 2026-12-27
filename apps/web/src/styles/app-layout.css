@@ -1,0 +1,150 @@
+.app-frame {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.verification-banner {
+  padding: 14px 24px;
+  text-align: center;
+  font-weight: 600;
+  color: #2b1400;
+  background: linear-gradient(135deg, #ffd66b, #ff9c6e);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #0a0b10;
+}
+
+.app-content {
+  min-width: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  color: #fff;
+  background: #0a0b10;
+}
+
+.app-main {
+  min-width: 0;
+  padding: 24px 32px 34px;
+  background: #0a0b10;
+}
+
+.app-shell--full-width {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-main--full-width {
+  padding: 0;
+  background: #0a0b10;
+}
+
+.page-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.page-stack > *,
+.page-grid > * {
+  min-width: 0;
+}
+
+.page-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.two-up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.top-actions-card {
+  display: grid;
+  gap: 14px;
+}
+
+.top-actions-card__subtext {
+  margin: 0;
+}
+
+.top-actions-card .insights-meta-row {
+  margin: 0;
+}
+
+.top-actions-card .insights-grid--featured {
+  margin-top: 6px;
+}
+
+@media (max-width: 980px) {
+  .app-shell,
+  .two-up {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content {
+    min-height: 0;
+  }
+}
+
+.adpulse-page-heading h1 {
+  font-size: 1.72rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 480px) {
+  .app-content .adpulse-top-nav {
+    gap: 4px 8px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .app-main--full-width {
+    padding: 0;
+  }
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .app-shell,
+:root[data-theme='light'] .app-content {
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+}
+
+:root[data-theme='light'] .adpulse-page-heading p {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .adpulse-page-heading h1 {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .verification-banner {
+  color: #4b2b04;
+  background: linear-gradient(135deg, #f2d391, #dba66d);
+}
+
+:root[data-theme='light'] .app-frame,
+:root[data-theme='light'] .app-main,
+:root[data-theme='light'] .app-main--full-width,
+:root[data-theme='light'] .app-content--adpulse,
+:root[data-theme='light'] .page-stack,
+:root[data-theme='light'] .page-grid {
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+}
+
+:root[data-theme='light'] .page-grid label {
+  color: var(--editorial-muted);
+}

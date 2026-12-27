@@ -1,0 +1,3196 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum WorkspaceRole {
+  OWNER
+  GUEST
+}
+
+enum WorkspaceInvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  EXPIRED
+  INCOMPLETE
+  PAST_DUE
+  TRIALING
+  UNKNOWN
+  UNPAID
+}
+
+enum SubscriptionProvider {
+  STRIPE
+  MANUAL
+}
+
+enum SubscriptionInterval {
+  MONTH
+  YEAR
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum TransactionType {
+  CHARGE
+  REFUND
+}
+
+enum PaymentMethodType {
+  CARD
+  BANK_ACCOUNT
+}
+
+enum AdPlatform {
+  META
+  GOOGLE
+  TIKTOK
+  LINKEDIN
+  REDDIT
+}
+
+enum ChangeMarkerType {
+  CHANGED_LANDING_PAGE
+  UPDATED_CREATIVE
+  CHANGED_TARGETING
+  INCREASED_BUDGET
+  DECREASED_BUDGET
+  PAUSED_CAMPAIGN
+  RESUMED_CAMPAIGN
+  CHANGED_BIDDING
+  CHANGED_OFFER
+  OTHER
+}
+
+enum ReportDeliveryCadence {
+  DAILY
+  WEEKLY
+}
+
+enum PlatformConnectionStatus {
+  CONNECTED
+  RECONNECT_REQUIRED
+  DISCONNECTED
+}
+
+enum SocialAudienceProvider {
+  INSTAGRAM
+  FACEBOOK_PAGE
+  TELEGRAM
+  DISCORD
+  SLACK
+  YOUTUBE
+}
+
+enum AdAccountStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum NotificationChannelType {
+  EMAIL
+  TELEGRAM
+  SLACK
+}
+
+enum NotificationChannelStatus {
+  PENDING
+  CONNECTED
+  DISABLED
+}
+
+enum TelegramIntegrationMode {
+  SHARED_BOT
+  USER_BOT_TOKEN
+}
+
+enum TelegramWebhookStatus {
+  NOT_CONFIGURED
+  CONFIGURED
+  ERROR
+}
+
+enum TelegramChatType {
+  CHANNEL
+  SUPERGROUP
+  BOT
+}
+
+enum TelegramConnectionMethod {
+  USERNAME
+  BOT_START
+}
+
+enum TelegramDestinationType {
+  CHANNEL
+  BOT
+  EXTERNAL
+}
+
+enum TelegramEventType {
+  CHANNEL_JOIN
+  JOIN_REQUEST
+  BOT_START
+  MEMBER_COUNT_SNAPSHOT
+}
+
+enum TelegramMetricKey {
+  ACQUIRED_USERS
+  OBSERVED_JOINS
+  BOT_STARTS
+  MEMBER_COUNT_DELTA
+  MEMBER_COUNT_TOTAL
+}
+
+enum SmartLinkPageStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SmartLinkPageVariantStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum SmartLinkPageCtaType {
+  TELEGRAM_BOT
+  EXTERNAL_URL
+  DISCORD_INVITE
+  WHATSAPP
+  SLACK
+  APP_STORE
+  GOOGLE_PLAY
+  EMAIL
+  PHONE
+  CUSTOM_REDIRECT
+}
+
+enum SmartLinkTrackingTokenStatus {
+  ACTIVE
+  CONSUMED
+  EXPIRED
+}
+
+enum SmartLinkPageTrafficMode {
+  SINGLE
+  AB_TEST
+  SMART_ROUTING
+}
+
+enum TrackingProvider {
+  META_PIXEL
+  GOOGLE_GTAG
+  GOOGLE_ANALYTICS_4
+  GOOGLE_ADS
+  TIKTOK_PIXEL
+  LINKEDIN_INSIGHT
+  POSTHOG
+  MIXPANEL
+  CUSTOM_SCRIPT
+}
+
+enum SmartLinkExperimentStatus {
+  RUNNING
+  PAUSED
+  ENDED
+}
+
+enum SmartLinkExperimentGoal {
+  CTA_CLICK
+  TELEGRAM_JOIN
+  LEAD
+  PURCHASE
+  REVENUE
+}
+
+enum SmartLinkInsightSeverity {
+  INFO
+  WARNING
+  OPPORTUNITY
+}
+
+enum ReportPeriod {
+  YESTERDAY
+  LAST_3_DAYS
+  LAST_7_DAYS
+}
+
+enum ReportComparisonMode {
+  NONE
+  PREVIOUS_PERIOD
+  PREVIOUS_DAY
+}
+
+enum ReportRunStatus {
+  PENDING
+  RUNNING
+  SUCCESS
+  FAILED
+  PARTIAL
+  INTERRUPTED
+}
+
+/// Why a report run was made. Null for runs saved before the kind was recorded.
+enum ReportRunKind {
+  PREVIEW
+  DAILY_SNAPSHOT
+  MANUAL_DELIVERY
+  SCHEDULED_DELIVERY
+}
+
+/// How much of the requested ad data the run holds. ReportRunStatus covers generation and delivery instead.
+enum ReportDataCompleteness {
+  COMPLETE
+  PARTIAL
+  UNAVAILABLE
+}
+
+enum PaymentIntegrationProvider {
+  STRIPE
+  APPLE_IAP
+  GOOGLE_PLAY
+  WAYFORPAY
+  SHOPIFY
+  PADDLE
+}
+
+enum PaymentIntegrationStatus {
+  CONNECTED
+  DISCONNECTED
+  RECONNECT_REQUIRED
+}
+
+enum AttributionProvider {
+  APPSFLYER
+  BRANCH
+  ADJUST
+  SINGULAR
+}
+
+enum AttributionConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  RECONNECT_REQUIRED
+}
+
+enum AttributionAppPlatform {
+  IOS
+  ANDROID
+  OTHER
+}
+
+enum AttributionEventType {
+  INSTALL
+  SESSION
+  PURCHASE
+  SUBSCRIBE
+  CUSTOM
+}
+
+enum AttributionAttributionType {
+  ORGANIC
+  NON_ORGANIC
+  RETARGETING
+  SKAN
+  UNKNOWN
+}
+
+model User {
+  id          String  @id @default(uuid())
+  email       String? @unique
+  phoneNumber String? @unique
+
+  // Social Auth fields
+  googleId   String? @unique
+  appleId    String? @unique
+  facebookId String? @unique
+
+  name      String
+  bio       String?   @db.Text
+  birthdate DateTime?
+
+  passwordHash             String?
+  profilePhotoUrl          String?
+  emailVerified            Boolean   @default(false)
+  emailVerifiedAt          DateTime?
+  preferredCurrency        String    @default("EUR")
+  stripeCustomerId         String?   @unique
+  tokenVersion             Int       @default(0)
+
+  status   UserStatus @default(ACTIVE)
+  isStaff  Boolean    @default(false)
+  isActive Boolean    @default(true)
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  lastSeenAt DateTime?
+  isDeleted  Boolean   @default(false)
+  deletedAt  DateTime?
+
+  // Relations
+  subscriptions  Subscription[]
+  transactions   Transaction[]
+  paymentMethods PaymentMethod[]
+  ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
+  workspaceMemberships    WorkspaceMember[]
+  sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
+  acceptedWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationAccepter")
+
+  // Add relations
+  supportRequests SupportRequest[]
+
+  // AdPulse relations
+  platformConnections           PlatformConnection[]
+  adAccounts                    AdAccount[]
+  socialAudienceAuthConnections SocialAudienceAuthConnection[]
+  socialAudienceConnections     SocialAudienceConnection[]
+  messagingConnections          MessagingConnection[]
+  organicSocialAuthConnections  OrganicSocialAuthConnection[]
+  socialAudienceDailyMetrics    SocialAudienceDailyMetric[]
+  organicSocialConnections      OrganicSocialConnection[]
+  organicSocialDailyMetrics     OrganicSocialDailyMetric[]
+  reportConfigs                 ReportConfig[]
+  reportRuns                    ReportRun[]
+  changeMarkers                 ChangeMarker[]
+  dailyInsightSnapshots         DailyInsightSnapshot[]
+  operatorAlertStates           OperatorAlertState[]
+  notificationChannels          NotificationChannel[]
+  telegramIntegrations          TelegramIntegration[]
+  telegramCustomerBotSenders     TelegramCustomerBotSender[]
+  telegramChatConnections       TelegramChatConnection[]
+  telegramTrackedLinks          TelegramTrackedLink[]
+  telegramInboundEvents         TelegramInboundEvent[]
+  telegramDailyAggregates       TelegramDailyAggregate[]
+  telegramRedirectClicks        TelegramRedirectClick[]
+  attributions                  UserAttribution[]
+  adPulseIdentityProfiles       AdPulseIdentityProfile[]
+  adPulseAttributionTouches     AdPulseAttributionTouch[]
+  adPulseEvents                 AdPulseEvent[]
+  adPulsePurchases              AdPulsePurchase[]
+  attributedConversions         AttributedConversion[]
+  paymentIntegrations           PaymentIntegration[]
+  paymentRecords                PaymentRecord[]
+  paymentRefunds                PaymentRefund[]
+  adPulseDailyAdMetrics         AdPulseDailyAdMetric[]
+  adPulseDailyPaymentMetrics    AdPulseDailyPaymentMetric[]
+  adPulseDailySyncStates        AdPulseDailySyncState[]
+  attributionProviderAccounts   AttributionProviderAccount[]
+  attributionApps               AttributionApp[]
+  attributionEvents             AttributionEvent[]
+  attributionTouchpoints        AttributionTouchpoint[]
+  attributionCohorts            AttributionCohort[]
+  attributionLinks              AttributionLink[]
+  smartLinkPages                SmartLinkPage[]
+  smartLinkPageVariants         SmartLinkPageVariant[]
+  smartLinkPageCtas             SmartLinkPageCta[]
+  smartLinkPageVisits           SmartLinkPageVisit[]
+  smartLinkPageCtaClicks        SmartLinkPageCtaClick[]
+  smartLinkTrackingTokens       SmartLinkTrackingToken[]
+  trackingProfiles              TrackingProfile[]
+  trackingProviderConfigs       TrackingProviderConfig[]
+  smartLinkPageEvents           SmartLinkPageEvent[]
+  smartLinkPageExperiments      SmartLinkPageExperiment[]
+  smartLinkPageRoutingRules     SmartLinkPageRoutingRule[]
+  smartLinkPageInsights         SmartLinkPageInsight[]
+  audiencePeople                Person[]
+  audiencePersonIdentities      PersonIdentity[]
+  audienceSources               AudienceSource[]
+  audienceMemberships           AudienceMembership[]
+  personEvents                  PersonEvent[]
+  audienceWebhookSecrets        AudienceWebhookSecret[]
+  audienceAuditLogs             AudienceAuditLog[]
+  audiencePossibleDuplicates    AudiencePossibleDuplicate[]
+  refreshTokenSessions          RefreshTokenSession[]
+  adPulseDailyConversionMetrics AdPulseDailyConversionMetric[]
+  conversations                  Conversation[]
+}
+
+model RefreshTokenSession {
+  id                  String    @id
+  userId              String
+  tokenHash           String    @unique
+  expiresAt           DateTime
+  lastUsedAt          DateTime?
+  revokedAt           DateTime?
+  replacedBySessionId String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Workspace {
+  id              String   @id @default(uuid())
+  name            String
+  creationKey String?
+  ownerUserId     String
+  complimentaryAccessUntil DateTime?
+  domainRatingTarget String? @db.VarChar(255)
+  /// Set when the owner deletes the workspace. Access ends at once and the data follows in the background.
+  deletionRequestedAt DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  owner       User                  @relation("WorkspaceOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  members     WorkspaceMember[]
+  invitations WorkspaceInvitation[]
+  subscriptions Subscription[]
+  transactions Transaction[]
+  ahrefsDomainRatings AhrefsDomainRating[]
+  platformConnections PlatformConnection[]
+  adAccounts AdAccount[]
+  reportConfigs ReportConfig[]
+  reportRuns ReportRun[]
+  scheduledReportDeliveries ScheduledReportDelivery[]
+  changeMarkers ChangeMarker[]
+  dailyInsightSnapshots DailyInsightSnapshot[]
+  operatorAlertStates OperatorAlertState[]
+  notificationChannels NotificationChannel[]
+  shopifyRedactions ShopifyRedaction[]
+  paymentIntegrations PaymentIntegration[]
+  paymentRecords PaymentRecord[]
+  paymentRefunds PaymentRefund[]
+  paymentWebhookEvents PaymentWebhookEvent[]
+  adPulseDailyAdMetrics AdPulseDailyAdMetric[]
+  adPulseDailyPaymentMetrics AdPulseDailyPaymentMetric[]
+  adPulseDailySyncStates AdPulseDailySyncState[]
+  adPulseDailyConversionMetrics AdPulseDailyConversionMetric[]
+  attributionProviderAccounts AttributionProviderAccount[]
+  attributionApps AttributionApp[]
+  attributionTouchpoints AttributionTouchpoint[]
+  attributionEvents AttributionEvent[]
+  attributionCohorts AttributionCohort[]
+  attributionLinks AttributionLink[]
+  socialAudienceAuthConnections SocialAudienceAuthConnection[]
+  socialAudienceConnections SocialAudienceConnection[]
+  messagingConnections MessagingConnection[]
+  socialAudienceDailyMetrics SocialAudienceDailyMetric[]
+  organicSocialAuthConnections OrganicSocialAuthConnection[]
+  organicSocialConnections OrganicSocialConnection[]
+  organicSocialDailyMetrics OrganicSocialDailyMetric[]
+  telegramIntegrations TelegramIntegration[]
+  telegramCustomerBotSenders TelegramCustomerBotSender[]
+  telegramChatConnections TelegramChatConnection[]
+  telegramTrackedLinks TelegramTrackedLink[]
+  telegramInboundEvents TelegramInboundEvent[]
+  telegramDailyAggregates TelegramDailyAggregate[]
+  telegramRedirectClicks TelegramRedirectClick[]
+  smartLinkPages SmartLinkPage[]
+  smartLinkPageVariants SmartLinkPageVariant[]
+  smartLinkPageCtas SmartLinkPageCta[]
+  smartLinkPageVisits SmartLinkPageVisit[]
+  smartLinkPageCtaClicks SmartLinkPageCtaClick[]
+  smartLinkTrackingTokens SmartLinkTrackingToken[]
+  trackingProfiles TrackingProfile[]
+  trackingProviderConfigs TrackingProviderConfig[]
+  smartLinkPageEvents SmartLinkPageEvent[]
+  smartLinkPageExperiments SmartLinkPageExperiment[]
+  smartLinkPageRoutingRules SmartLinkPageRoutingRule[]
+  smartLinkPageInsights SmartLinkPageInsight[]
+  attributedConversions AttributedConversion[]
+  audiencePeople Person[]
+  audiencePersonIdentities PersonIdentity[]
+  audienceSources AudienceSource[]
+  audienceMemberships AudienceMembership[]
+  personEvents PersonEvent[]
+  audienceWebhookSecrets AudienceWebhookSecret[]
+  audienceAuditLogs AudienceAuditLog[]
+  audiencePossibleDuplicates AudiencePossibleDuplicate[]
+  adPulseIdentityProfiles AdPulseIdentityProfile[]
+  adPulseExternalIdentities AdPulseExternalIdentity[]
+  adPulseAttributionTouches AdPulseAttributionTouch[]
+  userAttributions UserAttribution[]
+  conversations Conversation[]
+  adPulsePurchases AdPulsePurchase[]
+  adPulsePurchaseAttributionCredits AdPulsePurchaseAttributionCredit[]
+  adPulsePurchaseJourneySteps AdPulsePurchaseJourneyStep[]
+  adPulseEvents AdPulseEvent[]
+  reportCampaignRows ReportCampaignRow[]
+  reportMetricRows ReportMetricRow[]
+
+  @@index([ownerUserId])
+  @@unique([ownerUserId, creationKey])
+}
+
+model AhrefsDomainRating {
+  id           String   @id @default(uuid())
+  workspaceId  String
+  target       String   @db.VarChar(255)
+  date         DateTime
+  domainRating Float
+  rawPayload   Json?
+  fetchedAt    DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, target, date])
+  @@index([workspaceId, date])
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(GUEST)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  // Raw SQL migration also enforces one OWNER-role member per workspace.
+}
+
+model WorkspaceInvitation {
+  id               String                    @id @default(uuid())
+  workspaceId      String
+  email            String
+  tokenHash        String                    @unique
+  role             WorkspaceRole             @default(GUEST)
+  status           WorkspaceInvitationStatus @default(PENDING)
+  invitedByUserId  String
+  acceptedByUserId String?
+  expiresAt        DateTime
+  acceptedAt       DateTime?
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+
+  workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedByUser  User      @relation("WorkspaceInvitationInviter", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+  acceptedByUser User?     @relation("WorkspaceInvitationAccepter", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, email])
+  @@index([email, status])
+  // Raw SQL migration also enforces one pending invite per workspace/lower(email).
+}
+
+model SubscriptionPlan {
+  id          String               @id @default(uuid())
+  name        String
+  description String?
+  priceCents  Int
+  currency    String               @default("USD")
+  interval    SubscriptionInterval
+
+  // Provider-specific IDs
+  stripePriceId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id       String               @id @default(uuid())
+  userId   String
+  workspaceId String
+  planId   String
+  status   SubscriptionStatus   @default(ACTIVE)
+  provider SubscriptionProvider
+
+  // Provider-specific IDs
+  stripeSubscriptionId String? @unique
+
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  canceledAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  plan         SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+  transactions Transaction[]
+
+  @@index([workspaceId])
+  // Raw SQL migration enforces one current/pending subscription per workspace.
+}
+
+model PaymentMethod {
+  id          String            @id @default(uuid())
+  userId      String
+  type        PaymentMethodType
+  provider    String            @default("stripe")
+
+  // For Stripe
+  stripePaymentMethodId String? @unique
+
+  // For displaying to the user
+  last4    String?
+  expMonth Int?
+  expYear  Int?
+  brand    String?
+
+  isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id              String  @id @default(uuid())
+  userId          String
+  /// Null after the workspace was deleted. The charge itself stays for AdPulse's own accounts.
+  workspaceId     String?
+  subscriptionId  String?
+  paymentMethodId String?
+
+  amountCents Int
+  currency    String               @default("USD")
+  status      TransactionStatus
+  type        TransactionType      @default(CHARGE)
+  provider    SubscriptionProvider
+
+  // Provider-specific IDs
+  stripePaymentIntentId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace     Workspace?     @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  subscription  Subscription?  @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  paymentMethod PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId])
+}
+
+model SupportRequest {
+  id          String  @id @default(uuid())
+  userId      String
+  title       String
+  email       String
+  description String  @db.Text
+  isBugReport Boolean @default(false)
+  status      String  @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FAQ {
+  id        String  @id @default(uuid())
+  question  String
+  answer    String  @db.Text
+  category  String?
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmailVerification {
+  id        String   @id @default(uuid())
+  userId    String
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+}
+
+model PlatformConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  platform              AdPlatform
+  externalUserId        String?
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  credentialRevision    Int                      @default(0)
+  accountSyncRevision   Int                      @default(0)
+  status                PlatformConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt          DateTime?
+  reconnectRequiredAt   DateTime?
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace  Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  adAccounts AdAccount[]
+
+  @@unique([workspaceId, platform])
+  @@index([userId, platform])
+}
+
+model PaymentIntegration {
+  id                     String                     @id @default(uuid())
+  userId                 String
+  workspaceId            String
+  provider               PaymentIntegrationProvider
+  status                 PaymentIntegrationStatus   @default(DISCONNECTED)
+  generation             Int                        @default(0)
+  pendingAuthorization   String?
+  pendingShopDomain      String?
+  pendingExpiresAt       DateTime?
+  pendingClaimed         Boolean                    @default(false)
+  externalAccountId      String?
+  accountName            String?
+  encryptedApiKey        String?
+  /// Shopify access tokens expire. The other providers leave these two fields empty.
+  encryptedRefreshToken  String?
+  tokenExpiresAt         DateTime?
+  webhookEndpointId      String?
+  encryptedWebhookSecret String?
+  connectedAt            DateTime?
+  lastSyncedAt           DateTime?
+  reconnectRequiredAt    DateTime?
+  metadata               Json?
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+
+  user           User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace      Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  webhookEvents  PaymentWebhookEvent[]
+  paymentRecords PaymentRecord[]
+  paymentRefunds PaymentRefund[]
+  coverageWindows PaymentCoverageWindow[]
+
+  @@unique([workspaceId, provider])
+  @@index([userId, provider])
+  @@index([userId, status])
+  @@index([workspaceId, status])
+}
+
+/// A completed, bounded read of both charges and refunds for one connection generation.
+model PaymentCoverageWindow {
+  paymentIntegrationId String
+  generation           Int
+  coveredFrom          DateTime
+  coveredUntil         DateTime
+
+  integration PaymentIntegration @relation(fields: [paymentIntegrationId], references: [id], onDelete: Cascade)
+
+  @@id([paymentIntegrationId, generation, coveredFrom, coveredUntil], map: "payment_coverage_window_pkey")
+}
+
+model PaymentWebhookEvent {
+  id                   String                     @id @default(uuid())
+  workspaceId          String
+  paymentIntegrationId String
+  provider             PaymentIntegrationProvider
+  externalEventId      String
+  eventType            String
+  status               String                     @default("RECEIVED")
+  processedAt          DateTime?
+  processingAttemptId  String?
+  payload              Json
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  paymentIntegration PaymentIntegration @relation(fields: [paymentIntegrationId], references: [id], onDelete: Cascade)
+
+  @@unique([paymentIntegrationId, externalEventId])
+  @@index([workspaceId, createdAt])
+  @@index([paymentIntegrationId, createdAt])
+}
+
+model PaymentRecord {
+  id                   String   @id @default(uuid())
+  userId               String
+  workspaceId          String
+  shopifyPurchaseId    String?  @unique
+  shopifyRedactedAt    DateTime?
+  personId             String?
+  paymentIntegrationId String
+  provider             String
+  paymentKind          String
+  externalPaymentId    String
+  amount               Decimal  @db.Decimal(21, 9)
+  currency             String
+  occurredAt           DateTime
+  externalCustomerId   String?
+  customerEmail        String?
+  customerName         String?
+  sourceType           String?
+  sourceLabel          String?
+  productId            String?
+  productName          String?
+  priceId              String?
+  priceName            String?
+  subscriptionId       String?
+  invoiceId            String?
+  paymentLinkId        String?
+  metadata             Json?
+  rawPayload           Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person             Person?            @relation(fields: [personId], references: [id], onDelete: SetNull)
+  paymentIntegration PaymentIntegration @relation(fields: [paymentIntegrationId], references: [id], onDelete: Cascade)
+  shopifyPurchase    AdPulsePurchase?   @relation(fields: [shopifyPurchaseId], references: [id], onDelete: SetNull)
+  refunds            PaymentRefund[]
+
+  @@unique([paymentIntegrationId, externalPaymentId])
+  @@index([userId, occurredAt])
+  @@index([workspaceId, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([paymentIntegrationId, occurredAt])
+  @@index([userId, provider, occurredAt])
+  @@index([workspaceId, provider, occurredAt])
+  @@index([workspaceId, updatedAt])
+}
+
+/// Replay suppression survives a provider disconnect or purge, and is removed with the workspace.
+model ShopifyRedaction {
+  workspaceId String
+  shopDomain  String
+  kind        String
+  digest      String
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, shopDomain, kind, digest])
+}
+
+model PaymentRefund {
+  id                   String   @id @default(uuid())
+  userId               String
+  workspaceId          String
+  personId             String?
+  paymentIntegrationId String
+  paymentRecordId      String?
+  provider             String
+  externalRefundId     String
+  externalPaymentId    String?
+  amount               Decimal  @db.Decimal(21, 9)
+  currency             String
+  occurredAt           DateTime
+  state                String   @default("UNKNOWN")
+  stateObservedAt      DateTime?
+  reason               String?
+  metadata             Json?
+  rawPayload           Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person             Person?            @relation(fields: [personId], references: [id], onDelete: SetNull)
+  paymentIntegration PaymentIntegration @relation(fields: [paymentIntegrationId], references: [id], onDelete: Cascade)
+  paymentRecord      PaymentRecord?     @relation(fields: [paymentRecordId], references: [id], onDelete: SetNull)
+
+  @@unique([paymentIntegrationId, externalRefundId])
+  @@index([userId, occurredAt])
+  @@index([workspaceId, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([paymentIntegrationId, occurredAt])
+  @@index([paymentRecordId, occurredAt])
+  @@index([workspaceId, updatedAt])
+}
+
+model AttributionProviderAccount {
+  id                     String                      @id @default(uuid())
+  userId                 String
+  workspaceId            String
+  provider               AttributionProvider
+  status                 AttributionConnectionStatus @default(DISCONNECTED)
+  externalAccountId      String?
+  accountName            String?
+  encryptedApiToken      String?
+  encryptedWebhookSecret String?
+  connectedAt            DateTime?
+  lastSyncedAt           DateTime?
+  reconnectRequiredAt    DateTime?
+  metadata               Json?
+  createdAt              DateTime                    @default(now())
+  updatedAt              DateTime                    @updatedAt
+
+  user        User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  apps        AttributionApp[]
+  events      AttributionEvent[]
+  touchpoints AttributionTouchpoint[]
+  cohorts     AttributionCohort[]
+  links       AttributionLink[]
+
+  @@unique([workspaceId, provider])
+  @@index([userId, status])
+  @@index([workspaceId, status])
+}
+
+model AttributionApp {
+  id                           String                 @id @default(uuid())
+  userId                       String
+  workspaceId                  String
+  attributionProviderAccountId String
+  provider                     AttributionProvider
+  externalAppId                String
+  name                         String
+  appPlatform                  AttributionAppPlatform
+  bundleId                     String?
+  appStoreId                   String?
+  timezone                     String?
+  currency                     String?
+  isSelected                   Boolean                @default(true)
+  metadata                     Json?
+  createdAt                    DateTime               @default(now())
+  updatedAt                    DateTime               @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providerAccount AttributionProviderAccount @relation(fields: [attributionProviderAccountId], references: [id], onDelete: Cascade)
+  events          AttributionEvent[]
+  touchpoints     AttributionTouchpoint[]
+  cohorts         AttributionCohort[]
+  links           AttributionLink[]
+
+  @@unique([attributionProviderAccountId, externalAppId])
+  @@index([userId, provider, isSelected])
+  @@index([workspaceId, provider, isSelected])
+}
+
+model AttributionTouchpoint {
+  id                           String                     @id @default(uuid())
+  userId                       String
+  workspaceId                  String
+  attributionProviderAccountId String
+  attributionAppId             String
+  provider                     AttributionProvider
+  fingerprint                  String
+  userProviderId               String?
+  customerUserId               String?
+  mediaSource                  String?
+  campaignName                 String?
+  campaignId                   String?
+  adsetName                    String?
+  adsetId                      String?
+  countryCode                  String?
+  appPlatform                  AttributionAppPlatform?
+  attributionType              AttributionAttributionType @default(UNKNOWN)
+  deepLinkUrl                  String?
+  externalLinkId               String?
+  firstOccurredAt              DateTime
+  lastOccurredAt               DateTime
+  touchCount                   Int                        @default(1)
+  metadata                     Json?
+  createdAt                    DateTime                   @default(now())
+  updatedAt                    DateTime                   @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providerAccount AttributionProviderAccount @relation(fields: [attributionProviderAccountId], references: [id], onDelete: Cascade)
+  app             AttributionApp             @relation(fields: [attributionAppId], references: [id], onDelete: Cascade)
+  events          AttributionEvent[]
+
+  @@unique([attributionAppId, fingerprint])
+  @@index([userId, firstOccurredAt])
+  @@index([workspaceId, firstOccurredAt])
+  @@index([campaignId, firstOccurredAt])
+  @@index([mediaSource, firstOccurredAt])
+}
+
+model AttributionEvent {
+  id                           String                     @id @default(uuid())
+  userId                       String
+  workspaceId                  String
+  attributionProviderAccountId String
+  attributionAppId             String
+  attributionTouchpointId      String?
+  provider                     AttributionProvider
+  ingestionSource              String
+  externalEventId              String?
+  dedupeKey                    String
+  eventType                    AttributionEventType
+  eventName                    String?
+  occurredAt                   DateTime
+  eventDate                    DateTime
+  userProviderId               String?
+  customerUserId               String?
+  mediaSource                  String?
+  campaignName                 String?
+  campaignId                   String?
+  adsetName                    String?
+  adsetId                      String?
+  countryCode                  String?
+  appPlatform                  AttributionAppPlatform?
+  attributionType              AttributionAttributionType @default(UNKNOWN)
+  revenue                      Float?
+  currency                     String?
+  deepLinkUrl                  String?
+  externalLinkId               String?
+  rawPayload                   Json
+  createdAt                    DateTime                   @default(now())
+  updatedAt                    DateTime                   @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providerAccount AttributionProviderAccount @relation(fields: [attributionProviderAccountId], references: [id], onDelete: Cascade)
+  app             AttributionApp             @relation(fields: [attributionAppId], references: [id], onDelete: Cascade)
+  touchpoint      AttributionTouchpoint?     @relation(fields: [attributionTouchpointId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, dedupeKey])
+  @@index([userId, eventDate])
+  @@index([workspaceId, eventDate])
+  @@index([attributionAppId, eventDate])
+  @@index([campaignId, eventDate])
+  @@index([mediaSource, eventDate])
+  @@index([eventType, eventDate])
+}
+
+model AttributionCohort {
+  id                           String                  @id @default(uuid())
+  userId                       String
+  workspaceId                  String
+  attributionProviderAccountId String
+  attributionAppId             String
+  provider                     AttributionProvider
+  dedupeKey                    String
+  cohortDate                   DateTime
+  retentionDay                 Int
+  mediaSource                  String?
+  campaignName                 String?
+  campaignId                   String?
+  countryCode                  String?
+  appPlatform                  AttributionAppPlatform?
+  installs                     Int?
+  purchasers                   Int?
+  revenue                      Float?
+  currency                     String?
+  retentionRate                Float?
+  ltv                          Float?
+  rawPayload                   Json?
+  createdAt                    DateTime                @default(now())
+  updatedAt                    DateTime                @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providerAccount AttributionProviderAccount @relation(fields: [attributionProviderAccountId], references: [id], onDelete: Cascade)
+  app             AttributionApp             @relation(fields: [attributionAppId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, dedupeKey])
+  @@index([userId, cohortDate])
+  @@index([workspaceId, cohortDate])
+  @@index([attributionAppId, cohortDate])
+  @@index([campaignId, cohortDate])
+  @@index([mediaSource, cohortDate])
+}
+
+model AttributionLink {
+  id                           String              @id @default(uuid())
+  userId                       String
+  workspaceId                  String
+  attributionProviderAccountId String
+  attributionAppId             String
+  provider                     AttributionProvider
+  externalLinkId               String
+  name                         String?
+  url                          String
+  linkType                     String
+  mediaSource                  String?
+  campaignName                 String?
+  campaignId                   String?
+  metadata                     Json?
+  createdAt                    DateTime            @default(now())
+  updatedAt                    DateTime            @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providerAccount AttributionProviderAccount @relation(fields: [attributionProviderAccountId], references: [id], onDelete: Cascade)
+  app             AttributionApp             @relation(fields: [attributionAppId], references: [id], onDelete: Cascade)
+
+  @@unique([attributionProviderAccountId, externalLinkId])
+  @@index([userId, provider])
+  @@index([workspaceId, provider])
+}
+
+model SocialAudienceAuthConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  provider              String
+  externalUserId        String?
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  status                PlatformConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt          DateTime?
+  reconnectRequiredAt   DateTime?
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user                      User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace                 Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  socialAudienceConnections SocialAudienceConnection[]
+
+  @@unique([workspaceId, provider])
+  @@index([userId, provider])
+  @@index([status, updatedAt])
+}
+
+model SocialAudienceConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  authConnectionId      String
+  provider              SocialAudienceProvider
+  externalAccountId     String
+  externalAccountName   String
+  parentConnectionId    String?
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  isSelected            Boolean                  @default(false)
+  status                PlatformConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt          DateTime?
+  reconnectRequiredAt   DateTime?
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user             User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace        Workspace                    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  authConnection   SocialAudienceAuthConnection @relation(fields: [authConnectionId], references: [id], onDelete: Cascade)
+  parentConnection SocialAudienceConnection?    @relation("SocialAudienceConnectionParent", fields: [parentConnectionId], references: [id], onDelete: SetNull)
+  childConnections SocialAudienceConnection[]   @relation("SocialAudienceConnectionParent")
+  dailyMetrics     SocialAudienceDailyMetric[]
+
+  @@unique([workspaceId, provider, externalAccountId])
+  @@index([userId, provider, isSelected])
+  @@index([workspaceId, provider, isSelected])
+  @@index([status, updatedAt])
+  @@index([authConnectionId, provider])
+}
+
+model MessagingConnection {
+  id                    String    @id @default(uuid())
+  userId                String
+  workspaceId           String
+  provider              String
+  status                String    @default("disconnected")
+  providerAccountId     String?
+  displayName           String?
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  webhookVerifyTokenHash String?
+  appSecretRef          String?
+  permissions           Json?
+  metadata              Json?
+  lastEventAt           DateTime?
+  lastError             String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider, providerAccountId])
+  @@index([userId, provider, status])
+  @@index([workspaceId, provider, status])
+}
+
+model SocialAudienceDailyMetric {
+  id                         String                 @id @default(uuid())
+  userId                     String
+  workspaceId                String
+  socialAudienceConnectionId String
+  provider                   SocialAudienceProvider
+  externalAccountId          String
+  date                       DateTime
+  timezone                   String?
+  audienceCountEndOfDay      Int?
+  netNewAudience             Int?
+  joins                      Int?
+  leaves                     Int?
+  impressions                Int?
+  views                      Int?
+  profileViews               Int?
+  reach                      Int?
+  engagements                Int?
+  rawMetrics                 Json?
+  rawPayload                 Json?
+  syncedAt                   DateTime               @default(now())
+  createdAt                  DateTime               @default(now())
+  updatedAt                  DateTime               @updatedAt
+
+  user                     User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace                Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  socialAudienceConnection SocialAudienceConnection @relation(fields: [socialAudienceConnectionId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider, externalAccountId, date])
+  @@index([userId, date])
+  @@index([workspaceId, date])
+  @@index([socialAudienceConnectionId, date])
+}
+
+model OrganicSocialAuthConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  provider              String
+  externalUserId        String?
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  scopes                Json?
+  status                PlatformConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt          DateTime?
+  reconnectRequiredAt   DateTime?
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user        User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  connections OrganicSocialConnection[]
+
+  @@unique([workspaceId, provider])
+  @@index([userId, provider, status])
+  @@index([workspaceId, provider, status])
+}
+
+model OrganicSocialConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  authConnectionId      String?
+  provider              String
+  externalAccountId     String
+  externalAccountName   String
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+  scopes                Json?
+  status                PlatformConnectionStatus @default(DISCONNECTED)
+  lastSyncedAt          DateTime?
+  reconnectRequiredAt   DateTime?
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user           User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace      Workspace                    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  authConnection OrganicSocialAuthConnection? @relation(fields: [authConnectionId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, provider, externalAccountId])
+  @@index([userId, provider, status])
+  @@index([workspaceId, provider, status])
+  @@index([authConnectionId, provider])
+}
+
+model OrganicSocialDailyMetric {
+  id                String   @id @default(uuid())
+  userId            String
+  workspaceId       String
+  provider          String
+  externalAccountId String
+  sourceName        String?
+  date              DateTime
+  timezone          String?
+  postsPublished    Int?
+  repliesSent       Int?
+  repliesReceived   Int?
+  followerCount     Int?
+  followerDelta     Int?
+  impressions       Int?
+  views             Int?
+  profileViews      Int?
+  reach             Int?
+  engagements       Int?
+  rawMetrics        Json?
+  rawPayload        Json?
+  syncedAt          DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider, externalAccountId, date])
+  @@index([userId, date])
+  @@index([workspaceId, date])
+  @@index([userId, provider, date])
+}
+
+model AdAccount {
+  id                   String          @id @default(uuid())
+  userId               String
+  workspaceId          String
+  platformConnectionId String
+  externalAccountId    String
+  name                 String
+  currency             String?
+  timezone             String?
+  isSelected           Boolean         @default(false)
+  status               AdAccountStatus @default(ACTIVE)
+  metadata             Json?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  platformConnection PlatformConnection @relation(fields: [platformConnectionId], references: [id], onDelete: Cascade)
+
+  dailyCoverage AdPulseDailyAdCoverage[]
+
+  @@unique([platformConnectionId, externalAccountId])
+  @@index([workspaceId])
+}
+
+model NotificationChannel {
+  id                    String                    @id @default(uuid())
+  userId                String
+  workspaceId           String
+  type                  NotificationChannelType
+  status                NotificationChannelStatus @default(PENDING)
+  address               String?
+  isEnabled             Boolean                   @default(false)
+  verificationToken     String?                   @unique
+  verificationExpiresAt DateTime?
+  metadata              Json?
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, type])
+  @@index([userId, type])
+}
+
+model TelegramIntegration {
+  id                String                  @id @default(uuid())
+  userId            String
+  workspaceId       String                  @unique
+  mode              TelegramIntegrationMode @default(SHARED_BOT)
+  encryptedBotToken String?
+  botUsername       String
+  webhookStatus     TelegramWebhookStatus   @default(NOT_CONFIGURED)
+  webhookKey        String                  @unique
+  connectedAt       DateTime?
+  metadata          Json?
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  user            User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  chatConnections TelegramChatConnection[]
+  trackedLinks    TelegramTrackedLink[]
+  inboundEvents   TelegramInboundEvent[]
+  dailyAggregates TelegramDailyAggregate[]
+  redirectClicks  TelegramRedirectClick[]
+
+  @@index([userId])
+  @@index([webhookStatus, updatedAt])
+}
+
+model TelegramCustomerBotSender {
+  id                 String           @id @default(uuid())
+  userId             String
+  workspaceId        String           @unique
+  encryptedBotToken  String
+  botUsername        String
+  targetChatId       String           @unique
+  targetChatUsername String?
+  targetChatTitle    String
+  targetChatType     TelegramChatType
+  connectedAt        DateTime         @default(now())
+  lastSentAt         DateTime?
+  metadata           Json?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([botUsername])
+  @@index([targetChatId])
+}
+
+model TelegramChatConnection {
+  id                    String                   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  telegramIntegrationId String
+  telegramChatId        String
+  telegramChatUsername  String?
+  telegramChatTitle     String
+  chatType              TelegramChatType
+  isActive              Boolean                  @default(true)
+  connectionMethod      TelegramConnectionMethod
+  metadata              Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  user                User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace           Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  telegramIntegration TelegramIntegration      @relation(fields: [telegramIntegrationId], references: [id], onDelete: Cascade)
+  trackedLinks        TelegramTrackedLink[]
+  inboundEvents       TelegramInboundEvent[]
+  dailyAggregates     TelegramDailyAggregate[]
+
+  @@unique([workspaceId, telegramChatId])
+  @@index([userId, chatType, isActive])
+  @@index([workspaceId, chatType, isActive])
+  @@index([telegramIntegrationId, isActive])
+}
+
+model TelegramTrackedLink {
+  id                       String                  @id @default(uuid())
+  userId                   String
+  workspaceId              String
+  telegramIntegrationId    String
+  telegramChatConnectionId String
+  telegramChatId           String
+  inviteLinkHash           String?                 @unique
+  inviteLinkUrl            String?
+  destinationUrl           String?
+  source                   String?
+  medium                   String?
+  campaign                 String?
+  content                  String?
+  term                     String?
+  adPlatform               String?
+  adAccountId              String?
+  campaignId               String?
+  adSetId                  String?
+  adId                     String?
+  destinationType          TelegramDestinationType
+  isActive                 Boolean                 @default(true)
+  createdAt                DateTime                @default(now())
+  updatedAt                DateTime                @updatedAt
+
+  user                User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace           Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  telegramIntegration TelegramIntegration     @relation(fields: [telegramIntegrationId], references: [id], onDelete: Cascade)
+  chatConnection      TelegramChatConnection  @relation(fields: [telegramChatConnectionId], references: [id], onDelete: Cascade)
+  inboundEvents       TelegramInboundEvent[]
+  redirectClicks      TelegramRedirectClick[]
+
+  @@index([userId, telegramChatId, isActive])
+  @@index([workspaceId, telegramChatId, isActive])
+  @@index([telegramChatConnectionId, isActive])
+}
+
+model TelegramInboundEvent {
+  id                       String            @id @default(uuid())
+  userId                   String
+  workspaceId              String
+  telegramIntegrationId    String
+  telegramTrackedLinkId    String?
+  telegramChatConnectionId String?
+  platform                 String            @default("telegram")
+  eventType                TelegramEventType
+  telegramUserId           String?
+  telegramChatId           String
+  inviteLinkUrl            String?
+  inviteLinkName           String?
+  startParameter           String?
+  memberCount              Int?
+  occurredAt               DateTime
+  eventDate                DateTime
+  rawPayload               Json
+  dedupeKey                String
+  createdAt                DateTime          @default(now())
+
+  user                User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace           Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  telegramIntegration TelegramIntegration     @relation(fields: [telegramIntegrationId], references: [id], onDelete: Cascade)
+  trackedLink         TelegramTrackedLink?    @relation(fields: [telegramTrackedLinkId], references: [id], onDelete: SetNull)
+  chatConnection      TelegramChatConnection? @relation(fields: [telegramChatConnectionId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, dedupeKey])
+  @@index([userId, eventDate, eventType])
+  @@index([workspaceId, eventDate, eventType])
+  @@index([userId, telegramChatId, eventType, eventDate])
+  @@index([telegramChatConnectionId, eventDate])
+}
+
+model TelegramDailyAggregate {
+  id                       String            @id @default(uuid())
+  userId                   String
+  workspaceId              String
+  telegramIntegrationId    String
+  telegramChatConnectionId String?
+  date                     DateTime
+  metricKey                TelegramMetricKey
+  metricValue              Int
+  dimensionKey             String            @default("all")
+  dimensions               Json?
+  createdAt                DateTime          @default(now())
+  updatedAt                DateTime          @updatedAt
+
+  user                User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace           Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  telegramIntegration TelegramIntegration     @relation(fields: [telegramIntegrationId], references: [id], onDelete: Cascade)
+  chatConnection      TelegramChatConnection? @relation(fields: [telegramChatConnectionId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, date, metricKey, dimensionKey])
+  @@index([userId, date])
+  @@index([workspaceId, date])
+  @@index([userId, metricKey, date])
+  @@index([telegramChatConnectionId, date])
+}
+
+model TelegramRedirectClick {
+  id                    String   @id @default(uuid())
+  userId                String
+  workspaceId           String
+  telegramIntegrationId String
+  telegramTrackedLinkId String
+  clickedAt             DateTime @default(now())
+  clickDate             DateTime
+  referrer              String?
+  userAgent             String?
+  rawQuery              Json?
+  createdAt             DateTime @default(now())
+
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace           Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  telegramIntegration TelegramIntegration @relation(fields: [telegramIntegrationId], references: [id], onDelete: Cascade)
+  trackedLink         TelegramTrackedLink @relation(fields: [telegramTrackedLinkId], references: [id], onDelete: Cascade)
+
+  @@index([userId, clickDate])
+  @@index([workspaceId, clickDate])
+  @@index([telegramTrackedLinkId, clickedAt])
+}
+
+model SmartLinkPage {
+  id                       String                   @id @default(uuid())
+  userId                   String
+  workspaceId              String
+  trackingProfileId        String?
+  name                     String
+  slug                     String                   @unique
+  revision                 Int                      @default(0)
+  status                   SmartLinkPageStatus      @default(DRAFT)
+  trafficMode              SmartLinkPageTrafficMode @default(SINGLE)
+  preserveQueryParams      Boolean                  @default(true)
+  appendAdpulseClickId     Boolean                  @default(true)
+  defaultDestinationConfig Json?
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+
+  user            User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  trackingProfile TrackingProfile?           @relation(fields: [trackingProfileId], references: [id], onDelete: SetNull)
+  variants        SmartLinkPageVariant[]
+  ctas            SmartLinkPageCta[]
+  visits          SmartLinkPageVisit[]
+  ctaClicks       SmartLinkPageCtaClick[]
+  trackingTokens  SmartLinkTrackingToken[]
+  events          SmartLinkPageEvent[]
+  experiments     SmartLinkPageExperiment[]
+  routingRules    SmartLinkPageRoutingRule[]
+  insights        SmartLinkPageInsight[]
+
+  @@index([userId, status, updatedAt])
+  @@index([workspaceId, status, updatedAt])
+  @@index([trackingProfileId])
+}
+
+model SmartLinkPageVariant {
+  id            String                     @id @default(uuid())
+  userId        String
+  workspaceId   String
+  pageId        String
+  name          String
+  retiredAt     DateTime?
+  status        SmartLinkPageVariantStatus @default(DRAFT)
+  trafficWeight Int                        @default(100)
+  contentJson   Json
+  createdAt     DateTime                   @default(now())
+  updatedAt     DateTime                   @updatedAt
+
+  user           User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace      Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page           SmartLinkPage              @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  ctas           SmartLinkPageCta[]
+  visits         SmartLinkPageVisit[]
+  ctaClicks      SmartLinkPageCtaClick[]
+  trackingTokens SmartLinkTrackingToken[]
+  events         SmartLinkPageEvent[]
+  routingRules   SmartLinkPageRoutingRule[]
+
+  @@index([pageId, status, updatedAt])
+  @@index([workspaceId, status, updatedAt])
+}
+
+model SmartLinkPageCta {
+  id              String               @id @default(uuid())
+  userId          String
+  workspaceId     String
+  pageId          String
+  variantId       String?
+  retiredAt       DateTime?
+  position        Int                  @default(0)
+  label           String
+  type            SmartLinkPageCtaType
+  destinationUrl  String
+  trackingEnabled Boolean              @default(true)
+  appendUtmParams Boolean              @default(true)
+  openInNewTab    Boolean              @default(false)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  user           User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace      Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page           SmartLinkPage            @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  variant        SmartLinkPageVariant?    @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  clicks         SmartLinkPageCtaClick[]
+  trackingTokens SmartLinkTrackingToken[]
+
+  @@index([pageId, variantId, createdAt])
+  @@index([workspaceId, createdAt])
+}
+
+model SmartLinkPageVisit {
+  id                 String   @id @default(uuid())
+  userId             String
+  workspaceId        String
+  pageId             String
+  variantId          String
+  visitorId          String
+  sessionId          String?
+  url                String
+  referrer           String?
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  utmTerm            String?
+  utmContent         String?
+  userAgent          String?
+  /// Coarse class only: mobile, tablet or desktop. The user agent itself is not stored.
+  device             String?
+  ipHash             String?
+  clickId            String?  @unique
+  gclid              String?
+  fbclid             String?
+  ttclid             String?
+  liFatId            String?
+  msclkid            String?
+  rawParams          Json?
+  attributionTouchId String?
+  createdAt          DateTime @default(now())
+
+  user             User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace        Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page             SmartLinkPage            @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  variant          SmartLinkPageVariant     @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  attributionTouch AdPulseAttributionTouch? @relation("SmartLinkPageVisitAttributionTouch", fields: [attributionTouchId], references: [id], onDelete: SetNull)
+  ctaClicks        SmartLinkPageCtaClick[]
+  trackingTokens   SmartLinkTrackingToken[]
+  events           SmartLinkPageEvent[]
+
+  @@index([pageId, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([pageId, variantId, createdAt])
+  @@index([visitorId, createdAt])
+  @@index([clickId])
+  @@index([attributionTouchId, createdAt])
+}
+
+model SmartLinkPageCtaClick {
+  id             String   @id @default(uuid())
+  userId         String
+  workspaceId    String
+  pageId         String
+  variantId      String
+  ctaId          String
+  visitId        String?
+  visitorId      String?
+  sessionId      String?
+  clickId        String?
+  destinationUrl String
+  trackingToken  String?
+  createdAt      DateTime @default(now())
+
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page      SmartLinkPage        @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  variant   SmartLinkPageVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  cta       SmartLinkPageCta     @relation(fields: [ctaId], references: [id], onDelete: Cascade)
+  visit     SmartLinkPageVisit?  @relation(fields: [visitId], references: [id], onDelete: SetNull)
+
+  @@index([pageId, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([ctaId, createdAt])
+  @@index([visitId, createdAt])
+  @@index([clickId, createdAt])
+}
+
+model SmartLinkTrackingToken {
+  id                 String                       @id @default(uuid())
+  token              String                       @unique
+  userId             String
+  workspaceId        String
+  pageId             String
+  variantId          String
+  ctaId              String
+  visitId            String?
+  visitorId          String?
+  sessionId          String?
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  utmTerm            String?
+  utmContent         String?
+  attributionTouchId String?
+  status             SmartLinkTrackingTokenStatus @default(ACTIVE)
+  expiresAt          DateTime?
+  createdAt          DateTime                     @default(now())
+  consumedAt         DateTime?
+  metadata           Json?
+
+  user             User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace        Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page             SmartLinkPage            @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  variant          SmartLinkPageVariant     @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  cta              SmartLinkPageCta         @relation(fields: [ctaId], references: [id], onDelete: Cascade)
+  visit            SmartLinkPageVisit?      @relation(fields: [visitId], references: [id], onDelete: SetNull)
+  attributionTouch AdPulseAttributionTouch? @relation("SmartLinkTrackingTokenAttributionTouch", fields: [attributionTouchId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([pageId, createdAt])
+  @@index([ctaId, createdAt])
+  @@index([status, expiresAt])
+  @@index([attributionTouchId, createdAt])
+}
+
+model TrackingProfile {
+  id          String   @id @default(uuid())
+  projectId   String
+  workspaceId String
+  name        String
+  description String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project        User                     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace      Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  providers      TrackingProviderConfig[]
+  smartLinkPages SmartLinkPage[]
+
+  @@index([projectId, isDefault])
+  @@index([projectId, updatedAt])
+  @@index([workspaceId, isDefault])
+  @@index([workspaceId, updatedAt])
+}
+
+model TrackingProviderConfig {
+  id                String           @id @default(uuid())
+  projectId         String
+  workspaceId       String
+  trackingProfileId String
+  provider          TrackingProvider
+  name              String
+  enabled           Boolean          @default(true)
+  config            Json
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  project         User            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace       Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  trackingProfile TrackingProfile @relation(fields: [trackingProfileId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, provider])
+  @@index([workspaceId, provider])
+  @@index([trackingProfileId, enabled])
+}
+
+model SmartLinkPageEvent {
+  id                     String   @id @default(uuid())
+  projectId              String
+  workspaceId            String
+  pageId                 String
+  variantId              String?
+  visitId                String?
+  visitorId              String
+  sessionId              String?
+  clickId                String?
+  eventName              String
+  providerDispatchStatus Json?
+  utmSource              String?
+  utmMedium              String?
+  utmCampaign            String?
+  utmTerm                String?
+  utmContent             String?
+  gclid                  String?
+  fbclid                 String?
+  ttclid                 String?
+  liFatId                String?
+  msclkid                String?
+  referrer               String?
+  userAgent              String?
+  ipHash                 String?
+  country                String?
+  device                 String?
+  metadata               Json?
+  createdAt              DateTime @default(now())
+
+  project   User                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page    SmartLinkPage         @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  variant SmartLinkPageVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  visit   SmartLinkPageVisit?   @relation(fields: [visitId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([pageId, eventName, createdAt])
+  @@index([pageId, variantId, createdAt])
+  @@index([visitorId, createdAt])
+  @@index([clickId, createdAt])
+}
+
+model SmartLinkPageExperiment {
+  id          String                    @id @default(uuid())
+  projectId   String
+  workspaceId String
+  pageId      String
+  name        String
+  status      SmartLinkExperimentStatus @default(RUNNING)
+  primaryGoal SmartLinkExperimentGoal   @default(CTA_CLICK)
+  startedAt   DateTime                  @default(now())
+  endedAt     DateTime?
+  createdAt   DateTime                  @default(now())
+  updatedAt   DateTime                  @updatedAt
+
+  project   User        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page    SmartLinkPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, status, startedAt])
+  @@index([workspaceId, status, startedAt])
+  @@index([pageId, status])
+}
+
+model SmartLinkPageRoutingRule {
+  id                        String   @id @default(uuid())
+  projectId                 String
+  workspaceId               String
+  pageId                    String
+  priority                  Int      @default(100)
+  enabled                   Boolean  @default(true)
+  conditions                Json
+  destinationVariantId      String?
+  destinationConfigOverride Json?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  project            User                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace          Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page               SmartLinkPage         @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  destinationVariant SmartLinkPageVariant? @relation(fields: [destinationVariantId], references: [id], onDelete: SetNull)
+
+  @@index([pageId, enabled, priority])
+  @@index([projectId, enabled])
+  @@index([workspaceId, enabled])
+}
+
+model SmartLinkPageInsight {
+  id          String                   @id @default(uuid())
+  projectId   String
+  workspaceId String
+  pageId      String
+  type        String
+  severity    SmartLinkInsightSeverity @default(INFO)
+  title       String
+  description String
+  metadata    Json?
+  createdAt   DateTime                 @default(now())
+
+  project   User        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  page    SmartLinkPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([pageId, severity, createdAt])
+}
+
+model RateLimitBucket {
+  key       String   @id
+  totalHits Int      @default(0)
+  resetTime DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([resetTime])
+}
+
+model AdPulseSchedulerLock {
+  name       String   @id
+  ownerId    String
+  expiresAt  DateTime
+  acquiredAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([expiresAt])
+}
+
+enum AdPulseCollectionStatus {
+  RUNNING
+  INCOMPLETE
+  COMPLETE
+}
+
+/// The daily collection of one stage. COMPLETE means that every target delivered its data, not only that a run ended.
+model AdPulseCollectionState {
+  stage            String
+  scheduledFor     DateTime                @db.Date
+  status           AdPulseCollectionStatus
+  attempts         Int                     @default(0)
+  completeCount    Int                     @default(0)
+  /// Targets that a retry still has to collect. Empty on an incomplete row means all of them.
+  pendingTargetIds String[]                @default([])
+  lastErrorCode    String?
+  /// NULL on an incomplete row means that the day has no attempts left.
+  nextAttemptAt    DateTime?
+  startedAt        DateTime
+  finishedAt       DateTime?
+  completedAt      DateTime?
+
+  @@id([stage, scheduledFor])
+}
+
+model WebhookReplayNonce {
+  scope     String
+  nonce     String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@id([scope, nonce])
+  @@index([expiresAt])
+}
+
+model AttributedConversion {
+  id                      String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId               String    @map("project_id")
+  workspaceId             String    @map("workspace_id")
+  userId                  String    @map("user_id")
+  conversionEventId       String    @map("conversion_event_id")
+  revenueAmount           Decimal   @map("revenue_amount") @db.Decimal(21, 9)
+  currency                String
+  attributionModel        String    @map("attribution_model")
+  attributionModelVersion String    @map("attribution_model_version")
+  source                  String
+  campaignId              String?   @map("campaign_id")
+  adId                    String?   @map("ad_id")
+  touchpointId            String?   @map("touchpoint_id")
+  conversionTime          DateTime  @map("conversion_time")
+  attributedTouchTime     DateTime? @map("attributed_touch_time")
+  attributionWindowDays   Int       @map("attribution_window_days")
+  createdAt               DateTime  @default(now()) @map("created_at")
+  updatedAt               DateTime  @updatedAt @map("updated_at")
+
+  project         User                     @relation(fields: [projectId], references: [id], onDelete: Cascade, map: "attributed_conversions_project_id_fkey")
+  workspace       Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade, map: "attributed_conversions_workspace_id_fkey")
+  identityProfile AdPulseIdentityProfile   @relation(fields: [userId], references: [id], onDelete: Cascade, map: "attributed_conversions_user_id_fkey")
+  conversionEvent AdPulseEvent             @relation(fields: [conversionEventId], references: [id], onDelete: Cascade, map: "attributed_conversions_conversion_event_id_fkey")
+  touchpoint      AdPulseAttributionTouch? @relation(fields: [touchpointId], references: [id], onDelete: SetNull, map: "attributed_conversions_touchpoint_id_fkey")
+  credits         AttributedConversionCredit[]
+
+  @@unique([conversionEventId, attributionModel, attributionModelVersion], map: "attributed_conversions_conversion_event_model_version_key")
+  @@index([projectId, conversionTime], map: "attributed_conversions_project_id_conversion_time_idx")
+  @@index([workspaceId, conversionTime], map: "attributed_conversions_workspace_id_conversion_time_idx")
+  @@index([userId], map: "attributed_conversions_user_id_idx")
+  @@index([campaignId], map: "attributed_conversions_campaign_id_idx")
+  @@index([source], map: "attributed_conversions_source_idx")
+  @@map("attributed_conversions")
+}
+
+/// The share of one conversion that each interaction earned. Shares add up to 1 and amounts add up to the conversion.
+/// A conversion without an eligible interaction has one credit with no touchpoint and no campaign.
+model AttributedConversionCredit {
+  id                     String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  attributedConversionId String    @map("attributed_conversion_id") @db.Uuid
+  position               Int
+  touchpointId           String?   @map("touchpoint_id")
+  source                 String
+  adPlatform             String?   @map("ad_platform")
+  adAccountId            String?   @map("ad_account_id")
+  campaignId             String?   @map("campaign_id")
+  adId                   String?   @map("ad_id")
+  touchTime              DateTime? @map("touch_time")
+  share                  Decimal   @db.Decimal(13, 12)
+  revenueAmount          Decimal   @map("revenue_amount") @db.Decimal(21, 9)
+
+  attributedConversion AttributedConversion     @relation(fields: [attributedConversionId], references: [id], onDelete: Cascade, map: "attributed_conversion_credits_conversion_id_fkey")
+  touchpoint           AdPulseAttributionTouch? @relation(fields: [touchpointId], references: [id], onDelete: SetNull, map: "attributed_conversion_credits_touchpoint_id_fkey")
+
+  @@unique([attributedConversionId, position], map: "attributed_conversion_credits_conversion_position_key")
+  @@index([touchpointId], map: "attributed_conversion_credits_touchpoint_id_idx")
+  @@map("attributed_conversion_credits")
+}
+
+model Person {
+  id              String    @id @default(uuid())
+  projectId       String
+  workspaceId     String
+  displayName     String?
+  firstName       String?
+  lastName        String?
+  email           String?
+  normalizedEmail String?
+  phone           String?
+  normalizedPhone String?
+  avatarUrl       String?
+  firstSeenAt     DateTime  @default(now())
+  lastSeenAt      DateTime  @default(now())
+  ltvAmount       Float     @default(0)
+  ltvCurrency     String?
+  purchaseCount   Int       @default(0)
+  lastPurchaseAt  DateTime?
+  metadata        Json?
+  deletedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  project                   User                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace                 Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  identities                PersonIdentity[]
+  memberships               AudienceMembership[]
+  events                    PersonEvent[]
+  adPulsePurchases          AdPulsePurchase[]
+  adPulseAttributionTouches AdPulseAttributionTouch[]
+  adPulseEvents             AdPulseEvent[]
+  paymentRecords            PaymentRecord[]
+  paymentRefunds            PaymentRefund[]
+  conversations              Conversation[]
+
+  @@unique([workspaceId, normalizedEmail])
+  @@unique([workspaceId, normalizedPhone])
+  @@index([projectId, firstSeenAt])
+  @@index([projectId, lastSeenAt])
+  @@index([projectId, purchaseCount])
+  @@index([projectId, ltvAmount])
+  @@index([workspaceId, firstSeenAt])
+  @@index([workspaceId, lastSeenAt])
+  @@index([workspaceId, purchaseCount])
+  @@index([workspaceId, ltvAmount])
+}
+
+model PersonIdentity {
+  id                 String   @id @default(uuid())
+  personId           String
+  projectId          String
+  workspaceId        String
+  provider           String
+  providerAccountId  String?
+  providerUserId     String?
+  externalId         String?
+  username           String?
+  email              String?
+  normalizedEmail    String?
+  phone              String?
+  normalizedPhone    String?
+  displayName        String?
+  identityConfidence String   @default("weak")
+  rawPayload         Json?
+  firstSeenAt        DateTime @default(now())
+  lastSeenAt         DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  person  Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  project   User      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider, providerAccountId, providerUserId])
+  @@unique([workspaceId, provider, externalId])
+  @@index([personId, provider])
+  @@index([projectId, provider])
+  @@index([workspaceId, provider])
+  @@index([projectId, normalizedEmail])
+  @@index([projectId, normalizedPhone])
+}
+
+model AudienceSource {
+  id               String   @id @default(uuid())
+  projectId        String
+  workspaceId      String
+  provider         String
+  sourceType       String
+  name             String
+  externalSourceId String?
+  status           String   @default("active")
+  metadata         Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  project     User                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace   Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  memberships AudienceMembership[]
+  events      PersonEvent[]
+
+  @@unique([workspaceId, provider, externalSourceId])
+  @@index([projectId, provider, status])
+  @@index([workspaceId, provider, status])
+}
+
+model AudienceMembership {
+  id                String    @id @default(uuid())
+  projectId         String
+  workspaceId       String
+  personId          String
+  audienceSourceId  String
+  provider          String
+  providerUserId    String?
+  joinedAt          DateTime?
+  leftAt            DateTime?
+  acquisitionSource String?
+  campaignId        String?
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  utmContent        String?
+  utmTerm           String?
+  clickId           String?
+  sessionId         String?
+  status            String    @default("unknown")
+  rawPayload        Json?
+  adPulseEventId    String?   @unique
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  project        User           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace      Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person         Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
+  audienceSource AudienceSource @relation(fields: [audienceSourceId], references: [id], onDelete: Cascade)
+  adPulseEvent   AdPulseEvent?  @relation("AudienceMembershipAdPulseEvent", fields: [adPulseEventId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, personId, audienceSourceId])
+  @@index([projectId, audienceSourceId, status])
+  @@index([projectId, campaignId, joinedAt])
+  @@index([projectId, acquisitionSource, joinedAt])
+  @@index([workspaceId, audienceSourceId, status])
+  @@index([workspaceId, campaignId, joinedAt])
+  @@index([workspaceId, acquisitionSource, joinedAt])
+  @@index([personId, status])
+}
+
+model PersonEvent {
+  id                String   @id @default(uuid())
+  projectId         String
+  workspaceId       String
+  personId          String?
+  eventType         String
+  provider          String
+  audienceSourceId  String?
+  occurredAt        DateTime
+  externalEventId   String?
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  utmContent        String?
+  utmTerm           String?
+  clickId           String?
+  sessionId         String?
+  amount            Float?
+  currency          String?
+  properties        Json?
+  rawPayload        Json?
+  adPulseEventId    String?  @unique
+  adPulsePurchaseId String?  @unique
+  createdAt         DateTime @default(now())
+
+  project         User             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person          Person?          @relation(fields: [personId], references: [id], onDelete: Cascade)
+  audienceSource  AudienceSource?  @relation(fields: [audienceSourceId], references: [id], onDelete: SetNull)
+  adPulseEvent    AdPulseEvent?    @relation("PersonEventAdPulseEvent", fields: [adPulseEventId], references: [id], onDelete: SetNull)
+  adPulsePurchase AdPulsePurchase? @relation("PersonEventAdPulsePurchase", fields: [adPulsePurchaseId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, provider, externalEventId])
+  @@index([projectId, occurredAt])
+  @@index([projectId, eventType, occurredAt])
+  @@index([workspaceId, occurredAt])
+  @@index([workspaceId, eventType, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([audienceSourceId, occurredAt])
+}
+
+model AudienceWebhookSecret {
+  id              String    @id @default(uuid())
+  projectId       String
+  workspaceId     String    @unique
+  publicProjectId String    @unique
+  encryptedSecret String
+  secretHash      String
+  secretPreview   String
+  rotatedAt       DateTime?
+  lastUsedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  project   User      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  @@index([projectId])
+}
+
+model AudienceAuditLog {
+  id              String   @id @default(uuid())
+  projectId       String
+  workspaceId     String
+  actorUserId     String?
+  action          String
+  subjectPersonId String?
+  metadata        Json?
+  createdAt       DateTime @default(now())
+
+  project   User      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@index([projectId, action, createdAt])
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, action, createdAt])
+}
+
+model AudiencePossibleDuplicate {
+  id         String   @id @default(uuid())
+  projectId  String
+  workspaceId String
+  personIds  Json
+  reason     String
+  status     String   @default("open")
+  rawPayload Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  project   User      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, status, createdAt])
+  @@index([workspaceId, status, createdAt])
+}
+
+model ReportConfig {
+  id                      String                @id @default(uuid())
+  userId                  String
+  workspaceId             String
+  timezone                String                @default("UTC")
+  deliveryTime            String                @default("08:00")
+  deliveryCadence         ReportDeliveryCadence @default(DAILY)
+  deliveryWeekday         Int                   @default(1)
+  reportPeriod            ReportPeriod          @default(YESTERDAY)
+  comparisonMode          ReportComparisonMode  @default(PREVIOUS_PERIOD)
+  funnelType              String                @default("directResponse")
+  primaryKpi              String                @default("purchase")
+  includedPlatforms       Json?
+  includedAccountIds      Json?
+  deliveryChannels        Json?
+  reportContentMode       String                @default("standard")
+  customReportTemplate    String?               @db.Text
+  isEnabled               Boolean               @default(false)
+  dailyBriefEnabled       Boolean               @default(true)
+  urgentAlertsEnabled     Boolean               @default(true)
+  quietHoursStart         String?
+  quietHoursEnd           String?
+  minimumSeverity         String                @default("high")
+  weakSignalAlertsEnabled Boolean               @default(false)
+  lastDeliveredAt         DateTime?
+  createdAt               DateTime              @default(now())
+  updatedAt               DateTime              @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace  Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reportRuns ReportRun[]
+
+  @@unique([workspaceId])
+  @@index([userId])
+}
+
+enum ScheduledReportDeliveryStatus {
+  PENDING
+  SENDING
+  DELIVERED
+  RETRYABLE
+  AMBIGUOUS
+}
+
+model ScheduledReportDelivery {
+  workspaceId String
+  slot        String
+  channel     NotificationChannelType
+  scheduledAt DateTime
+  status      ScheduledReportDeliveryStatus
+  attempts    Int                           @default(1)
+  retryAt     DateTime?
+  reason      String?
+  updatedAt   DateTime                      @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, slot, channel])
+  @@index([status, updatedAt])
+  @@index([status, scheduledAt])
+}
+
+model ReleaseMaintenance {
+  releaseKey          String    @id
+  migrationsAppliedAt DateTime  @default(now())
+  completedAt         DateTime?
+  remainingPurchases  Int?
+}
+
+model OperatorAlertState {
+  id              String    @id @default(uuid())
+  userId          String
+  workspaceId     String
+  ruleKey         String
+  entityKey       String
+  lastFingerprint String
+  lastSeverity    String
+  lastSentAt      DateTime
+  cooldownUntil   DateTime?
+  metadata        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, ruleKey, entityKey])
+  @@index([userId, cooldownUntil])
+  @@index([workspaceId, cooldownUntil])
+}
+
+model ReportRun {
+  id               String          @id @default(uuid())
+  userId           String
+  workspaceId      String
+  reportConfigId   String?
+  status           ReportRunStatus @default(PENDING)
+  /// The reporting lease held when this attempt started, if generated by the scheduler.
+  schedulerLeaseOwnerId String?
+  kind             ReportRunKind?
+  dataCompleteness ReportDataCompleteness?
+  /// Exact "platform:accountId" pairs the run was made for.
+  accountScopeKeys String[]        @default([])
+  /// The next five fields belong to daily snapshots. See docs/financial-reporting-contract.md, "Finality".
+  /// Hash of the saved figures. A later reading with the same figures adds no run.
+  figuresRevision  String?
+  /// Hash of the payments, refunds, attribution results and exchange rates of the day when the figures were read.
+  inputRevision    String?
+  /// When the source last gave exactly these figures.
+  sourceCheckedAt  DateTime?
+  /// The last refresh that could not read everything. The saved figures stay in use.
+  refreshFailedAt  DateTime?
+  usesProvisionalRates Boolean?
+  snapshotAdFxKeys     String[] @default([])
+  periodStart      DateTime
+  periodEnd        DateTime
+  comparisonStart  DateTime?
+  comparisonEnd    DateTime?
+  summary          Json
+  message          String?         @db.Text
+  deliveryChannels Json?
+  startedAt        DateTime        @default(now())
+  completedAt      DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reportConfig ReportConfig?       @relation(fields: [reportConfigId], references: [id], onDelete: SetNull)
+  campaignRows ReportCampaignRow[]
+  metricRows   ReportMetricRow[]
+
+  @@index([userId, periodStart, periodEnd])
+  @@index([userId, status, periodStart])
+  @@index([workspaceId, periodStart, periodEnd])
+  @@index([workspaceId, status, periodStart])
+  @@index([workspaceId, kind, periodStart])
+  @@index([status, schedulerLeaseOwnerId])
+}
+
+model FxRate {
+  id            String   @id @default(uuid())
+  provider      String
+  rateDate      DateTime
+  baseCurrency  String
+  quoteCurrency String
+  rate          Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([provider, rateDate, baseCurrency, quoteCurrency])
+  @@index([provider, rateDate])
+  @@index([provider, baseCurrency, quoteCurrency])
+}
+
+/// Dates on which a later provider publication proves that no rate was published for the pair.
+model FxNonPublicationDate {
+  id            String   @id @default(uuid())
+  provider      String
+  rateDate      DateTime
+  baseCurrency  String
+  quoteCurrency String
+  verifiedAt    DateTime @default(now())
+
+  @@unique([provider, rateDate, baseCurrency, quoteCurrency], map: "FxNonPublicationDate_pair_date_key")
+}
+
+model ChangeMarker {
+  id            String           @id @default(uuid())
+  userId        String
+  workspaceId   String
+  accountId     String
+  platform      AdPlatform?
+  campaignId    String?
+  subcampaignId String?
+  date          DateTime
+  type          ChangeMarkerType
+  category      String?          @db.VarChar(32)
+  note          String?          @db.VarChar(160)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@index([userId, platform, accountId, date])
+  @@index([userId, platform, campaignId, date])
+  @@index([workspaceId, date])
+  @@index([workspaceId, platform, accountId, date])
+  @@index([workspaceId, platform, campaignId, date])
+}
+
+model DailyInsightSnapshot {
+  id          String   @id @default(uuid())
+  userId      String
+  workspaceId String
+  scopeKey    String
+  periodStart DateTime
+  periodEnd   DateTime
+  payload     Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, scopeKey, periodStart, periodEnd])
+  @@index([userId, periodStart, periodEnd])
+  @@index([workspaceId, periodStart, periodEnd])
+}
+
+model ReportCampaignRow {
+  id                           String     @id @default(uuid())
+  workspaceId                  String
+  reportRunId                  String
+  platform                     AdPlatform
+  accountId                    String
+  accountName                  String
+  campaignId                   String
+  campaignName                 String
+  status                       String
+  objective                    String?
+  optimizationGoal             String?
+  bidStrategy                  String?
+  dailyBudgetMinor             Int?
+  lifetimeBudgetMinor          Int?
+  startDate                    DateTime?
+  endDate                      DateTime?
+  spend                        Float
+  impressions                  Int
+  clicks                       Int
+  ctr                          Float?
+  cpc                          Float?
+  cpm                          Float?
+  partialMetrics               String[]   @default([])
+  conversions                  Float?
+  cpa                          Float?
+  instagramFollows             Float?
+  costPerInstagramFollow       Float?
+  instagramProfileVisits       Float?
+  costPerInstagramProfileVisit Float?
+  revenue                      Float?
+  roas                         Float?
+  /// Conversion value reported by the ad platform. Null on rows saved before it was recorded.
+  providerConversionValue      Float?
+  deltas                       Json?
+  flags                        Json?
+  createdAt                    DateTime   @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reportRun ReportRun @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([reportRunId])
+}
+
+enum ReportMetricEntityLevel {
+  CAMPAIGN
+  SUBCAMPAIGN
+}
+
+enum AdPulseDailyAdEntityType {
+  ACCOUNT
+  CAMPAIGN
+  ADSET
+  AD_GROUP
+  AD
+  KEYWORD
+  CREATIVE
+  UNKNOWN
+}
+
+enum AdPulseDailySyncSourceType {
+  ADS
+  AUDIENCE
+  PAYMENTS
+}
+
+model ReportMetricRow {
+  id                           String                  @id @default(uuid())
+  workspaceId                  String
+  reportRunId                  String
+  platform                     AdPlatform
+  accountId                    String
+  accountName                  String
+  entityLevel                  ReportMetricEntityLevel
+  entityId                     String
+  entityName                   String
+  entityType                   String?
+  adSetId                      String?
+  adSetName                    String?
+  campaignId                   String
+  campaignName                 String
+  status                       String
+  objective                    String?
+  optimizationGoal             String?
+  bidStrategy                  String?
+  dailyBudgetMinor             Int?
+  lifetimeBudgetMinor          Int?
+  startDate                    DateTime?
+  endDate                      DateTime?
+  spend                        Float
+  impressions                  Int
+  clicks                       Int
+  ctr                          Float?
+  cpc                          Float?
+  cpm                          Float?
+  partialMetrics               String[]   @default([])
+  conversions                  Float?
+  cpa                          Float?
+  instagramFollows             Float?
+  costPerInstagramFollow       Float?
+  instagramProfileVisits       Float?
+  costPerInstagramProfileVisit Float?
+  revenue                      Float?
+  roas                         Float?
+  createdAt                    DateTime                @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reportRun ReportRun @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, platform])
+  @@index([workspaceId, entityType])
+  @@index([reportRunId, platform])
+  @@index([reportRunId, entityType])
+  @@index([platform, entityType])
+}
+
+model AdPulseDailyAdMetric {
+  id                String                    @id @default(uuid())
+  userId            String
+  workspaceId       String
+  platform          AdPlatform
+  connectionId      String?
+  adAccountId       String
+  externalAccountId String
+  entityType        AdPulseDailyAdEntityType
+  entityId          String
+  entityName        String?
+  parentEntityId    String?
+  parentEntityType  AdPulseDailyAdEntityType?
+  date              DateTime
+  timezone          String?
+  currency          String?
+  status            String?
+  objective         String?
+  campaignType      String?
+  bidStrategy       String?
+  budgetAmount      Decimal?                  @db.Decimal(18, 6)
+  budgetType        String?
+  optimizationGoal  String?
+  attributionWindow String?
+  landingPageUrl    String?                   @db.Text
+  finalUrl          String?                   @db.Text
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  utmContent        String?
+  utmTerm           String?
+  spend             Decimal                   @default(0) @db.Decimal(18, 6)
+  impressions       Int                       @default(0)
+  clicks            Int                       @default(0)
+  conversions       Decimal                   @default(0) @db.Decimal(18, 6)
+  conversionValue   Decimal                   @default(0) @db.Decimal(18, 6)
+  revenue           Decimal                   @default(0) @db.Decimal(18, 6)
+  ctr               Decimal?                  @db.Decimal(18, 6)
+  cpc               Decimal?                  @db.Decimal(18, 6)
+  cpm               Decimal?                  @db.Decimal(18, 6)
+  cpa               Decimal?                  @db.Decimal(18, 6)
+  roas              Decimal?                  @db.Decimal(18, 6)
+  frequency         Decimal?                  @db.Decimal(18, 6)
+  reach             Int?
+  videoViews        Int?
+  leads             Decimal?                  @db.Decimal(18, 6)
+  addToCart         Decimal?                  @db.Decimal(18, 6)
+  purchases         Decimal?                  @db.Decimal(18, 6)
+  landingPageViews  Decimal?                  @db.Decimal(18, 6)
+  profileVisits     Decimal?                  @db.Decimal(18, 6)
+  follows           Decimal?                  @db.Decimal(18, 6)
+  rawMetrics        Json?
+  rawEntity         Json?
+  providerUpdatedAt DateTime?
+  syncedAt          DateTime                  @default(now())
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, platform, adAccountId, entityType, entityId, date], map: "adpulse_daily_ad_metric_workspace_unique_key")
+  @@index([userId, date], map: "adpulse_daily_ad_metric_user_date_idx")
+  @@index([workspaceId, date], map: "adpulse_daily_ad_metric_workspace_date_idx")
+  @@index([workspaceId, platform, date], map: "adpulse_daily_ad_metric_workspace_platform_date_idx")
+  @@index([workspaceId, adAccountId, date], map: "adpulse_daily_ad_metric_workspace_account_date_idx")
+  @@index([workspaceId, entityType, entityId, date], map: "adpulse_daily_ad_metric_workspace_entity_date_idx")
+}
+
+model AdPulseDailyConversionMetric {
+  id                          String                    @id @default(uuid())
+  userId                      String
+  workspaceId                 String
+  platform                    AdPlatform
+  connectionId                String?
+  adAccountId                 String
+  externalAccountId           String
+  entityType                  AdPulseDailyAdEntityType
+  entityId                    String
+  entityName                  String?
+  parentEntityId              String?
+  parentEntityType            AdPulseDailyAdEntityType?
+  date                        DateTime
+  timezone                    String?
+  currency                    String?
+  conversionEventName         String
+  conversionEventLabel        String?
+  conversionSourceLabel       String?
+  attributionWindow           String                    @default("__default__")
+  conversions                 Decimal                   @default(0) @db.Decimal(18, 6)
+  conversionValue             Decimal?                  @db.Decimal(18, 6)
+  attributedCostPerConversion Decimal?                  @db.Decimal(18, 6)
+  conversionQualityTier       String?
+  conversionStrength          String?
+  availability                String?
+  rawMetrics                  Json?
+  rawPayload                  Json?
+  syncedAt                    DateTime                  @default(now())
+  createdAt                   DateTime                  @default(now())
+  updatedAt                   DateTime                  @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, platform, adAccountId, entityType, entityId, date, conversionEventName, attributionWindow], map: "adpulse_daily_conversion_metric_workspace_unique_key")
+  @@index([userId, date], map: "adpulse_daily_conversion_metric_user_date_idx")
+  @@index([workspaceId, date], map: "adpulse_daily_conversion_metric_workspace_date_idx")
+  @@index([workspaceId, platform, date], map: "adpulse_daily_conversion_metric_workspace_platform_date_idx")
+  @@index([workspaceId, conversionEventName, date], map: "adpulse_daily_conversion_metric_workspace_event_date_idx")
+  @@index([workspaceId, entityType, entityId, date], map: "adpulse_daily_conversion_metric_workspace_entity_date_idx")
+}
+
+model AdPulseDailyPaymentMetric {
+  id                  String   @id @default(uuid())
+  userId              String
+  workspaceId         String
+  source              String
+  integrationId       String
+  accountScopeId      String   @default("__account__")
+  date                DateTime
+  timezone            String?
+  currency            String
+  grossRevenue        Decimal  @default(0) @db.Decimal(21, 9)
+  netRevenue          Decimal  @default(0) @db.Decimal(21, 9)
+  refunds             Decimal  @default(0) @db.Decimal(21, 9)
+  fees                Decimal? @db.Decimal(21, 9)
+  chargebacks         Decimal? @db.Decimal(21, 9)
+  ordersCount         Int      @default(0)
+  paidOrdersCount     Int      @default(0)
+  refundedOrdersCount Int      @default(0)
+  uniqueCustomers     Int?
+  newCustomers        Int?
+  rawMetrics          Json?
+  syncedAt            DateTime @default(now())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, source, integrationId, accountScopeId, date, currency], map: "adpulse_daily_payment_metric_workspace_unique_key")
+  @@index([userId, date], map: "adpulse_daily_payment_metric_user_date_idx")
+  @@index([workspaceId, date], map: "adpulse_daily_payment_metric_workspace_date_idx")
+  @@index([workspaceId, source, date], map: "adpulse_daily_payment_metric_workspace_source_date_idx")
+  @@index([workspaceId, integrationId, date], map: "adpulse_daily_payment_metric_workspace_integration_date_idx")
+}
+
+enum AdPulseDailyCoverageStatus {
+  COMPLETE
+  EMPTY
+  PARTIAL
+  FAILED
+  UNSUPPORTED
+}
+
+model AdPulseDailyAdCoverage {
+  accountId   String
+  date        DateTime                    @db.Date
+  campaign    AdPulseDailyCoverageStatus
+  performance AdPulseDailyCoverageStatus
+  conversion  AdPulseDailyCoverageStatus
+  attemptedAt DateTime
+
+  account AdAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@id([accountId, date])
+}
+
+model AdPulseDailySyncState {
+  id                   String                     @id @default(uuid())
+  userId               String
+  workspaceId          String
+  sourceType           AdPulseDailySyncSourceType
+  source               String
+  connectionId         String                     @default("__none__")
+  accountId            String                     @default("__account__")
+  verificationStartDate DateTime?                  @db.Date
+  lastSyncedDate       DateTime?
+  lastSuccessfulSyncAt DateTime?
+  lastError            String?                    @db.Text
+  lastErrorAt          DateTime?
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, sourceType, source, connectionId, accountId], map: "adpulse_daily_sync_state_workspace_unique_key")
+  @@index([userId, sourceType, source], map: "adpulse_daily_sync_state_user_source_idx")
+  @@index([workspaceId, sourceType, source], map: "adpulse_daily_sync_state_workspace_source_idx")
+  @@index([lastSuccessfulSyncAt], map: "adpulse_daily_sync_state_success_idx")
+  @@index([lastErrorAt], map: "adpulse_daily_sync_state_error_idx")
+}
+
+model UserAttribution {
+  id                 String   @id @default(uuid())
+  userId             String
+  workspaceId        String
+  source             String?
+  medium             String?
+  campaign           String?
+  content            String?
+  term               String?
+  referrer           String?
+  landingPath        String?
+  landingUrl         String?
+  gclid              String?
+  fbclid             String?
+  ttclid             String?
+  msclkid            String?
+  adId               String?
+  adSetId            String?
+  externalCampaignId String?
+  rawParams          Json?
+  firstSeenAt        DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@index([workspaceId, firstSeenAt])
+}
+
+model AdPulseIdentityProfile {
+  id          String   @id @default(uuid())
+  workspaceId String
+  userId      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user                  User?                        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  workspace             Workspace                    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  externalIdentities    AdPulseExternalIdentity[]
+  attributionTouches    AdPulseAttributionTouch[]
+  events                AdPulseEvent[]
+  purchases             AdPulsePurchase[]
+  purchaseJourneySteps  AdPulsePurchaseJourneyStep[]
+  attributedConversions AttributedConversion[]
+
+  @@unique([workspaceId, userId])
+  @@index([workspaceId])
+}
+
+model AdPulseExternalIdentity {
+  id          String   @id @default(uuid())
+  profileId   String
+  workspaceId String
+  type        String
+  value       String
+  sources     String[] @default([])
+  metadata    Json?
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  profile   AdPulseIdentityProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workspace Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, type, value])
+  @@index([profileId, type])
+  @@index([workspaceId, type])
+}
+
+model AdPulseAttributionTouch {
+  id                 String   @id @default(uuid())
+  profileId          String
+  personId           String?
+  userId             String?
+  tenantId           String?
+  workspaceId        String
+  sourceApp          String
+  sourceType         String
+  sourcePlatform     String?
+  externalSourceId   String?
+  fingerprint        String
+  occurredAt         DateTime
+  source             String?
+  medium             String?
+  campaign           String?
+  content            String?
+  term               String?
+  referrer           String?
+  landingPath        String?
+  landingUrl         String?
+  gclid              String?
+  fbclid             String?
+  ttclid             String?
+  msclkid            String?
+  adId               String?
+  adSetId            String?
+  externalCampaignId String?
+  rawParams          Json?
+  metadata           Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  profile                 AdPulseIdentityProfile             @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workspace               Workspace                          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person                  Person?                            @relation(fields: [personId], references: [id], onDelete: SetNull)
+  user                    User?                              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  purchases               AdPulsePurchase[]
+  events                  AdPulseEvent[]
+  smartLinkPageVisits     SmartLinkPageVisit[]               @relation("SmartLinkPageVisitAttributionTouch")
+  smartLinkTrackingTokens SmartLinkTrackingToken[]           @relation("SmartLinkTrackingTokenAttributionTouch")
+  purchaseCredits         AdPulsePurchaseAttributionCredit[]
+  purchaseJourneySteps    AdPulsePurchaseJourneyStep[]
+  attributedConversions   AttributedConversion[]
+  attributedConversionCredits      AttributedConversionCredit[]
+  conversations           Conversation[]
+
+  @@unique([workspaceId, profileId, fingerprint])
+  @@index([profileId, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([userId, occurredAt])
+  @@index([tenantId, occurredAt])
+  @@index([workspaceId, externalSourceId])
+  @@index([workspaceId, occurredAt])
+  @@index([fingerprint])
+  @@index([externalCampaignId, occurredAt])
+}
+
+model Conversation {
+  id                     String   @id @default(uuid())
+  userId                 String
+  workspaceId            String
+  personId               String?
+  provider               String
+  providerAccountId      String?
+  externalConversationId String
+  conversationKey        String
+  startedAt              DateTime
+  latestActivityAt       DateTime
+  direction              String   @default("unknown")
+  sourceToken            String?
+  sourceType             String?  @default("unknown")
+  trackedLinkId          String?
+  attributionTouchId     String?
+  attributionConfidence  String   @default("unknown")
+  metadata               Json?
+  rawPayload             Json?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  user             User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace        Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person           Person?                  @relation(fields: [personId], references: [id], onDelete: SetNull)
+  attributionTouch AdPulseAttributionTouch? @relation(fields: [attributionTouchId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, conversationKey])
+  @@index([userId, provider, startedAt])
+  @@index([workspaceId, provider, startedAt])
+  @@index([personId, startedAt])
+  @@index([sourceToken, startedAt])
+  @@index([userId, sourceType, startedAt])
+}
+
+model AdPulsePurchase {
+  id                             String    @id @default(uuid())
+  profileId                      String
+  personId                       String?
+  userId                         String?
+  tenantId                       String?
+  workspaceId                    String
+  provider                       String
+  purchaseKind                   String
+  externalId                     String
+  amount                         Decimal   @db.Decimal(21, 9)
+  currency                       String
+  occurredAt                     DateTime
+  email                          String?
+  productId                      String?
+  planId                         String?
+  metadata                       Json?
+  rawPayload                     Json?
+  attributedTouchId              String?
+  attributionMethod              String?
+  attributionConfidence          Float?
+  attributedAt                   DateTime?
+  attributionCreditsBackfilledAt DateTime?
+  createdAt                      DateTime  @default(now())
+  updatedAt                      DateTime  @updatedAt
+
+  profile            AdPulseIdentityProfile             @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workspace          Workspace                          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person             Person?                            @relation(fields: [personId], references: [id], onDelete: SetNull)
+  user               User?                              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  attributedTouch    AdPulseAttributionTouch?           @relation(fields: [attributedTouchId], references: [id], onDelete: SetNull)
+  events             AdPulseEvent[]
+  attributionCredits AdPulsePurchaseAttributionCredit[]
+  journeySteps       AdPulsePurchaseJourneyStep[]
+  shopifyPayment     PaymentRecord?
+  personEvent        PersonEvent?                       @relation("PersonEventAdPulsePurchase")
+
+  @@unique([workspaceId, provider, purchaseKind, externalId])
+  @@index([profileId, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([userId, occurredAt])
+  @@index([tenantId, occurredAt])
+  @@index([workspaceId, occurredAt])
+}
+
+model AdPulsePurchaseAttributionCredit {
+  id               String   @id @default(uuid())
+  workspaceId      String
+  purchaseId       String
+  touchId          String
+  communityEventId String?
+  model            String
+  credit           Float
+  revenueCredit    Decimal  @db.Decimal(21, 9)
+  confidence       Float?
+  createdAt        DateTime @default(now())
+
+  workspace     Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  purchase       AdPulsePurchase         @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  touch          AdPulseAttributionTouch @relation(fields: [touchId], references: [id], onDelete: Cascade)
+  communityEvent AdPulseEvent?           @relation("AttributionCreditCommunityEvent", fields: [communityEventId], references: [id], onDelete: SetNull)
+
+  @@unique([purchaseId, model, touchId])
+  @@index([workspaceId, model])
+  @@index([model])
+  @@index([touchId, model])
+  @@index([communityEventId, model])
+}
+
+model AdPulsePurchaseJourneyStep {
+  id                String   @id @default(uuid())
+  workspaceId       String
+  purchaseId        String
+  profileId         String?
+  touchId           String?
+  eventId           String?
+  stepType          String
+  sequence          Int
+  occurredAt        DateTime
+  attributionMethod String?
+  matchType         String?
+  confidence        Float?
+  metadata          Json?
+  createdAt         DateTime @default(now())
+
+  workspace Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  purchase AdPulsePurchase          @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  profile  AdPulseIdentityProfile?  @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  touch    AdPulseAttributionTouch? @relation(fields: [touchId], references: [id], onDelete: SetNull)
+  event    AdPulseEvent?            @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([purchaseId, sequence])
+  @@index([workspaceId, occurredAt])
+  @@index([profileId, occurredAt])
+  @@index([touchId])
+  @@index([eventId])
+}
+
+model AdPulseEvent {
+  id                 String   @id @default(uuid())
+  profileId          String?
+  personId           String?
+  userId             String?
+  tenantId           String?
+  workspaceId        String
+  type               String
+  domain             String
+  sourceApp          String
+  sourcePlatform     String?
+  externalSourceId   String?
+  occurredAt         DateTime
+  dedupeKey          String?
+  metadata           Json?
+  rawPayload         Json?
+  attributionTouchId String?
+  purchaseId         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  profile                          AdPulseIdentityProfile?            @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  workspace                        Workspace                          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  person                           Person?                            @relation(fields: [personId], references: [id], onDelete: SetNull)
+  user                             User?                              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  attributionTouch                 AdPulseAttributionTouch?           @relation(fields: [attributionTouchId], references: [id], onDelete: SetNull)
+  purchase                         AdPulsePurchase?                   @relation(fields: [purchaseId], references: [id], onDelete: SetNull)
+  personEvent                      PersonEvent?                       @relation("PersonEventAdPulseEvent")
+  audienceMembership               AudienceMembership?                @relation("AudienceMembershipAdPulseEvent")
+  attributionCreditCommunityEvents AdPulsePurchaseAttributionCredit[] @relation("AttributionCreditCommunityEvent")
+  purchaseJourneySteps             AdPulsePurchaseJourneyStep[]
+  attributedConversions            AttributedConversion[]
+
+  @@unique([workspaceId, dedupeKey])
+  @@index([profileId, occurredAt])
+  @@index([personId, occurredAt])
+  @@index([userId, occurredAt])
+  @@index([tenantId, occurredAt])
+  @@index([workspaceId, occurredAt])
+  @@index([domain, type, occurredAt])
+}
+
+/// What has to be deleted, why and by when. It has no relations on purpose: it must outlive its subject, so that a
+/// restored backup can be brought up to date. It holds opaque IDs only. See docs/data-lifecycle.md.
+model AdPulseDeletionRecord {
+  id                  String              @id @default(uuid())
+  kind                AdPulseDeletionKind
+  /// The deleted user, or the workspace.
+  subjectId           String
+  /// Set for PROVIDER records only, otherwise empty.
+  provider            String              @default("")
+  reason              String
+  requestedAt         DateTime            @default(now())
+  /// The purge starts at this time. A reconnect before it cancels a PROVIDER record.
+  executeAfter        DateTime
+  /// The deadline of the provider's own rule, when it has one.
+  dueAt               DateTime?
+  holdReason          String?
+  credentialsErasedAt DateTime?
+  completedAt         DateTime?
+  canceledAt          DateTime?
+  attempts            Int                 @default(0)
+  lastErrorCode       String?
+  deletedRows         Int                 @default(0)
+  updatedAt           DateTime            @updatedAt
+  // A raw SQL migration allows one open record per kind, subject and provider.
+
+  @@index([completedAt, executeAfter])
+  @@index([kind, subjectId])
+}
+
+enum AdPulseDeletionKind {
+  ACCOUNT
+  WORKSPACE
+  PROVIDER
+}
+
+/// One running request to a provider, across all API processes. An UNLOGGED table: it is empty after a crash, which is
+/// the safe state.
+model AdPulseProviderPermit {
+  id          String   @id
+  bucket      String
+  workspaceId String
+  expiresAt   DateTime
+
+  @@index([bucket, expiresAt])
+}
+
+/// A pause that a provider asked for, shared by all API processes.
+model AdPulseProviderCooldown {
+  key   String   @id
+  until DateTime
+}

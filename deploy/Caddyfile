@@ -1,0 +1,6 @@
+# Caddy gets and renews the certificate, redirects HTTP to HTTPS and replaces forwarding headers from clients.
+# Access logs stay off, because callback and reset URLs can carry credentials.
+{$ADPULSE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}

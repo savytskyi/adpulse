@@ -1,0 +1,50 @@
+{
+  "name": "ad-pulse-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "node --unhandled-rejections=strict ./node_modules/vitest/vitest.mjs run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "node --max-old-space-size=4096 ./node_modules/eslint/bin/eslint.js .",
+    "typecheck": "tsc -b",
+    "build:verify": "npm run typecheck && vite build --mode verification",
+    "test:unit": "npm run test:run -- --exclude '**/*.{test,spec}.tsx'",
+    "test:integration": "npm run test:run -- --exclude '**/*.{test,spec}.ts'"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@sentry/react": "^8.33.0",
+    "posthog-js": "^1.467.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@sentry/vite-plugin": "^11.28.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

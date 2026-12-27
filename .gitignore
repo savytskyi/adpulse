@@ -1,0 +1,45 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+# TypeScript output that Vite would load instead of vite.config.ts
+apps/web/vite.config.js
+apps/web/vite.config.d.ts
+apps/web/vite.config.*.map
+vite.config.*.timestamp-*.mjs
+
+# environment, secrets and customer data
+.env
+.env.*
+!.env.example
+.npmrc
+service-account*.json
+*-firebase-adminsdk-*.json
+*.p8
+*.pem
+*.key
+*.dump
+*.bak
+*.bundle
+*.har
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# local audit and release verification artifacts
+/ARCHITECTURE_AUDIT.md
+/BUG_HUNT_REPORT.md
+/AdPulse-*-evidence/
+.release-verify/
+test-results/
+playwright-report/
+
+# logs, editor and operating system files
+*.log
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,23 @@
+# Used only by scripts/verify-release.sh.
+x-labels: &labels
+  org.adpulse.verification: ${VERIFY_PROJECT:?}
+services:
+  db:
+    labels: *labels
+  migrate:
+    image: ${VERIFY_PROJECT:?}-migrate:local
+    build:
+      labels: *labels
+    labels: *labels
+  app:
+    image: ${VERIFY_PROJECT:?}-app:local
+    build:
+      labels: *labels
+    labels: *labels
+networks:
+  default:
+    internal: ${VERIFY_INTERNAL:-false}
+    labels: *labels
+volumes:
+  pgdata:
+    labels: *labels

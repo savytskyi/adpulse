@@ -1,0 +1,23 @@
+title = "AdPulse"
+
+[extend]
+useDefault = true
+
+# Placeholders in tests. Each value is listed in full. Do not add paths, because gitleaks then skips the whole file.
+# scripts/check-secret-scan.sh proves that a real credential in a test is still reported.
+[[allowlists]]
+description = "Known placeholders"
+regexTarget = "secret"
+regexes = [
+  '''^1234567890\.(invalid-signature|valid-signature|short)$''',
+  '''^(key-|whsec_|sk_live_|sk_test_)123456789012345678901234$''',
+  '''^rk_test_12345678901234567890$''',
+  '''^rk_test_replacement$''',
+  '''^pdl_live_1234567890$''',
+  '''^legacy-encryption-secret-32-characters$''',
+  '''^(legacy-)?telegram-secret-16-chars$''',
+  '''^replace-with-32-byte-secret$''',
+  '''^secret-123456$''',
+  '''^seti_123_secret_456$''',
+  '''^-----BEGIN PRIVATE KEY-----\\{1,2}nabc\\{1,2}n-----END PRIVATE KEY-----''',
+]

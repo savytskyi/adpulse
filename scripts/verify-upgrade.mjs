@@ -1,0 +1,45 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const directory = new URL('../apps/api/prisma/migrations/', import.meta.url);
+const migrations = readdirSync(directory, { withFileTypes: true })
+  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const predecessor = '20261228090000_configuration_mutation_safety';
+const additions = [
+  '20261229090000_payment_lifecycle',
+  '20261229100000_shopify_archived_store_lookup',
+  '20261230090000_financial_coverage_and_precision',
+  '20261231090000_interrupted_report_runs',
+];
+assert.deepEqual(migrations.slice(-additions.length - 1), [predecessor, ...additions],
+  'Update the upgrade contract for the new release');
+
+function releaseKey(names) {
+  const hash = createHash('sha256');
+  for (const name of names) {
+    hash.update(name);
+    hash.update(readFileSync(new URL(`${name}/migration.sql`, directory)));
+  }
+  return hash.digest('hex');
+}
+
+const [mode, first, second] = process.argv.slice(2);
+const previous = migrations.slice(0, -additions.length);
+if (mode === 'keys') {
+  console.log(releaseKey(previous), releaseKey(migrations));
+} else if (mode === 'before' || mode === 'after') {
+  const expected = mode === 'before' ? previous : migrations;
+  assert.deepEqual(readFileSync(first, 'utf8').trimEnd().split('\n'), expected, `Unexpected ${mode} migration history`);
+} else if (mode === 'changes') {
+  const before = readFileSync(first, 'utf8').trimEnd().split('\n');
+  const expected = before.map(line => line.replace(
+    /^(rows (?:ReleaseMaintenance|_prisma_migrations) )(\d+)$/,
+    (_, prefix, count) => prefix + (BigInt(count) + (prefix.includes('_prisma_migrations') ? BigInt(additions.length) : 1n)),
+  ));
+  expected.push('rows PaymentCoverageWindow 0', 'rows ShopifyRedaction 0');
+  expected.sort();
+  assert.deepEqual(readFileSync(second, 'utf8').trimEnd().split('\n'), expected, 'Unexpected upgrade data changes');
+} else {
+  throw new Error('Specify keys, before, after or changes');
+}

@@ -1,0 +1,2 @@
+-- RenameIndex
+ALTER INDEX "OrganicSocialDailyMetric_userId_provider_externalAccountId_date" RENAME TO "OrganicSocialDailyMetric_userId_provider_externalAccountId__key";

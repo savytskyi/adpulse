@@ -1,0 +1,80 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #2f2923;
+  background: #fff1e5;
+  --editorial-paper: #fff1e5;
+  --editorial-card: #fff8ef;
+  --editorial-raised: #f6e6d6;
+  --editorial-ink: #2f2923;
+  --editorial-muted: #6f665d;
+  --editorial-soft: #8a7f73;
+  --editorial-border: rgba(47, 41, 35, 0.14);
+  --editorial-border-strong: rgba(47, 41, 35, 0.24);
+  --editorial-claret: #990f3d;
+  --editorial-claret-soft: rgba(153, 15, 61, 0.1);
+  --editorial-teal: #0d7680;
+  --editorial-gold: #b8893d;
+  --editorial-shadow: rgba(47, 41, 35, 0.08);
+  --palette-ad-spend: #2f6f9f;
+  --palette-ad-spend-glow: rgba(47, 111, 159, 0.18);
+  --palette-ad-spend-glow-color: #1f5a84;
+  --palette-leads: #b45f2a;
+  --palette-leads-glow: rgba(180, 95, 42, 0.18);
+  --palette-leads-glow-color: #9c4f1d;
+  --palette-audience: #76558b;
+  --palette-audience-glow: rgba(118, 85, 139, 0.18);
+  --palette-audience-glow-color: #654577;
+  --palette-sales: #4f7d45;
+  --palette-sales-glow: rgba(79, 125, 69, 0.18);
+  --palette-sales-glow-color: #3f6a38;
+}
+
+:root[data-theme='dark'] {
+  color: #ffffff;
+  background: #0a0b10;
+  --palette-ad-spend: #3b82f6;
+  --palette-ad-spend-glow: rgba(59, 130, 246, 0.34);
+  --palette-ad-spend-glow-color: #1e40af;
+  --palette-leads: #f97316;
+  --palette-leads-glow: rgba(249, 115, 22, 0.34);
+  --palette-leads-glow-color: #9a3412;
+  --palette-audience: #a855f7;
+  --palette-audience-glow: rgba(168, 85, 247, 0.34);
+  --palette-audience-glow-color: #581c87;
+  --palette-sales: #22c55e;
+  --palette-sales-glow: rgba(34, 197, 94, 0.32);
+  --palette-sales-glow-color: #166534;
+}
+
+:root[data-theme='dark'] body {
+  color: #ffffff;
+  background: #0a0b10;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+}
+
+a {
+  color: var(--editorial-claret);
+}
+
+/* :where() keeps this a default, so links styled as buttons keep their own text colour. */
+
+:where(:root[data-theme='dark']) a {
+  color: #93c5fd;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}

@@ -1,0 +1,4 @@
+# Written by `npm run db:generate` in apps/api. Review apps/api/prisma/schema.prisma instead. CI rejects a stale client.
+apps/api/src/generated/** linguist-generated -diff
+package-lock.json linguist-generated -diff
+*.sh text eol=lf

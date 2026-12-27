@@ -1,0 +1,95 @@
+import express from 'express';
+import request from 'supertest';
+import type { ServerExtension } from '../serverExtension';
+
+jest.mock('../lib/database', () => ({ __esModule: true, default: { $queryRaw: jest.fn().mockResolvedValue([{ ok: 1 }]) } }));
+
+type ExtensionModule = typeof import('../serverExtension');
+
+/** The choice lasts for the whole process, so every test loads the modules again. */
+function load(deployment?: string) {
+  if (deployment === undefined) delete process.env.ADPULSE_DEPLOYMENT;
+  else process.env.ADPULSE_DEPLOYMENT = deployment;
+  jest.resetModules();
+  return require('../serverExtension') as ExtensionModule;
+}
+
+function commercial(module: ExtensionModule, more: Partial<ServerExtension> = {}): ServerExtension {
+  return { entitlements: { ...module.communityExtension.entitlements, deniedMessage: 'Subscribe first', hasAccess: () => Promise.resolve(false) }, ...more };
+}
+
+const originalDeployment = process.env.ADPULSE_DEPLOYMENT;
+afterAll(() => {
+  if (originalDeployment === undefined) delete process.env.ADPULSE_DEPLOYMENT;
+  else process.env.ADPULSE_DEPLOYMENT = originalDeployment;
+});
+
+describe('server extension', () => {
+  it('gives full access without configuration in the community edition', async () => {
+    const { serverExtension } = load();
+    const { entitlements } = serverExtension();
+    const workspace = { id: 'workspace-1', ownerUserId: 'user-1' };
+    await expect(entitlements.hasAccess(workspace, { refreshPastDue: true })).resolves.toBe(true);
+    await expect(entitlements.filterScheduledXSync([workspace])).resolves.toEqual(new Set(['workspace-1']));
+  });
+
+  it('refuses hosted mode without a commercial extension', () => {
+    const module = load('hosted');
+    expect(() => module.installServerExtension()).toThrow('needs the commercial extension');
+    expect(() => module.serverExtension()).toThrow('needs the commercial extension');
+    // Wrapping the community rules in a new object does not get around the check.
+    expect(() => module.installServerExtension({ ...module.communityExtension })).toThrow('needs the commercial extension');
+  });
+
+  it('refuses a commercial extension outside hosted mode', () => {
+    const module = load();
+    expect(() => module.installServerExtension(commercial(module))).toThrow('needs ADPULSE_DEPLOYMENT=hosted');
+  });
+
+  it('keeps the first extension and its rules for the lifetime of the process', () => {
+    const module = load('hosted');
+    const first = commercial(module);
+    const active = module.installServerExtension(first);
+    expect(module.installServerExtension(first)).toBe(active);
+    expect(() => module.installServerExtension(commercial(module))).toThrow('already fixed');
+    expect(Object.isFrozen(active)).toBe(true);
+    expect(() => { (active.entitlements as { hasAccess: unknown }).hasAccess = () => Promise.resolve(true); }).toThrow(TypeError);
+  });
+
+  it('sends a stable code and the text of the edition when access is missing', async () => {
+    const module = load('hosted');
+    module.installServerExtension(commercial(module));
+    const { assertActiveWorkspaceSubscription } = require('../modules/adPulse/workspace/subscriptionAccess') as typeof import('../modules/adPulse/workspace/subscriptionAccess');
+    await expect(assertActiveWorkspaceSubscription('workspace-1', 'user-1')).rejects.toMatchObject({
+      statusCode: 403, code: 'ENTITLEMENT_REQUIRED', message: 'Subscribe first',
+    });
+  });
+});
+
+describe('extension routes', () => {
+  it('mounts the routes of the edition and hands its signed webhooks the raw body', async () => {
+    const module = load('hosted');
+    const router = express.Router();
+    router.post('/hook', (req, res) => { res.json({ raw: Buffer.isBuffer(req.body), body: String(req.body) }); });
+    router.post('/json', (req, res) => { res.json(req.body); });
+    const extension = commercial(module, { routes: [{ path: '/api/extra', router }], rawBodyWebhooks: ['/api/extra/hook'] });
+    const { createApp } = require('../app') as typeof import('../app');
+    const app = createApp({ extension });
+
+    await request(app).post('/api/extra/hook').type('json').send('{"a": 1}').expect(200, { raw: true, body: '{"a": 1}' });
+    await request(app).post('/api/extra/json').send({ a: 1 }).expect(200, { a: 1 });
+  });
+
+  it.each([
+    ['get', '/api/ad-pulse/billing'], ['get', '/api/subscriptions/plans'], ['post', '/api/subscriptions/create-stripe-subscription'],
+    ['post', '/api/payments/create-setup-intent'], ['post', '/api/webhooks/stripe'], ['get', '/api/admin/users'],
+    ['get', '/api/ad-pulse/attribution/summary'], ['get', '/api/settings/faqs'], ['get', '/api/settings/privacy-policy'],
+  ] as const)('has no %s %s in the community edition', async (method, path) => {
+    load();
+    const { createApp } = require('../app') as typeof import('../app');
+    const response = await request(createApp())[method](path);
+    // Paths under /api/ad-pulse and /api/settings ask for a session first, whatever the path is.
+    expect([401, 404]).toContain(response.status);
+    if (!path.startsWith('/api/ad-pulse')) expect(response.status).toBe(404);
+  });
+});

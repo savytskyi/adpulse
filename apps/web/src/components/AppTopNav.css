@@ -1,0 +1,726 @@
+.adpulse-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 11, 16, 0.96);
+  backdrop-filter: blur(18px);
+}
+
+.adpulse-top-nav__left {
+  min-width: 0;
+  gap: 34px;
+}
+
+.adpulse-brand {
+  gap: 10px;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.adpulse-brand__mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #dfe9ff;
+  font-size: 0.72rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8 48%, #38bdf8);
+  box-shadow: 0 0 22px rgba(37, 99, 235, 0.44);
+}
+
+.adpulse-top-nav__links {
+  gap: 30px;
+  min-width: 0;
+}
+
+.adpulse-top-nav__link {
+  position: relative;
+  padding: 10px 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.adpulse-top-nav__link.is-active {
+  color: #fff;
+}
+
+.adpulse-top-nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 2px;
+  border-radius: 999px;
+  background: #3b82f6;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.76);
+}
+
+.adpulse-top-nav__actions {
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+}
+
+.adpulse-top-nav__secondary-action {
+  min-height: 38px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.adpulse-top-nav__action-icon {
+  display: none;
+}
+
+.adpulse-top-nav .date-range-picker__trigger {
+  min-height: 38px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.adpulse-theme-switch {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.adpulse-theme-switch button {
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.66);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.adpulse-theme-switch svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adpulse-theme-switch .is-active {
+  color: #fff;
+  background: rgba(37, 99, 235, 0.36);
+}
+
+.adpulse-user-chip {
+  gap: 10px;
+  min-width: 0;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+}
+
+.adpulse-user-chip__avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+span.adpulse-user-chip__avatar {
+  display: grid;
+  place-items: center;
+  color: #07111f;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd6b0, #e8a486);
+}
+
+img.adpulse-user-chip__avatar {
+  display: block;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.adpulse-user-chip__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+
+.adpulse-user-chip__copy strong,
+.adpulse-user-chip__subtitle {
+  max-width: min(430px, 42vw);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.adpulse-user-chip__copy strong {
+  color: #fff;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+}
+
+.adpulse-user-chip__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.74rem;
+}
+
+.adpulse-user-chip__workspace {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adpulse-user-chip__scope-badge {
+  max-width: 280px;
+  flex: 0 1 auto;
+  overflow: hidden;
+  padding: 2px 7px;
+  border: 1px solid rgba(250, 204, 21, 0.44);
+  border-radius: 999px;
+  color: #ffec99;
+  background: rgba(250, 204, 21, 0.18);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adpulse-user-chip__menu-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 1180px) {
+  /* The logo and the account menu share the first row, the pages and the filters follow below. */
+  .adpulse-top-nav {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .adpulse-top-nav__left,
+  .adpulse-top-nav__actions {
+    display: contents;
+  }
+
+  .adpulse-brand {
+    margin-right: auto;
+  }
+
+  .adpulse-top-nav__links {
+    order: 1;
+    flex: 1 0 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .adpulse-top-nav__actions > :not(.adpulse-user-menu) {
+    order: 2;
+  }
+
+  .adpulse-top-nav__link.is-active::after {
+    bottom: -5px;
+  }
+}
+
+@media (max-width: 980px) {
+  /* The wrapped header anchors the calendar even when the trigger is near an edge. */
+  .adpulse-top-nav .adpulse-top-nav__actions > .date-range-picker {
+    position: static;
+  }
+
+  .adpulse-top-nav .date-range-picker__popover {
+    top: 100%;
+    left: auto;
+    right: 16px;
+    width: min(360px, calc(100% - 32px));
+    max-height: calc(100dvh - 200px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .adpulse-top-nav .adpulse-brand {
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+
+  .adpulse-top-nav .adpulse-brand__mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__actions > .date-range-picker {
+    order: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__actions > .adpulse-top-nav__secondary-action {
+    order: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .adpulse-top-nav__action-icon {
+    display: block;
+    font-size: 1.15rem;
+  }
+
+  .adpulse-top-nav__action-label {
+    display: none;
+  }
+
+  .adpulse-top-nav .adpulse-user-menu {
+    order: 0;
+  }
+
+  .adpulse-top-nav .adpulse-user-chip {
+    width: 38px;
+    min-height: 38px;
+    padding: 3px;
+    justify-content: center;
+  }
+
+  .adpulse-top-nav .adpulse-user-chip__copy,
+  .adpulse-top-nav .adpulse-user-chip__menu-icon {
+    display: none;
+  }
+
+  .adpulse-top-nav .date-range-picker__trigger {
+    width: 100%;
+    padding-inline: 5px;
+    font-size: 0.75rem;
+  }
+
+  .adpulse-top-nav .date-range-picker__trigger > :last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .adpulse-top-nav .date-range-picker__popover {
+    inset-inline: 8px;
+    width: auto;
+    max-width: 360px;
+    max-height: calc(100dvh - 112px);
+    margin-inline: auto;
+    padding-block: 12px;
+  }
+
+  .adpulse-top-nav :is(.date-range-picker__grid, .date-range-picker__weekdays) {
+    gap: 6px;
+  }
+
+  .adpulse-top-nav .date-range-picker__day {
+    aspect-ratio: auto;
+    height: clamp(32px, 9vw, 36px);
+    padding: 0;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__links {
+    justify-content: space-between;
+    gap: 3px;
+    padding-bottom: 2px;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__link {
+    padding: 6px 0;
+    font-size: 0.75rem;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__link.is-active::after {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .adpulse-top-nav .adpulse-top-nav__links {
+    flex-wrap: wrap;
+    gap: 0 2px;
+  }
+
+  .adpulse-top-nav .adpulse-top-nav__link {
+    padding-block: 4px;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .adpulse-top-nav .adpulse-brand__name {
+    display: none;
+  }
+
+  .adpulse-top-nav .adpulse-brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* On a phone it would cover a third of the screen while scrolling. */
+  .adpulse-top-nav {
+    position: relative;
+  }
+
+  .adpulse-theme-switch,
+  .adpulse-user-chip {
+    width: 100%;
+  }
+
+  .adpulse-user-chip__subtitle {
+    max-width: calc(100vw - 110px);
+  }
+
+  .adpulse-theme-switch button {
+    flex: 1;
+  }
+}
+
+.adpulse-notification-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+}
+
+.adpulse-user-menu {
+  position: relative;
+}
+
+.adpulse-user-menu .adpulse-user-chip {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.adpulse-user-menu__panel {
+  position: fixed;
+  right: 18px;
+  top: 76px;
+  width: min(420px, calc(100vw - 36px));
+  max-height: calc(100vh - 96px);
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(6, 13, 26, 0.96);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+  z-index: 80;
+}
+
+.adpulse-user-menu__header,
+.adpulse-user-menu__section-heading,
+.adpulse-user-menu__links {
+  display: grid;
+  gap: 4px;
+}
+
+.adpulse-user-menu__header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.adpulse-user-menu__header strong,
+.adpulse-user-menu__section-heading strong {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.adpulse-user-menu__header span,
+.adpulse-user-menu__section-heading span {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adpulse-user-menu__header button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+}
+
+.adpulse-user-menu__header svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adpulse-account-filter-section,
+.adpulse-user-menu__section {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.adpulse-account-filter-select {
+  display: grid;
+  gap: 6px;
+}
+
+.adpulse-account-filter-select > span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adpulse-account-filter-select select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(8, 20, 36, 0.86);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.adpulse-account-filter-select optgroup,
+.adpulse-account-filter-select option {
+  color: #0f172a;
+}
+
+.adpulse-account-filter-select .account-multi-select,
+.adpulse-account-filter-select .campaign-multi-select__trigger {
+  width: 100%;
+}
+
+.adpulse-account-filter-select .campaign-multi-select__trigger {
+  min-width: 0;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(8, 20, 36, 0.86);
+  font-size: 0.86rem;
+}
+
+.adpulse-account-filter-select .campaign-multi-select__popover {
+  left: auto;
+  right: 0;
+  width: min(360px, calc(100vw - 56px));
+  max-height: min(420px, calc(100vh - 160px));
+  overflow-y: auto;
+}
+
+.adpulse-user-menu__section .adpulse-audience-basis-switch {
+  width: 100%;
+}
+
+.adpulse-user-menu__section .adpulse-audience-basis-switch > div {
+  width: 100%;
+}
+
+.adpulse-user-menu__section .adpulse-audience-basis-switch label {
+  flex: 1;
+}
+
+.adpulse-workspace-switcher label {
+  display: grid;
+  gap: 6px;
+}
+
+.adpulse-workspace-switcher label > span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adpulse-workspace-switcher select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(8, 20, 36, 0.86);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.adpulse-workspace-switcher option {
+  color: #0f172a;
+}
+
+.adpulse-workspace-create {
+  display: grid;
+  gap: 8px;
+}
+
+.adpulse-workspace-create__button:disabled {
+  cursor: not-allowed;
+}
+
+.adpulse-user-menu__links {
+  gap: 6px;
+}
+
+.adpulse-user-menu__links > a {
+  overflow: hidden;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adpulse-user-menu__links > a:hover,
+.adpulse-user-menu__links > a[aria-current='page'] {
+  color: #fff;
+  background: rgba(37, 99, 235, 0.24);
+}
+
+.adpulse-user-menu__panel .adpulse-theme-switch {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .adpulse-top-nav {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.92);
+  box-shadow: 0 10px 36px var(--editorial-shadow);
+}
+
+:root[data-theme='light'] .adpulse-brand__mark {
+  color: #fff8ef;
+  background: linear-gradient(135deg, var(--editorial-claret), #6f102f);
+  box-shadow: 0 10px 28px rgba(153, 15, 61, 0.18);
+}
+
+:root[data-theme='light'] .adpulse-brand,
+:root[data-theme='light'] .adpulse-top-nav__link,
+:root[data-theme='light'] .adpulse-user-chip__copy strong,
+:root[data-theme='light'] .adpulse-user-menu__header strong,
+:root[data-theme='light'] .adpulse-user-menu__section-heading strong {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .adpulse-top-nav__link,
+:root[data-theme='light'] .adpulse-user-chip__subtitle,
+:root[data-theme='light'] .adpulse-user-chip__menu-icon,
+:root[data-theme='light'] .adpulse-account-filter-select > span,
+:root[data-theme='light'] .adpulse-user-menu__header span,
+:root[data-theme='light'] .adpulse-user-menu__section-heading span {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .adpulse-top-nav__link.is-active {
+  color: var(--editorial-claret);
+  background: var(--editorial-claret-soft);
+}
+
+:root[data-theme='light'] .adpulse-top-nav__link.is-active::after {
+  background: var(--editorial-claret);
+  box-shadow: 0 0 0 1px rgba(153, 15, 61, 0.12);
+}
+
+:root[data-theme='light'] .adpulse-top-nav .date-range-picker__trigger,
+:root[data-theme='light'] .adpulse-theme-switch,
+:root[data-theme='light'] .adpulse-user-chip,
+:root[data-theme='light'] .adpulse-user-menu__header button,
+:root[data-theme='light'] .adpulse-account-filter-section,
+:root[data-theme='light'] .adpulse-user-menu__section,
+:root[data-theme='light'] .adpulse-account-filter-select select,
+:root[data-theme='light'] .adpulse-workspace-switcher select,
+:root[data-theme='light'] .adpulse-account-filter-select .campaign-multi-select__trigger {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .adpulse-user-chip__scope-badge {
+  border-color: rgba(188, 125, 12, 0.28);
+  color: #7a4a0a;
+  background: rgba(250, 204, 21, 0.34);
+}
+
+:root[data-theme='light'] .adpulse-theme-switch .is-active {
+  color: #fff8ef;
+  background: var(--editorial-claret);
+  box-shadow: 0 10px 26px rgba(153, 15, 61, 0.18);
+}
+
+:root[data-theme='light'] .adpulse-user-menu__panel {
+  border: 1px solid var(--editorial-border-strong);
+  color: var(--editorial-ink);
+  background: #fffaf3;
+  box-shadow: 0 18px 42px rgba(47, 41, 35, 0.14);
+}
+
+:root[data-theme='light'] .adpulse-user-menu .adpulse-user-chip,
+:root[data-theme='light'] .adpulse-user-menu__header strong,
+:root[data-theme='light'] .adpulse-user-menu__section-heading strong,
+:root[data-theme='light'] .adpulse-user-menu__links > a {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .adpulse-user-menu__links > a:hover,
+:root[data-theme='light'] .adpulse-user-menu__links > a[aria-current='page'] {
+  color: var(--editorial-claret);
+  background: var(--editorial-claret-soft);
+}
+
+:root[data-theme='light'] .adpulse-user-menu__panel .adpulse-theme-switch {
+  border-color: var(--editorial-border);
+  background: rgba(255, 248, 239, 0.78);
+}
+
+:root[data-theme='light'] .adpulse-user-menu__panel .adpulse-theme-switch button {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .adpulse-user-menu__panel .adpulse-theme-switch .is-active {
+  color: #fff8ef;
+  background: var(--editorial-claret);
+}

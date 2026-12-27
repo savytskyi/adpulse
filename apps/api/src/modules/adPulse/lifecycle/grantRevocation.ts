@@ -1,0 +1,219 @@
+import axios from 'axios';
+import type { Prisma } from '../../../generated/prisma/client';
+import { mapWithConcurrency } from '../../../lib/boundedConcurrency';
+import prisma from '../../../lib/database';
+import { logger } from '../../../lib/logger';
+import { providerAxios } from '../../../lib/providerRequests';
+import { resolveMetaGraphVersion } from '../providers/metaGraphVersion';
+import { getDiscordClientId, getDiscordClientSecret } from '../providers/discordApp';
+import { getYouTubeClientId } from '../providers/youtubeApp';
+import { tokenEncryptionService } from '../../../lib/tokenEncryption';
+import { findProviderPolicy } from './retentionPolicies';
+
+type Client = Prisma.TransactionClient | typeof prisma;
+
+/** A short budget: the person waits for the answer, and the local copy is already gone. */
+const REVOKE_TIMEOUT_MS = 5_000;
+
+export type RevocationOutcome =
+  /** The provider confirmed it, or said that the token was already invalid. */
+  | 'revoked'
+  /** Another live connection uses the same authorization, and the provider can only end all of them together. */
+  | 'shared_grant'
+  /** The provider has no endpoint for it, or we could not verify one. */
+  | 'manual'
+  | 'failed';
+export type RevocationResult = { provider: string; label: string; outcome: RevocationOutcome; manualRevocation: string | null };
+
+export type ProviderGrant = {
+  /** Key of the provider policy. */
+  provider: string;
+  /** Identifies the OAuth app, because an authorization belongs to one app. */
+  appId: string;
+  userId: string;
+  externalUserId: string | null;
+  accountIds: string[];
+  encryptedAccessToken: string | null;
+  encryptedRefreshToken: string | null;
+};
+
+const env = (...names: string[]) => names.map((name) => process.env[name]?.trim()).find(Boolean) || '';
+
+/** Google ends an authorization for the whole Cloud project. A client ID starts with the project number. */
+const googleProject = (clientId: string) => clientId.split('-')[0] || '';
+
+const metaAppIds: Record<string, () => string> = {
+  ads: () => env('AD_PULSE_META_APP_ID', 'FACEBOOK_APP_ID'),
+  meta: () => env('AD_PULSE_META_AUDIENCE_APP_ID', 'AD_PULSE_META_APP_ID', 'FACEBOOK_APP_ID'),
+  meta_messaging: () => env('AD_PULSE_META_MESSAGING_APP_ID', 'AD_PULSE_META_APP_ID', 'FACEBOOK_APP_ID'),
+  whatsapp_messaging: () => env(
+    'AD_PULSE_WHATSAPP_MESSAGING_APP_ID', 'AD_PULSE_META_MESSAGING_APP_ID', 'AD_PULSE_META_APP_ID', 'FACEBOOK_APP_ID',
+  ),
+};
+
+const adPlatformApps: Record<string, { provider: string; appId: () => string }> = {
+  META: { provider: 'meta', appId: () => `meta:${metaAppIds.ads!()}` },
+  GOOGLE: { provider: 'google', appId: () => `google:${googleProject(env('AD_PULSE_GOOGLE_ADS_CLIENT_ID'))}` },
+  LINKEDIN: { provider: 'linkedin', appId: () => 'linkedin' },
+  TIKTOK: { provider: 'tiktok', appId: () => 'tiktok' },
+  REDDIT: { provider: 'reddit', appId: () => 'reddit:ads' },
+};
+const audienceApps: Record<string, { provider: string; appId: () => string }> = {
+  meta: { provider: 'meta_pages', appId: () => `meta:${metaAppIds.meta!()}` },
+  meta_messaging: { provider: 'meta_messaging', appId: () => `meta:${metaAppIds.meta_messaging!()}` },
+  whatsapp_messaging: { provider: 'meta_messaging', appId: () => `meta:${metaAppIds.whatsapp_messaging!()}` },
+  youtube: { provider: 'youtube', appId: () => `google:${googleProject(getYouTubeClientId())}` },
+  slack: { provider: 'slack', appId: () => 'slack' },
+  discord: { provider: 'discord', appId: () => 'discord' },
+};
+
+/**
+ * Reads the live authorizations. Call it in the transaction that clears them, so that the tokens for the revocation
+ * are the ones that were removed.
+ */
+export async function readProviderGrants(
+  client: Client,
+  filter: { workspaceId: string; provider?: string } | { sameAs: ProviderGrant[] },
+): Promise<ProviderGrant[]> {
+  const sameAs = 'sameAs' in filter ? filter.sameAs : [];
+  const people = [
+    { userId: { in: sameAs.map(({ userId }) => userId) } },
+    { externalUserId: { in: sameAs.flatMap(({ externalUserId }) => externalUserId || []) } },
+  ];
+  const accounts = { some: { externalAccountId: { in: sameAs.flatMap(({ accountIds }) => accountIds) } } };
+  const scope = 'sameAs' in filter ? null : { workspaceId: filter.workspaceId };
+  const hasToken = { OR: [{ encryptedAccessToken: { not: null } }, { encryptedRefreshToken: { not: null } }] };
+  const token = { userId: true, externalUserId: true, encryptedAccessToken: true, encryptedRefreshToken: true } as const;
+  const platforms = await client.platformConnection.findMany({
+    where: { AND: [hasToken, scope || { OR: [...people, { adAccounts: accounts }] }] },
+    select: { ...token, platform: true, adAccounts: { select: { externalAccountId: true } } },
+  });
+  const audiences = await client.socialAudienceAuthConnection.findMany({
+    where: { AND: [hasToken, scope || { OR: [...people, { socialAudienceConnections: accounts }] }] },
+    select: { ...token, provider: true, socialAudienceConnections: { select: { externalAccountId: true } } },
+  });
+  const organic = await client.organicSocialAuthConnection.findMany({
+    where: { AND: [hasToken, scope || { OR: people }] }, select: { ...token, provider: true },
+  });
+
+  const grants: ProviderGrant[] = [
+    ...platforms.flatMap(({ platform, adAccounts, ...grant }) => {
+      const app = adPlatformApps[platform];
+      return app ? [{ ...grant, provider: app.provider, appId: app.appId(), accountIds: adAccounts.map((row) => row.externalAccountId) }] : [];
+    }),
+    ...audiences.flatMap(({ provider, socialAudienceConnections, ...grant }) => {
+      const app = audienceApps[provider];
+      return app ? [{
+        ...grant, provider: app.provider, appId: app.appId(), accountIds: socialAudienceConnections.map((row) => row.externalAccountId),
+      }] : [];
+    }),
+    ...organic.map(({ provider, ...grant }) => ({ ...grant, provider, appId: `${provider}:organic`, accountIds: [] })),
+  ];
+  return 'provider' in filter && filter.provider ? grants.filter(({ provider }) => provider === filter.provider) : grants;
+}
+
+/** Providers whose revocation ends every connection of the same person or team with the same app. */
+const endsWholeGrant = (appId: string) => /^(meta|google|slack|discord)(:|$)/.test(appId);
+
+function isSameGrant(grant: ProviderGrant, other: ProviderGrant) {
+  if (grant.appId !== other.appId) return false;
+  if (grant.externalUserId && other.externalUserId) return grant.externalUserId === other.externalUserId;
+  // Google does not tell us who signed in. The same AdPulse user or a common account is treated as the same person.
+  return grant.userId === other.userId || grant.accountIds.some((id) => other.accountIds.includes(id));
+}
+
+const form = { 'Content-Type': 'application/x-www-form-urlencoded' };
+const basic = (id: string, secret: string) => ({ Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString('base64')}` });
+
+/** Resolves when the token is unusable. Throws when that is not certain. Null means that no endpoint is known. */
+const revokers: Record<string, (tokens: { access: string | null; refresh: string | null; grant: ProviderGrant }) => Promise<unknown> | null> = {
+  google: ({ access, refresh }) => providerAxios.post('https://oauth2.googleapis.com/revoke',
+    new URLSearchParams({ token: refresh || access || '' }).toString(), { headers: form, timeout: REVOKE_TIMEOUT_MS }),
+  meta: ({ access, grant }) => access && grant.externalUserId
+    ? providerAxios.delete(`https://graph.facebook.com/${resolveMetaGraphVersion(process.env.AD_PULSE_META_API_VERSION)}/${encodeURIComponent(grant.externalUserId)}/permissions`,
+      { headers: { Authorization: `Bearer ${access}` }, timeout: REVOKE_TIMEOUT_MS })
+    : null,
+  slack: async ({ access }) => {
+    const { data } = await providerAxios.post<{ ok?: boolean; error?: string }>('https://slack.com/api/auth.revoke', '',
+      { headers: { ...form, Authorization: `Bearer ${access}` }, timeout: REVOKE_TIMEOUT_MS });
+    if (!data.ok && !['token_revoked', 'token_expired', 'invalid_auth', 'account_inactive'].includes(data.error || '')) {
+      throw new Error('Slack did not confirm the revocation');
+    }
+  },
+  discord: ({ access, refresh }) => {
+    const id = getDiscordClientId();
+    const secret = getDiscordClientSecret();
+    if (!id || !secret) return null;
+    return providerAxios.post('https://discord.com/api/oauth2/token/revoke',
+      new URLSearchParams({ token: refresh || access || '', token_type_hint: refresh ? 'refresh_token' : 'access_token' }).toString(),
+      { headers: { ...form, ...basic(id, secret) }, timeout: REVOKE_TIMEOUT_MS });
+  },
+  x: ({ access, refresh }) => {
+    const id = env('AD_PULSE_X_ORGANIC_CLIENT_ID', 'X_CLIENT_ID', 'TWITTER_CLIENT_ID');
+    const secret = env('AD_PULSE_X_ORGANIC_CLIENT_SECRET', 'X_CLIENT_SECRET', 'TWITTER_CLIENT_SECRET');
+    if (!id) return null;
+    return providerAxios.post('https://api.x.com/2/oauth2/revoke',
+      new URLSearchParams({ token: refresh || access || '', ...(secret ? {} : { client_id: id }) }).toString(),
+      { headers: { ...form, ...(secret ? basic(id, secret) : {}) }, timeout: REVOKE_TIMEOUT_MS });
+  },
+  reddit: ({ access, refresh, grant }) => {
+    const [id, secret, agent] = grant.appId === 'reddit:ads'
+      ? [env('AD_PULSE_REDDIT_CLIENT_ID'), env('AD_PULSE_REDDIT_CLIENT_SECRET'), env('AD_PULSE_REDDIT_USER_AGENT')]
+      : [env('AD_PULSE_REDDIT_ORGANIC_CLIENT_ID', 'REDDIT_ORGANIC_CLIENT_ID'),
+        env('AD_PULSE_REDDIT_ORGANIC_CLIENT_SECRET', 'REDDIT_ORGANIC_CLIENT_SECRET'), env('AD_PULSE_REDDIT_ORGANIC_USER_AGENT', 'AD_PULSE_REDDIT_USER_AGENT')];
+    if (!id || !secret) return null;
+    return providerAxios.post('https://www.reddit.com/api/v1/revoke_token',
+      new URLSearchParams({ token: refresh || access || '', token_type_hint: refresh ? 'refresh_token' : 'access_token' }).toString(),
+      { headers: { ...form, ...basic(id, secret), 'User-Agent': agent || 'ad-pulse/1.0' }, timeout: REVOKE_TIMEOUT_MS });
+  },
+};
+
+/** The provider answered that the token does not work any more, which is what we wanted. */
+function isAlreadyInvalid(error: unknown) {
+  if (!axios.isAxiosError(error)) return false;
+  const body = error.response?.data as { error?: unknown } | undefined;
+  if (body?.error === 'invalid_token') return true;
+  return Boolean(body?.error && typeof body.error === 'object' && (body.error as { code?: unknown }).code === 190);
+}
+
+async function revokeGrant(grant: ProviderGrant, live: ProviderGrant[]): Promise<RevocationOutcome> {
+  if (endsWholeGrant(grant.appId) && live.some((other) => isSameGrant(grant, other))) return 'shared_grant';
+  try {
+    const access = tokenEncryptionService.decrypt(grant.encryptedAccessToken);
+    const refresh = tokenEncryptionService.decrypt(grant.encryptedRefreshToken);
+    if (!access && !refresh) return 'manual';
+    const request = revokers[grant.appId.split(':')[0]!]?.({ access, refresh, grant });
+    if (!request) return 'manual';
+    await request;
+    return 'revoked';
+  } catch (error) {
+    if (isAlreadyInvalid(error)) return 'revoked';
+    logger.warn('provider_grant_revocation_failed', { provider: grant.provider, error });
+    return 'failed';
+  }
+}
+
+/**
+ * Ends authorizations at the providers. Call it after the local copies are cleared and committed: whatever happens here,
+ * AdPulse can no longer use them. It never throws.
+ */
+export async function revokeProviderGrants(grants: ProviderGrant[]): Promise<RevocationResult[]> {
+  if (!grants.length) return [];
+  let live: ProviderGrant[] | null = null;
+  try {
+    live = await readProviderGrants(prisma, { sameAs: grants });
+  } catch (error) {
+    logger.warn('provider_grant_lookup_failed', { error });
+  }
+  return mapWithConcurrency(grants, 6, async (grant) => {
+    const policy = findProviderPolicy(grant.provider);
+    // Without the list we cannot rule out that somebody else depends on the authorization.
+    const outcome = live ? await revokeGrant(grant, live) : 'failed';
+    return {
+      provider: grant.provider,
+      label: policy?.label || grant.provider,
+      outcome,
+      manualRevocation: outcome === 'revoked' ? null : policy?.manualRevocation || null,
+    };
+  });
+}

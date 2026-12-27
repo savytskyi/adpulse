@@ -1,0 +1,698 @@
+.business-report-page .ads-other-section {
+  display: grid;
+  gap: 16px;
+}
+
+.business-report-page .ads-other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.business-report-page .ads-other-card {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-height: 220px;
+  border-color: rgba(148, 163, 184, 0.12);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(59, 130, 246, 0.08), transparent 40%),
+    rgba(8, 20, 36, 0.72);
+}
+
+.business-report-page .ads-other-card h4,
+.business-report-page .ads-other-card p,
+.business-report-page .ads-other-card strong {
+  margin: 0;
+}
+
+.business-report-page .ads-other-card h4 {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.business-report-page .ads-other-card p {
+  color: rgba(203, 213, 225, 0.62);
+  line-height: 1.45;
+}
+
+.business-report-page .ads-other-card--highlight strong {
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.business-report-page .ads-other-card__header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.business-report-page .ads-other-metric-list {
+  display: grid;
+  gap: 10px;
+}
+
+.business-report-page .ads-other-metric-row {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(3.5rem, 1fr) minmax(72px, auto);
+  min-width: 0;
+  column-gap: 12px;
+  justify-content: stretch;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.business-report-page .ads-other-metric-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.business-report-page .ads-other-metric-row > span:first-child {
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  color: rgba(203, 213, 225, 0.74);
+  font-size: 0.86rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.business-report-page .ads-other-metric-row strong {
+  min-width: 0;
+  justify-self: end;
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.business-report-page .ads-other-metric-row .business-metric-delta {
+  display: grid;
+  justify-self: end;
+  justify-items: end;
+  gap: 2px;
+  margin-top: 0;
+  min-width: 72px;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.business-report-page--ads .business-report-content,
+.business-report-page--ads .business-report-tab-panel {
+  gap: 12px;
+  min-width: 0;
+}
+
+.business-report-page--ads .panel-card,
+.business-report-page--ads .business-report-tab-panel > .panel-card {
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.business-report-page--ads .nested-panel {
+  border-radius: 11px;
+  padding: 12px;
+}
+
+.business-report-page--ads .section-header h3 {
+  font-size: 1rem;
+  font-weight: 760;
+}
+
+.business-report-page--ads .section-header p,
+.business-report-page--ads .report-section-intro,
+.business-report-page--ads .muted-text,
+.business-report-page--ads .table-secondary {
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.business-report-page--ads .report-section-toggle {
+  min-width: auto;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: rgba(226, 232, 240, 0.86);
+  background: rgba(15, 27, 45, 0.72);
+}
+
+.business-report-page--ads .ads-distribution-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.business-report-page--ads .ads-distribution-insight {
+  --ads-insight-color: #60a5fa;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  border: 1px solid rgba(68, 87, 118, 0.36);
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--ads-insight-color) 13%, transparent), transparent 42%),
+    rgba(8, 20, 36, 0.74);
+  padding: 12px;
+}
+
+.business-report-page--ads .ads-distribution-insight--orange {
+  --ads-insight-color: #fb923c;
+}
+
+.business-report-page--ads .ads-distribution-insight--purple {
+  --ads-insight-color: #a855f7;
+}
+
+.business-report-page--ads .ads-distribution-insight h4,
+.business-report-page--ads .ads-distribution-insight p {
+  margin: 0;
+}
+
+.business-report-page--ads .ads-distribution-insight h4,
+.business-report-page--ads .report-visual-card h4,
+.business-report-page--ads .report-movers-grid h5 {
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 760;
+}
+
+.business-report-page--ads .ads-distribution-insight p {
+  color: rgba(203, 213, 225, 0.62);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.business-report-page--ads .ads-distribution-insight__result,
+.business-report-page--ads .ads-distribution-insight__empty {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  border: 1px solid color-mix(in srgb, var(--ads-insight-color) 24%, rgba(255, 255, 255, 0.06));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ads-insight-color) 12%, rgba(8, 20, 36, 0.72));
+  padding: 9px 10px;
+}
+
+.business-report-page--ads .ads-distribution-insight__empty {
+  color: rgba(203, 213, 225, 0.68);
+  font-size: 0.72rem;
+}
+
+.business-report-page--ads .ads-distribution-insight__icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: var(--ads-insight-color);
+  background: rgba(4, 12, 24, 0.58);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--ads-insight-color) 28%, transparent);
+}
+
+.business-report-page--ads .ads-distribution-insight__result strong,
+.business-report-page--ads .ads-distribution-insight__result span {
+  display: block;
+}
+
+.business-report-page--ads .ads-distribution-insight__result strong {
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.business-report-page--ads .ads-distribution-insight__result span {
+  margin-top: 3px;
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 0.68rem;
+}
+
+.business-report-page--ads .report-grid--distribution {
+  gap: 10px;
+}
+
+.business-report-page--ads .report-visual-card {
+  min-width: 0;
+  min-height: 214px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.business-report-page--ads .report-donut-layout {
+  grid-template-columns: minmax(112px, 0.76fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.business-report-page--ads .report-donut-chart {
+  width: min(156px, 100%);
+}
+
+.business-report-page--ads .report-donut-chart__legend {
+  gap: 8px;
+}
+
+.business-report-page--ads .report-donut-chart__legend-item,
+.business-report-page--ads .report-ranking-list__label-row,
+.business-report-page--ads .report-ranking-list__label-row strong {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.business-report-page--ads .report-donut-chart__legend-item {
+  gap: 8px;
+}
+
+.business-report-page--ads .report-donut-chart__legend-item strong,
+.business-report-page--ads .report-ranking-list__label-row strong span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.business-report-page--ads .report-donut-chart__legend-item strong,
+.business-report-page--ads .report-ranking-list__label-row strong {
+  color: rgba(248, 250, 252, 0.92);
+  font-size: 0.72rem;
+}
+
+.business-report-page--ads .report-ranking-list {
+  gap: 9px;
+}
+
+.business-report-page--ads .report-ranking-list__label-row {
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.72rem;
+}
+
+.business-report-page--ads .report-ranking-list__label-row strong {
+  gap: 7px;
+}
+
+.business-report-page--ads .report-ranking-list__label-row > span {
+  flex: 0 0 auto;
+  color: rgba(248, 250, 252, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.business-report-page--ads .report-ranking-list__track {
+  height: 6px;
+}
+
+.business-report-page--ads .ads-campaign-efficiency-section .section-header,
+.business-report-page--ads .ads-campaign-efficiency-section .overview-filter-row {
+  align-items: flex-end;
+}
+
+.business-report-page--ads .ads-campaign-efficiency-section .overview-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.business-report-page--ads .ads-campaign-efficiency-section .overview-filter-row label {
+  min-width: 160px;
+}
+
+.business-report-page--ads .report-scatter-layout {
+  position: relative;
+  gap: 8px;
+}
+
+.business-report-page--ads .report-scatter-layout > .trend-chart-tooltip {
+  width: 100%;
+  margin-top: 10px;
+  pointer-events: none;
+}
+
+.business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__rows,
+.business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__row,
+.business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__stat {
+  flex: 1 0 max-content;
+}
+
+.business-report-page--ads .report-scatter-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.business-report-page--ads .report-chart-legend--wrapped {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 0.72rem;
+}
+
+.business-report-page--ads .report-chart-legend__comparison::before {
+  content: none;
+}
+
+.business-report-page--ads .report-grid--diagnostics {
+  gap: 10px;
+}
+
+.business-report-page--ads .report-heatmap__hours,
+.business-report-page--ads .report-heatmap__row {
+  grid-template-columns: 34px repeat(24, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.business-report-page--ads .report-heatmap__hours {
+  font-size: 0.62rem;
+}
+
+.business-report-page--ads .report-heatmap__row strong {
+  font-size: 0.7rem;
+}
+
+.business-report-page--ads .report-heatmap__cell {
+  border-radius: 999px;
+}
+
+.business-report-page--ads .report-movers-grid {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.business-report-page .ads-leaderboard-filters {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.business-report-page .ads-campaign-leaderboard-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.business-report-page .ads-campaign-table-shell {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.business-report-page .ads-campaign-table {
+  width: max-content;
+  max-width: none;
+  min-width: 1540px;
+  table-layout: auto;
+  font-size: 0.72rem;
+}
+
+.business-report-page .ads-campaign-table th,
+.business-report-page .ads-campaign-table td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+
+.business-report-page .ads-campaign-table th:first-child,
+.business-report-page .ads-campaign-table td:first-child,
+.business-report-page .ads-campaign-table th:nth-child(2),
+.business-report-page .ads-campaign-table td:nth-child(2) {
+  width: auto;
+}
+
+.business-report-page .ads-campaign-table__campaign-cell {
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.business-report-page .ads-campaign-table__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.business-report-page .ads-campaign-table .table-primary {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.business-report-page .ads-campaign-table__campaign-detail,
+.business-report-page .ads-campaign-table__state-summary {
+  display: block;
+  margin-top: 3px;
+  color: rgba(203, 213, 225, 0.5);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.business-report-page .ads-campaign-table__state-summary {
+  display: -webkit-box;
+  margin-top: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.business-report-page .ads-campaign-table__campaign-detail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.business-report-page .ads-campaign-table__campaign-detail .ads-campaign-status {
+  font-size: inherit;
+}
+
+.business-report-page .ads-campaign-table__state-cell {
+  display: grid;
+  grid-template-columns: max-content minmax(150px, 1fr);
+  align-items: start;
+  gap: 8px;
+  min-width: 170px;
+  max-width: 330px;
+}
+
+.business-report-page .ads-campaign-status {
+  display: inline-flex;
+  align-items: center;
+  color: #43e59c;
+  font-size: 0.72rem;
+}
+
+.business-report-page .ads-campaign-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.business-report-page .ads-campaign-status--paused {
+  color: #fbbf24;
+}
+
+.business-report-page .ads-campaign-status--removed,
+.business-report-page .ads-campaign-status--unknown {
+  color: rgba(203, 213, 225, 0.54);
+}
+
+.business-report-page .ads-campaign-table-pagination,
+.business-report-page .ads-campaign-table-pagination > div {
+  display: flex;
+  align-items: center;
+}
+
+.business-report-page .ads-campaign-table-pagination {
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(203, 213, 225, 0.62);
+  font-size: 0.72rem;
+}
+
+.business-report-page .ads-campaign-table-pagination > div {
+  gap: 8px;
+}
+
+.business-report-page .ads-campaign-table-pagination button,
+.business-report-page .ads-campaign-table-pagination > div > span {
+  min-width: 30px;
+  min-height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(68, 87, 118, 0.42);
+  border-radius: 8px;
+  color: rgba(226, 232, 240, 0.84);
+  background: rgba(8, 20, 36, 0.76);
+}
+
+.business-report-page .ads-campaign-table-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.44;
+}
+
+.business-report-page--ads .ads-other-grid {
+  gap: 10px;
+}
+
+.business-report-page--ads .ads-other-card {
+  min-height: 172px;
+  border-radius: 11px;
+  padding: 12px;
+}
+
+@media (max-width: 1260px) {
+  .business-report-page--ads .ads-distribution-insights,
+  .business-report-page .ads-leaderboard-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .business-report-page--ads .ads-distribution-insights,
+  .business-report-page .ads-leaderboard-filters,
+  .business-report-page--ads .report-donut-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .business-report-page--ads .report-scatter-layout > .trend-chart-tooltip {
+    width: 100%;
+  }
+
+  .business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__row,
+  .business-report-page--ads .report-scatter-layout > .trend-chart-tooltip .trend-chart-tooltip__stat {
+    flex-basis: max-content;
+  }
+
+  .business-report-page .ads-campaign-table-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .business-report-page .ads-other-card,
+:root[data-theme='light'] .business-report-page .ads-distribution-insight {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: var(--editorial-card);
+  box-shadow: 0 18px 44px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .business-report-page .ads-other-card p,
+:root[data-theme='light'] .business-report-page .ads-other-metric-row > span:first-child,
+:root[data-theme='light'] .business-report-page .ads-campaign-table__campaign-detail,
+:root[data-theme='light'] .business-report-page .ads-campaign-table__state-summary,
+:root[data-theme='light'] .business-report-page .ads-campaign-table-pagination {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page .ads-other-card h4,
+:root[data-theme='light'] .business-report-page .ads-other-card strong,
+:root[data-theme='light'] .business-report-page .ads-other-metric-row strong,
+:root[data-theme='light'] .business-report-page .ads-distribution-insight h4,
+:root[data-theme='light'] .business-report-page .ads-distribution-insight__result strong {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-report-page .ads-campaign-table-pagination button,
+:root[data-theme='light'] .business-report-page .ads-campaign-table-pagination > div > span {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page .ads-campaign-status {
+  color: #3f6a38;
+}
+
+:root[data-theme='light'] .business-report-page .ads-campaign-status--removed,
+:root[data-theme='light'] .business-report-page .ads-campaign-status--unknown {
+  color: var(--editorial-claret);
+}
+
+:root[data-theme='light'] .business-report-page .ads-campaign-status--paused {
+  color: var(--editorial-gold);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight {
+  --business-metric-color: var(--palette-ad-spend);
+  --business-metric-glow: rgba(47, 111, 159, 0.08);
+  --ads-insight-color: var(--palette-ad-spend);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight--orange {
+  --business-metric-color: var(--palette-leads);
+  --business-metric-glow: rgba(180, 95, 42, 0.08);
+  --ads-insight-color: var(--palette-leads);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight--purple {
+  --business-metric-color: var(--palette-audience);
+  --business-metric-glow: rgba(118, 85, 139, 0.08);
+  --ads-insight-color: var(--palette-audience);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__result,
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__empty {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight h4,
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__result strong,
+:root[data-theme='light'] .business-report-page--ads .report-donut-chart__legend-item strong,
+:root[data-theme='light'] .business-report-page--ads .report-ranking-list__label-row strong,
+:root[data-theme='light'] .business-report-page--ads .report-ranking-list__label-row > span {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight p,
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__result span,
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__empty,
+:root[data-theme='light'] .business-report-page--ads .report-donut-chart__legend-item .table-secondary {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page--ads .ads-distribution-insight__icon {
+  color: var(--ads-insight-color);
+  background: rgba(255, 248, 239, 0.82);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ads-insight-color) 20%, transparent);
+}
+
+:root[data-theme='light'] .business-report-page--ads .report-ranking-list__fill {
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page .ads-campaign-status::before {
+  box-shadow: none;
+}

@@ -1,0 +1,61 @@
+import type { ComponentType, ReactElement } from 'react';
+import type { FrontendUser } from './lib/types';
+
+/** Receives the product events of the app. The community edition sends them nowhere. */
+export interface WebTelemetry {
+  init(): void;
+  identify(user: FrontendUser): void;
+  reset(): void;
+  capture(name: string, properties?: Record<string, unknown>): void;
+}
+
+/** What a person reads when the API answers that their workspace has no access to a feature. */
+export interface AccessPrompt {
+  title: string;
+  owner: string;
+  guest: string;
+  connect(platform: string): string;
+  action?: { label: string; to: string };
+}
+
+/**
+ * What a commercial edition adds to the web app. It is chosen when the app is built, before the first render, and does
+ * not change afterwards. Pages of an edition use `useAuth` and `useWorkspace` like every other page.
+ */
+export interface WebExtension {
+  /** Pages under /app, for signed-in people. `path` is relative, such as "billing". */
+  readonly appRoutes: ReadonlyArray<{ path: string; element: ReactElement }>;
+  /** Links in the account menu, before Settings. */
+  readonly accountMenuItems: ReadonlyArray<{ label: string; to: string; requiresWrite?: boolean }>;
+  readonly accessPrompt: AccessPrompt;
+  /** Reads the selected workspace's entitlement before mounting pages that require it. */
+  readonly getWorkspaceAccess?: (token: string, workspaceId: string, signal: AbortSignal) => Promise<{ isActive: boolean }>;
+  /** Panels at the end of the settings page. */
+  readonly settingsSections: ReadonlyArray<ComponentType<{ isStaff: boolean }>>;
+  readonly telemetry?: WebTelemetry;
+  /** Remembers in the browser which campaign led to a signup, and sends it with the registration. */
+  readonly capturesSignupAttribution?: boolean;
+}
+
+export const communityExtension: WebExtension = {
+  appRoutes: [],
+  accountMenuItems: [],
+  accessPrompt: {
+    title: 'Access required',
+    owner: 'This workspace does not have access to this feature.',
+    guest: 'This workspace does not have access to this feature. Ask its owner.',
+    connect: (platform) => `This workspace does not have access to connect ${platform}.`,
+  },
+  settingsSections: [],
+};
+
+let installed: WebExtension | null = null;
+
+export function installWebExtension(extension: WebExtension) {
+  if (installed && installed !== extension) throw new Error('The web extension is already chosen.');
+  installed = Object.freeze(extension);
+}
+
+export function webExtension(): WebExtension {
+  return installed ?? communityExtension;
+}

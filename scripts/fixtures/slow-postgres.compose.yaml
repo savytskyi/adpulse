@@ -1,0 +1,5 @@
+services:
+  db:
+    volumes:
+      - ./scripts/fixtures/wait-for-postgres-test.sql:/docker-entrypoint-initdb.d/99-verification-wait.sql:ro
+      - ./.release-verify/startup-gate:/startup-gate:ro

@@ -1,0 +1,80 @@
+x-adpulse-owner: &adpulse-owner
+  org.adpulse.installation: ${ADPULSE_COMPOSE_OWNER:-legacy}
+
+services:
+  db:
+    labels: *adpulse-owner
+    image: postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Generate the deployment environment first}
+      POSTGRES_USER: adpulse
+      POSTGRES_MIGRATION_PASSWORD: ${POSTGRES_MIGRATION_PASSWORD:-}
+      POSTGRES_RUNTIME_PASSWORD: ${POSTGRES_RUNTIME_PASSWORD:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate the deployment environment first}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./deploy/provision-db.sql:/docker-entrypoint-initdb.d/10-adpulse-roles.sql:ro
+      - ./deploy/check-db.sh:/check-db.sh:ro
+    healthcheck:
+      test: ["CMD", "sh", "/check-db.sh"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    labels: *adpulse-owner
+    image: ${COMPOSE_PROJECT_NAME:?}-migrate:local
+    pull_policy: never
+    build:
+      context: .
+      labels: *adpulse-owner
+      target: migration
+      args:
+        ADPULSE_REVISION: ${ADPULSE_REVISION:-unknown}
+    env_file: ${ADPULSE_ENV_FILE:-.env.self-hosted}
+    environment:
+      POSTGRES_PASSWORD: ""
+      POSTGRES_MIGRATION_PASSWORD: ""
+      POSTGRES_RUNTIME_PASSWORD: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  app:
+    labels: *adpulse-owner
+    image: ${COMPOSE_PROJECT_NAME:?}-app:local
+    pull_policy: never
+    build:
+      context: .
+      labels: *adpulse-owner
+      args:
+        VITE_ADPULSE_EMAIL_AUTH_ENABLED: ${VITE_ADPULSE_EMAIL_AUTH_ENABLED:-false}
+        VITE_ADPULSE_SOURCE_URL: ${ADPULSE_SOURCE_URL:-}
+        ADPULSE_REVISION: ${ADPULSE_REVISION:-unknown}
+    env_file: ${ADPULSE_ENV_FILE:-.env.self-hosted}
+    environment:
+      POSTGRES_PASSWORD: ""
+      POSTGRES_MIGRATION_PASSWORD: ""
+      POSTGRES_RUNTIME_PASSWORD: ""
+      ADPULSE_MIGRATION_DATABASE_URL: ""
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${ADPULSE_HTTP_PORT:-8787}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  pgdata:
+    labels: *adpulse-owner
+
+networks:
+  default:
+    labels: *adpulse-owner

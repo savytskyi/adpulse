@@ -1,0 +1,255 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`executive summary report contract > distinguishes no comparison, a historical zero-spend baseline, and an empty selection > empty selection 1`] = `
+[
+  {
+    "detail": "Widen the date range or clear a filter to bring the executive summary back.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "No campaign performance is available for this range yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "This section needs campaign-level results before it can call out waste or weak spots.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "Clear risks will appear here once campaign data is available.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Once campaign-level data is available, this strip will surface the best current performer in the visible campaigns.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "The clearest current performer will appear here when the range has enough data.",
+    "tone": "watch",
+  },
+  {
+    "detail": "This slot is reserved for the strongest current signal or anomaly in the selected range.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "The next meaningful shift will surface here.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > distinguishes no comparison, a historical zero-spend baseline, and an empty selection > historical baseline 1`] = `
+[
+  {
+    "detail": "US$120 spend generated 60 clicks and 5 conversions. No prior baseline is available for comparison.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Campaigns are newly active in this range.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend · ROAS 2 · US$240 revenue · CPA US$24.00. It is the softest visible campaign, but the downside is not decisive yet.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "No decisive downside is proven yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend · ROAS 2 · US$240 revenue · CPA US$24.00. It is still better described as the current visible leader than as a scale-ready winner.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition is active, but not a decisive winner yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend in the selected range. No prior baseline is available yet.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition is newly active in this range; watch the first read.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > distinguishes no comparison, a historical zero-spend baseline, and an empty selection > no comparison 1`] = `
+[
+  {
+    "detail": "US$120 spend generated 60 clicks and 5 conversions.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Campaigns are active across the selected range.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend · ROAS 2 · US$240 revenue · CPA US$24.00. It is the softest visible campaign, but the downside is not decisive yet.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "No decisive downside is proven yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend · ROAS 2 · US$240 revenue · CPA US$24.00. It is still better described as the current visible leader than as a scale-ready winner.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition is active, but not a decisive winner yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · US$120 spend · ROAS 2 · US$240 revenue · CPA US$24.00. The current edge looks real, but it still needs to hold as more budget goes through it.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition is the current leader; confirm it holds as spend grows.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > interprets saved breakdown rows only for visible platform, account and campaign identities > all accounts 1`] = `
+[
+  {
+    "detail": "€240 spend generated 120 clicks and 10 conversions. Results are driven mainly by diagnostic engagement events.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Campaigns are active across the selected range.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. It is the softest visible campaign, but the downside is not decisive yet. Primary tracked outcome is Post save (diagnostic event). This account is generating diagnostic engagement events; confirm whether these correlate with business goals.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "No decisive downside is proven yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. It is still better described as the current visible leader than as a scale-ready winner. Primary tracked outcome is Post save (diagnostic event). This account is generating diagnostic engagement events; confirm whether these correlate with business goals.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition (First account) is the current leader, but not a decisive winner yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. The current edge looks real, but it still needs to hold as more budget goes through it.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition (First account) is the current leader; confirm it holds as spend grows.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > interprets saved breakdown rows only for visible platform, account and campaign identities > filtered historical report 1`] = `
+[
+  {
+    "detail": "€120 spend generated 60 clicks and 5 conversions. Results are driven mainly by hard conversions.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Campaigns are active across the selected range.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. It is the softest visible campaign, but the downside is not decisive yet. Primary tracked outcome is Imported event (hard conversion).",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "No decisive downside is proven yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. It is still better described as the current visible leader than as a scale-ready winner. Primary tracked outcome is Imported event (hard conversion).",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition is active, but not a decisive winner yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 2 · €240 revenue · CPA €24.00. The current edge looks real, but it still needs to hold as more budget goes through it.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition is the current leader; confirm it holds as spend grows.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > keeps unavailable campaign attribution distinct from a measured zero > measured zero 1`] = `
+[
+  {
+    "detail": "€120 spent with 60 clicks and no attributed conversions.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Spend is active, but conversions are not showing yet.",
+    "tone": "fix",
+  },
+  {
+    "detail": "Meta · €120 spend and 60 clicks without a conversion.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "Acquisition is spending without converting.",
+    "tone": "fix",
+  },
+  {
+    "detail": "Meta · €120 spend · ROAS 0. ROAS 0 is still weak in absolute terms.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition is the only active campaign, and results are still weak.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · ROAS fell from 2 to 0 and remains very low versus the comparison period.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition slipped and still looks fragile.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > keeps unavailable campaign attribution distinct from a measured zero > unavailable 1`] = `
+[
+  {
+    "detail": "Spend is up 0% and 60 clicks landed in the selected range, but conversion and return data are unavailable.",
+    "id": "overall-verdict",
+    "label": "Overall verdict",
+    "title": "Campaigns are delivering, but outcome data is limited.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend. Outcome data is not available to call a clear downside yet.",
+    "id": "biggest-risk",
+    "label": "Biggest risk",
+    "title": "No decisive downside is proven yet.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend. Outcome data is not available in this range yet.",
+    "id": "biggest-win",
+    "label": "Best current performer",
+    "title": "Acquisition is active, but outcome data is limited.",
+    "tone": "watch",
+  },
+  {
+    "detail": "Meta · €120 spend. Conversion and return data are unavailable in this range.",
+    "id": "watch-next",
+    "label": "Watch next",
+    "title": "Acquisition needs outcome data before it can be judged clearly.",
+    "tone": "watch",
+  },
+]
+`;
+
+exports[`executive summary report contract > ranks measured revenue independently from the completeness of aggregate attribution > partial financial attribution 1`] = `
+{
+  "clicks": 120,
+  "conversionRate": 8.333333333333332,
+  "conversions": 10,
+  "costPerInstagramFollow": null,
+  "costPerInstagramProfileVisit": null,
+  "cpa": 24,
+  "cpc": 2,
+  "cpm": 40,
+  "ctr": 2,
+  "impressions": 6000,
+  "instagramFollows": null,
+  "instagramProfileVisits": null,
+  "partialMetrics": [
+    "revenue",
+  ],
+  "revenue": null,
+  "roas": null,
+  "spend": 240,
+}
+`;

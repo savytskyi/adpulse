@@ -1,0 +1,157 @@
+{
+  "origin": "simulated",
+  "apiVersion": "v26",
+  "documentation": "https://developers.google.com/google-ads/api/rest/reference/rest/v26/customers.googleAds/searchStream",
+  "fields": {
+    "source": "https://github.com/googleapis/googleapis/tree/master/google/ads/googleads/v26",
+    "readOn": "2026-12-23",
+    "names": [
+      "customer.id",
+      "customer.descriptive_name",
+      "customer.currency_code",
+      "customer.time_zone",
+      "customer.resource_name",
+      "customer.manager",
+      "customer.test_account",
+      "campaign.id",
+      "campaign.name",
+      "campaign.status",
+      "campaign.advertising_channel_type",
+      "campaign.advertising_channel_sub_type",
+      "campaign.bidding_strategy_type",
+      "campaign.start_date_time",
+      "campaign.end_date_time",
+      "campaign_budget.amount_micros",
+      "ad_group.id",
+      "ad_group.name",
+      "ad_group.status",
+      "segments.date",
+      "segments.day_of_week",
+      "segments.hour",
+      "segments.conversion_action",
+      "segments.conversion_action_name",
+      "segments.conversion_action_category",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.cost_micros",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.conversions",
+      "metrics.conversions_value"
+    ]
+  },
+  "accessibleCustomers": {
+    "resourceNames": [
+      "customers/1234567890"
+    ]
+  },
+  "customer": [
+    {
+      "results": [
+        {
+          "customer": {
+            "resourceName": "customers/1234567890",
+            "id": "1234567890",
+            "descriptiveName": "Example shop",
+            "currencyCode": "EUR",
+            "timeZone": "Europe/Berlin",
+            "manager": false,
+            "testAccount": true
+          }
+        }
+      ],
+      "fieldMask": "customer.id,customer.descriptiveName,customer.currencyCode,customer.timeZone,customer.resourceName,customer.manager,customer.testAccount",
+      "requestId": "simulated-1"
+    }
+  ],
+  "report": [
+    {
+      "results": [
+        {
+          "campaign": {
+            "resourceName": "customers/1234567890/campaigns/111",
+            "id": "111",
+            "name": "Brand",
+            "status": "ENABLED",
+            "advertisingChannelType": "SEARCH",
+            "biddingStrategyType": "TARGET_CPA"
+          },
+          "campaignBudget": {
+            "resourceName": "customers/1234567890/campaignBudgets/5",
+            "amountMicros": "25000000"
+          },
+          "adGroup": {
+            "resourceName": "customers/1234567890/adGroups/222",
+            "id": "222",
+            "name": "Exact"
+          },
+          "metrics": {
+            "clicks": "140",
+            "conversions": 14.5,
+            "conversionsValue": 320.4,
+            "costMicros": "76000000",
+            "ctr": 0.1166666667,
+            "averageCpc": 542857.14,
+            "averageCpm": 63333333.3,
+            "impressions": "1200"
+          },
+          "segments": {
+            "date": "2026-12-01",
+            "hour": 9,
+            "dayOfWeek": "TUESDAY",
+            "conversionAction": "customers/1234567890/conversionActions/7",
+            "conversionActionName": "Purchase",
+            "conversionActionCategory": "PURCHASE"
+          }
+        }
+      ],
+      "fieldMask": "campaign.id",
+      "requestId": "simulated-2"
+    },
+    {
+      "results": [
+        {
+          "campaign": {
+            "resourceName": "customers/1234567890/campaigns/112",
+            "id": "112",
+            "name": "Video",
+            "status": "PAUSED",
+            "advertisingChannelType": "VIDEO",
+            "biddingStrategyType": "MAXIMIZE_CONVERSIONS"
+          },
+          "campaignBudget": {
+            "amountMicros": "9000000"
+          },
+          "adGroup": {
+            "id": "223",
+            "name": "Broad"
+          },
+          "metrics": {
+            "clicks": "0",
+            "conversions": 0,
+            "conversionsValue": 0,
+            "costMicros": "0",
+            "impressions": "0"
+          },
+          "segments": {
+            "date": "2026-12-01",
+            "hour": 10,
+            "dayOfWeek": "TUESDAY",
+            "conversionAction": "customers/1234567890/conversionActions/8",
+            "conversionActionName": "Sign-up",
+            "conversionActionCategory": "SIGNUP"
+          }
+        }
+      ],
+      "fieldMask": "campaign.id",
+      "requestId": "simulated-2"
+    }
+  ],
+  "empty": [
+    {
+      "fieldMask": "campaign.id",
+      "requestId": "simulated-3"
+    }
+  ]
+}

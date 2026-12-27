@@ -1,0 +1,23 @@
+/* Shared defaults precede feature styles. Report screens reuse the app shell and
+   charts, so load report layout after those components and tab styles after report layout. */
+@import './styles/foundation.css';
+@import './styles/app-layout.css';
+@import './styles/shared-components.css';
+@import './components/AppTopNav.css';
+@import './components/filters/date-range-picker.css';
+@import './pages/auth.css';
+@import './pages/SettingsPage.css';
+@import './components/integrations/integrations.css';
+@import './components/smartPages/smart-pages.css';
+@import './components/insights/insights.css';
+@import './components/audience/people.css';
+@import './pages/ConversationsPage.css';
+@import './components/charts/charts.css';
+@import './components/reports/reports.css';
+@import './components/reports/flow/flow.css';
+@import './components/reports/funnel/funnel.css';
+@import './components/reports/page/business-report.css';
+@import './components/reports/page/ads-report.css';
+@import './components/reports/page/sales-report.css';
+@import './components/reports/page/audience-report.css';
+@import './components/reports/page/saved-reports.css';

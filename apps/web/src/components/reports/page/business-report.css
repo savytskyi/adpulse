@@ -1,0 +1,1205 @@
+.business-hero-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.business-hero-metric-strip article {
+  min-width: 0;
+  padding: 24px;
+}
+
+.business-hero-metric-strip article + article {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.business-hero-metric-strip strong {
+  display: block;
+  margin-top: 16px;
+  color: #fff;
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.business-hero-metric-strip p,
+.business-secondary-metric-grid p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.business-secondary-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.business-secondary-metric-grid article {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.business-secondary-metric-grid strong {
+  display: block;
+  margin-top: 18px;
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 820;
+  letter-spacing: -0.035em;
+}
+
+.directional-view-section .report-line-chart,
+.main-trend-section .report-line-chart {
+  gap: 16px;
+}
+
+.directional-view-section .funnel-impact-chart__controls,
+.business-main-trend-controls {
+  gap: 16px;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.directional-view-section .metric-pill-row {
+  flex: 1 1 auto;
+  gap: 10px;
+}
+
+.directional-view-section .metric-pill {
+  position: relative;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 9px 14px 9px 34px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.directional-view-section .metric-pill::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--metric-color);
+  transform: translateY(-50%);
+  box-shadow: 0 0 12px var(--metric-color);
+}
+
+.directional-view-section .metric-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.directional-view-section .metric-pill.is-active {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--metric-color) 42%, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--metric-color) 15%, rgba(255, 255, 255, 0.035));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--metric-color) 24%, transparent);
+}
+
+.directional-view-section .report-chart-controls__secondary {
+  flex: 0 1 auto;
+  gap: 10px;
+}
+
+.directional-view-section .report-inline-toggle,
+.directional-view-section .report-chart-controls__secondary label:not(.report-inline-toggle),
+.business-toggle-control {
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 9px 12px;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 0.84rem;
+}
+
+.directional-view-section select {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.directional-view-section .report-line-chart__canvas,
+.main-trend-section .report-line-chart__canvas {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+  padding: 8px;
+}
+
+.directional-view-section .overview-chart__grid,
+.main-trend-section .overview-chart__grid {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+
+.directional-view-section .overview-chart__axis,
+.main-trend-section .overview-chart__axis {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+
+.directional-view-section .overview-chart__label,
+.main-trend-section .overview-chart__label {
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.funnel-impact-chart__summary-ribbon,
+.report-line-chart__kpi-ribbon {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 16px;
+}
+
+.funnel-impact-chart__summary-ribbon {
+  grid-template-columns: minmax(190px, 0.9fr) minmax(0, 3fr);
+}
+
+.funnel-impact-chart__summary-ribbon .trend-chart-tooltip__header,
+.report-line-chart__kpi-date {
+  min-width: 0;
+}
+
+.funnel-impact-chart__summary-ribbon .trend-chart-tooltip__header strong,
+.report-line-chart__kpi-ribbon strong {
+  color: #fff;
+  font-size: 0.98rem;
+}
+
+.funnel-impact-chart__summary-ribbon .trend-chart-tooltip__rows {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row {
+  padding: 0 0 0 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: transparent;
+}
+
+.funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row-values strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.business-main-trend-controls {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.business-main-trend-controls__selects {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.business-main-trend-controls__secondary {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+@media (max-width: 1180px) {
+  .business-hero-metric-strip,
+  .business-secondary-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .business-hero-metric-strip article + article {
+    border-left: 0;
+  }
+
+  .business-hero-metric-strip article:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .business-hero-metric-strip article:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 760px) {
+  .business-hero-metric-strip,
+  .business-secondary-metric-grid,
+  .report-line-chart__kpi-ribbon,
+  .funnel-impact-chart__summary-ribbon,
+  .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__rows {
+    grid-template-columns: 1fr;
+  }
+
+  .business-hero-metric-strip article,
+  .business-hero-metric-strip article:nth-child(odd),
+  .business-hero-metric-strip article:nth-child(n + 3),
+  .business-hero-metric-strip article + article {
+    border-right: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .business-hero-metric-strip article:first-child {
+    border-top: 0;
+  }
+
+  .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row,
+  .report-line-chart__kpi-item {
+    padding-top: 12px;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 0;
+  }
+}
+
+.business-report-page .business-hero-metric-strip {
+  border-color: rgba(148, 163, 184, 0.12);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(59, 130, 246, 0.08), transparent 34%),
+    rgba(5, 14, 29, 0.42);
+}
+
+.business-report-page .business-metric-card {
+  --business-metric-color: #60a5fa;
+  --business-metric-glow: rgba(96, 165, 250, 0.24);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.business-report-page .business-metric-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -22% auto auto;
+  z-index: 0;
+  width: 130px;
+  height: 130px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--business-metric-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.business-report-page .business-metric-card--hero {
+  min-height: 172px;
+  padding: 24px 26px;
+}
+
+.business-report-page .business-metric-card--secondary {
+  min-height: 220px;
+  border-color: rgba(148, 163, 184, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.018)),
+    radial-gradient(circle at 22% 112%, var(--business-metric-glow), transparent 46%),
+    rgba(8, 20, 36, 0.74);
+}
+
+.business-report-page .business-metric-card--blue {
+  --business-metric-color: #3b82f6;
+  --business-metric-glow: rgba(59, 130, 246, 0.24);
+}
+
+.business-report-page .business-metric-card--orange {
+  --business-metric-color: #fb923c;
+  --business-metric-glow: rgba(251, 146, 60, 0.22);
+}
+
+.business-report-page .business-metric-card--purple {
+  --business-metric-color: #a855f7;
+  --business-metric-glow: rgba(168, 85, 247, 0.24);
+}
+
+.business-report-page .business-metric-card--green {
+  --business-metric-color: #22c55e;
+  --business-metric-glow: rgba(34, 197, 94, 0.22);
+}
+
+.business-report-page .business-metric-card--pink {
+  --business-metric-color: #c084fc;
+  --business-metric-glow: rgba(192, 132, 252, 0.22);
+}
+
+.business-report-page .business-metric-card__heading {
+  position: relative;
+  z-index: 2;
+  gap: 12px;
+}
+
+.business-report-page .business-metric-card--has-tooltip:hover,
+.business-report-page .business-metric-card--has-tooltip:focus-within {
+  z-index: 30;
+  overflow: visible;
+}
+
+.business-report-page .business-metric-card__icon {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--business-metric-color) 54%, transparent);
+  border-radius: 999px;
+  color: var(--business-metric-color);
+  background: color-mix(in srgb, var(--business-metric-color) 14%, rgba(8, 20, 36, 0.86));
+  box-shadow: 0 0 22px var(--business-metric-glow), inset 0 0 16px rgba(255, 255, 255, 0.035);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.business-report-page .business-metric-card__label {
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 0.92rem;
+  font-weight: 760;
+}
+
+.business-report-page .business-metric-card__label.info-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  cursor: help;
+}
+
+.business-report-page .business-metric-card__label .info-tooltip__icon {
+  width: 12px;
+  height: 12px;
+  color: rgba(241, 245, 249, 0.46);
+}
+
+.business-report-page .business-metric-card__label .info-tooltip__content {
+  left: 0;
+  right: auto;
+  max-width: 240px;
+  z-index: 40;
+  color: #d9e4f5;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.business-report-page .business-metric-card strong {
+  position: relative;
+  z-index: 1;
+}
+
+.business-report-page .business-metric-card--hero strong {
+  margin-top: 10px;
+}
+
+.business-report-page .business-metric-card p {
+  position: relative;
+  z-index: 1;
+}
+
+.business-report-page .business-metric-delta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: rgba(203, 213, 225, 0.58);
+  font-size: 0.82rem;
+}
+
+.business-report-page .business-metric-delta span,
+.business-report-page .business-metric-delta em {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.2;
+}
+
+.business-report-page .business-metric-delta span {
+  font-weight: 820;
+}
+
+.business-report-page .business-metric-delta em {
+  color: rgba(203, 213, 225, 0.58);
+  font-style: normal;
+}
+
+.business-report-page .business-metric-delta--positive span {
+  color: #43e59c;
+}
+
+.business-report-page .business-metric-delta--negative span {
+  color: #fb7185;
+}
+
+.business-report-page .business-metric-delta--neutral span {
+  color: #93c5fd;
+}
+
+.business-report-page .business-mini-sparkline {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 42px;
+  align-self: end;
+  margin-top: auto;
+  color: var(--business-metric-color, #60a5fa);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.business-report-page .business-metric-card > .business-mini-sparkline {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  align-self: auto;
+  margin-top: 0;
+  opacity: 0.95;
+}
+
+.business-report-page .business-mini-sparkline__fill {
+  fill: currentColor;
+  opacity: 0.07;
+}
+
+.business-report-page .business-mini-sparkline__glow,
+.business-report-page .business-mini-sparkline__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.business-report-page .business-mini-sparkline__glow {
+  filter: blur(4px);
+  opacity: 0.22;
+  stroke-width: 9;
+}
+
+.business-report-page .business-mini-sparkline__line {
+  opacity: 0.42;
+  stroke-width: 2.4;
+}
+
+.business-report-page--business .business-report-tab-panel {
+  gap: 12px;
+}
+
+.business-report-page--business .business-report-section {
+  gap: 16px;
+  border-color: rgba(77, 95, 126, 0.34);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 22% 0%, rgba(59, 130, 246, 0.045), transparent 34%),
+    rgba(5, 14, 29, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  backdrop-filter: none;
+  padding: 16px 18px 18px;
+}
+
+.business-report-page--business .business-report-section__header {
+  gap: 14px;
+}
+
+.business-report-page--business .business-report-section__header h2 {
+  font-size: 1.04rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+
+.business-report-page--business .business-report-section__header p {
+  margin-top: 4px;
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+
+.business-report-page--business .report-section-toggle {
+  min-width: 52px;
+  min-height: 30px;
+  border-color: rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: rgba(226, 232, 240, 0.82);
+  background: rgba(15, 27, 45, 0.74);
+  font-size: 0.74rem;
+}
+
+.business-report-page--business .business-impact-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.business-report-page--business .business-impact-heading h2 {
+  color: #fff;
+  font-size: 1.04rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+
+.business-report-page--business .business-impact-heading p {
+  margin: 0;
+  color: rgba(203, 213, 225, 0.62);
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+
+.business-report-page--business .business-impact-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.business-report-page--business .business-impact-card-grid > .business-hero-metric-strip,
+.business-report-page--business .business-impact-card-grid > .business-secondary-metric-grid {
+  display: contents;
+}
+
+.business-report-page--business .business-impact-card-grid .business-metric-card {
+  border: 1px solid rgba(77, 95, 126, 0.34);
+  border-color: rgba(77, 95, 126, 0.34);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 18% 112%, var(--business-metric-glow), transparent 42%),
+    linear-gradient(145deg, color-mix(in srgb, var(--business-metric-color) 14%, rgba(8, 20, 36, 0.88)), rgba(5, 14, 29, 0.86) 66%),
+    rgba(5, 14, 29, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  padding: 10px;
+}
+
+.business-report-page--business .business-metric-card {
+  gap: 6px;
+}
+
+.business-report-page--business .business-metric-card::before {
+  width: 96px;
+  height: 96px;
+  opacity: 0.72;
+}
+
+.business-report-page--business .business-metric-card--hero,
+.business-report-page--business .business-metric-card--secondary {
+  min-height: 124px;
+  padding: 10px;
+}
+
+.business-report-page--business .business-metric-card--blue {
+  --business-metric-color: #3b82f6;
+  --business-metric-glow: rgba(59, 130, 246, 0.18);
+}
+
+.business-report-page--business .business-metric-card--orange {
+  --business-metric-color: #fb923c;
+  --business-metric-glow: rgba(251, 146, 60, 0.18);
+}
+
+.business-report-page--business .business-metric-card--purple {
+  --business-metric-color: #a855f7;
+  --business-metric-glow: rgba(168, 85, 247, 0.18);
+}
+
+.business-report-page--business .business-metric-card--green {
+  --business-metric-color: #22c55e;
+  --business-metric-glow: rgba(34, 197, 94, 0.17);
+}
+
+.business-report-page--business .business-metric-card--pink {
+  --business-metric-color: #fb7185;
+  --business-metric-glow: rgba(251, 113, 133, 0.17);
+}
+
+.business-report-page--business .business-metric-card__heading {
+  gap: 7px;
+}
+
+.business-report-page--business .business-metric-card__icon {
+  width: 26px;
+  height: 26px;
+  border-color: color-mix(in srgb, var(--business-metric-color) 48%, rgba(15, 23, 42, 0.9));
+  background: rgba(7, 17, 31, 0.72);
+  box-shadow: 0 0 18px var(--business-metric-glow), inset 0 0 14px color-mix(in srgb, var(--business-metric-color) 13%, transparent);
+}
+
+.business-report-page--business .business-metric-card__icon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.1;
+}
+
+.business-report-page--business .business-metric-card--skeleton .business-metric-card__heading {
+  align-items: center;
+}
+
+.business-report-page--business .business-metric-card--skeleton .business-skeleton-icon {
+  border-color: transparent;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(149, 246, 255, 0.16), rgba(255, 255, 255, 0.07));
+  background-size: 220% 100%;
+  animation: integration-skeleton-flow 2.4s linear infinite, integration-skeleton-pulse 1.6s ease-in-out infinite;
+  box-shadow: none;
+}
+
+.business-report-page--business .business-metric-card--skeleton .loading-skeleton--label {
+  width: 52%;
+}
+
+.business-report-page--business .business-metric-card--skeleton .loading-skeleton--value {
+  width: 64%;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.business-report-page--business .business-metric-card--skeleton .loading-skeleton--business-sparkline {
+  width: 100%;
+  height: 28px;
+  margin-top: auto;
+  border-radius: 8px;
+}
+
+.business-report-page--business .business-metric-card__label {
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 0.72rem;
+  font-weight: 680;
+  line-height: 1.22;
+}
+
+.business-report-page--business .business-metric-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.business-report-page--business .business-metric-card--hero strong,
+.business-report-page--business .business-metric-card--secondary strong {
+  margin-top: 2px;
+  font-size: clamp(1.12rem, 1.45vw, 1.34rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.business-report-page--business .business-metric-card p,
+.business-report-page--business .business-metric-delta {
+  margin-top: 0;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.business-report-page--business .business-mini-sparkline {
+  height: 36px;
+}
+
+.business-report-page--business .directional-view-section .funnel-impact-chart__controls {
+  align-items: center;
+  gap: 12px;
+}
+
+.business-report-page--business .directional-view-section .metric-pill-row {
+  gap: 8px;
+}
+
+.business-report-page--business .directional-view-section .metric-pill {
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 7px 13px 7px 34px;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.business-report-page--business .directional-view-section .metric-pill::before {
+  left: 12px;
+  width: 15px;
+  height: 15px;
+  border: 1px solid color-mix(in srgb, var(--metric-color) 60%, rgba(255, 255, 255, 0.16));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--metric-color) 18%, rgba(8, 20, 36, 0.88));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--metric-color) 34%, transparent);
+}
+
+.business-report-page--business .directional-view-section .metric-pill.is-active::after {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-58%) rotate(45deg);
+}
+
+.business-report-page--business .directional-view-section .report-chart-controls__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.business-report-page--business .directional-view-section .report-inline-toggle,
+.business-report-page--business .directional-view-section .report-chart-controls__secondary label:not(.report-inline-toggle),
+.business-report-page--business .business-toggle-control {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+}
+
+.business-report-page--business .directional-view-section select,
+.business-report-page--business .business-report-tab-panel .business-report-control select,
+.business-report-page--business .business-main-trend-controls .campaign-multi-select__trigger {
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+.business-report-page--business .directional-view-section .report-line-chart__canvas,
+.business-report-page--business .main-trend-section .report-line-chart__canvas {
+  border-color: rgba(77, 95, 126, 0.28);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.46), rgba(4, 12, 24, 0.18));
+  padding: 6px;
+}
+
+.business-report-page--business .directional-view-section .report-line-chart__canvas .trend-chart__svg,
+.business-report-page--business .main-trend-section .report-line-chart__canvas .trend-chart__svg {
+  height: clamp(220px, 28vw, 320px);
+}
+
+.business-report-page--business .funnel-impact-chart__summary-ribbon,
+.business-report-page--business .report-line-chart__kpi-ribbon {
+  border-color: rgba(77, 95, 126, 0.3);
+  border-radius: 10px;
+  background: rgba(5, 14, 29, 0.66);
+  padding: 12px 14px;
+}
+
+.business-report-page--business .funnel-impact-chart__summary-ribbon {
+  grid-template-columns: minmax(180px, 0.78fr) minmax(0, 3.4fr);
+}
+
+.business-report-page--business .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__rows {
+  gap: 10px;
+}
+
+.business-report-page--business .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row {
+  padding-left: 12px;
+}
+
+.business-report-page--business .report-line-chart__kpi-ribbon {
+  grid-template-columns: minmax(190px, 1fr) repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.business-report-page--business .report-line-chart__kpi-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-left: 14px;
+}
+
+.business-report-page--business .report-line-chart__kpi-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.13);
+  box-shadow: 0 0 16px rgba(96, 165, 250, 0.18);
+}
+
+.business-report-page--business .report-line-chart__kpi-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.business-report-page--business .report-line-chart__kpi-copy,
+.business-report-page--business .report-line-chart__kpi-copy span {
+  min-width: 0;
+  display: block;
+}
+
+.business-report-page--business .report-line-chart__kpi-item strong,
+.business-report-page--business .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row-values strong {
+  margin-top: 4px;
+  font-size: 0.94rem;
+}
+
+.business-report-page--business .report-chart-footer,
+.business-report-page--business .report-chart-legend {
+  font-size: 0.76rem;
+}
+
+.business-report-page--business .overview-chart__grid {
+  stroke: rgba(148, 163, 184, 0.08);
+}
+
+.business-report-page--business .overview-chart__axis {
+  stroke: rgba(148, 163, 184, 0.18);
+}
+
+.business-report-page--business .overview-chart__label {
+  fill: rgba(203, 213, 225, 0.58);
+}
+
+.business-report-page--business .funnel-impact-chart__plot-frame {
+  display: grid;
+  grid-template-columns: minmax(46px, max-content) minmax(0, 1fr) minmax(46px, max-content);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.business-report-page--business .funnel-impact-chart__canvas {
+  min-width: 0;
+  width: 100%;
+}
+
+.business-report-page--business .funnel-impact-chart__canvas .trend-chart__bucket-hitbox:hover {
+  background: transparent;
+}
+
+.business-report-page--business .funnel-impact-chart__selection-band {
+  fill: rgba(96, 165, 250, 0.09);
+  stroke: rgba(96, 165, 250, 0.2);
+  stroke-width: 1;
+}
+
+.business-report-page--business .funnel-impact-chart__bar {
+  transition: opacity 120ms ease;
+}
+
+.business-report-page--business .funnel-impact-chart__axis-gutter {
+  position: relative;
+  min-width: 46px;
+  min-height: clamp(220px, 28vw, 320px);
+}
+
+.business-report-page--business .funnel-impact-chart__axis-gutter--left {
+  text-align: right;
+}
+
+.business-report-page--business .funnel-impact-chart__axis-gutter--right {
+  text-align: left;
+}
+
+.business-report-page--business .funnel-impact-chart__axis-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: rgba(203, 213, 225, 0.5);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.business-report-page--business .funnel-impact-chart__axis-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: rgba(203, 213, 225, 0.64);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.business-report-page--business .funnel-impact-chart__axis-title--left {
+  color: rgba(96, 165, 250, 0.86);
+}
+
+.business-report-page--business .funnel-impact-chart__axis-title--right {
+  color: rgba(74, 222, 128, 0.86);
+}
+
+.business-report-page--business .overview-chart__axis--secondary {
+  stroke: rgba(74, 222, 128, 0.22);
+  stroke-dasharray: 4 5;
+}
+
+@media (max-width: 1180px) {
+  .business-report-page--business .business-impact-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .business-report-page--business .business-impact-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .business-report-page--business .business-impact-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-report-page--business .business-report-section,
+  .business-report-page--business .business-impact-card-grid .business-metric-card {
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .business-report-page--business .directional-view-section .funnel-impact-chart__controls,
+  .business-report-page--business .directional-view-section .report-chart-controls__secondary,
+  .business-report-page--business .business-main-trend-controls,
+  .business-report-page--business .business-main-trend-controls__secondary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .business-report-page--business .funnel-impact-chart__summary-ribbon,
+  .business-report-page--business .report-line-chart__kpi-ribbon {
+    grid-template-columns: 1fr;
+  }
+}
+
+.business-report-page .main-trend-section .report-line-chart__kpi-ribbon {
+  margin-top: 2px;
+}
+
+.business-report-page .main-trend-section .report-chart-legend {
+  margin-top: -2px;
+}
+
+/* Light theme */
+
+:root[data-theme='light'] .business-report-page .business-secondary-metric-grid article,
+:root[data-theme='light'] .business-report-page .business-hero-metric-strip,
+:root[data-theme='light'] .business-report-page--business .business-impact-card-grid .business-metric-card {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: var(--editorial-card);
+  box-shadow: 0 18px 44px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .business-report-page--business .business-report-section {
+  border-color: var(--editorial-border);
+  background: linear-gradient(180deg, rgba(255, 248, 239, 0.96), rgba(246, 230, 214, 0.74));
+  box-shadow: 0 16px 38px rgba(47, 41, 35, 0.06);
+}
+
+:root[data-theme='light'] .business-hero-metric-strip span,
+:root[data-theme='light'] .business-secondary-metric-grid span,
+:root[data-theme='light'] .business-hero-metric-strip p,
+:root[data-theme='light'] .business-secondary-metric-grid p,
+:root[data-theme='light'] .business-report-page .business-metric-delta,
+:root[data-theme='light'] .business-report-page .business-metric-delta em {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-hero-metric-strip strong,
+:root[data-theme='light'] .business-secondary-metric-grid strong,
+:root[data-theme='light'] .business-report-page .business-metric-card__label,
+:root[data-theme='light'] .business-report-page .business-metric-card strong {
+  color: var(--editorial-ink);
+  fill: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-main-trend-controls .campaign-multi-select__trigger,
+:root[data-theme='light'] .directional-view-section .metric-pill,
+:root[data-theme='light'] .directional-view-section .report-inline-toggle,
+:root[data-theme='light'] .directional-view-section .report-chart-controls__secondary label:not(.report-inline-toggle),
+:root[data-theme='light'] .business-toggle-control,
+:root[data-theme='light'] .directional-view-section select {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-hero-metric-strip article + article,
+:root[data-theme='light'] .business-hero-metric-strip article:nth-child(odd),
+:root[data-theme='light'] .business-hero-metric-strip article:nth-child(n + 3) {
+  border-color: var(--editorial-border);
+}
+
+:root[data-theme='light'] .directional-view-section .metric-pill::before {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--metric-card-color, var(--metric-color, var(--editorial-claret))) 26%, transparent);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-delta--positive span {
+  color: #3f6a38;
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-delta--negative span {
+  color: var(--editorial-claret);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-delta--neutral span {
+  color: var(--editorial-gold);
+}
+
+:root[data-theme='light'] .business-report-page--business .overview-chart__grid,
+:root[data-theme='light'] .business-report-page--business .overview-chart__axis {
+  stroke: rgba(47, 41, 35, 0.16);
+}
+
+:root[data-theme='light'] .business-report-page--business .overview-chart__label {
+  color: var(--editorial-muted);
+  fill: var(--editorial-muted);
+  stroke: transparent;
+}
+
+:root[data-theme='light'] .business-report-page--business .business-impact-heading h2 {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-report-page--business .business-impact-heading p {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card__label .info-tooltip__content {
+  border-color: var(--editorial-border-strong);
+  color: var(--editorial-ink);
+  background: #fffaf3;
+  box-shadow: 0 18px 42px rgba(47, 41, 35, 0.14);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--hero,
+:root[data-theme='light'] .business-report-page .business-metric-card--secondary,
+:root[data-theme='light'] .business-report-page--business .business-impact-card-grid .business-metric-card {
+  border-color: var(--editorial-border);
+  background:
+    radial-gradient(circle at 86% 0%, color-mix(in srgb, var(--flow-metric-color, var(--business-metric-color, var(--metric-card-color, var(--editorial-claret)))) 8%, transparent), transparent 44%),
+    linear-gradient(180deg, #fffaf3, var(--editorial-card));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 26px rgba(47, 41, 35, 0.045);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card__icon,
+:root[data-theme='light'] .business-report-page--business .business-metric-card__icon {
+  border-color: color-mix(in srgb, currentColor 34%, rgba(47, 41, 35, 0.12));
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--blue,
+:root[data-theme='light'] .business-report-page--business .business-metric-card--blue {
+  --business-metric-color: var(--palette-ad-spend);
+  --business-metric-glow: rgba(47, 111, 159, 0.08);
+  --ads-insight-color: var(--palette-ad-spend);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--orange,
+:root[data-theme='light'] .business-report-page--business .business-metric-card--orange {
+  --business-metric-color: var(--palette-leads);
+  --business-metric-glow: rgba(180, 95, 42, 0.08);
+  --ads-insight-color: var(--palette-leads);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--purple,
+:root[data-theme='light'] .business-report-page--business .business-metric-card--purple {
+  --business-metric-color: var(--palette-audience);
+  --business-metric-glow: rgba(118, 85, 139, 0.08);
+  --ads-insight-color: var(--palette-audience);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--green,
+:root[data-theme='light'] .business-report-page--business .business-metric-card--green {
+  --business-metric-color: var(--palette-sales);
+  --business-metric-glow: rgba(79, 125, 69, 0.08);
+}
+
+:root[data-theme='light'] .business-report-page .business-metric-card--pink,
+:root[data-theme='light'] .business-report-page--business .business-metric-card--pink {
+  --business-metric-color: var(--editorial-claret);
+  --business-metric-glow: rgba(153, 15, 61, 0.08);
+}
+
+:root[data-theme='light'] .business-report-page--business .main-trend-section .report-chart-footer {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page--business .directional-view-section .report-line-chart__canvas,
+:root[data-theme='light'] .business-report-page--business .main-trend-section .report-line-chart__canvas,
+:root[data-theme='light'] .business-report-page--business .funnel-impact-chart__summary-ribbon,
+:root[data-theme='light'] .business-report-page--business .report-line-chart__kpi-ribbon {
+  border-color: var(--editorial-border);
+  background: rgba(255, 248, 239, 0.72);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page--business .business-main-trend-controls,
+:root[data-theme='light'] .business-report-page--business .business-report-control,
+:root[data-theme='light'] .business-report-page--business .report-chart-controls__secondary label:not(.report-inline-toggle) {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page--business .business-report-control select,
+:root[data-theme='light'] .business-report-page--business .business-report-control .date-range-picker__trigger,
+:root[data-theme='light'] .business-report-page--business .business-main-trend-controls .campaign-multi-select__trigger,
+:root[data-theme='light'] .business-report-page--business .business-report-tab-panel .business-report-control select,
+:root[data-theme='light'] .business-report-page--business .directional-view-section select,
+:root[data-theme='light'] .business-report-page--business .directional-view-section .metric-pill,
+:root[data-theme='light'] .business-report-page--business .directional-view-section .report-inline-toggle,
+:root[data-theme='light'] .business-report-page--business .directional-view-section .report-chart-controls__secondary label:not(.report-inline-toggle) {
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  background: rgba(255, 248, 239, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .business-report-page--business .directional-view-section .metric-pill::before {
+  border-color: color-mix(in srgb, var(--metric-color) 36%, rgba(47, 41, 35, 0.14));
+  background: var(--metric-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--metric-color) 14%, transparent);
+}
+
+:root[data-theme='light'] .business-report-page--business .directional-view-section .metric-pill.is-active {
+  border-color: color-mix(in srgb, var(--metric-color) 42%, rgba(47, 41, 35, 0.14));
+  color: #fff8ef;
+  background: color-mix(in srgb, var(--metric-color) 78%, #2f2923 8%);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--metric-color) 18%, transparent);
+}
+
+:root[data-theme='light'] .business-report-page--business .directional-view-section .metric-pill.is-active::after {
+  border-color: #fff8ef;
+}
+
+:root[data-theme='light'] .business-report-page--business .business-metric-card__label,
+:root[data-theme='light'] .business-report-page--business .business-metric-card strong,
+:root[data-theme='light'] .business-report-page--business .report-line-chart__kpi-item strong,
+:root[data-theme='light'] .business-report-page--business .funnel-impact-chart__summary-ribbon .trend-chart-tooltip__row-values strong {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .business-report-page--business .business-metric-card p,
+:root[data-theme='light'] .business-report-page--business .business-metric-delta,
+:root[data-theme='light'] .business-report-page--business .business-metric-delta em,
+:root[data-theme='light'] .business-report-page--business .report-line-chart__kpi-copy span,
+:root[data-theme='light'] .business-report-page--business .funnel-impact-chart__axis-label,
+:root[data-theme='light'] .business-report-page--business .funnel-impact-chart__axis-title {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .business-report-page--business .business-metric-card::before,
+:root[data-theme='light'] .business-report-page .business-mini-sparkline__fill {
+  opacity: 0.025;
+}
+
+:root[data-theme='light'] .business-report-page .business-mini-sparkline__glow {
+  opacity: 0.055;
+}
+
+:root[data-theme='light'] .business-report-page .business-mini-sparkline__line {
+  opacity: 0.24;
+}
+
+:root[data-theme='light'] .business-skeleton-icon {
+  background: linear-gradient(90deg, rgba(47, 41, 35, 0.14), rgba(153, 15, 61, 0.22), rgba(13, 118, 128, 0.16), rgba(153, 15, 61, 0.22), rgba(47, 41, 35, 0.14));
+  background-size: 220% 100%;
+}
