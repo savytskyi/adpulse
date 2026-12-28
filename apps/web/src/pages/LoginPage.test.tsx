@@ -93,6 +93,9 @@ describe('LoginPage', () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username');
+    expect(screen.getByLabelText('Password')).toHaveAttribute('autocomplete', 'current-password');
+
     await user.type(screen.getByLabelText('Email'), 'ops@example.com');
     await user.type(screen.getByLabelText('Password'), 'super-secret');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));

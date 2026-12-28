@@ -74,6 +74,10 @@ describe('RegisterPage', () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByLabelText('Name')).toHaveAttribute('autocomplete', 'name');
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username');
+    expect(screen.getByLabelText('Password')).toHaveAttribute('autocomplete', 'new-password');
+
     await user.type(screen.getByLabelText('Name'), 'Growth Operator');
     await user.type(screen.getByLabelText('Email'), 'ops@example.com');
     await user.type(screen.getByLabelText('Password'), 'super-secret');

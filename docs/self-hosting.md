@@ -6,6 +6,8 @@
 
 Use the [Compose quickstart](../README.md) in `install` mode. Set `ADPULSE_PUBLIC_URL=https://adpulse.example.com` when generating the environment for an HTTPS installation. The script creates `.env.self-hosted` with private file permissions and individual generated secrets. Compose reads it for interpolation and passes the app its runtime connection string.
 
+If the default port is busy, choose a local port from 1 to 65535 without leading zeros. For example, `ADPULSE_HTTP_PORT=8790 sh scripts/init-self-hosted.sh demo` sets the demo address to `http://localhost:8790`. For HTTPS, supply an origin without a path or trailing slash. The public port can differ from the local port.
+
 ## HTTPS
 
 Compose can run a [Caddy](https://caddyserver.com) proxy that gets and renews the certificate. Point the DNS record of your domain at the server, open ports 80 and 443, and generate the environment with the public address:

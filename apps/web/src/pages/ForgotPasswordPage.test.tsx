@@ -25,6 +25,8 @@ describe('ForgotPasswordPage', () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'email');
+
     await user.type(screen.getByLabelText('Email'), 'ops@example.com');
     await user.click(screen.getByRole('button', { name: 'Send reset link' }));
 
