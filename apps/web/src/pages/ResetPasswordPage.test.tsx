@@ -47,6 +47,9 @@ describe('ResetPasswordPage', () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByLabelText('New password')).toHaveAttribute('autocomplete', 'new-password');
+    expect(screen.getByLabelText('Confirm password')).toHaveAttribute('autocomplete', 'new-password');
+
     await user.type(screen.getByLabelText('New password'), 'password123');
     await user.type(screen.getByLabelText('Confirm password'), 'password456');
     await user.click(screen.getByRole('button', { name: 'Reset password' }));

@@ -33,7 +33,7 @@ export function ForgotPasswordPage() {
         <h1>Reset your password</h1>
         <label>
           Email
-          <input onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+          <input autoComplete="email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
         </label>
         {message ? <p role="status">{message}</p> : null}
         {error ? <p className="error-text" role="alert">{error}</p> : null}

@@ -72,15 +72,15 @@ export function RegisterPage() {
         <h1>Create your AdPulse workspace</h1>
         <label>
           Name
-          <input onChange={(event) => setName(event.target.value)} required value={name} />
+          <input autoComplete="name" onChange={(event) => setName(event.target.value)} required value={name} />
         </label>
         <label>
           Email
-          <input onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+          <input autoComplete="username" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
         </label>
         <label>
           Password
-          <input onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
+          <input autoComplete="new-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
         </label>
         {error ? <p className="error-text" role="alert">{error}</p> : null}
         <button className="primary-button" disabled={submitting || Boolean(socialSubmitting)} type="submit">
