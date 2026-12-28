@@ -93,11 +93,11 @@ export function LoginPage() {
         <h1>Sign in to AdPulse</h1>
         <label>
           Email
-          <input onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+          <input autoComplete="username" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
         </label>
         <label>
           Password
-          <input onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
+          <input autoComplete="current-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
         </label>
         {error ? <p className="error-text" role="alert">{error}</p> : null}
         <button className="primary-button" disabled={submitting || Boolean(socialSubmitting)} type="submit">

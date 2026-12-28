@@ -46,11 +46,11 @@ export function ResetPasswordPage() {
         <h1>Choose a new password</h1>
         <label>
           New password
-          <input onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
+          <input autoComplete="new-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
         </label>
         <label>
           Confirm password
-          <input onChange={(event) => setConfirmPassword(event.target.value)} required type="password" value={confirmPassword} />
+          <input autoComplete="new-password" onChange={(event) => setConfirmPassword(event.target.value)} required type="password" value={confirmPassword} />
         </label>
         {message ? <p role="status">{message}</p> : null}
         {error ? <p className="error-text" role="alert">{error}</p> : null}
