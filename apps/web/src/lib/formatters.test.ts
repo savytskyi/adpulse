@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { endSentence, formatAxisDate, formatAxisMoney, formatCount, formatMoney, formatNumber, formatRelativeDate, humanizeStatus } from './formatters';
+import { endSentence, formatAxisDate, formatAxisMoney, formatCount, formatLifetimeValue, formatMoney, formatNumber, formatRelativeDate, humanizeStatus } from './formatters';
 
 describe('formatters', () => {
   it('formats money values', () => {
@@ -11,6 +11,21 @@ describe('formatters', () => {
     expect(formatMoney(1200)).toBe('€1,200');
     expect(formatMoney(9.055, 'KWD')).toContain('9.055');
     expect(formatMoney(9.055, 'JPY')).not.toContain('.');
+  });
+
+  it('keeps legacy currency amounts visible in profiles and on both axis scales', () => {
+    const exact = '9007199254740993.25';
+    expect(formatLifetimeValue({ exact, amount: null, currency: 'USDT' }, 'USD')).toBe(`USDT ${exact}`);
+    expect(formatAxisMoney(1.25, 'USDT')).toBe('USDT 1.25');
+    expect(formatAxisMoney(-12500, 'USDT')).toBe('-USDT 12.5K');
+  });
+
+  it('keeps exact decimal strings and separates currency and axis precision', () => {
+    expect(formatLifetimeValue({ exact: '9007199254740993.25', amount: null, currency: null }, 'USD'))
+      .toBe('US$9,007,199,254,740,993.25');
+    expect(formatAxisMoney(12.5, 'USD')).toBe('US$13');
+    expect(formatMoney(12.5, 'USD')).toBe('US$12.50');
+    expect(formatMoney(12.5, 'EUR')).toBe('€12.50');
   });
 
   it('formats numbers and dates', () => {
