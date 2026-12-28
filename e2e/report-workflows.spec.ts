@@ -92,8 +92,11 @@ test('paginates from the first filtered page after a deep page and an empty sear
   await page.goto(`/app/reports/ads?${range}`);
   const next = page.getByRole('button', { name: 'Next campaign page' });
   const previous = page.getByRole('button', { name: 'Previous campaign page' });
-  for (let index = 0; index < 5; index++) await next.click();
-  await expect(page.getByText('Showing 76 to 90 of 123 campaigns')).toBeVisible();
+  await expect(page.getByText('Showing 1 to 15 of 123 campaigns')).toBeVisible();
+  for (const first of [16, 31, 46, 61, 76]) {
+    await next.click();
+    await expect(page.getByText(`Showing ${first} to ${first + 14} of 123 campaigns`)).toBeVisible();
+  }
   await page.getByLabel('Platform filter').selectOption('meta');
   await expect(page.getByText('Showing 1 to 15 of 36 campaigns')).toBeVisible();
   await expect(previous).toBeDisabled();
