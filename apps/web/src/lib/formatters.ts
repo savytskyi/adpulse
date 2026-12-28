@@ -1,19 +1,36 @@
+// Reuse formatters across report rows, retaining only the most recent currency.
+type Precision = 'standard' | 'trim' | 0 | 2;
+const formats = new Map<Precision, Intl.NumberFormat>();
+let lastCurrency = '';
+
+function currencyFormat(currency: string, precision: Precision = 'standard') {
+  // Older records can hold a code that Intl refuses. The amount is still worth showing.
+  if (!/^[A-Za-z]{3}$/.test(currency)) return null;
+  if (currency !== lastCurrency) {
+    formats.clear();
+    lastCurrency = currency;
+  }
+  let formatter = formats.get(precision);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat('en-IE', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: precision === 'standard' ? undefined : precision === 'trim' ? 0 : precision,
+      maximumFractionDigits: typeof precision === 'number' ? precision : undefined,
+    });
+    formats.set(precision, formatter);
+  }
+  return formatter;
+}
+
 export function formatMoney(amount: number | null, currency = 'EUR'): string {
   if (amount === null || !Number.isFinite(amount)) {
     return 'n/a';
   }
 
-  // Older records can hold a code that Intl refuses. The amount is still worth showing.
-  if (!/^[A-Za-z]{3}$/.test(currency)) {
-    return `${currency} ${formatNumber(amount)}`;
-  }
-
-  return new Intl.NumberFormat('en-IE', {
-    style: 'currency',
-    currency,
-    // A whole amount from 100 up needs no decimals. Anything else keeps both, so 100.5 is not "100.5".
-    ...(amount >= 100 && Number.isInteger(Math.round(amount * 100) / 100) ? { minimumFractionDigits: 0 } : {}),
-  }).format(amount);
+  // Whole amounts from 100 up need no trailing zeros.
+  const trim = amount >= 100 && Number.isInteger(Math.round(amount * 100) / 100);
+  return currencyFormat(currency, trim ? 'trim' : 'standard')?.format(amount) ?? `${currency} ${formatNumber(amount)}`;
 }
 
 /** The value of a person who paid in several currencies: converted, or as it was paid if a rate is missing. */
@@ -22,11 +39,10 @@ export function formatLifetimeValue(
   fallbackCurrency: string,
 ): string {
   if (value.exact != null) {
-    const formatter = new Intl.NumberFormat('en-IE', {
-      style: 'currency',
-      currency: value.currency || fallbackCurrency,
-      ...(value.amount !== null && value.amount >= 100 && /^\d+(?:\.0+)?$/.test(value.exact) ? { minimumFractionDigits: 0 } : {}),
-    });
+    const currency = value.currency || fallbackCurrency;
+    const trim = value.amount !== null && value.amount >= 100 && /^\d+(?:\.0+)?$/.test(value.exact);
+    const formatter = currencyFormat(currency, trim ? 'trim' : 'standard');
+    if (!formatter) return `${currency} ${value.exact}`;
     // Modern Intl accepts decimal strings and formats their exact mathematical value.
     return (formatter.format as (amount: string | number) => string)(value.exact);
   }
@@ -82,11 +98,11 @@ export function formatAxisDate(date: string): string {
 export function formatAxisMoney(value: number, currency = 'EUR'): string {
   if (Math.abs(value) < 1000) {
     const digits = Number.isInteger(value) || Math.abs(value) >= 10 ? 0 : 2;
-    return new Intl.NumberFormat('en-IE', { currency, maximumFractionDigits: digits, minimumFractionDigits: digits, style: 'currency' }).format(value);
+    return currencyFormat(currency, digits)?.format(value) ?? formatMoney(value, currency);
   }
 
   // en-IE writes thousands as "k" and "m". The other figures in the reports use "K" and "M".
-  const symbol = new Intl.NumberFormat('en-IE', { currency, style: 'currency' }).formatToParts(0).find((part) => part.type === 'currency')?.value ?? currency;
+  const symbol = currencyFormat(currency)?.formatToParts(0).find((part) => part.type === 'currency')?.value ?? `${currency} `;
   const amount = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1, notation: 'compact' }).format(Math.abs(value));
   return `${value < 0 ? '-' : ''}${symbol}${amount}`;
 }
