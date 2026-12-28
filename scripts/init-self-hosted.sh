@@ -18,27 +18,35 @@ case "$mode:$project" in
   install:adpulse-demo|install:adpulse-demo-*) echo "Use a project name outside the demo namespace" >&2; exit 1 ;;
   demo:*) echo "Use adpulse-demo or prefix a custom demo project with adpulse-demo-" >&2; exit 1 ;;
 esac
-owner=$(openssl rand -hex 16)
 port=${ADPULSE_HTTP_PORT:-$default_port}
 url=${ADPULSE_PUBLIC_URL:-http://localhost:$port}
-case "$port" in
-  ''|*[!0-9]*) echo "ADPULSE_HTTP_PORT must be numeric" >&2; exit 1 ;;
-esac
-case "$url" in
-  *[!A-Za-z0-9.:/-]*) echo "ADPULSE_PUBLIC_URL must be an HTTP(S) origin" >&2; exit 1 ;;
-esac
+valid_port() {
+  case "$1" in ''|0*|*[!0-9]*|??????*) return 1 ;; esac
+  [ "$1" -le 65535 ]
+}
+
+valid_port "$port" || { echo "Use an ADPULSE_HTTP_PORT from 1 to 65535 without leading zeros" >&2; exit 1; }
 case "$url" in
   http://localhost:*|https://*) ;;
   *) echo "Use a localhost HTTP origin or an HTTPS origin" >&2; exit 1 ;;
 esac
-case "${url#*://}" in
-  ''|*/*) echo "ADPULSE_PUBLIC_URL must be an origin with no path" >&2; exit 1 ;;
+authority=${url#*://}
+host=${authority%%:*}
+case "$host" in
+  ''|*[!A-Za-z0-9.-]*|[.-]*|*[.-]|*..*|*.-*|*-.*)
+    echo "ADPULSE_PUBLIC_URL must have a valid host and no path" >&2
+    exit 1 ;;
 esac
+if [ "$authority" != "$host" ] && ! valid_port "${authority#*:}"; then
+  echo "Use a public port from 1 to 65535 without leading zeros" >&2
+  exit 1
+fi
 if [ "$mode" = demo ] && [ "$url" != "http://localhost:$port" ]; then
   echo "Run the demo on localhost" >&2
   exit 1
 fi
 
+owner=$(openssl rand -hex 16)
 db_password=$(openssl rand -hex 32)
 migration_password=$(openssl rand -hex 32)
 runtime_password=$(openssl rand -hex 32)
@@ -94,8 +102,7 @@ fi
 case "$url" in
   https://*)
     # The bundled proxy in compose.https.yaml reads the host name.
-    host=${url#https://}
-    echo "ADPULSE_DOMAIN=${host%%:*}" >> "$env_file"
+    echo "ADPULSE_DOMAIN=$host" >> "$env_file"
     ;;
 esac
 echo "Created $env_file for $mode at $url"

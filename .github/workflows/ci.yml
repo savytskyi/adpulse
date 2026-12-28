@@ -37,6 +37,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
           sh scripts/check-secret-scan.sh "$RUNNER_TEMP/gitleaks"
       - run: node scripts/check-repository.mjs
+      - run: sh scripts/test-init-self-hosted.sh
       - run: shellcheck scripts/*.sh deploy/*.sh
 
   dependencies:
