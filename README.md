@@ -117,6 +117,22 @@ Open <http://localhost:8787> and sign in with the generated password. The defaul
 
 AdPulse Cloud adds subscription billing, hosted administration, support, and product analytics. It is available as a [hosted service](https://getadpulse.app/).
 
+## 📜 Project History
+
+AdPulse was originally developed as a commercial marketing analytics and attribution platform, designed to connect advertising performance, audience growth, conversions, and revenue.
+
+The project was subsequently adapted into a self-hosted open-source edition, making its core analytics capabilities independently accessible.
+
+| Period | Milestone |
+| :--- | :--- |
+| 2025 | Initial commercial product development |
+| 2025–2026 | Platform development and expansion |
+| December 2026 | Public open-source Community Edition release |
+
+The public repository was established as part of the transition to open source, with a clean Git history and a separation between public and private commercial components.
+
+The repository creation date represents the Community Edition release rather than the original product development date.
+
 ## Architecture
 
 <picture>
