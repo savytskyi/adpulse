@@ -2,3 +2,10 @@
 apps/api/src/generated/** linguist-generated -diff
 package-lock.json linguist-generated -diff
 *.sh text eol=lf
+
+# GitHub language stats. Linguist treats SQL and Prisma as data and hides them by default,
+# and labels only the migrations with DO blocks as PLpgSQL.
+*.sql linguist-language=SQL linguist-detectable
+*.prisma linguist-detectable
+# One-off generator for the README artwork, not part of the stack.
+scripts/render-readme-pixel-art.py linguist-documentation
