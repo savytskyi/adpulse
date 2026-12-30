@@ -7,6 +7,7 @@ import { buildMissingFxRateWarnings, buildProvisionalFxRateWarnings, mergeReport
 import type { ReportDataWarning } from '../types';
 import { resolveReportRanges } from '../reportContract/reportRanges';
 import { tokenEncryptionService } from '../../../lib/tokenEncryption';
+import { hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import { resolveTenantWorkspaceScope, type AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { AttributionInsightsService } from './attributionInsightsService';
 import {
@@ -1201,6 +1202,9 @@ export class AttributionService {
 
     if (!secureStringEqual(context.account.webhookSecret, token)) {
       throw new ForbiddenError('Invalid attribution webhook token');
+    }
+    if (!await hasActiveWorkspaceSubscription({ id: context.account.workspaceId, ownerUserId: context.account.userId })) {
+      return { accepted: true, provider, skipped: true };
     }
 
     const result = await providerImplementation.parseWebhookPayload(context, payload);

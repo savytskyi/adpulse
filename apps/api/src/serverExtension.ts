@@ -4,7 +4,17 @@ import { isSelfHosted } from './config/deployment';
 
 export type WorkspaceRef = { id: string; ownerUserId: string };
 
+/**
+ * What the access is needed for. `connect` is an owner who authorizes a provider or picks its accounts. `import` reads
+ * the history of a connected provider. `read` shows or exports what is already stored. Everything else is `use`.
+ */
+export type AccessPurpose = 'use' | 'connect' | 'import' | 'read';
+
 export type AccessCheckOptions = {
+  /** `use` without a value. */
+  purpose?: AccessPurpose;
+  /** The provider to connect or import, for example `meta` or `stripe`. */
+  provider?: string;
   /** Whether the check may ask a remote service about an overdue payment. A read-only guest must not trigger that. */
   refreshPastDue?: boolean;
 };
@@ -58,6 +68,11 @@ export interface ProductTelemetry {
   identify(user: ObservedUser): Promise<void>;
 }
 
+export type ProviderSync = { workspace: WorkspaceRef; provider: string };
+
+/** A background job of the extension. It coordinates processes itself, for example with `runWithSchedulerLock`. */
+export type ExtensionWorker = { start(): void; stop(): Promise<void> };
+
 export type ConfigurationProblems = { missing: string[]; invalid: string[] };
 
 /**
@@ -74,6 +89,13 @@ export interface ServerExtension {
   readonly signupTracking?: SignupTracking;
   /** Added to the production configuration check. */
   validateConfig?(env: NodeJS.ProcessEnv): ConfigurationProblems;
+  /**
+   * Called after every complete sync of a provider, so that an extension can react at once. The call is lost when the
+   * process stops before it. `ProviderSyncCompletion` has the lasting record.
+   */
+  onProviderSyncCompleted?(sync: ProviderSync): Promise<void>;
+  /** Started and stopped with the jobs of the core. */
+  readonly workers?: readonly ExtensionWorker[];
   /** Runs after the database connection opens and before the server accepts requests. */
   onStartup?(): Promise<void>;
 }

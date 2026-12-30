@@ -11,6 +11,7 @@ import { BadRequestError, ConflictError, NotFoundError } from '../../../middlewa
 import { adPulseEventStoreService } from '../events/eventStoreService';
 import { audienceIngestionService } from '../audience/audienceIngestionService';
 import { TokenEncryptionService } from '../../../lib/tokenEncryption';
+import { hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
 import { toDateString, toUtcDate } from '../socialAudienceTypes';
@@ -974,6 +975,9 @@ export class SlackAudienceService {
     const occurredAt = parseSlackEventDate(event, payload.event_time || null);
     const dedupeKey = buildSlackDedupeKey(payload, event);
     const workspaceId = requireStoredWorkspaceId(authConnection.workspaceId);
+    if (!await hasActiveWorkspaceSubscription({ id: workspaceId, ownerUserId: authConnection.userId })) {
+      return;
+    }
 
     const accessToken = this.tokenEncryptionService.decrypt(authConnection.encryptedAccessToken);
     if (!accessToken) {

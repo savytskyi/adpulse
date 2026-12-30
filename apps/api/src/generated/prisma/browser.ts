@@ -63,6 +63,17 @@ export type Subscription = Prisma.SubscriptionModel
  */
 export type BillingAccount = Prisma.BillingAccountModel
 /**
+ * Model ProviderSyncCompletion
+ * When a provider first answered completely for a workspace. Written with the last data of that sync and never changed,
+ * so it stays true after a crash, a retry, a reconnect or a later sync.
+ */
+export type ProviderSyncCompletion = Prisma.ProviderSyncCompletionModel
+/**
+ * Model OwnerTrial
+ * The one trial of an owner. The community edition never writes it. All times are UTC and fixed once they are set.
+ */
+export type OwnerTrial = Prisma.OwnerTrialModel
+/**
  * Model BillingAccountWorkspace
  * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
  */

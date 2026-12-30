@@ -12,6 +12,8 @@ import { BadRequestError, ConflictError, NotFoundError } from '../../../middlewa
 import { adPulseEventStoreService } from '../events/eventStoreService';
 import { identityResolutionService } from '../events/identityResolutionService';
 import { paymentConnectionsService } from './paymentConnectionsService';
+import { markPaymentSyncComplete } from './paymentCoverage';
+import { reportProviderSyncCompleted } from '../workspace/subscriptionAccess';
 import { paymentIntegrationWhere, type PaymentTenantScope } from './paymentWorkspaceScope';
 import {
   decryptJson,
@@ -491,14 +493,7 @@ export class WayForPayPaymentService {
     }
 
     getProviderSignal()?.throwIfAborted();
-    await prisma.paymentIntegration.updateMany({
-      where: paymentConnectionBefore(integration, now),
-      data: {
-        status: 'CONNECTED',
-        lastSyncedAt: now,
-        reconnectRequiredAt: null,
-      },
-    });
+    if (await markPaymentSyncComplete(integration, now, 'wayforpay')) await reportProviderSyncCompleted({ id: scope.workspaceId, ownerUserId: scope.userId }, 'wayforpay');
 
     return {
       dateFrom: toIsoDate(start),

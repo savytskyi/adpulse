@@ -13,6 +13,7 @@ const mockPrisma: any = {
     update: jest.fn(),
     updateMany: jest.fn(),
   },
+  providerSyncCompletion: { createMany: jest.fn() },
   socialAudienceDailyMetric: {
     findMany: jest.fn(),
     upsert: jest.fn(),
@@ -43,7 +44,8 @@ jest.mock('../../../lib/database', () => ({
 }));
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
-  assertActiveSubscription: jest.fn().mockResolvedValue(undefined),
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
+  reportProviderSyncCompleted: jest.fn().mockResolvedValue(undefined),
 }));
 
 jest.mock('../../../lib/logger', () => ({
@@ -73,6 +75,7 @@ import {
   clampInstagramAudienceSyncEndDate,
 } from '../../../modules/adPulse/socialAudience/shared';
 import { metaAudienceAuthScopes } from '../../../modules/adPulse/socialAudience/authScopes';
+import { hasActiveWorkspaceSubscription } from '../../../modules/adPulse/workspace/subscriptionAccess';
 import { SocialAudienceService } from '../../../modules/adPulse/socialAudience/socialAudienceService';
 import { logger } from '../../../lib/logger';
 import {
@@ -970,18 +973,21 @@ describe('socialAudienceService auth scopes', () => {
     expect(mockedAxios.get).not.toHaveBeenCalled();
   });
 
-  it('syncs scheduled audience sources without a paid subscription gate and marks reconnect-required failures', async () => {
+  it('skips scheduled audience sources without access and marks reconnect-required failures', async () => {
     jest.useFakeTimers().setSystemTime(new Date('2026-04-24T12:00:00.000Z'));
     mockPrisma.socialAudienceConnection.findMany.mockResolvedValue([
+      { id: 'closed-conn', userId: 'closed-user', workspaceId: 'closed', provider: 'INSTAGRAM' },
       {
-        id: 'free-conn',
-        userId: 'free-user',
+        id: 'open-conn',
+        workspaceId: 'open',
+        userId: 'open-user',
         provider: 'INSTAGRAM',
-        externalAccountId: 'ig-free',
-        authConnectionId: 'auth-free',
+        externalAccountId: 'ig-open',
+        authConnectionId: 'auth-open',
       },
       {
         id: 'reconnect-conn',
+        workspaceId: 'open',
         userId: 'reconnect-user',
         provider: 'INSTAGRAM',
         externalAccountId: 'ig-reconnect',
@@ -1001,11 +1007,12 @@ describe('socialAudienceService auth scopes', () => {
       .mockResolvedValueOnce({ syncedDays: 1 })
       .mockRejectedValueOnce(reconnectError);
 
+    jest.mocked(hasActiveWorkspaceSubscription).mockImplementation(({ id }) => Promise.resolve(id !== 'closed'));
     const processedConnectionIds = await service.syncRecentMetricsForAll(7);
 
-    expect(processedConnectionIds).toEqual(['free-conn']);
+    expect(processedConnectionIds).toEqual(['open-conn']);
     expect(collectSpy).toHaveBeenCalledTimes(2);
-    expect(collectSpy).toHaveBeenNthCalledWith(1, expect.objectContaining({ id: 'free-conn' }), '2026-04-17', '2026-04-24');
+    expect(collectSpy).toHaveBeenNthCalledWith(1, expect.objectContaining({ id: 'open-conn' }), '2026-04-17', '2026-04-24');
     expect(collectSpy).toHaveBeenNthCalledWith(2, expect.objectContaining({ id: 'reconnect-conn' }), '2026-04-17', '2026-04-24');
     expect(mockPrisma.socialAudienceConnection.updateMany).toHaveBeenCalledWith({
       where: { id: 'reconnect-conn', encryptedAccessToken: 'refused-source-token', status: { not: 'DISCONNECTED' } },
@@ -1068,6 +1075,7 @@ describe('socialAudienceService auth scopes', () => {
       {
         id: 'conn-1',
         userId: 'user-1',
+        workspaceId: 'workspace-1',
         provider: 'INSTAGRAM',
         externalAccountId: 'ig-1',
         authConnectionId: 'auth-1',
@@ -1075,6 +1083,7 @@ describe('socialAudienceService auth scopes', () => {
       {
         id: 'conn-2',
         userId: 'user-2',
+        workspaceId: 'workspace-2',
         provider: 'INSTAGRAM',
         externalAccountId: 'ig-2',
         authConnectionId: 'auth-2',

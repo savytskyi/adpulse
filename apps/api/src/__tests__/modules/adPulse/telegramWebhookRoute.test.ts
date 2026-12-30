@@ -29,6 +29,7 @@ jest.mock('../../../middleware/validation', () => ({
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   requireActiveSubscription: jest.fn((_req: any, _res: any, next: any) => next()),
+  requireAccessTo: jest.fn(() => (_req: any, _res: any, next: any) => next()),
 }));
 
 jest.mock('../../../modules/adPulse/adAccounts/adAccountsService', () => ({

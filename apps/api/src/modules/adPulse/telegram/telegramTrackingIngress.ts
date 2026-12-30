@@ -31,6 +31,7 @@ import {
 import { requireStoredWorkspaceId, getUserTimeZone } from './telegramTrackingScope';
 import { getCustomerBotForwardingSecret, hasCustomerBotConfigured } from './telegramTrackingIntegration';
 import { type ResolvedBotContext, resolveChannelTrackerBotContext } from './telegramChannelTracker';
+import { hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import { rebuildDailyAggregates } from './telegramDailyAggregates';
 
 type TelegramCustomerBotWebhookRequest = {
@@ -284,7 +285,7 @@ export class TelegramTrackingIngress {
 
     for (const normalizedEvent of normalizedEvents) {
       const resolution = await this.resolveEventWorkspace(botContext, normalizedEvent);
-      if (!resolution) {
+      if (!resolution || !await hasActiveWorkspaceSubscription({ id: resolution.workspaceId, ownerUserId: resolution.userId })) {
         continue;
       }
 

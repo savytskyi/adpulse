@@ -4,6 +4,7 @@ import { getProviderSignal } from '../../../lib/providerRequests';
 import { reportingTimestampFilter } from '../reportContract/reportCalendar';
 import type { DateRange } from '../types';
 import { lockPaymentConnection, paymentConnectionBefore, type PaymentConnection } from './paymentConnectionGeneration';
+import { recordProviderSyncCompletion } from '../workspace/providerSyncCompletion';
 import { paymentTenantWhere, type PaymentTenantScope } from './paymentWorkspaceScope';
 import { getPaymentProviderLabel, paymentProviderDbToSlug, paymentProviderSlugs, paymentProviderSlugToDb, type PaymentCoverage, type PaymentProviderSlug } from './paymentTypes';
 
@@ -90,16 +91,32 @@ export function paymentCoverageWarning(coverage: PaymentCoverage): string | null
   }
 }
 
-/** Called only after both enumerations have completed. A webhook or interrupted sync provides no interval. */
-export async function recordPaymentCoverage(connection: PaymentConnection, coveredFrom: Date, coveredUntil: Date) {
-  await prisma.$transaction(async (tx) => {
-    if (!await lockPaymentConnection(tx, connection)) return;
+/** Marks a complete sync of a provider that has no coverage windows. False if the connection was replaced. */
+export function markPaymentSyncComplete(connection: PaymentConnection, startedAt: Date, provider: PaymentProviderSlug): Promise<boolean> {
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.paymentIntegration.updateMany({
+      where: paymentConnectionBefore(connection, startedAt),
+      data: { status: 'CONNECTED', lastSyncedAt: startedAt, reconnectRequiredAt: null },
+    });
+    if (count) await recordProviderSyncCompletion(tx, connection.workspaceId, provider);
+    return count > 0;
+  });
+}
+
+/**
+ * Called only after both enumerations have completed. A webhook or interrupted sync provides no interval. False if the
+ * connection was replaced. Test-mode data passes no provider.
+ */
+export async function recordPaymentCoverage(connection: PaymentConnection, coveredFrom: Date, coveredUntil: Date, provider: PaymentProviderSlug | null): Promise<boolean> {
+  return prisma.$transaction(async (tx) => {
+    if (!await lockPaymentConnection(tx, connection)) return false;
     getProviderSignal()?.throwIfAborted();
     await tx.paymentIntegration.updateMany({
       where: paymentConnectionBefore(connection, coveredUntil),
       data: { status: 'CONNECTED', lastSyncedAt: coveredUntil, reconnectRequiredAt: null },
     });
-    if (coveredFrom >= coveredUntil) return;
+    if (provider) await recordProviderSyncCompletion(tx, connection.workspaceId, provider);
+    if (coveredFrom >= coveredUntil) return true;
     // Merge overlapping windows, preserving actual gaps and keeping one row per contiguous interval.
     const windows = await tx.paymentCoverageWindow.findMany({
       where: { paymentIntegrationId: connection.id, generation: connection.generation, coveredFrom: { lte: coveredUntil }, coveredUntil: { gte: coveredFrom } },
@@ -117,5 +134,6 @@ export async function recordPaymentCoverage(connection: PaymentConnection, cover
     });
     await tx.paymentCoverageWindow.create({ data });
     getProviderSignal()?.throwIfAborted();
+    return true;
   });
 }

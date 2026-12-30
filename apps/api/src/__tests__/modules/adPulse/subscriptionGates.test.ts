@@ -15,6 +15,8 @@ jest.mock('../../../middleware/validation', () => ({
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   requireActiveSubscription: jest.fn((_req: any, _res: any, next: any) => next()),
+  requireAccessTo: jest.fn((purpose: string, provider?: string) => (
+    Object.assign((_req: any, _res: any, next: any) => next(), { access: [purpose, provider].filter(Boolean).join(':') }))),
 }));
 
 const controllerHandlerNames = [
@@ -265,9 +267,10 @@ function routeLayer(method: string, path: string) {
   return layer;
 }
 
-function routeHasSubscriptionGate(method: string, path: string) {
-  const layer = routeLayer(method, path);
-  return Boolean(layer?.route?.stack?.some((entry: any) => entry.handle === requireActiveSubscription));
+/** `use` for full access, the purpose and provider of a narrower check, or null for a route that is always open. */
+function routeAccess(method: string, path: string): string | null {
+  const handles = routeLayer(method, path).route.stack.map((entry: any) => entry.handle);
+  return handles.includes(requireActiveSubscription) ? 'use' : handles.find((handle: any) => handle.access)?.access ?? null;
 }
 
 function routeHasWorkspaceWriteGate(method: string, path: string) {
@@ -279,7 +282,7 @@ function routerHasWorkspaceHeaderGate() {
   return (adPulseRoutes as any).stack.some((entry: any) => !entry.route && entry.handle === requireWorkspaceHeader);
 }
 
-describe('AdPulse subscription gates', () => {
+describe('AdPulse access gates', () => {
   it('requires an explicit active workspace selection for authenticated app routes', () => {
     expect(routerHasWorkspaceHeaderGate()).toBe(true);
   });
@@ -328,19 +331,16 @@ describe('AdPulse subscription gates', () => {
     ['post', '/integrations/organic-social/:provider/start'],
     ['post', '/integrations/organic-social/:provider/token'],
     ['post', '/integrations/organic-social/:provider/sync'],
-    ['post', '/integrations/organic-social/:provider/disconnect'],
     ['post', '/integrations/meta-messaging/start'],
     ['post', '/integrations/meta-messaging/token'],
     ['get', '/integrations/meta-messaging/available'],
     ['post', '/integrations/meta-messaging/select'],
     ['post', '/integrations/meta-messaging/manual-connect'],
-    ['post', '/integrations/messaging/:provider/disconnect'],
     ['post', '/integrations/whatsapp-messaging/start'],
     ['post', '/integrations/whatsapp-messaging/token'],
     ['get', '/integrations/whatsapp-messaging/available'],
     ['post', '/integrations/whatsapp-messaging/select'],
     ['post', '/integrations/whatsapp-messaging/manual-connect'],
-    ...paidPaymentIntegrationRoutes,
     ['get', '/integrations/attribution/overview'],
     ['post', '/integrations/attribution/:provider/connect'],
     ['post', '/integrations/attribution/:provider/sync'],
@@ -350,31 +350,70 @@ describe('AdPulse subscription gates', () => {
     ['get', '/conversations/summary'],
     ['get', '/conversations/events'],
     ['get', '/conversations/timeline'],
-    ['post', '/integrations/attribution/:provider/disconnect'],
-    ['post', '/integrations/:platform/connect/start'],
-    ['post', '/integrations/:platform/connect/callback'],
-    ['post', '/integrations/:platform/disconnect'],
-    ['post', '/integrations/:platform/accounts/sync'],
-    ['post', '/integrations/:platform/accounts/select'],
     ['get', '/reports/config'],
     ['put', '/reports/config'],
-    ['get', '/reports/runs'],
-    ['get', '/reports/latest'],
     ['get', '/reports/telegram'],
-    ['get', '/reports/:runId'],
     ['post', '/reports/preview'],
-    ...readOnlyReportDataRoutes,
     ['post', '/reports/send-now'],
     ['post', '/reports/resend-last'],
-    ['get', '/reports/:runId/export.csv'],
     ['get', '/reporting/audience-growth-vs-spend'],
     ['get', '/reporting/organic-social'],
-    ['get', '/reporting/payments'],
-    ['get', '/reporting/payments/export.csv'],
     ['get', '/reporting/mobile-attribution'],
     ['get', '/reporting/mobile-attribution/cohorts'],
-  ])('requires an active subscription for paid route %s %s', (method, path) => {
-    expect(routeHasSubscriptionGate(method, path)).toBe(true);
+    ['post', '/integrations/slack/start'],
+    ['post', '/integrations/slack/token'],
+    ['post', '/integrations/slack/select'],
+    ['post', '/integrations/slack/sync'],
+    ['post', '/integrations/slack/tracked-link'],
+    ['post', '/integrations/discord/start'],
+    ['post', '/integrations/discord/token'],
+    ['post', '/integrations/discord/select'],
+    ['post', '/integrations/discord/sync'],
+    ['post', '/integrations/discord/tracked-link'],
+    ['post', '/integrations/youtube/start'],
+    ['post', '/integrations/youtube/token'],
+    ['post', '/integrations/youtube/select'],
+    ['post', '/integrations/youtube/sync'],
+    ['patch', '/telegram/settings'],
+    ['patch', '/telegram/customer-bot-sender'],
+    ['post', '/telegram/customer-bot-sender/test'],
+    ['post', '/telegram/channels'],
+    ['post', '/telegram/links'],
+    ['patch', '/telegram/links/:linkId'],
+    ['post', '/integrations/payments/apple-iap/connect'],
+    ['post', '/integrations/payments/google-play/connect'],
+    ...readOnlyReportDataRoutes,
+  ])('requires full access for %s %s', (method, path) => {
+    expect(routeAccess(method, path)).toBe('use');
+  });
+
+  it.each([
+    ...['start', 'token', 'select', 'sync'].flatMap((step) => [
+      ['post', `/integrations/instagram/${step}`, 'connect:instagram'], ['post', `/integrations/facebook-pages/${step}`, 'connect:facebook_page'],
+    ]),
+    ['get', '/integrations/instagram/available', 'connect:instagram'],
+    ['get', '/integrations/facebook-pages/available', 'connect:facebook_page'],
+    ...['stripe', 'paddle', 'wayforpay'].flatMap((provider) => ['connect', 'sync'].map((step) => (
+      ['post', `/integrations/payments/${provider}/${step}`, `connect:${provider}`]))),
+    ...['start', 'complete', 'sync'].map((step) => ['post', `/integrations/payments/shopify/${step}`, 'connect:shopify']),
+    ...['connect/start', 'connect/callback', 'accounts/sync', 'accounts/select'].map((step) => ['post', `/integrations/:platform/${step}`, 'connect']),
+  ] as Array<[string, string, string]>)('asks for the right to connect on %s %s, after the right to write', (method, path, access) => {
+    expect(routeAccess(method, path)).toBe(access);
+    const handles = routeLayer(method, path).route.stack.map((entry: any) => entry.handle);
+    expect(handles.indexOf(requireWorkspaceWrite)).toBeLessThan(handles.findIndex((handle: any) => handle.access));
+  });
+
+  it.each([
+    ['get', '/reports/runs'], ['get', '/reports/latest'], ['get', '/reports/:runId'], ['get', '/reports/:runId/export.csv'],
+    ['get', '/reporting/payments'], ['get', '/reporting/payments/export.csv'],
+  ])('asks only for the right to read stored data on %s %s', (method, path) => {
+    expect(routeAccess(method, path)).toBe('read');
+  });
+
+  it('never needs access to disconnect', () => {
+    const disconnects = authenticatedMutatingRoutes().filter(([, path]) => path.endsWith('/disconnect'));
+    expect(disconnects.length).toBeGreaterThan(10);
+    expect(disconnects.filter(([method, path]) => routeAccess(method, path) !== null)).toEqual([]);
   });
 
   it.each([
@@ -382,49 +421,13 @@ describe('AdPulse subscription gates', () => {
     ['get', '/integrations'],
     ['get', '/integrations/audience/overview'],
     ...freePaymentIntegrationRoutes,
-    ['post', '/integrations/instagram/start'],
-    ['post', '/integrations/instagram/token'],
     ['get', '/integrations/instagram/status'],
-    ['get', '/integrations/instagram/available'],
-    ['post', '/integrations/instagram/select'],
-    ['post', '/integrations/instagram/sync'],
-    ['post', '/integrations/instagram/disconnect'],
-    ['post', '/integrations/facebook-pages/start'],
-    ['post', '/integrations/facebook-pages/token'],
     ['get', '/integrations/facebook-pages/status'],
-    ['get', '/integrations/facebook-pages/available'],
-    ['post', '/integrations/facebook-pages/select'],
-    ['post', '/integrations/facebook-pages/sync'],
-    ['post', '/integrations/facebook-pages/disconnect'],
-    ['post', '/integrations/slack/start'],
-    ['post', '/integrations/slack/token'],
-    ['post', '/integrations/slack/select'],
-    ['post', '/integrations/slack/sync'],
-    ['post', '/integrations/slack/disconnect'],
-    ['post', '/integrations/slack/tracked-link'],
-    ['post', '/integrations/discord/start'],
-    ['post', '/integrations/discord/token'],
-    ['post', '/integrations/discord/select'],
-    ['post', '/integrations/discord/sync'],
-    ['post', '/integrations/discord/disconnect'],
-    ['post', '/integrations/discord/tracked-link'],
-    ['post', '/integrations/youtube/start'],
-    ['post', '/integrations/youtube/token'],
-    ['post', '/integrations/youtube/select'],
-    ['post', '/integrations/youtube/sync'],
-    ['post', '/integrations/youtube/disconnect'],
     ['get', '/telegram/settings'],
-    ['patch', '/telegram/settings'],
     ['get', '/telegram/customer-bot-sender'],
-    ['patch', '/telegram/customer-bot-sender'],
-    ['post', '/telegram/customer-bot-sender/test'],
-    ['post', '/telegram/customer-bot-sender/disconnect'],
-    ['post', '/telegram/channels'],
     ['get', '/telegram/links'],
-    ['post', '/telegram/links'],
-    ['patch', '/telegram/links/:linkId'],
-  ])('does not require an active subscription for free integration, audience, or overview route %s %s', (method, path) => {
-    expect(routeHasSubscriptionGate(method, path)).toBe(false);
+  ])('shows the connection state without access on %s %s', (method, path) => {
+    expect(routeAccess(method, path)).toBeNull();
   });
 
   it.each([

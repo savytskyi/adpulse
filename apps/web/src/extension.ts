@@ -10,7 +10,7 @@ export { useWorkspace } from './context/WorkspaceContext';
 export { StatusBadge } from './components/StatusBadge';
 
 /** Sends JSON and empty-response requests with the app session, workspace, and token refresh. */
-export { request, requestEmpty } from './lib/api';
+export { request, requestEmpty, storedReportsApi } from './lib/api';
 export { getStoredAttributionContext } from './lib/attribution';
 export { browserRoute } from './lib/browserRoutes';
 export { formatMoney, formatRelativeDate } from './lib/formatters';

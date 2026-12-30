@@ -7,6 +7,8 @@ import { BadRequestError } from '../../../middleware/errorHandler';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { MetaAudienceGraphProvider } from './metaGraphAdapter';
 import { isSyntheticConnection } from '../syntheticData/syntheticData';
+import { hasActiveWorkspaceSubscription, reportProviderSyncCompleted, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
+import { recordProviderSyncCompletion } from '../workspace/providerSyncCompletion';
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
 import { markAuthReconnectRequired, markMetaSourceSynced, markSourceReconnectRequired } from './connectionGuards';
 import { getAudienceProviderStatus } from './connectionsOverview';
@@ -151,7 +153,7 @@ function isIncompleteAudienceMetricRow(row: Pick<AudienceMetricCoverageRow, 'aud
   return !hasKnownAudienceMetric(row) && !hasUnavailableMovement(row.rawPayload);
 }
 
-function hasDailyAudienceMetric(row: DailyAudienceRow) {
+function hasDailyAudienceMetric(row: Pick<DailyAudienceRow, 'audienceCountEndOfDay' | 'netNewAudience' | 'newAudience' | 'audienceLoss'>) {
   return row.audienceCountEndOfDay !== null
     || row.netNewAudience !== null
     || row.newAudience !== null && row.newAudience !== undefined
@@ -329,8 +331,11 @@ export class AudienceMetricsService {
     });
 
     const workspaceId = requireStoredWorkspaceId(usableConnection.workspaceId);
+    // Meta reports the days that it still knows. A source without any measured day has not been read successfully.
+    const isComplete = rowsWithData.some(hasDailyAudienceMetric);
     await workspaceTransaction(workspaceId, (transaction) => commitWithLease(transaction, async (tx) => {
       await markMetaSourceSynced(tx, usableConnection);
+      if (isComplete) await recordProviderSyncCompletion(tx, workspaceId, provider);
       for (const row of rowsWithData) await tx.socialAudienceDailyMetric.upsert({
         where: {
           workspaceId_provider_externalAccountId_date: {
@@ -371,6 +376,10 @@ export class AudienceMetricsService {
       storedRowsSampleCount: Math.min(rowSummaries.length, socialAudienceLogSampleSize),
       storedRowsSample: sampleForLog(rowSummaries),
     });
+
+    if (isComplete) {
+      await reportProviderSyncCompleted({ id: workspaceId, ownerUserId: usableConnection.userId }, provider);
+    }
 
     return { syncedDays: rowsWithData.length };
   }
@@ -788,6 +797,9 @@ export class AudienceMetricsService {
       signal?.throwIfAborted();
 
       try {
+        if (!await hasActiveWorkspaceSubscription({ id: requireStoredWorkspaceId(connection.workspaceId), ownerUserId: connection.userId }, {
+          ...workspaceSubscriptionMaintenanceOptions, purpose: 'import', provider: socialAudienceProviderDbToSlug[connection.provider],
+        })) continue;
         await this.syncConnectionForRange(connection, dateFrom, dateTo);
         signal?.throwIfAborted();
         processedConnectionIds.push(connection.id);

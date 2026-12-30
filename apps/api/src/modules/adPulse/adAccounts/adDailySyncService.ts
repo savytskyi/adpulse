@@ -12,7 +12,7 @@ import { supportedAdPlatformDbValues } from '../adMetrics/platformCatalog';
 import { markPlatformReconnectRequired, refreshIfNeeded } from './platformCredentialRefresh';
 import { getProviderErrorStatus } from '../providers/providerErrors';
 import { fetchCampaignTimelinePoints, fetchPerformanceTimelinePoints } from '../providers/reportProviderTimeline';
-import { hasActiveWorkspaceSubscription, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
+import { hasActiveWorkspaceSubscription, reportProviderSyncCompleted, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
 import {
   platformDbToSlug,
   type CampaignReportRow,
@@ -625,11 +625,14 @@ export class AdDailySyncService {
     await mapWithConcurrency(syncedAccounts, resolvePositiveDays(process.env.ADPULSE_HISTORY_SYNC_CONCURRENCY, DEFAULT_HISTORY_SYNC_CONCURRENCY), async (account) => {
       const accountStartedAt = Date.now();
 
-      if (!(await hasActiveWorkspaceSubscription({ id: account.workspaceId, ownerUserId: account.userId }, workspaceSubscriptionMaintenanceOptions))) {
+      const platform = account.platformConnection.platform;
+      const workspace = { id: account.workspaceId, ownerUserId: account.userId };
+      if (!(await hasActiveWorkspaceSubscription(workspace, {
+        ...workspaceSubscriptionMaintenanceOptions, purpose: 'import', provider: platformDbToSlug[platform],
+      }))) {
         return;
       }
 
-      const platform = account.platformConnection.platform;
       const scope = {
         userId: account.userId,
         workspaceId: account.workspaceId,
@@ -654,12 +657,16 @@ export class AdDailySyncService {
           awaitProviderRequest(accountSignal, () => this.refreshConnection(account.platformConnection)));
         revision = context.credentialRevision;
         let complete = true;
+        const target = dates.at(-1);
+        const isSynthetic = isSyntheticConnection(account.platformConnection);
         for (const date of dates) {
           accountSignal.throwIfAborted();
           const result = await withProviderSignal(accountSignal, () => withProviderWorkspace(account.workspaceId, () =>
             this.syncAccountDay(account, context, date, accountSignal)));
           accountSignal.throwIfAborted();
-          const written = await this.coverage.persistDay(scope, date, { ...result, credentialRevision: revision }, accountSignal);
+          const written = await this.coverage.persistDay(scope, date, {
+            ...result, credentialRevision: revision, ...(isSynthetic ? {} : { completesThrough: target }),
+          }, accountSignal);
           rowsUpserted += written.upserted;
           complete &&= written.complete;
           logger.info('ad_daily_history_day_synced', {
@@ -673,7 +680,6 @@ export class AdDailySyncService {
           });
           if (result.postponeAccount) break;
         }
-        const target = dates.at(-1);
         const verifiedThrough = await this.coverage.verifiedThrough(scope);
         if (target) {
           const lagMs = verifiedThrough ? Date.parse(target) - Date.parse(verifiedThrough) : undefined;
@@ -681,8 +687,10 @@ export class AdDailySyncService {
           // One run reads a limited number of days. Until the checkpoint reaches the last one, more remain to collect.
           complete &&= verifiedThrough !== null && verifiedThrough >= target;
         }
-        if (complete) processedAccountIds.push(account.id);
-        else reportIncomplete(account.id);
+        if (complete) {
+          processedAccountIds.push(account.id);
+          if (!isSynthetic) await reportProviderSyncCompleted(workspace, scope.source);
+        } else reportIncomplete(account.id);
         logger[complete ? 'info' : 'warn']('ad_daily_history_account_finished', {
           platform: scope.source,
           stage: 'ads',

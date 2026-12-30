@@ -1,9 +1,12 @@
 jest.mock('../../../lib/database', () => ({}));
 jest.mock('../../../lib/logger', () => ({ logger: { info: jest.fn(), warn: jest.fn() } }));
-jest.mock('../workspace/subscriptionAccess', () => ({ hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true) }));
+jest.mock('../workspace/subscriptionAccess', () => ({
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true), reportProviderSyncCompleted: jest.fn(),
+}));
 
 import type prisma from '../../../lib/database';
 import type { AdsProvider, CampaignReportRow, ProviderConnectionContext } from '../types';
+import { reportProviderSyncCompleted } from '../workspace/subscriptionAccess';
 import { AdHistoryCoverage, planAdHistoryDays } from './adHistoryCoverage';
 import { AdDailySyncService } from './adDailySyncService';
 
@@ -51,7 +54,9 @@ function fakeDatabase(verifiedThrough: string | null, verificationStart = day) {
   }
   const database = {
     adAccount: { findMany: jest.fn().mockResolvedValue([account]) },
+    providerSyncCompletion: { createMany: jest.fn() },
     adPulseDailySyncState: {
+      count: jest.fn(async ({ where }) => (checkpoint && checkpoint >= where.lastSyncedDate.gte ? 1 : 0)),
       findUnique: jest.fn(async (): Promise<{ lastSyncedDate: Date | null; verificationStartDate: Date | null }> =>
         ({ lastSyncedDate: checkpoint, verificationStartDate: date(verificationStart) })),
       updateMany: jest.fn(async ({ where, data }) => {
@@ -62,6 +67,8 @@ function fakeDatabase(verifiedThrough: string | null, verificationStart = day) {
       }),
     },
     adPulseDailyAdCoverage: {
+      count: jest.fn(async () => [...coverage.values()].filter((row) => (
+        ['campaign', 'performance', 'conversion'].some((family) => ['PARTIAL', 'FAILED'].includes(row[family])))).length),
       findMany: jest.fn().mockResolvedValue([]),
       findUnique: jest.fn(async ({ where }) => coverage.get(+where.accountId_date.date)),
       upsert: jest.fn(async ({ create }) => coverage.set(+create.date, create)),
@@ -113,7 +120,7 @@ beforeEach(() => {
 afterEach(() => jest.useRealTimers());
 
 test('repairs a prolonged outage in bounded batches and never checkpoints over a gap', async () => {
-  const { sync, provider, checkpoint } = fixture('2026-01-01', '2025-12-01');
+  const { sync, provider, checkpoint, database } = fixture('2026-01-01', '2025-12-01');
 
   await sync.syncRecentForAll();
   const firstBatch = provider.fetchCampaignInsightsTimeline.mock.calls.map((call) => call[2].start);
@@ -123,8 +130,13 @@ test('repairs a prolonged outage in bounded batches and never checkpoints over a
   expect(firstBatch[7]).toBe('2026-01-14');
   expect(checkpoint()).toEqual(date('2026-01-08'));
 
+  expect(database.providerSyncCompletion.createMany).not.toHaveBeenCalled();
+  expect(reportProviderSyncCompleted).not.toHaveBeenCalled();
+
   await sync.syncRecentForAll();
   expect(checkpoint()).toEqual(date('2026-01-20'));
+  expect(database.providerSyncCompletion.createMany).toHaveBeenCalledTimes(1);
+  expect(reportProviderSyncCompleted).toHaveBeenCalledWith({ id: 'workspace', ownerUserId: 'owner' }, 'meta');
 });
 
 test('puts an older incomplete refresh back on the schedule outside the overlap', () => {
@@ -142,6 +154,7 @@ test('stores complete families and preserves previous conversions when a convers
 
   await expect(sync.syncRecentForAll()).resolves.toMatchObject({ incompleteAccountIds: ['account'] });
   expect(checkpoint()).toBeNull();
+  expect(database.providerSyncCompletion.createMany).not.toHaveBeenCalled();
   expect(coverage(day)).toMatchObject({ campaign: 'COMPLETE', performance: 'EMPTY', conversion: 'FAILED' });
   expect(coverage('2026-01-20')).toMatchObject({ conversion: 'EMPTY' });
 

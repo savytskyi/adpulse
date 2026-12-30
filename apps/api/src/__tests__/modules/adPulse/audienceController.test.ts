@@ -19,7 +19,7 @@ jest.mock('../../../modules/adPulse/events/webhookSecretService', () => ({
 }));
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
-  assertActiveSubscription: mockAssertActiveSubscription,
+  assertActiveWorkspaceSubscription: mockAssertActiveSubscription,
 }));
 
 import { ingestPublicAudienceEvent, mergeAudiencePeople } from '../../../modules/adPulse/audience/audienceController';
@@ -29,7 +29,7 @@ describe('audienceController', () => {
     jest.clearAllMocks();
   });
 
-  it('accepts first-party audience events without requiring paid subscription access', async () => {
+  it('accepts first-party audience events of a workspace with access', async () => {
     const body = {
       eventType: 'signup',
       externalId: 'visitor-1',
@@ -46,13 +46,15 @@ describe('audienceController', () => {
 
     await ingestPublicAudienceEvent({
       audienceProjectId: 'project-1',
+      audienceWorkspaceId: 'workspace-1',
       body,
     } as any, res);
 
-    expect(mockAssertActiveSubscription).not.toHaveBeenCalled();
+    expect(mockAssertActiveSubscription).toHaveBeenCalledWith({ id: 'workspace-1', ownerUserId: 'project-1' });
     expect(mockIngestPublicEvent).toHaveBeenCalledWith({
       ...body,
       projectId: 'project-1',
+      workspaceId: 'workspace-1',
       rawPayload: body,
     });
     expect(res.status).toHaveBeenCalledWith(202);
@@ -62,6 +64,12 @@ describe('audienceController', () => {
       personId: 'person-1',
       eventId: 'event-1',
     });
+  });
+
+  it('stores nothing for a workspace without access', async () => {
+    mockAssertActiveSubscription.mockRejectedValueOnce(new Error('no access'));
+    await expect(ingestPublicAudienceEvent({ audienceProjectId: 'project-1', audienceWorkspaceId: 'workspace-1', body: {} } as any, {} as any)).rejects.toThrow('no access');
+    expect(mockIngestPublicEvent).not.toHaveBeenCalled();
   });
 
   it('returns 200 for duplicate first-party audience events', async () => {
@@ -80,7 +88,6 @@ describe('audienceController', () => {
       body: { eventType: 'signup' },
     } as any, res);
 
-    expect(mockAssertActiveSubscription).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(200);
   });
 

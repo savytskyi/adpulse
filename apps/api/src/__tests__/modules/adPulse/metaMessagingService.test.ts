@@ -21,6 +21,7 @@ const mockLogger = {
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   assertActiveSubscription: assertActiveSubscriptionMock,
   assertActiveWorkspaceSubscription: assertActiveSubscriptionMock,
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
 }));
 
 jest.mock('../../../lib/logger', () => ({

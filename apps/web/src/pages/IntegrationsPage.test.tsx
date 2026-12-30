@@ -2159,6 +2159,21 @@ describe('IntegrationsPage', () => {
     expect(screen.getByRole('button', { name: 'Expand Facebook Pages' })).toBeVisible();
   });
 
+  it('lets an owner connect a provider before the workspace is active, and offers nothing else', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/app/integrations']}>
+        <WorkspaceFeatureAccess.Provider value="connect"><IntegrationsPage /></WorkspaceFeatureAccess.Provider>
+      </MemoryRouter>,
+    );
+    await expandPanel(user, 'Ad platforms');
+    await expandPanel(user, 'Google');
+    expect(await screen.findByRole('button', { name: 'Connect Google' })).toBeEnabled();
+    expect(screen.queryByText('Access required')).not.toBeInTheDocument();
+    expect(adPulseApiMock.getOrganicSocialConnections).not.toHaveBeenCalled();
+    expect(adPulseApiMock.listMetaMessagingAccounts).not.toHaveBeenCalled();
+  });
+
   it('discovers each messaging account list once when the owner opens Integrations', async () => {
     render(<MemoryRouter initialEntries={['/app/integrations']}><IntegrationsPage /></MemoryRouter>);
 

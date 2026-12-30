@@ -66,6 +66,41 @@ describe('server extension', () => {
   });
 });
 
+describe('access purposes', () => {
+  const request = (canWrite = true) => ({ workspace: { id: 'w1', ownerUserId: 'o1', canWrite }, params: { platform: 'meta' } }) as any;
+
+  it('tells the policy what the access is for and which provider', async () => {
+    const module = load('hosted');
+    const hasAccess = jest.fn().mockResolvedValue(true);
+    const extension = commercial(module);
+    module.installServerExtension({ ...extension, entitlements: { ...extension.entitlements, hasAccess } });
+    const access = require('../modules/adPulse/workspace/subscriptionAccess') as typeof import('../modules/adPulse/workspace/subscriptionAccess');
+    const next = jest.fn();
+    await access.requireActiveSubscription(request(false), {} as any, next);
+    await access.requireAccessTo('connect')(request(), {} as any, next);
+    await access.requireAccessTo('connect', 'stripe')(request(), {} as any, next);
+    expect(hasAccess.mock.calls.map(([, options]) => options)).toEqual([
+      { refreshPastDue: false },
+      { refreshPastDue: true, purpose: 'connect', provider: 'meta' },
+      { refreshPastDue: true, purpose: 'connect', provider: 'stripe' },
+    ]);
+    expect(next.mock.calls).toEqual([[], [], []]);
+    hasAccess.mockResolvedValue(false);
+    await access.requireAccessTo('read')(request(), {} as any, next);
+    expect(next).toHaveBeenLastCalledWith(expect.objectContaining({ code: 'ENTITLEMENT_REQUIRED' }));
+  });
+
+  it('reports a completed sync, and a failing listener does not fail the sync', async () => {
+    const module = load('hosted');
+    const onProviderSyncCompleted = jest.fn().mockRejectedValue(new Error('down'));
+    module.installServerExtension(commercial(module, { onProviderSyncCompleted }));
+    const { reportProviderSyncCompleted } = require('../modules/adPulse/workspace/subscriptionAccess') as typeof import('../modules/adPulse/workspace/subscriptionAccess');
+    const workspace = { id: 'w1', ownerUserId: 'o1' };
+    await expect(reportProviderSyncCompleted(workspace, 'meta')).resolves.toBeUndefined();
+    expect(onProviderSyncCompleted).toHaveBeenCalledWith({ workspace, provider: 'meta' });
+  });
+});
+
 describe('extension routes', () => {
   it('mounts the routes of the edition and hands its signed webhooks the raw body', async () => {
     const module = load('hosted');

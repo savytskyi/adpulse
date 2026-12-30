@@ -4,6 +4,7 @@ import { audienceIngestionService } from './audienceIngestionService';
 import { audienceQueryService } from './audienceQueryService';
 import { isReportCalendarDate } from '../reportContract/reportCalendar';
 import { webhookSecretService } from '../events/webhookSecretService';
+import { assertActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import { getWorkspaceActorUserId, getWorkspaceTenantScope } from '../workspace/workspaceScope';
 
 type AudienceAuthedRequest = Request & { audienceProjectId?: string; audienceWorkspaceId?: string };
@@ -48,6 +49,7 @@ function readDateQuery(value: unknown, field: string, endOfDay = false) {
 export async function ingestPublicAudienceEvent(req: Request, res: Response): Promise<void> {
   const projectId = (req as AudienceAuthedRequest).audienceProjectId;
   const workspaceId = (req as AudienceAuthedRequest).audienceWorkspaceId;
+  await assertActiveWorkspaceSubscription({ id: workspaceId!, ownerUserId: projectId! });
   const result = await audienceIngestionService.ingestPublicEvent({
     ...req.body,
     projectId: projectId!,

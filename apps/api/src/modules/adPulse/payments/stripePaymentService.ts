@@ -42,6 +42,7 @@ import {
   type PaymentConnectionsOverviewResponse,
 } from './paymentTypes';
 import { shouldProcessPaymentWebhook, skippedPaymentWebhookResponse } from './paymentWebhookSubscriptionAccess';
+import { reportProviderSyncCompleted } from '../workspace/subscriptionAccess';
 import type { PaymentTenantScope } from './paymentWorkspaceScope';
 import { paymentIntegrationWhere } from './paymentWorkspaceScope';
 
@@ -618,7 +619,10 @@ export class StripePaymentService {
     if (failedInvoiceLookups) {
       throw new BadRequestError('Stripe payments were imported, but some invoice classifications could not be verified. Retry the sync.');
     }
-    await recordPaymentCoverage(integration, createdFilter ? new Date(createdFilter.gte * 1000) : new Date(0), now);
+    // A test-mode key reads test data only.
+    const isLive = !/^[a-z]+_test_/.test(apiKey);
+    const isCurrent = await recordPaymentCoverage(integration, createdFilter ? new Date(createdFilter.gte * 1000) : new Date(0), now, isLive ? 'stripe' : null);
+    if (isCurrent && isLive) await reportProviderSyncCompleted({ id: scope.workspaceId, ownerUserId: scope.userId }, 'stripe');
 
     const earliestSyncedAt = Number.isFinite(earliestSyncedTimestamp)
       ? new Date(earliestSyncedTimestamp)

@@ -16,6 +16,8 @@ import { BadRequestError, ConflictError, NotFoundError } from '../../../middlewa
 import { adPulseEventStoreService } from '../events/eventStoreService';
 import { identityResolutionService } from '../events/identityResolutionService';
 import { paymentConnectionsService } from './paymentConnectionsService';
+import { markPaymentSyncComplete } from './paymentCoverage';
+import { reportProviderSyncCompleted } from '../workspace/subscriptionAccess';
 import { paymentIntegrationWhere, type PaymentTenantScope } from './paymentWorkspaceScope';
 import {
   buildPaymentWebhookUrl,
@@ -855,14 +857,7 @@ export class ShopifyPaymentService {
 
     signal?.throwIfAborted();
     // The connection may have been removed while the sync was running.
-    await prisma.paymentIntegration.updateMany({
-      where: paymentConnectionBefore(integration, now),
-      data: {
-        status: 'CONNECTED',
-        lastSyncedAt: now,
-        reconnectRequiredAt: null,
-      },
-    });
+    if (await markPaymentSyncComplete(integration, now, 'shopify')) await reportProviderSyncCompleted({ id: scope.workspaceId, ownerUserId: scope.userId }, 'shopify');
 
     return {
       dateFrom: toIsoDate(Number.isFinite(dateFrom) ? new Date(dateFrom) : days ? new Date(now.getTime() - days * 24 * 60 * 60 * 1000) : now),

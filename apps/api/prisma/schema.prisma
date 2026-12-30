@@ -359,6 +359,7 @@ model User {
   transactions   Transaction[]
   paymentMethods PaymentMethod[]
   billingAccount BillingAccount?
+  trial          OwnerTrial?
   ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
@@ -466,6 +467,7 @@ model Workspace {
   invitations WorkspaceInvitation[]
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
+  providerSyncCompletions ProviderSyncCompletion[]
   transactions Transaction[]
   ahrefsDomainRatings AhrefsDomainRating[]
   platformConnections PlatformConnection[]
@@ -660,6 +662,42 @@ model BillingAccount {
   owner         User                      @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   workspaces    BillingAccountWorkspace[]
   subscriptions Subscription[]
+}
+
+/// When a provider first answered completely for a workspace. Written with the last data of that sync and never changed,
+/// so it stays true after a crash, a retry, a reconnect or a later sync.
+model ProviderSyncCompletion {
+  workspaceId String
+  provider    String
+  completedAt DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, provider])
+}
+
+/// The one trial of an owner. The community edition never writes it. All times are UTC and fixed once they are set.
+model OwnerTrial {
+  ownerUserId        String    @id
+  /// The time to connect a first provider, before the trial itself starts.
+  setupStartedAt     DateTime
+  setupEndsAt        DateTime
+  /// Set together, once. The start is the time of the first complete provider sync, however late it is recorded.
+  startedAt          DateTime?
+  endsAt             DateTime?
+  graceEndsAt        DateTime?
+  startedProvider    String?
+  /// No relation, so that the trial stays used when this workspace is deleted.
+  startedWorkspaceId String?
+  workspaceLimit     Int
+  /// Keys of the reminders that were claimed for sending.
+  remindersSent      String[]  @default([])
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([endsAt])
 }
 
 /// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.

@@ -406,6 +406,8 @@ export const ModelName = {
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
+  ProviderSyncCompletion: 'ProviderSyncCompletion',
+  OwnerTrial: 'OwnerTrial',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -510,7 +512,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1177,6 +1179,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BillingAccountCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BillingAccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProviderSyncCompletion: {
+      payload: Prisma.$ProviderSyncCompletionPayload<ExtArgs>
+      fields: Prisma.ProviderSyncCompletionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProviderSyncCompletionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProviderSyncCompletionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        findFirst: {
+          args: Prisma.ProviderSyncCompletionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProviderSyncCompletionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        findMany: {
+          args: Prisma.ProviderSyncCompletionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>[]
+        }
+        create: {
+          args: Prisma.ProviderSyncCompletionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        createMany: {
+          args: Prisma.ProviderSyncCompletionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProviderSyncCompletionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>[]
+        }
+        delete: {
+          args: Prisma.ProviderSyncCompletionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        update: {
+          args: Prisma.ProviderSyncCompletionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProviderSyncCompletionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProviderSyncCompletionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProviderSyncCompletionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProviderSyncCompletionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderSyncCompletionPayload>
+        }
+        aggregate: {
+          args: Prisma.ProviderSyncCompletionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProviderSyncCompletion>
+        }
+        groupBy: {
+          args: Prisma.ProviderSyncCompletionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProviderSyncCompletionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProviderSyncCompletionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProviderSyncCompletionCountAggregateOutputType> | number
+        }
+      }
+    }
+    OwnerTrial: {
+      payload: Prisma.$OwnerTrialPayload<ExtArgs>
+      fields: Prisma.OwnerTrialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OwnerTrialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OwnerTrialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        findFirst: {
+          args: Prisma.OwnerTrialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OwnerTrialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        findMany: {
+          args: Prisma.OwnerTrialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>[]
+        }
+        create: {
+          args: Prisma.OwnerTrialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        createMany: {
+          args: Prisma.OwnerTrialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OwnerTrialCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>[]
+        }
+        delete: {
+          args: Prisma.OwnerTrialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        update: {
+          args: Prisma.OwnerTrialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        deleteMany: {
+          args: Prisma.OwnerTrialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OwnerTrialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OwnerTrialUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>[]
+        }
+        upsert: {
+          args: Prisma.OwnerTrialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerTrialPayload>
+        }
+        aggregate: {
+          args: Prisma.OwnerTrialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOwnerTrial>
+        }
+        groupBy: {
+          args: Prisma.OwnerTrialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerTrialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OwnerTrialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerTrialCountAggregateOutputType> | number
         }
       }
     }
@@ -7954,6 +8104,33 @@ export const BillingAccountScalarFieldEnum = {
 export type BillingAccountScalarFieldEnum = (typeof BillingAccountScalarFieldEnum)[keyof typeof BillingAccountScalarFieldEnum]
 
 
+export const ProviderSyncCompletionScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  provider: 'provider',
+  completedAt: 'completedAt'
+} as const
+
+export type ProviderSyncCompletionScalarFieldEnum = (typeof ProviderSyncCompletionScalarFieldEnum)[keyof typeof ProviderSyncCompletionScalarFieldEnum]
+
+
+export const OwnerTrialScalarFieldEnum = {
+  ownerUserId: 'ownerUserId',
+  setupStartedAt: 'setupStartedAt',
+  setupEndsAt: 'setupEndsAt',
+  startedAt: 'startedAt',
+  endsAt: 'endsAt',
+  graceEndsAt: 'graceEndsAt',
+  startedProvider: 'startedProvider',
+  startedWorkspaceId: 'startedWorkspaceId',
+  workspaceLimit: 'workspaceLimit',
+  remindersSent: 'remindersSent',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OwnerTrialScalarFieldEnum = (typeof OwnerTrialScalarFieldEnum)[keyof typeof OwnerTrialScalarFieldEnum]
+
+
 export const BillingAccountWorkspaceScalarFieldEnum = {
   workspaceId: 'workspaceId',
   billingAccountId: 'billingAccountId',
@@ -10916,6 +11093,8 @@ export type GlobalOmitConfig = {
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   subscription?: Prisma.SubscriptionOmit
   billingAccount?: Prisma.BillingAccountOmit
+  providerSyncCompletion?: Prisma.ProviderSyncCompletionOmit
+  ownerTrial?: Prisma.OwnerTrialOmit
   billingAccountWorkspace?: Prisma.BillingAccountWorkspaceOmit
   paymentMethod?: Prisma.PaymentMethodOmit
   transaction?: Prisma.TransactionOmit

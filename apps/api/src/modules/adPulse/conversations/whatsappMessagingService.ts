@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import prisma from '../../../lib/database';
 import { logger } from '../../../lib/logger';
 import { BadRequestError, ForbiddenError } from '../../../middleware/errorHandler';
-import { assertActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
+import { assertActiveWorkspaceSubscription, hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { normalizePhone } from '../events/identityResolutionService';
 import { smartLinkPagesService } from '../smartLinks/smartLinkPagesService';
@@ -521,6 +521,10 @@ export class WhatsAppMessagingService {
       }
 
       try {
+        if (!await hasActiveWorkspaceSubscription({ id: connection.workspaceId, ownerUserId: connection.userId })) {
+          skipped += 1;
+          continue;
+        }
         const messages = Array.isArray(value.messages) ? value.messages.map((message) => asRecord(message)).filter((message): message is Record<string, unknown> => Boolean(message)) : [];
         const statuses = Array.isArray(value.statuses) ? value.statuses.map((status) => asRecord(status)).filter((status): status is Record<string, unknown> => Boolean(status)) : [];
         const redactedPayload = redactWhatsAppRawPayload({ wabaId, value });

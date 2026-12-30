@@ -23,6 +23,7 @@ jest.mock('../../middleware/validation', () => ({
 
 jest.mock('../../modules/adPulse/workspace/subscriptionAccess', () => ({
   requireActiveSubscription: jest.fn((_req: any, _res: any, next: any) => next()),
+  requireAccessTo: jest.fn((purpose: string) => Object.assign((_req: any, _res: any, next: any) => next(), { purpose })),
 }));
 
 jest.mock('../../modules/adPulse/audience/audienceController', () => ({
@@ -60,35 +61,23 @@ describe('Audience API subscription gate', () => {
     expect(hasGlobalGate).toBe(false);
   });
 
-  it.each([
-    ['get', '/overview'],
-    ['get', '/people'],
-    ['get', '/people/:id'],
-    ['get', '/sources'],
-    ['get', '/events'],
-  ])('allows workspace members to read free audience data for %s %s', (method, path) => {
-    const layer = (audienceRoutes as any).stack.find((entry: any) => entry.route?.path === path && entry.route.methods[method]);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireWorkspaceWrite)).toBe(false);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireActiveSubscription)).toBe(false);
+  const handles = (method: string, path: string) => (audienceRoutes as any).stack
+    .find((entry: any) => entry.route?.path === path && entry.route.methods[method]).route.stack.map((entry: any) => entry.handle);
+
+  it.each(['/overview', '/people', '/people/:id', '/sources', '/events'])('lets members with access to stored data read %s', (path) => {
+    expect(handles('get', path).some((handle: any) => handle.purpose === 'read')).toBe(true);
+    expect(handles('get', path)).not.toContain(requireWorkspaceWrite);
   });
 
   it.each([
-    ['get', '/webhook'],
-    ['post', '/webhook/rotate'],
-  ])('allows owners to manage free audience webhooks for %s %s', (method, path) => {
-    const layer = (audienceRoutes as any).stack.find((entry: any) => entry.route?.path === path && entry.route.methods[method]);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireWorkspaceWrite)).toBe(true);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireActiveSubscription)).toBe(false);
+    ['get', '/webhook'], ['post', '/webhook/rotate'], ['post', '/people/:id/merge'], ['post', '/people/:id/identity'],
+  ])('needs the owner and full access for %s %s', (method, path) => {
+    expect(handles(method, path)).toEqual(expect.arrayContaining([requireActiveSubscription, requireWorkspaceWrite]));
   });
 
-  it.each([
-    ['delete', '/people/:id'],
-    ['post', '/people/:id/merge'],
-    ['post', '/people/:id/identity'],
-    ['delete', '/people/:id/identity/:identityId'],
-  ])('requires workspace write access without subscription for free audience mutations %s %s', (method, path) => {
-    const layer = (audienceRoutes as any).stack.find((entry: any) => entry.route?.path === path && entry.route.methods[method]);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireWorkspaceWrite)).toBe(true);
-    expect(layer?.route?.stack?.some((entry: any) => entry.handle === requireActiveSubscription)).toBe(false);
+  it.each(['/people/:id', '/people/:id/identity/:identityId'])('lets the owner delete %s without access', (path) => {
+    expect(handles('delete', path)).toContain(requireWorkspaceWrite);
+    expect(handles('delete', path)).not.toContain(requireActiveSubscription);
+    expect(handles('delete', path).some((handle: any) => handle.purpose)).toBe(false);
   });
 });

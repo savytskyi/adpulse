@@ -4,7 +4,8 @@
 export { startServer } from './server';
 export { deployWithMigrations } from './scripts/deployWithMigrations';
 export type {
-  AccessCheckOptions, ConfigurationProblems, EntitlementPolicy, ProductTelemetry, ServerExtension, SignupTracking, WorkspaceRef,
+  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, ProductTelemetry, ProviderSync, ServerExtension,
+  SignupTracking, WorkspaceRef,
 } from './serverExtension';
 export { installServerExtension } from './serverExtension';
 
@@ -50,6 +51,7 @@ export { adPulseEventStoreService } from './modules/adPulse/events/eventStoreSer
 export { identityResolutionService } from './modules/adPulse/events/identityResolutionService';
 export { normalizeCurrency } from './modules/adPulse/money/reportCurrency';
 export { fetchMetaProfile } from './modules/adPulse/conversations/metaProfile';
+export { adDailySyncService } from './modules/adPulse/adAccounts/adDailySyncService';
 export { ReportingService } from './modules/adPulse/reporting/reportingService';
 export { EmailService } from './services/emailService';
 export { workspaceService } from './services/workspaceService';

@@ -8,6 +8,7 @@ import { logger } from '../../../lib/logger';
 import { BadRequestError } from '../../../middleware/errorHandler';
 import { serverExtension } from '../../../serverExtension';
 import { resolveMetaGraphVersion } from '../providers/metaGraphVersion';
+import { hasActiveWorkspaceSubscription, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { isTokenEncryptionConfigurationError, TokenEncryptionService } from '../../../lib/tokenEncryption';
 import {
@@ -1467,6 +1468,7 @@ export class OrganicSocialSyncService {
     for (const [key, connections] of organicGroups.entries()) {
       signal?.throwIfAborted();
       const [userId, workspaceId, provider] = key.split('\u0001') as [string, string, OrganicSocialProviderSlug];
+      if (!await hasActiveWorkspaceSubscription({ id: workspaceId, ownerUserId: userId }, workspaceSubscriptionMaintenanceOptions)) continue;
       if (provider === 'x') {
         const recentConnections = connections.filter(isXRecentSyncDue);
         if (recentConnections.length > 0) {
@@ -1509,6 +1511,7 @@ export class OrganicSocialSyncService {
     for (const [key, connections] of metaGroups.entries()) {
       signal?.throwIfAborted();
       const [userId, workspaceId, provider] = key.split('\u0001') as [string, string, Extract<OrganicSocialProviderSlug, 'facebook_page' | 'instagram'>];
+      if (!await hasActiveWorkspaceSubscription({ id: workspaceId, ownerUserId: userId }, workspaceSubscriptionMaintenanceOptions)) continue;
       const result = await this.syncMetaConnections(userId, workspaceId, provider, connections, dateFrom, dateTo, { continueOnError: true, signal });
       result.syncedConnectionIds.forEach((connectionId) => syncedConnectionIds.add(connectionId));
     }

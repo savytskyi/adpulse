@@ -11,6 +11,7 @@ import { BadRequestError, ConflictError, NotFoundError } from '../../../middlewa
 import { adPulseEventStoreService } from '../events/eventStoreService';
 import { audienceIngestionService } from '../audience/audienceIngestionService';
 import { TokenEncryptionService } from '../../../lib/tokenEncryption';
+import { hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { socialAudienceProviderSlugToDb, toDateString, toUtcDate } from '../socialAudienceTypes';
 import { markSourceReconnectRequired, notDisconnected } from './connectionGuards';
@@ -1081,6 +1082,9 @@ export class DiscordAudienceService {
     }
 
     const workspaceId = requireStoredWorkspaceId(connection.workspaceId);
+    if (!await hasActiveWorkspaceSubscription({ id: workspaceId, ownerUserId: connection.userId })) {
+      return;
+    }
     const sourceName = guildName || connection.externalAccountName || guildId;
     const audienceEvent = eventKindToAudienceInput(eventKind);
     const properties = {

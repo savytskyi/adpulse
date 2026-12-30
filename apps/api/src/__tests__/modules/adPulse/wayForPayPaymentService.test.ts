@@ -13,6 +13,7 @@ jest.mock('../../../lib/database', () => ({
     $transaction: jest.fn(),
     $queryRaw: jest.fn().mockResolvedValue([{ id: 'fixture' }]),
     $executeRaw: jest.fn(),
+    providerSyncCompletion: { createMany: jest.fn() },
     paymentIntegration: {
       findUnique: jest.fn(),
       upsert: jest.fn(),

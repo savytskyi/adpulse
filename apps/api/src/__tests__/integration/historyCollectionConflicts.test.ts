@@ -172,6 +172,44 @@ it.each(['AdPulseDailySyncState', 'AdPulseDailyAdCoverage'])('repeats a commit o
   expect(await stored()).toEqual({ coverage: historyDays, metrics: historyDays * 2, conversions: historyDays, checkpoints: [yesterday()] });
 });
 
+describe('the record of the first complete sync', () => {
+  const completions = () => prisma.providerSyncCompletion.findMany({ orderBy: { provider: 'asc' } });
+
+  it('is written once, when the last missing day is stored, and later syncs do not move it', async () => {
+    await connectAccounts(1);
+    const service = collector().service;
+    await rejectCommits('AdPulseDailyAdCoverage', 1_000, '23514');
+    await service.syncRecentForAll();
+    expect(await completions()).toEqual([]);
+
+    await prisma.$executeRawUnsafe('DROP FUNCTION reject_commit() CASCADE');
+    const before = new Date();
+    await Promise.all([service.syncRecentForAll(), collector().service.syncRecentForAll()]);
+    const first = await completions();
+    expect(first).toMatchObject([{ workspaceId: scope.workspaceId, provider: 'google' }]);
+    expect(first[0]!.completedAt.getTime()).toBeGreaterThanOrEqual(before.getTime());
+
+    await prisma.platformConnection.updateMany({ data: { status: 'DISCONNECTED' } });
+    await prisma.platformConnection.updateMany({ data: { status: 'CONNECTED', credentialRevision: { increment: 1 } } });
+    await service.syncRecentForAll();
+    expect(await completions()).toEqual(first);
+  });
+
+  it('shares the fate of the last data: when it cannot be stored, neither can the day', async () => {
+    await connectAccounts(1);
+    await rejectCommits('ProviderSyncCompletion', 1, '23514');
+    const { service } = collector();
+    expect((await service.syncRecentForAll()).incompleteAccountIds).toEqual(['account-0']);
+    expect(await completions()).toEqual([]);
+    expect((await stored()).checkpoints).toEqual([shiftDateString(yesterday(), -1)]);
+
+    // The next run repeats the last day, and with it the record.
+    expect((await service.syncRecentForAll()).incompleteAccountIds).toEqual([]);
+    expect(await completions()).toHaveLength(1);
+    expect((await stored()).checkpoints).toEqual([yesterday()]);
+  });
+});
+
 it('reports the account as incomplete when the conflict does not end', async () => {
   await connectAccounts(1);
   await rejectCommits('AdPulseDailyAdCoverage', 1_000);

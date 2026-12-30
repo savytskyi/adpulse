@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 
-export type WorkspaceFeatureAccessState = 'active' | 'inactive' | 'checking' | 'unavailable';
+/** `connect` means that providers can be connected, and nothing else is open yet. */
+export type WorkspaceFeatureAccessState = 'active' | 'connect' | 'inactive' | 'checking' | 'unavailable';
 
 export const WorkspaceFeatureAccess = createContext<WorkspaceFeatureAccessState>('active');
 

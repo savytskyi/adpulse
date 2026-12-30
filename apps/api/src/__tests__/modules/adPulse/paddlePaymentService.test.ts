@@ -21,6 +21,7 @@ jest.mock('../../../lib/database', () => ({
       deleteMany: jest.fn(),
       create: jest.fn(),
     },
+    providerSyncCompletion: { createMany: jest.fn() },
     paymentIntegration: {
       findUnique: jest.fn(),
       upsert: jest.fn(),

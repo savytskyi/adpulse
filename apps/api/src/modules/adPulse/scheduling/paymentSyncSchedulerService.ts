@@ -121,7 +121,7 @@ export class PaymentSyncSchedulerService {
           };
           const hasAccess = await hasActiveWorkspaceSubscription(
             { id: integration.workspaceId, ownerUserId: integration.userId },
-            workspaceSubscriptionMaintenanceOptions,
+            { ...workspaceSubscriptionMaintenanceOptions, purpose: 'import', provider: syncProvider.label },
           );
           signal?.throwIfAborted();
 

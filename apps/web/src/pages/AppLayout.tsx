@@ -56,7 +56,7 @@ function AppLayoutFrame() {
   const isWorkspaceInviteRoute = location.pathname === '/app/settings' && new URLSearchParams(location.search).has('workspaceInvite');
   const isReportsDashboard = location.pathname.startsWith('/app/reports');
   const pageKey = isReportsDashboard ? '/app/reports' : location.pathname;
-  const { getWorkspaceAccess } = webExtension();
+  const { getWorkspaceAccess, WorkspaceNotice } = webExtension();
   const workspaceId = selectedWorkspace?.id;
   const requiresAccess = isReportsDashboard || ['/app/insights', '/app/pages', '/app/conversations'].includes(pageKey);
   const usesAccess = requiresAccess || ['/app/integrations', '/app/settings'].includes(pageKey);
@@ -72,7 +72,7 @@ function AppLayoutFrame() {
   if (getWorkspaceAccess) {
     if (accessCheck.loading) featureAccess = 'checking';
     else if (accessCheck.error) featureAccess = 'unavailable';
-    else if (!accessCheck.response?.isActive) featureAccess = 'inactive';
+    else if (!accessCheck.response?.isActive) featureAccess = accessCheck.response?.canConnect ? 'connect' : 'inactive';
   }
   const recheckAccess = () => setAccessRetry((current) => current + 1);
   useEffect(() => {
@@ -113,7 +113,7 @@ function AppLayoutFrame() {
   else if (!selectedWorkspace && !isWorkspaceInviteRoute) workspaceContent = <p className="error-text">{workspaceError || 'Workspace access is required.'}</p>;
   else if (requiresAccess && featureAccess === 'checking') workspaceContent = <p role="status">Checking workspace access…</p>;
   else if (requiresAccess && featureAccess === 'unavailable') workspaceContent = accessCheckFailed;
-  else if (requiresAccess && featureAccess === 'inactive') {
+  else if (requiresAccess && featureAccess !== 'active') {
     workspaceContent = <WorkspaceAccessPrompt onRetry={recheckAccess} readOnly={selectedWorkspace?.canWrite !== true} />;
   } else {
     workspaceContent = (
@@ -144,6 +144,7 @@ function AppLayoutFrame() {
             workspacesLoading={workspacesLoading}
           />
           <IntegrationReconnectBanner warnings={reconnectWarnings} />
+          {WorkspaceNotice && selectedWorkspace ? <WorkspaceNotice /> : null}
           <main className={`app-main app-main--adpulse${isReportsDashboard ? ' app-main--full-width' : ''}`}>
             {workspaceContent}
           </main>

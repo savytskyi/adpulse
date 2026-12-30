@@ -158,7 +158,7 @@ describe('PaymentSyncSchedulerService', () => {
 
     await expect(new PaymentSyncSchedulerService().runPendingSyncs()).resolves.toEqual(['eligible']);
     expect(mockedHasActiveWorkspaceSubscription).toHaveBeenCalledWith(
-      { id: 'workspace-2', ownerUserId: 'owner-2' }, { refreshPastDue: true },
+      { id: 'workspace-2', ownerUserId: 'owner-2' }, { refreshPastDue: true, purpose: 'import', provider: 'wayforpay' },
     );
     expect(sync).toHaveBeenCalledTimes(1);
     expect(sync).toHaveBeenCalledWith({ userId: 'owner-1', workspaceId: 'workspace-1' }, expect.any(Number));

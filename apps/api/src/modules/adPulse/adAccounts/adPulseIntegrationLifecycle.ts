@@ -42,9 +42,11 @@ const INTEGRATION_CALLBACK_PATH = '/app/integrations';
 
 type ReportingServiceSeedDependency = Parameters<typeof seedConnectedPlatformReports>[0];
 
-async function assertActiveTenantSubscription(scope: AdPulseTenantScope) {
+async function assertMayConnect(scope: AdPulseTenantScope, provider: string) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
-  await assertActiveWorkspaceSubscription({ id: resolvedScope.workspaceId, ownerUserId: resolvedScope.userId });
+  await assertActiveWorkspaceSubscription(
+    { id: resolvedScope.workspaceId, ownerUserId: resolvedScope.userId }, { purpose: 'connect', provider },
+  );
 }
 
 function platformConnectionUniqueWhere(scope: AdPulseWorkspaceScope, platform: keyof typeof platformSlugToDb) {
@@ -179,7 +181,7 @@ export async function startPlatformConnection(
   redirectUri: string,
 ) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
-  await assertActiveTenantSubscription(resolvedScope);
+  await assertMayConnect(resolvedScope, platformValue);
   const userId = getTenantUserId(resolvedScope);
   const platform = ensurePlatform(platformValue);
   assertAllowedOAuthRedirectUri(platform, redirectUri);
@@ -285,7 +287,7 @@ export async function completePlatformConnection(
   state?: string,
 ) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
-  await assertActiveTenantSubscription(resolvedScope);
+  await assertMayConnect(resolvedScope, platformValue);
   const userId = getTenantUserId(resolvedScope);
   const platform = ensurePlatform(platformValue);
   assertAllowedOAuthRedirectUri(platform, redirectUri);
@@ -390,7 +392,7 @@ export async function completePlatformConnection(
 
 export async function selectAccounts(scope: AdPulseTenantScope, platformValue: string, accountIds: string[]) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
-  await assertActiveTenantSubscription(resolvedScope);
+  await assertMayConnect(resolvedScope, platformValue);
   const platform = ensurePlatform(platformValue);
   const requestedAccountIds = Array.from(new Set(
     (Array.isArray(accountIds) ? accountIds : [])
@@ -452,7 +454,7 @@ export async function selectAccounts(scope: AdPulseTenantScope, platformValue: s
 
 export async function syncPlatformAccounts(scope: AdPulseTenantScope, platformValue: string) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
-  await assertActiveTenantSubscription(resolvedScope);
+  await assertMayConnect(resolvedScope, platformValue);
   const userId = getTenantUserId(resolvedScope);
   const platform = ensurePlatform(platformValue);
   const connection = await prisma.platformConnection.findUnique({

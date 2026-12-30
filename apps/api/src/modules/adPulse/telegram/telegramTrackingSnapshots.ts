@@ -4,6 +4,7 @@ import { logger } from '../../../lib/logger';
 import { toUtcDay, zonedDateString } from './telegramTrackingUtils';
 import { requireStoredWorkspaceId, getUserTimeZone } from './telegramTrackingScope';
 import { resolveChannelTrackerBotContext } from './telegramChannelTracker';
+import { hasActiveWorkspaceSubscription, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
 import { rebuildDailyAggregates } from './telegramDailyAggregates';
 
 export async function recordDailyMemberCountSnapshots(signal?: AbortSignal) {
@@ -28,6 +29,9 @@ export async function recordDailyMemberCountSnapshots(signal?: AbortSignal) {
     signal?.throwIfAborted();
 
     try {
+      if (!await hasActiveWorkspaceSubscription(
+        { id: requireStoredWorkspaceId(channel.workspaceId), ownerUserId: channel.userId }, workspaceSubscriptionMaintenanceOptions,
+      )) continue;
       const botContext = await resolveChannelTrackerBotContext();
       signal?.throwIfAborted();
       const timeZone = await getUserTimeZone(channel.userId, channel.workspaceId);

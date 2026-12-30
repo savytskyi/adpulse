@@ -1,5 +1,6 @@
 import { logger } from '../../../lib/logger';
 import prisma from '../../../lib/database';
+import { hasActiveWorkspaceSubscription, workspaceSubscriptionMaintenanceOptions } from '../workspace/subscriptionAccess';
 import {
   DEFAULT_ATTRIBUTION_WINDOW_DAYS,
   SUPPORTED_ATTRIBUTION_MODELS,
@@ -127,6 +128,7 @@ export class AttributionWorker {
       signal?.throwIfAborted();
       let workspaceResult: Awaited<ReturnType<CanonicalAttributionService['processPendingConversions']>>;
       try {
+        if (!await hasActiveWorkspaceSubscription(workspace, workspaceSubscriptionMaintenanceOptions)) continue;
         workspaceResult = await this.attributionService.processPendingConversions({
           ...batchOptions,
           projectId: workspace.ownerUserId,

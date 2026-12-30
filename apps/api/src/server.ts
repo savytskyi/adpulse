@@ -72,6 +72,7 @@ async function serve(source: ServerExtension) {
     adPulseHistorySyncSchedulerService.start();
     telegramTrackingSchedulerService.start();
     attributionWorker.start();
+    for (const worker of extension.workers ?? []) worker.start();
   });
 
   const gracefulShutdown = createGracefulShutdown({
@@ -84,6 +85,7 @@ async function serve(source: ServerExtension) {
       () => adPulseHistorySyncSchedulerService.stop(),
       () => telegramTrackingSchedulerService.stop(),
       () => attributionWorker.stop(),
+      ...(extension.workers ?? []).map((worker) => () => worker.stop()),
       () => lifecycleWorker.stop(),
     ],
     prismaClient: prisma,

@@ -55,7 +55,7 @@ jest.mock('../../../lib/logger', () => ({
 }));
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
-  assertActiveSubscription: jest.fn().mockResolvedValue(undefined),
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
 }));
 
 jest.mock('../../../modules/adPulse/workspace/workspaceRequestContext', () => ({

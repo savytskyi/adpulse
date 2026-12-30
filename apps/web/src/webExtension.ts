@@ -28,8 +28,13 @@ export interface WebExtension {
   /** Links in the account menu, before Settings. */
   readonly accountMenuItems: ReadonlyArray<{ label: string; to: string; requiresWrite?: boolean }>;
   readonly accessPrompt: AccessPrompt;
-  /** Reads the selected workspace's entitlement before mounting pages that require it. */
-  readonly getWorkspaceAccess?: (token: string, workspaceId: string, signal: AbortSignal) => Promise<{ isActive: boolean }>;
+  /**
+   * Reads the selected workspace's entitlement before mounting pages that require it. `canConnect` opens the
+   * connection controls of a workspace that is not active yet. The API decides about every request again.
+   */
+  readonly getWorkspaceAccess?: (token: string, workspaceId: string, signal: AbortSignal) => Promise<{ isActive: boolean; canConnect?: boolean }>;
+  /** Shown above every page under /app while a workspace is selected. Renders nothing when there is nothing to say. */
+  readonly WorkspaceNotice?: ComponentType;
   /** Panels at the end of the settings page. */
   readonly settingsSections: ReadonlyArray<ComponentType<{ isStaff: boolean }>>;
   readonly telemetry?: WebTelemetry;

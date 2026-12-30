@@ -3,6 +3,7 @@ import prisma from '../../../lib/database';
 import { retryDatabaseConflicts } from '../../../lib/databaseConflict';
 import { logger } from '../../../lib/logger';
 import { canonicalReportingTimezone, shiftDateString, zonedDateString } from '../reportContract/reportCalendar';
+import { recordProviderSyncCompletion } from '../workspace/providerSyncCompletion';
 import {
   DailyHistoryService,
   normalizeDailyHistoryDate,
@@ -165,6 +166,22 @@ export class AdHistoryCoverage {
     return state?.lastSyncedDate ? toDailyHistoryDateString(state.lastSyncedDate) : null;
   }
 
+  private async isPeriodComplete(tx: Prisma.TransactionClient, scope: CoverageScope, through: Date) {
+    const verified = await tx.adPulseDailySyncState.count({ where: { ...stateKey(scope), lastSyncedDate: { gte: through } } });
+    if (!verified) return false;
+    const incomplete = await tx.adPulseDailyAdCoverage.count({
+      where: {
+        accountId: scope.accountId,
+        OR: [
+          { campaign: { in: incompleteCoverageStatuses } },
+          { performance: { in: incompleteCoverageStatuses } },
+          { conversion: { in: incompleteCoverageStatuses } },
+        ],
+      },
+    });
+    return incomplete === 0;
+  }
+
   async persistDay(...args: Parameters<AdHistoryCoverage['persistDayOnce']>) {
     // A retry repeats every check.
     return runInTurn(this.db, () => this.persistDayOnce(...args), args[3]);
@@ -176,6 +193,8 @@ export class AdHistoryCoverage {
     conversion: DayResult<DailyAdConversionMetricInput>;
     attemptedAt: Date;
     credentialRevision?: number;
+    /** The last day of the period. Its transaction also decides whether the whole period is complete now. */
+    completesThrough?: string;
   }, signal?: AbortSignal) {
     signal?.throwIfAborted();
     const date = normalizeDailyHistoryDate(day);
@@ -252,6 +271,9 @@ export class AdHistoryCoverage {
           },
           data: { lastSyncedDate: date, lastSuccessfulSyncAt: new Date(), lastError: null, lastErrorAt: null },
         });
+        if (day === result.completesThrough && await this.isPeriodComplete(tx, scope, date)) {
+          await recordProviderSyncCompletion(tx, scope.workspaceId, scope.source);
+        }
       }
       signal?.throwIfAborted();
       return { upserted, complete };

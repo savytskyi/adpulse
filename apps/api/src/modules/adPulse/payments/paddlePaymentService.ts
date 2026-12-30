@@ -22,6 +22,7 @@ import {
 } from './paymentUtils';
 import type { PaymentConnectionsOverviewResponse } from './paymentTypes';
 import { shouldProcessPaymentWebhook, skippedPaymentWebhookResponse } from './paymentWebhookSubscriptionAccess';
+import { reportProviderSyncCompleted } from '../workspace/subscriptionAccess';
 import type { PaymentTenantScope } from './paymentWorkspaceScope';
 import { paymentIntegrationWhere } from './paymentWorkspaceScope';
 import { tokenEncryptionService } from '../../../lib/tokenEncryption';
@@ -550,7 +551,9 @@ export class PaddlePaymentService {
 
     signal?.throwIfAborted();
     // The connection may have been removed while the sync was running.
-    await recordPaymentCoverage(integration, fromDate ?? new Date(0), now);
+    const isLive = credentials.environment !== 'sandbox';
+    const isCurrent = await recordPaymentCoverage(integration, fromDate ?? new Date(0), now, isLive ? 'paddle' : null);
+    if (isCurrent && isLive) await reportProviderSyncCompleted({ id: scope.workspaceId, ownerUserId: scope.userId }, 'paddle');
 
     const earliestSyncedAt = earliestSyncedTimestamp !== null
       ? new Date(earliestSyncedTimestamp)

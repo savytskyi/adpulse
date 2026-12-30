@@ -17,7 +17,13 @@ jest.mock('../../../lib/database', () => ({
   default: mockPrisma,
 }));
 
+jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
+  workspaceSubscriptionMaintenanceOptions: { refreshPastDue: true },
+}));
+
 import { logger } from '../../../lib/logger';
+import { hasActiveWorkspaceSubscription } from '../../../modules/adPulse/workspace/subscriptionAccess';
 import { schedulerLockKeys } from '../../../lib/schedulerLock';
 import { AttributionWorker } from '../../../modules/adPulse/attribution/attributionWorker';
 import { SUPPORTED_ATTRIBUTION_MODELS } from '../../../modules/adPulse/attribution/attributionModels';
@@ -138,8 +144,7 @@ describe('AttributionWorker', () => {
 
     worker.start();
     worker.start();
-    await Promise.resolve();
-    await Promise.resolve();
+    await jest.advanceTimersByTimeAsync(0);
 
     expect(coordinator).toHaveBeenCalledTimes(1);
     expect(coordinator.mock.calls[0]?.[0]).toBe(schedulerLockKeys.attribution);
@@ -184,7 +189,7 @@ describe('AttributionWorker', () => {
 
     const firstPoll = (worker as any).pollPendingConversions();
     const secondPoll = (worker as any).pollPendingConversions();
-    await Promise.resolve();
+    await new Promise((resolve) => { setImmediate(resolve); });
 
     expect(coordinator).toHaveBeenCalledTimes(1);
     expect(service.processPendingConversions).toHaveBeenCalledTimes(1);
@@ -241,5 +246,13 @@ describe('AttributionWorker', () => {
     };
     await expect(new AttributionWorker(service as any, jest.fn() as any).runBatch()).resolves.toMatchObject({ processed: 2 });
     expect(mockedLogger.info).toHaveBeenCalledWith('attribution_worker_completed', expect.objectContaining({ outcome: 'incomplete', failedCount: 1 }));
+  });
+
+  it('leaves out a workspace without access', async () => {
+    const service = buildService();
+    jest.mocked(hasActiveWorkspaceSubscription).mockResolvedValueOnce(false);
+    await new AttributionWorker(service as any).runBatch();
+    expect(service.processPendingConversions).toHaveBeenCalledTimes(1);
+    expect(service.processPendingConversions).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: 'workspace-2' }));
   });
 });

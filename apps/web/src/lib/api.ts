@@ -1547,3 +1547,10 @@ export const settingsApi = {
     });
   },
 };
+
+/** What the API still answers for a workspace whose access is limited to stored data. */
+export const storedReportsApi = {
+  list: adPulseApi.listReportRuns,
+  downloadCsv: adPulseApi.downloadReportCsv,
+  downloadPaymentsCsv: adPulseApi.downloadPaymentsCsv,
+};

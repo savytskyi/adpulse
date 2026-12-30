@@ -33,6 +33,7 @@ jest.mock('../../../lib/database', () => ({
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   assertActiveSubscription: mockAssertActiveSubscription,
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
 }));
 
 jest.mock('../../../modules/adPulse/audience/audienceIngestionService', () => ({

@@ -15,6 +15,7 @@ const markTrackingTokenConsumedMock = jest.fn();
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   assertActiveSubscription: assertActiveSubscriptionMock,
   assertActiveWorkspaceSubscription: assertActiveSubscriptionMock,
+  hasActiveWorkspaceSubscription: jest.fn().mockResolvedValue(true),
 }));
 
 jest.mock('../../../modules/adPulse/conversations/conversationEventService', () => {

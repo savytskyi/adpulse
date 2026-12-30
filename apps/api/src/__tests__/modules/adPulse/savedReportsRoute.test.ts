@@ -56,6 +56,9 @@ jest.mock('../../../middleware/workspace', () => {
 
 jest.mock('../../../modules/adPulse/workspace/subscriptionAccess', () => ({
   requireActiveSubscription: jest.fn((_req: any, _res: any, next: any) => next()),
+  // The check of a purpose stands on the same mock here. subscriptionGates.test.ts tells the purposes apart.
+  requireAccessTo: () => (req: any, res: any, next: any) => (
+    jest.requireMock('../../../modules/adPulse/workspace/subscriptionAccess').requireActiveSubscription(req, res, next)),
   assertActiveSubscription: jest.fn().mockResolvedValue(undefined),
 }));
 

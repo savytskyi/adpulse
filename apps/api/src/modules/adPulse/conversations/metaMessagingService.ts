@@ -3,7 +3,7 @@ import { Prisma } from '../../../generated/prisma/client';
 import prisma from '../../../lib/database';
 import { logger } from '../../../lib/logger';
 import { BadRequestError, ForbiddenError } from '../../../middleware/errorHandler';
-import { assertActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
+import { assertActiveWorkspaceSubscription, hasActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { smartLinkPagesService } from '../smartLinks/smartLinkPagesService';
 import { conversationEventService, redactConversationRawPayload, type ConversationEventType } from './conversationEventService';
@@ -610,6 +610,10 @@ export class MetaMessagingService {
       }
 
       try {
+        if (!await hasActiveWorkspaceSubscription({ id: connection.workspaceId, ownerUserId: connection.userId })) {
+          skipped += 1;
+          continue;
+        }
         const resolvedProvider = normalizeManualProvider(connection.provider) || eventEnvelope.provider;
         const resolvedAccountId = resolvedProvider === eventEnvelope.provider
           ? eventEnvelope.accountId

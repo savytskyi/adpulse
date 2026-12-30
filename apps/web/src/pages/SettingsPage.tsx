@@ -139,7 +139,7 @@ function WorkspaceSettings({ initialMessage, token, workspace }: { initialMessag
       ) : (
         <section className="panel-card">
           <h3>Report settings</h3>
-          {(featureAccess === 'inactive' || reportConfigDenied) ? <WorkspaceAccessPrompt readOnly={readOnly} /> : null}
+          {(featureAccess === 'inactive' || featureAccess === 'connect' || reportConfigDenied) ? <WorkspaceAccessPrompt readOnly={readOnly} /> : null}
           {featureAccess === 'checking' || (hasFeatureAccess && !reportConfigDenied && !reportConfigError) ? <p role="status">Loading report settings…</p> : null}
           {hasFeatureAccess && reportConfigError ? <p role="alert">{reportConfigError}</p> : null}
         </section>

@@ -57,7 +57,7 @@ export function IntegrationsPage() {
   const isWorkspaceReadOnly = selectedWorkspace?.canWrite !== true;
   const featureAccess = useWorkspaceFeatureAccess();
   const hasFeatureAccess = featureAccess === 'active';
-  const canManagePaidIntegrations = hasFeatureAccess && !isWorkspaceReadOnly;
+  const canManagePaidIntegrations = (hasFeatureAccess || featureAccess === 'connect') && !isWorkspaceReadOnly;
   const paidIntegrationsReadOnlyMessage = isWorkspaceReadOnly ? READ_ONLY_INTEGRATIONS_MESSAGE : 'Workspace access is required to manage this integration.';
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -101,7 +101,7 @@ export function IntegrationsPage() {
   };
   const runner = useIntegrationActionRunner(runnerOptions);
   const actions = useIntegrationActions({ ...runnerOptions, setActiveAttributionProvider, setActivePaymentProvider, setActivePlatformSync });
-  const messaging = useMessagingIntegrationActions({ token, workspaceId: selectedWorkspaceId, canWrite: canManagePaidIntegrations, runner, setConnectionSummary });
+  const messaging = useMessagingIntegrationActions({ token, workspaceId: selectedWorkspaceId, canWrite: hasFeatureAccess && !isWorkspaceReadOnly, runner, setConnectionSummary });
   const trackedLinks = useTrackedLinkActions({ runner, applyTelegramTrackingSettings, setActivePlatformSync });
 
   useIntegrationOAuthCallback({

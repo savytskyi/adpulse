@@ -118,11 +118,14 @@ This repository is the complete application. A commercial edition can add to it 
 | Start | `startServer(extension)` | `renderAdPulse(extension)` |
 | Exports for an edition | `apps/api/src/extension.ts` | `apps/web/src/extension.ts` |
 
-An API extension can set the entitlement policy, add routes, name webhooks that need the raw body, check its own configuration, run startup work, and receive product events and signups. A web extension can add pages, account links, settings panels, the text for missing access, and a telemetry sink.
+An API extension can set the entitlement policy, add routes, name webhooks that need the raw body, check its own configuration, run startup work and workers, and receive product events and signups. A web extension can add pages, account links, settings panels, a notice above every page, the text for missing access, and a telemetry sink.
 
 - The extension is fixed when the process starts. A second one is refused, and its policy object is frozen.
 - `ADPULSE_DEPLOYMENT=hosted` without an extension stops the server. Otherwise a wrong build would give paid access away.
 - An edition imports only the two `extension.ts` files. They export what an edition uses today, and code that only one edition needs belongs in that edition.
+- An access check names its purpose: `connect` (authorize a provider and choose its accounts), `import` (collect its data), `read` (stored reports and exports) or `use` (everything else, and the default). The community policy allows all of them. Disconnecting, deletion and provider lifecycle events never need access.
+- `ProviderSyncCompletion` holds the first complete sync of each provider in a workspace. It is written in the transaction that stores the last data of that sync, so data and record exist together or not at all, and it never changes afterwards. A complete sync covered the whole requested period, even if the provider had no rows. Partial, failed, demo, Stripe test-mode and Paddle sandbox syncs leave no record. An edition may derive decisions from it. `onProviderSyncCompleted` is only a nudge after the commit and can be lost.
+- `OwnerTrial` belongs to editions. This repository only defines the table, and reads or writes nothing in it.
 - The API answers missing access with the code `ENTITLEMENT_REQUIRED`. The web app reads the code and never the message.
 - The database schema and all migrations are here, including the tables that only a commercial edition fills. Both editions therefore run the same migrations on the same database.
 

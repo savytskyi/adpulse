@@ -9,6 +9,7 @@ import { AppTopNav } from '../components/AppTopNav';
 import type { IntegrationReconnectWarning } from '../lib/integrationReconnectWarnings';
 import { THEME_STORAGE_KEY } from '../lib/theme';
 import * as webExtensionModule from '../webExtension';
+import { useWorkspaceFeatureAccess } from '../context/WorkspaceFeatureAccess';
 import { workspaceAccessDeniedEvent } from '../lib/workspaceAccess';
 import { AppLayout } from './AppLayout';
 
@@ -173,6 +174,36 @@ describe('AppLayout', () => {
     await user.click(retry);
     expect(await screen.findByRole('heading', { name: 'Pages ready' })).toBeVisible();
     expect(getAccess).toHaveBeenCalledTimes(3);
+  });
+
+  it('opens Integrations but no report while a workspace may only connect providers, under the notice of the edition', async () => {
+    mockUseAuth.mockReturnValue({ token: 'token-1' });
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension,
+      getWorkspaceAccess: async () => ({ isActive: false, canConnect: true }),
+      WorkspaceNotice: () => <p>Connect a provider to begin.</p>,
+    });
+    function Access() { return <h1>Access: {useWorkspaceFeatureAccess()}</h1>; }
+    const open = (path: string) => render(
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route element={<AppLayout />} path="/app">
+            <Route element={<Access />} path="integrations" />
+            <Route element={<Access />} path="insights" />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const integrations = open('/app/integrations');
+    expect(await screen.findByRole('heading', { name: 'Access: connect' })).toBeVisible();
+    expect(screen.getByText('Connect a provider to begin.')).toBeVisible();
+    integrations.unmount();
+
+    open('/app/insights');
+    expect(await screen.findByText('Access required')).toBeVisible();
+    expect(screen.getByText('Connect a provider to begin.')).toBeVisible();
+    expect(screen.queryByRole('heading', { name: /^Access:/ })).not.toBeInTheDocument();
   });
 
   it('keeps workspace settings available if the entitlement check fails', async () => {
