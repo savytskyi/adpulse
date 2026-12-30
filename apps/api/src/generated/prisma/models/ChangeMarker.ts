@@ -579,10 +579,6 @@ export type ChangeMarkerUncheckedUpdateManyWithoutWorkspaceNestedInput = {
   deleteMany?: Prisma.ChangeMarkerScalarWhereInput | Prisma.ChangeMarkerScalarWhereInput[]
 }
 
-export type NullableEnumAdPlatformFieldUpdateOperationsInput = {
-  set?: $Enums.AdPlatform | null
-}
-
 export type EnumChangeMarkerTypeFieldUpdateOperationsInput = {
   set?: $Enums.ChangeMarkerType
 }

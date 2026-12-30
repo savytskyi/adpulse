@@ -21,7 +21,7 @@ export function scheduledReportSlot(at: Date, timezone: string, cadence?: 'DAILY
 export class ReportDeliveryRejectedError extends Error {}
 export class ReportDeliveryAmbiguousError extends Error {}
 
-function rejectedByProvider(error: unknown) {
+export function rejectedByProvider(error: unknown) {
   if (error instanceof ReportDeliveryAmbiguousError) return false;
   if (error instanceof ReportDeliveryRejectedError) return true;
   const status = axios.isAxiosError(error) ? error.response?.status

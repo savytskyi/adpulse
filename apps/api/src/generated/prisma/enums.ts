@@ -473,6 +473,24 @@ export const ScheduledReportDeliveryStatus = {
 export type ScheduledReportDeliveryStatus = (typeof ScheduledReportDeliveryStatus)[keyof typeof ScheduledReportDeliveryStatus]
 
 
+export const IncidentCategory = {
+  OPERATIONAL: 'OPERATIONAL',
+  TRACKING: 'TRACKING',
+  PERFORMANCE: 'PERFORMANCE'
+} as const
+
+export type IncidentCategory = (typeof IncidentCategory)[keyof typeof IncidentCategory]
+
+
+export const IncidentStatus = {
+  OPEN: 'OPEN',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type IncidentStatus = (typeof IncidentStatus)[keyof typeof IncidentStatus]
+
+
 export const ReportMetricEntityLevel = {
   CAMPAIGN: 'CAMPAIGN',
   SUBCAMPAIGN: 'SUBCAMPAIGN'

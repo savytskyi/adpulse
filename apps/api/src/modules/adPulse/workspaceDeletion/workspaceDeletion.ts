@@ -81,6 +81,12 @@ async function eraseUser(tx: Tx, userId: string) {
   await tx.supportRequest.deleteMany({ where: { userId } });
   await tx.memberDigest.deleteMany({ where: { userId } });
   await tx.reportBrand.deleteMany({ where: { ownerUserId: userId } });
+  // Incidents belong to the workspace and stay. Only the references to this person go.
+  await tx.incident.updateMany({ where: { assigneeUserId: userId }, data: { assigneeUserId: null } });
+  await tx.incidentEvent.updateMany({ where: { actorUserId: userId }, data: { actorUserId: null } });
+  await tx.incidentNotice.deleteMany({ where: { recipientKey: userId } });
+  await tx.alertPolicy.updateMany({ where: { escalationUserId: userId }, data: { escalationUserId: null } });
+  await tx.$executeRaw`UPDATE "AlertPolicy" SET "recipientUserIds" = array_remove("recipientUserIds", ${userId}) WHERE ${userId} = ANY("recipientUserIds")`;
   await tx.user.update({
     where: { id: userId },
     data: {

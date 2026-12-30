@@ -4,7 +4,7 @@
 export { startServer } from './server';
 export { deployWithMigrations } from './scripts/deployWithMigrations';
 export type {
-  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, ProductTelemetry, ProviderSync, ServerExtension,
+  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, OperatorAlertReview, ProductTelemetry, ProviderSync, ServerExtension,
   SignupTracking, WorkspaceRef,
 } from './serverExtension';
 export { installServerExtension } from './serverExtension';
@@ -49,7 +49,7 @@ export { runWithSchedulerLock } from './lib/schedulerLock';
 export { attributionParams, attributionReferrer, attributionText, campaignLandingPath } from './lib/attributionPrivacy';
 export { adPulseEventStoreService } from './modules/adPulse/events/eventStoreService';
 export { identityResolutionService } from './modules/adPulse/events/identityResolutionService';
-export { normalizeCurrency } from './modules/adPulse/money/reportCurrency';
+export { isSupportedCurrency, normalizeCurrency, resolveMoneyCurrency } from './modules/adPulse/money/reportCurrency';
 export { fetchMetaProfile } from './modules/adPulse/conversations/metaProfile';
 export { adDailySyncService } from './modules/adPulse/adAccounts/adDailySyncService';
 export { ReportingService } from './modules/adPulse/reporting/reportingService';
@@ -74,6 +74,23 @@ export { accumulateMetricValues, createMetricAccumulator, finalizeMoneyMetrics }
 export type { MetricInputs } from './modules/adPulse/reportMetricPolicy';
 export { platformDbToSlug } from './modules/adPulse/types';
 export type { DateRange } from './modules/adPulse/types';
+
+// Alerts of an edition, with the thresholds, quiet hours and channels of the core.
+export { validateDeliveryChannels } from './modules/adPulse/delivery/deliveryChannels';
+export { rejectedByProvider } from './modules/adPulse/delivery/scheduledReportDelivery';
+export { SlackNotificationService } from './modules/adPulse/delivery/slackNotificationService';
+export { TelegramService } from './modules/adPulse/delivery/telegramService';
+export { insightsConfig } from './modules/adPulse/insights/config';
+export { isCompletePaymentCoverage } from './modules/adPulse/payments/paymentCoverage';
+export { getPaymentProviderLabel } from './modules/adPulse/payments/paymentTypes';
+export type { SavedPaymentReport } from './modules/adPulse/payments/paymentTypes';
+export { buildPlainTextEmailHtml } from './modules/adPulse/reportMessages/deliveryFormatting';
+export { isWithinQuietHours } from './modules/adPulse/reportMessages/operatorAlertService';
+export { isSyntheticConnection } from './modules/adPulse/syntheticData/syntheticData';
+
+// Stored daily spend with the exchange rates of the reports. Reading them never asks the rate source.
+export { buildFxRateLookupKey, FxRateService } from './modules/adPulse/money/fxRateService';
+export type { FxRateLookup } from './modules/adPulse/money/fxRateService';
 
 // Personal scheduled emails, with the due rules of the scheduled reports.
 export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';

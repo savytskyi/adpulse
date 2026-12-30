@@ -12,6 +12,7 @@ jest.mock('../../../lib/logger', () => ({
 
 import prisma from '../../../lib/database';
 import { logger } from '../../../lib/logger';
+import * as extensions from '../../../serverExtension';
 import type { DailyInsight } from '../insights/types';
 import { isWithinQuietHours, OperatorAlertService, type OperatorAlertConfig, type OperatorAlertSnapshotContext } from './operatorAlertService';
 
@@ -176,6 +177,43 @@ describe('OperatorAlertService', () => {
 
     expect(secondResult).toEqual({ alerts: [], deliveredChannels: [] });
     expect(telegramService.sendNotification).toHaveBeenCalledTimes(1);
+  });
+
+  describe('with an extension that has its own alerts', () => {
+    const now = new Date('2026-04-10T23:00:00.000Z');
+    const install = (takeOperatorAlerts: extensions.ServerExtension['takeOperatorAlerts']) => (
+      jest.spyOn(extensions, 'serverExtension').mockReturnValue({ ...extensions.communityExtension, takeOperatorAlerts }));
+    afterEach(() => jest.restoreAllMocks());
+
+    it('hands over every finding, also in quiet hours, and sends nothing itself', async () => {
+      const take = jest.fn().mockResolvedValue(true);
+      install(take);
+      const { service, telegramService } = buildService();
+      await service.runForUser(buildConfig({ quietHoursStart: '22:00', quietHoursEnd: '07:00' }), buildSnapshotContext(), now);
+      await service.runForUser(buildConfig(), buildSnapshotContext({ snapshot: { insights: [] } }), now);
+      expect(take.mock.calls).toEqual([
+        [{ workspace: { id: 'workspace-1', ownerUserId: 'user-1' }, range: { start: '2026-04-10', end: '2026-04-10' }, reportRunId: 'run-1', candidates: [expect.objectContaining({ ruleKey: 'wasted_spend' })] }],
+        [expect.objectContaining({ candidates: [] })],
+      ]);
+      expect(telegramService.sendNotification).not.toHaveBeenCalled();
+      expect(mockedPrisma.operatorAlertState.upsert).not.toHaveBeenCalled();
+    });
+
+    it('sends as before when the extension leaves the workspace alone or fails', async () => {
+      const take = jest.fn().mockResolvedValueOnce(false).mockRejectedValueOnce(new Error('down'));
+      install(take);
+      const { service, telegramService } = buildService();
+      await service.runForUser(buildConfig(), buildSnapshotContext(), now);
+      await service.runForUser(buildConfig(), buildSnapshotContext(), now);
+      expect(telegramService.sendNotification).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not ask when urgent alerts are off', async () => {
+      const take = jest.fn();
+      install(take);
+      await buildService().service.runForUser(buildConfig({ urgentAlertsEnabled: false }), buildSnapshotContext(), now);
+      expect(take).not.toHaveBeenCalled();
+    });
   });
 
   it('uses per-alert cooldowns unless a global cooldown is configured', async () => {
