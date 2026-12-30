@@ -4,7 +4,7 @@
 
 These domains are part of the current workspace isolation boundary and must use explicit `{ userId, workspaceId }` scope:
 
-- Access: one current `Subscription` per `Workspace`, enforced by the `Subscription_active_workspace_key` partial unique index. Only a commercial edition writes these rows.
+- Access: one current `Subscription` per `Workspace`, enforced by the `Subscription_active_workspace_key` partial unique index. A subscription without a workspace belongs to a `BillingAccount` and covers the workspaces in `BillingAccountWorkspace`, at most one account per workspace. A billing account only pays. It gives nobody access to data. Only a commercial edition writes these rows.
 - Core ad reporting: platform connections, ad accounts, report config, report runs, daily ad/conversion/payment metrics, insight snapshots, change markers, notification channels, operator alert state, scheduler reads, and dashboard/report reads.
 - Payment integrations and normalized payment data: `PaymentIntegration`, `PaymentWebhookEvent`, `PaymentRecord`, and `PaymentRefund` carry `workspaceId`, backfill through the owner default workspace, and query through payment tenant scope.
 - Attribution: provider accounts are selected by workspace, webhook/pull persistence writes resource workspace ids, event and cohort dedupe use `[workspaceId, dedupeKey]`, and reports read only selected workspace attribution rows.
@@ -31,7 +31,7 @@ Regression coverage:
 - Public/webhook paths must not rely on request workspace headers. They must derive workspace scope from authenticated stored resources such as webhook secrets, provider accounts, messaging connections, integrations, Smart Link pages, tracked links, or tracking tokens.
 - Owner-level subscription checks are not enough for workspace-private public/runtime paths. Resource paths must gate with the stored resource workspace.
 - Workspace subscription reads and management use the selected `workspaceId` as the tenant authority after owner gating. Denormalized `Subscription.userId` and `Transaction.userId` must not hide a valid selected-workspace subscription.
-- The billing tables keep saved payment methods per user and subscriptions per workspace. This repository neither reads nor writes them, except when it deletes an account or a workspace.
+- The billing tables keep saved payment methods per user, and subscriptions per workspace or per billing account. This repository neither reads nor writes them, except when it deletes an account or a workspace.
 - Event, purchase, community, attribution-touch, and conversation write paths must receive an explicit workspace id from the caller. Prisma does not add hidden workspace scope.
 - Cross-workspace duplicate checks, such as shared external community/account ownership checks, must use parameterized raw SQL or another deliberately unscoped lookup.
 - Workspace ids may remain nullable on some legacy rows during migration, but production runtime paths should fail closed or skip legacy rows rather than writing new workspace-less AdPulse data.

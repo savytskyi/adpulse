@@ -58,6 +58,16 @@ export type SubscriptionPlan = Prisma.SubscriptionPlanModel
  */
 export type Subscription = Prisma.SubscriptionModel
 /**
+ * Model BillingAccount
+ * Someone who pays for workspaces. It says nothing about who may open them: that is WorkspaceMember alone.
+ */
+export type BillingAccount = Prisma.BillingAccountModel
+/**
+ * Model BillingAccountWorkspace
+ * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
+ */
+export type BillingAccountWorkspace = Prisma.BillingAccountWorkspaceModel
+/**
  * Model PaymentMethod
  * 
  */

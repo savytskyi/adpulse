@@ -59,6 +59,8 @@ export const ModelName = {
   WorkspaceInvitation: 'WorkspaceInvitation',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
+  BillingAccount: 'BillingAccount',
+  BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
   SupportRequest: 'SupportRequest',
@@ -289,6 +291,7 @@ export const SubscriptionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   workspaceId: 'workspaceId',
+  billingAccountId: 'billingAccountId',
   planId: 'planId',
   status: 'status',
   provider: 'provider',
@@ -301,6 +304,28 @@ export const SubscriptionScalarFieldEnum = {
 } as const
 
 export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
+
+
+export const BillingAccountScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillingAccountScalarFieldEnum = (typeof BillingAccountScalarFieldEnum)[keyof typeof BillingAccountScalarFieldEnum]
+
+
+export const BillingAccountWorkspaceScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  billingAccountId: 'billingAccountId',
+  activatedAt: 'activatedAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillingAccountWorkspaceScalarFieldEnum = (typeof BillingAccountWorkspaceScalarFieldEnum)[keyof typeof BillingAccountWorkspaceScalarFieldEnum]
 
 
 export const PaymentMethodScalarFieldEnum = {

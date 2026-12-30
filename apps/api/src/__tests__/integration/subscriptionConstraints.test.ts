@@ -1,3 +1,7 @@
+import { randomUUID } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { Client } from 'pg';
 import prisma from '../../lib/database';
 
 describe('subscription database constraints', () => {
@@ -52,5 +56,74 @@ describe('subscription database constraints', () => {
         status: 'EXPIRED',
       },
     })).resolves.toMatchObject({ workspaceId: workspaceOne.id });
+  });
+
+  it('allows one billing account per workspace and one shared subscription per billing account', async () => {
+    const [payer, other] = await Promise.all(['payer', 'other'].map((name) => prisma.user.create({
+      data: { name, billingAccount: { create: {} } }, include: { billingAccount: true },
+    })));
+    const workspace = await prisma.workspace.create({ data: { name: 'Shared', ownerUserId: payer.id } });
+    const plan = await prisma.subscriptionPlan.create({ data: { name: 'Shared Plan', priceCents: 1000, interval: 'MONTH' } });
+    const billingAccountId = payer.billingAccount!.id;
+    const subscription = { userId: payer.id, planId: plan.id, provider: 'MANUAL' as const };
+
+    await prisma.billingAccountWorkspace.create({ data: { workspaceId: workspace.id, billingAccountId } });
+    await expect(prisma.billingAccountWorkspace.create({
+      data: { workspaceId: workspace.id, billingAccountId: other.billingAccount!.id },
+    })).rejects.toMatchObject({ code: 'P2002' });
+    await expect(prisma.billingAccount.create({ data: { ownerUserId: payer.id } })).rejects.toMatchObject({ code: 'P2002' });
+
+    await prisma.subscription.create({ data: { ...subscription, billingAccountId } });
+    await expect(prisma.subscription.create({ data: { ...subscription, billingAccountId, status: 'INCOMPLETE' } }))
+      .rejects.toMatchObject({ code: 'P2002' });
+    await expect(prisma.subscription.create({ data: { ...subscription, billingAccountId, status: 'EXPIRED' } })).resolves.toBeDefined();
+    // Subscriptions of single workspaces may name their payer too.
+    await expect(prisma.subscription.create({ data: { ...subscription, billingAccountId, workspaceId: workspace.id } })).resolves.toBeDefined();
+    await expect(prisma.subscription.create({ data: subscription })).rejects.toThrow('Subscription_workspace_or_billing_account_check');
+
+    // Deleting the workspace leaves the shared subscription, and deleting the payer leaves nothing.
+    await prisma.workspace.delete({ where: { id: workspace.id } });
+    expect(await prisma.subscription.count()).toBe(2);
+    await prisma.user.delete({ where: { id: payer.id } });
+    expect([await prisma.subscription.count(), await prisma.billingAccount.count()]).toEqual([0, 1]);
+  });
+
+  it('keeps every earlier subscription as it was when billing accounts are added', async () => {
+    const migrationsDir = path.resolve(__dirname, '../../../prisma/migrations');
+    const added = '20270101090000_billing_accounts';
+    const name = `adpulse_upgrade_test_${randomUUID().replaceAll('-', '')}`;
+    const url = new URL(process.env.DATABASE_URL!);
+    url.pathname = `/${name}`;
+    const admin = new Client({ connectionString: process.env.DATABASE_URL });
+    const db = new Client({ connectionString: url.toString() });
+    await admin.connect();
+    try {
+      await admin.query(`CREATE DATABASE "${name}"`);
+      await db.connect();
+      const apply = async (folder: string) => db.query(await readFile(path.join(migrationsDir, folder, 'migration.sql'), 'utf8'));
+      const earlier = (await readdir(migrationsDir, { withFileTypes: true }))
+        .filter((entry) => entry.isDirectory() && entry.name < added).map((entry) => entry.name).sort();
+      for (const folder of earlier) await apply(folder);
+      await db.query(`
+        INSERT INTO "User" (id, name, "updatedAt") VALUES ('owner', 'Owner', now());
+        INSERT INTO "Workspace" (id, name, "ownerUserId", "updatedAt") VALUES ('one', 'One', 'owner', now()), ('two', 'Two', 'owner', now());
+        INSERT INTO "SubscriptionPlan" (id, name, "priceCents", "interval", "updatedAt") VALUES ('plan', 'Plan', 999, 'MONTH', now());
+        INSERT INTO "Subscription" (id, "userId", "workspaceId", "planId", status, provider, "stripeSubscriptionId", "updatedAt") VALUES
+          ('active', 'owner', 'one', 'plan', 'ACTIVE', 'STRIPE', 'sub_1', now()),
+          ('expired', 'owner', 'one', 'plan', 'EXPIRED', 'STRIPE', 'sub_2', now()),
+          ('due', 'owner', 'two', 'plan', 'PAST_DUE', 'STRIPE', 'sub_3', now());
+      `);
+      const rows = async () => (await db.query(`SELECT to_jsonb(s) - 'billingAccountId' AS row FROM "Subscription" s ORDER BY id`)).rows;
+      const before = await rows();
+      await apply(added);
+      expect(await rows()).toEqual(before);
+      expect((await db.query('SELECT count(*)::int AS linked FROM "Subscription" WHERE "billingAccountId" IS NOT NULL')).rows).toEqual([{ linked: 0 }]);
+      await expect(db.query(`INSERT INTO "Subscription" (id, "userId", "workspaceId", "planId", status, provider, "updatedAt")
+        VALUES ('second', 'owner', 'one', 'plan', 'ACTIVE', 'MANUAL', now())`)).rejects.toThrow('Subscription_active_workspace_key');
+    } finally {
+      await db.end().catch(() => undefined);
+      await admin.query(`DROP DATABASE IF EXISTS "${name}"`);
+      await admin.end();
+    }
   });
 });

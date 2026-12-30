@@ -358,6 +358,7 @@ model User {
   subscriptions  Subscription[]
   transactions   Transaction[]
   paymentMethods PaymentMethod[]
+  billingAccount BillingAccount?
   ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
@@ -464,6 +465,7 @@ model Workspace {
   members     WorkspaceMember[]
   invitations WorkspaceInvitation[]
   subscriptions Subscription[]
+  billingAccount BillingAccountWorkspace?
   transactions Transaction[]
   ahrefsDomainRatings AhrefsDomainRating[]
   platformConnections PlatformConnection[]
@@ -618,7 +620,9 @@ model SubscriptionPlan {
 model Subscription {
   id       String               @id @default(uuid())
   userId   String
-  workspaceId String
+  /// Null when the subscription belongs to a billing account and covers the workspaces listed there.
+  workspaceId String?
+  billingAccountId String?
   planId   String
   status   SubscriptionStatus   @default(ACTIVE)
   provider SubscriptionProvider
@@ -635,12 +639,44 @@ model Subscription {
 
   // Relations
   user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  workspace    Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  workspace    Workspace?       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  billingAccount BillingAccount? @relation(fields: [billingAccountId], references: [id], onDelete: NoAction)
   plan         SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
   transactions Transaction[]
 
   @@index([workspaceId])
-  // Raw SQL migration enforces one current/pending subscription per workspace.
+  @@index([billingAccountId])
+  // Raw SQL migrations enforce one current/pending subscription per workspace, one per billing account that names no
+  // workspace, and that every subscription names a workspace or a billing account.
+}
+
+/// Someone who pays for workspaces. It says nothing about who may open them: that is WorkspaceMember alone.
+model BillingAccount {
+  id          String   @id @default(uuid())
+  ownerUserId String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner         User                      @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  workspaces    BillingAccountWorkspace[]
+  subscriptions Subscription[]
+}
+
+/// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
+model BillingAccountWorkspace {
+  workspaceId      String    @id
+  billingAccountId String
+  /// Null until the payment for this workspace is confirmed.
+  activatedAt      DateTime?
+  /// Set when the workspace was taken off the account: the end of the time that is already paid.
+  endsAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  workspace      Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  billingAccount BillingAccount @relation(fields: [billingAccountId], references: [id], onDelete: Cascade)
+
+  @@index([billingAccountId])
 }
 
 model PaymentMethod {
