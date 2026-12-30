@@ -1177,6 +1177,40 @@ export type EnumScheduledReportDeliveryStatusWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumScheduledReportDeliveryStatusFilter<$PrismaModel>
 }
 
+export type EnumIncidentCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentCategory | Prisma.EnumIncidentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel> | $Enums.IncidentCategory
+}
+
+export type EnumIncidentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentStatus | Prisma.EnumIncidentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel> | $Enums.IncidentStatus
+}
+
+export type EnumIncidentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentCategory | Prisma.EnumIncidentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.IncidentCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel>
+}
+
+export type EnumIncidentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentStatus | Prisma.EnumIncidentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel>
+}
+
 export type EnumReportRunStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ReportRunStatus | Prisma.EnumReportRunStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ReportRunStatus[] | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>
@@ -2500,6 +2534,40 @@ export type NestedEnumScheduledReportDeliveryStatusWithAggregatesFilter<$PrismaM
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumScheduledReportDeliveryStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumScheduledReportDeliveryStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumIncidentCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentCategory | Prisma.EnumIncidentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel> | $Enums.IncidentCategory
+}
+
+export type NestedEnumIncidentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentStatus | Prisma.EnumIncidentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel> | $Enums.IncidentStatus
+}
+
+export type NestedEnumIncidentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentCategory | Prisma.EnumIncidentCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentCategory[] | Prisma.ListEnumIncidentCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.IncidentCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIncidentCategoryFilter<$PrismaModel>
+}
+
+export type NestedEnumIncidentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.IncidentStatus | Prisma.EnumIncidentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.IncidentStatus[] | Prisma.ListEnumIncidentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumIncidentStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumIncidentStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumReportRunStatusFilter<$PrismaModel = never> = {

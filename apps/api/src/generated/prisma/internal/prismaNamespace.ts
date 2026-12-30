@@ -474,6 +474,10 @@ export const ModelName = {
   ScheduledReportDelivery: 'ScheduledReportDelivery',
   ReleaseMaintenance: 'ReleaseMaintenance',
   OperatorAlertState: 'OperatorAlertState',
+  AlertPolicy: 'AlertPolicy',
+  Incident: 'Incident',
+  IncidentEvent: 'IncidentEvent',
+  IncidentNotice: 'IncidentNotice',
   ReportRun: 'ReportRun',
   FxRate: 'FxRate',
   FxNonPublicationDate: 'FxNonPublicationDate',
@@ -513,7 +517,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "alertPolicy" | "incident" | "incidentEvent" | "incidentNotice" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6215,6 +6219,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AlertPolicy: {
+      payload: Prisma.$AlertPolicyPayload<ExtArgs>
+      fields: Prisma.AlertPolicyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AlertPolicyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AlertPolicyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        findFirst: {
+          args: Prisma.AlertPolicyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AlertPolicyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        findMany: {
+          args: Prisma.AlertPolicyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>[]
+        }
+        create: {
+          args: Prisma.AlertPolicyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        createMany: {
+          args: Prisma.AlertPolicyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AlertPolicyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>[]
+        }
+        delete: {
+          args: Prisma.AlertPolicyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        update: {
+          args: Prisma.AlertPolicyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        deleteMany: {
+          args: Prisma.AlertPolicyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AlertPolicyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AlertPolicyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>[]
+        }
+        upsert: {
+          args: Prisma.AlertPolicyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPolicyPayload>
+        }
+        aggregate: {
+          args: Prisma.AlertPolicyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAlertPolicy>
+        }
+        groupBy: {
+          args: Prisma.AlertPolicyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AlertPolicyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AlertPolicyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AlertPolicyCountAggregateOutputType> | number
+        }
+      }
+    }
+    Incident: {
+      payload: Prisma.$IncidentPayload<ExtArgs>
+      fields: Prisma.IncidentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncidentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncidentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        findFirst: {
+          args: Prisma.IncidentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncidentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        findMany: {
+          args: Prisma.IncidentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>[]
+        }
+        create: {
+          args: Prisma.IncidentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        createMany: {
+          args: Prisma.IncidentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IncidentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>[]
+        }
+        delete: {
+          args: Prisma.IncidentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        update: {
+          args: Prisma.IncidentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        deleteMany: {
+          args: Prisma.IncidentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncidentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IncidentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>[]
+        }
+        upsert: {
+          args: Prisma.IncidentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        aggregate: {
+          args: Prisma.IncidentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncident>
+        }
+        groupBy: {
+          args: Prisma.IncidentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncidentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentCountAggregateOutputType> | number
+        }
+      }
+    }
+    IncidentEvent: {
+      payload: Prisma.$IncidentEventPayload<ExtArgs>
+      fields: Prisma.IncidentEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncidentEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncidentEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        findFirst: {
+          args: Prisma.IncidentEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncidentEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        findMany: {
+          args: Prisma.IncidentEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>[]
+        }
+        create: {
+          args: Prisma.IncidentEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        createMany: {
+          args: Prisma.IncidentEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IncidentEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>[]
+        }
+        delete: {
+          args: Prisma.IncidentEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        update: {
+          args: Prisma.IncidentEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.IncidentEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncidentEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IncidentEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.IncidentEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentEventPayload>
+        }
+        aggregate: {
+          args: Prisma.IncidentEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncidentEvent>
+        }
+        groupBy: {
+          args: Prisma.IncidentEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncidentEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    IncidentNotice: {
+      payload: Prisma.$IncidentNoticePayload<ExtArgs>
+      fields: Prisma.IncidentNoticeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncidentNoticeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncidentNoticeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        findFirst: {
+          args: Prisma.IncidentNoticeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncidentNoticeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        findMany: {
+          args: Prisma.IncidentNoticeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>[]
+        }
+        create: {
+          args: Prisma.IncidentNoticeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        createMany: {
+          args: Prisma.IncidentNoticeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IncidentNoticeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>[]
+        }
+        delete: {
+          args: Prisma.IncidentNoticeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        update: {
+          args: Prisma.IncidentNoticeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        deleteMany: {
+          args: Prisma.IncidentNoticeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncidentNoticeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IncidentNoticeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>[]
+        }
+        upsert: {
+          args: Prisma.IncidentNoticeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentNoticePayload>
+        }
+        aggregate: {
+          args: Prisma.IncidentNoticeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncidentNotice>
+        }
+        groupBy: {
+          args: Prisma.IncidentNoticeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentNoticeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncidentNoticeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentNoticeCountAggregateOutputType> | number
+        }
+      }
+    }
     ReportRun: {
       payload: Prisma.$ReportRunPayload<ExtArgs>
       fields: Prisma.ReportRunFieldRefs
@@ -9568,6 +9868,82 @@ export const OperatorAlertStateScalarFieldEnum = {
 export type OperatorAlertStateScalarFieldEnum = (typeof OperatorAlertStateScalarFieldEnum)[keyof typeof OperatorAlertStateScalarFieldEnum]
 
 
+export const AlertPolicyScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  isEnabled: 'isEnabled',
+  rules: 'rules',
+  channels: 'channels',
+  recipientUserIds: 'recipientUserIds',
+  escalationUserId: 'escalationUserId',
+  escalateAfterMinutes: 'escalateAfterMinutes',
+  quietHoursStart: 'quietHoursStart',
+  quietHoursEnd: 'quietHoursEnd',
+  minimumSeverity: 'minimumSeverity',
+  evaluatedAt: 'evaluatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AlertPolicyScalarFieldEnum = (typeof AlertPolicyScalarFieldEnum)[keyof typeof AlertPolicyScalarFieldEnum]
+
+
+export const IncidentScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  ruleKey: 'ruleKey',
+  entityKey: 'entityKey',
+  category: 'category',
+  severity: 'severity',
+  status: 'status',
+  title: 'title',
+  evidence: 'evidence',
+  episode: 'episode',
+  firstSeenAt: 'firstSeenAt',
+  openedAt: 'openedAt',
+  lastSeenAt: 'lastSeenAt',
+  acknowledgedAt: 'acknowledgedAt',
+  assigneeUserId: 'assigneeUserId',
+  resolvedAt: 'resolvedAt',
+  resolution: 'resolution',
+  clearedAt: 'clearedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
+
+
+export const IncidentEventScalarFieldEnum = {
+  id: 'id',
+  incidentId: 'incidentId',
+  kind: 'kind',
+  actorUserId: 'actorUserId',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type IncidentEventScalarFieldEnum = (typeof IncidentEventScalarFieldEnum)[keyof typeof IncidentEventScalarFieldEnum]
+
+
+export const IncidentNoticeScalarFieldEnum = {
+  id: 'id',
+  incidentId: 'incidentId',
+  episode: 'episode',
+  kind: 'kind',
+  channel: 'channel',
+  recipientKey: 'recipientKey',
+  status: 'status',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  deliveredAt: 'deliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncidentNoticeScalarFieldEnum = (typeof IncidentNoticeScalarFieldEnum)[keyof typeof IncidentNoticeScalarFieldEnum]
+
+
 export const ReportRunScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -10902,6 +11278,34 @@ export type ListEnumReportComparisonModeFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'IncidentCategory'
+ */
+export type EnumIncidentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'IncidentCategory[]'
+ */
+export type ListEnumIncidentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'IncidentStatus'
+ */
+export type EnumIncidentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'IncidentStatus[]'
+ */
+export type ListEnumIncidentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'ReportRunStatus'
  */
 export type EnumReportRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportRunStatus'>
@@ -11254,6 +11658,10 @@ export type GlobalOmitConfig = {
   scheduledReportDelivery?: Prisma.ScheduledReportDeliveryOmit
   releaseMaintenance?: Prisma.ReleaseMaintenanceOmit
   operatorAlertState?: Prisma.OperatorAlertStateOmit
+  alertPolicy?: Prisma.AlertPolicyOmit
+  incident?: Prisma.IncidentOmit
+  incidentEvent?: Prisma.IncidentEventOmit
+  incidentNotice?: Prisma.IncidentNoticeOmit
   reportRun?: Prisma.ReportRunOmit
   fxRate?: Prisma.FxRateOmit
   fxNonPublicationDate?: Prisma.FxNonPublicationDateOmit

@@ -105,7 +105,7 @@ function providerSelections(workspaceId: string, { sources }: ProviderPolicy): S
     const slug = platformDbToSlug[sources.ads];
     selections.push(
       and('ReportRun', reportsWithPlatform(sources.ads)),
-      { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here },
+      { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here }, { table: 'Incident', where: here },
       and('AdPulseDailyAdMetric', platform), and('AdPulseDailyConversionMetric', platform),
       and('AdPulseDailySyncState', Prisma.sql`t."sourceType" = 'ADS' AND lower(t."source") = ${slug}`),
       // Accounts, their coverage rows and the connection itself.
@@ -147,7 +147,7 @@ function providerSelections(workspaceId: string, { sources }: ProviderPolicy): S
     selections.push(
       // Attributed revenue is part of every report and snapshot, without a provider name.
       { table: 'ReportRun', where: here },
-      { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here },
+      { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here }, { table: 'Incident', where: here },
       and('AdPulseDailyPaymentMetric', Prisma.sql`t."source" = ${source}`),
       and('AdPulseEvent', Prisma.sql`EXISTS (SELECT 1 FROM "AdPulsePurchase" p
         WHERE p."id" = t."purchaseId" AND lower(p."provider") = ${source})`),
@@ -355,6 +355,9 @@ function expiredSelections(policy: ProviderPolicy, now: Date): Selection[] {
     selections.push(
       { table: 'ReportRun', where: Prisma.sql`${old} AND ${reportsWithPlatform(sources.ads)}` },
       { table: 'DailyInsightSnapshot', where: Prisma.sql`${old} AND EXISTS (SELECT 1 FROM "PlatformConnection" c
+        WHERE c."workspaceId" = t."workspaceId" AND c."platform"::text = ${sources.ads})` },
+      // The evidence of an incident can quote these figures. An open one gets new evidence with every evaluation.
+      { table: 'Incident', where: Prisma.sql`t."lastSeenAt" < ${daysAfter(now, -maxAgeDays)} AND EXISTS (SELECT 1 FROM "PlatformConnection" c
         WHERE c."workspaceId" = t."workspaceId" AND c."platform"::text = ${sources.ads})` },
       { table: 'AdPulseDailyAdMetric', where: Prisma.sql`${old} AND ${platform}` },
       { table: 'AdPulseDailyConversionMetric', where: Prisma.sql`${old} AND ${platform}` },

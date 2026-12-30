@@ -218,6 +218,17 @@ describe('deleting an account', () => {
     await prisma.workspaceMember.create({ data: { workspaceId: 'other', userId: owner.id, role: 'GUEST' } });
     await prisma.refreshTokenSession.create({ data: { id: 'session', userId: owner.id, tokenHash: 'session', expiresAt: new Date(Date.now() + day) } });
     await prisma.supportRequest.create({ data: { userId: owner.id, title: 'Help', email: 'a@example.com', description: 'Text' } });
+    const seen = { firstSeenAt: new Date(), openedAt: new Date(), lastSeenAt: new Date() };
+    for (const workspaceId of ['one', 'other']) {
+      await prisma.alertPolicy.create({ data: { workspaceId, rules: {}, recipientUserIds: [owner.id, other.id], escalationUserId: owner.id } });
+      await prisma.incident.create({
+        data: {
+          ...seen, workspaceId, ruleKey: 'reconnect', entityKey: 'meta', category: 'OPERATIONAL', severity: 'critical', title: 'Reconnect', evidence: {}, assigneeUserId: owner.id,
+          events: { create: { kind: 'acknowledged', actorUserId: owner.id } },
+          notices: { create: [owner.id, other.id].map((recipientKey) => ({ episode: 1, kind: 'opened', channel: 'email', recipientKey })) },
+        },
+      });
+    }
     await prisma.memberDigest.create({ data: { userId: owner.id, isEnabled: true, timezone: 'Europe/Kyiv', deliveryTime: '08:00' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
@@ -231,11 +242,17 @@ describe('deleting an account', () => {
     expect(await prisma.refreshTokenSession.count({ where: { userId: owner.id } })).toBe(0);
     expect(await prisma.supportRequest.count()).toBe(0);
     expect(await prisma.memberDigest.count()).toBe(0);
+    // An incident of another workspace stays and no longer names this person.
+    expect(await prisma.incident.findFirstOrThrow({ where: { workspaceId: 'other' }, include: { events: true, notices: true } })).toMatchObject({
+      assigneeUserId: null, events: [{ kind: 'acknowledged', actorUserId: null }], notices: [{ recipientKey: other.id }],
+    });
+    expect(await prisma.alertPolicy.findUniqueOrThrow({ where: { workspaceId: 'other' } })).toMatchObject({ recipientUserIds: [other.id], escalationUserId: null });
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 
     await run();
     expect((await prisma.workspace.findMany({ select: { id: true } })).map(({ id }) => id)).toEqual(['other']);
     expect(await countSecrets('other')).toBeGreaterThanOrEqual(12);
+    expect(await prisma.incident.count()).toBe(1);
     expect(await prisma.transaction.count({ where: { id: 'charge', workspaceId: null } })).toBe(1);
     expect(await prisma.adPulseDeletionRecord.count({ where: { completedAt: null } })).toBe(0);
     // The address is free again.

@@ -361,6 +361,8 @@ model User {
   billingAccount BillingAccount?
   trial          OwnerTrial?
   digest         MemberDigest?
+  assignedIncidents Incident[]
+  incidentEvents IncidentEvent[]
   ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
@@ -479,6 +481,8 @@ model Workspace {
   changeMarkers ChangeMarker[]
   dailyInsightSnapshots DailyInsightSnapshot[]
   operatorAlertStates OperatorAlertState[]
+  alertPolicy AlertPolicy?
+  incidents Incident[]
   notificationChannels NotificationChannel[]
   shopifyRedactions ShopifyRedaction[]
   paymentIntegrations PaymentIntegration[]
@@ -2502,6 +2506,123 @@ model OperatorAlertState {
   @@unique([workspaceId, ruleKey, entityKey])
   @@index([userId, cooldownUntil])
   @@index([workspaceId, cooldownUntil])
+}
+
+/// The alert rules of one workspace and where its incident messages go. An edition defines what `rules` holds. The community
+/// edition never writes this table or the three incident tables below.
+model AlertPolicy {
+  workspaceId          String    @id
+  isEnabled            Boolean   @default(false)
+  rules                Json
+  /// "telegram", "slack" or "email".
+  channels             String[]
+  /// Who gets the email. Membership is checked again before every message.
+  recipientUserIds     String[]
+  escalationUserId     String?
+  /// Null means no escalation.
+  escalateAfterMinutes Int?
+  /// "HH:mm" in the reporting timezone of the workspace.
+  quietHoursStart      String?
+  quietHoursEnd        String?
+  minimumSeverity      String    @default("medium")
+  evaluatedAt          DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([isEnabled])
+}
+
+enum IncidentCategory {
+  OPERATIONAL
+  TRACKING
+  PERFORMANCE
+}
+
+enum IncidentStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+/// One problem of one workspace. The same problem keeps its row, and `episode` counts how often it was opened. The unique
+/// key is what stops two processes from opening it twice.
+model Incident {
+  id             String           @id @default(uuid())
+  workspaceId    String
+  ruleKey        String
+  entityKey      String
+  category       IncidentCategory
+  severity       String
+  status         IncidentStatus   @default(OPEN)
+  title          String
+  /// The values, the comparison window, the confidence, likely explanations and the next step of the last evaluation.
+  evidence       Json
+  episode        Int              @default(1)
+  firstSeenAt    DateTime
+  /// The start of the current episode.
+  openedAt       DateTime
+  lastSeenAt     DateTime
+  acknowledgedAt DateTime?
+  assigneeUserId String?
+  resolvedAt     DateTime?
+  /// Why it was resolved, such as "recovered" or "manual".
+  resolution     String?
+  /// The first evaluation after a manual resolution that no longer found the problem.
+  clearedAt      DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  workspace Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  assignee  User?            @relation(fields: [assigneeUserId], references: [id], onDelete: SetNull)
+  events    IncidentEvent[]
+  notices   IncidentNotice[]
+
+  @@unique([workspaceId, ruleKey, entityKey])
+  @@index([workspaceId, status, lastSeenAt])
+  @@index([assigneeUserId])
+}
+
+/// What happened to an incident. Rows are only added.
+model IncidentEvent {
+  id          String   @id @default(uuid())
+  incidentId  String
+  kind        String
+  /// Null for the system, and for a person whose account was deleted.
+  actorUserId String?
+  detail      Json?
+  createdAt   DateTime @default(now())
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  actor    User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([incidentId, createdAt])
+  @@index([actorUserId])
+}
+
+/// One message to one place. The unique key allows each kind once per episode, however many processes run.
+model IncidentNotice {
+  id           String                        @id @default(uuid())
+  incidentId   String
+  episode      Int
+  /// "opened", "escalated" or "recovered".
+  kind         String
+  channel      String
+  /// The user of an email, or "workspace" for a channel of the workspace.
+  recipientKey String
+  status       ScheduledReportDeliveryStatus @default(PENDING)
+  attempts     Int                           @default(0)
+  attemptedAt  DateTime?
+  retryAt      DateTime?
+  deliveredAt  DateTime?
+  createdAt    DateTime                      @default(now())
+  updatedAt    DateTime                      @updatedAt
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@unique([incidentId, episode, kind, channel, recipientKey])
+  @@index([status, retryAt])
 }
 
 model ReportRun {

@@ -1,6 +1,8 @@
 import type { Request, Router } from 'express';
 import type { Prisma } from './generated/prisma/client';
 import { isSelfHosted } from './config/deployment';
+import type { OperatorAlertCandidate } from './modules/adPulse/reportMessages/operatorAlertRules';
+import type { DateRange } from './modules/adPulse/types';
 
 export type WorkspaceRef = { id: string; ownerUserId: string };
 
@@ -68,6 +70,14 @@ export interface ProductTelemetry {
   identify(user: ObservedUser): Promise<void>;
 }
 
+/** Every finding of a report that was just delivered, before the core drops what it has sent already. */
+export type OperatorAlertReview = {
+  workspace: WorkspaceRef;
+  range: DateRange;
+  reportRunId: string | null;
+  candidates: readonly OperatorAlertCandidate[];
+};
+
 export type ProviderSync = { workspace: WorkspaceRef; provider: string };
 
 /** A background job of the extension. It coordinates processes itself, for example with `runWithSchedulerLock`. */
@@ -94,6 +104,12 @@ export interface ServerExtension {
    * process stops before it. `ProviderSyncCompletion` has the lasting record.
    */
   onProviderSyncCompleted?(sync: ProviderSync): Promise<void>;
+  /**
+   * Lets an extension with its own alerts take over the urgent alerts of a workspace, so that nobody gets two warnings
+   * about one problem. After `true` the core sends nothing. It is also called without findings. A failure counts as
+   * `false`, because a warning from the core is better than none.
+   */
+  takeOperatorAlerts?(review: OperatorAlertReview): Promise<boolean>;
   /** Started and stopped with the jobs of the core. */
   readonly workers?: readonly ExtensionWorker[];
   /** Runs after the database connection opens and before the server accepts requests. */

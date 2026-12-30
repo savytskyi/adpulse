@@ -4,7 +4,7 @@
 export { startServer } from './server';
 export { deployWithMigrations } from './scripts/deployWithMigrations';
 export type {
-  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, ProductTelemetry, ProviderSync, ServerExtension,
+  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, OperatorAlertReview, ProductTelemetry, ProviderSync, ServerExtension,
   SignupTracking, WorkspaceRef,
 } from './serverExtension';
 export { installServerExtension } from './serverExtension';
@@ -74,6 +74,19 @@ export { accumulateMetricValues, createMetricAccumulator, finalizeMoneyMetrics }
 export type { MetricInputs } from './modules/adPulse/reportMetricPolicy';
 export { platformDbToSlug } from './modules/adPulse/types';
 export type { DateRange } from './modules/adPulse/types';
+
+// Alerts of an edition, with the thresholds, quiet hours and channels of the core.
+export { validateDeliveryChannels } from './modules/adPulse/delivery/deliveryChannels';
+export { rejectedByProvider } from './modules/adPulse/delivery/scheduledReportDelivery';
+export { SlackNotificationService } from './modules/adPulse/delivery/slackNotificationService';
+export { TelegramService } from './modules/adPulse/delivery/telegramService';
+export { insightsConfig } from './modules/adPulse/insights/config';
+export { isCompletePaymentCoverage } from './modules/adPulse/payments/paymentCoverage';
+export { getPaymentProviderLabel } from './modules/adPulse/payments/paymentTypes';
+export type { SavedPaymentReport } from './modules/adPulse/payments/paymentTypes';
+export { buildPlainTextEmailHtml } from './modules/adPulse/reportMessages/deliveryFormatting';
+export { isWithinQuietHours } from './modules/adPulse/reportMessages/operatorAlertService';
+export { isSyntheticConnection } from './modules/adPulse/syntheticData/syntheticData';
 
 // Personal scheduled emails, with the due rules of the scheduled reports.
 export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';

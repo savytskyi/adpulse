@@ -1,5 +1,6 @@
 import prisma from '../../../lib/database';
 import { logger } from '../../../lib/logger';
+import { serverExtension } from '../../../serverExtension';
 import { EmailService } from '../../../services/emailService';
 import { buildPlainTextEmailHtml, buildReportDetailsUrl } from './deliveryFormatting';
 import { validateDeliveryChannels } from '../delivery/deliveryChannels';
@@ -218,6 +219,18 @@ export class OperatorAlertService {
     return deliveredChannels;
   }
 
+  private async isTakenOver(scope: AdPulseTenantScope & { workspaceId: string }, context: OperatorAlertSnapshotContext, candidates: OperatorAlertCandidate[]) {
+    const { takeOperatorAlerts } = serverExtension();
+    if (!takeOperatorAlerts) return false;
+    const workspace = { id: scope.workspaceId, ownerUserId: getTenantUserId(scope) };
+    try {
+      return await takeOperatorAlerts({ workspace, range: context.range, reportRunId: context.reportRunId, candidates });
+    } catch (error) {
+      logger.error('operator_alert_takeover_failed', { workspaceId: workspace.id, error });
+      return false;
+    }
+  }
+
   private async loadConfig(scope: AdPulseTenantScope): Promise<OperatorAlertConfig | null> {
     const resolvedScope = await resolveTenantWorkspaceScope(scope);
     return this.prismaClient.reportConfig.findUnique({
@@ -250,7 +263,16 @@ export class OperatorAlertService {
     const resolvedScope = await resolveTenantWorkspaceScope(scope);
     const userId = getTenantUserId(resolvedScope);
 
-    if (!config.urgentAlertsEnabled || isWithinQuietHours({
+    if (!config.urgentAlertsEnabled) {
+      return { alerts: [], deliveredChannels: [] };
+    }
+
+    const alerts = buildOperatorAlertCandidates({
+      snapshot: snapshotContext.snapshot,
+      minimumSeverity: normalizeMinimumSeverity(config.minimumSeverity),
+      weakSignalAlertsEnabled: config.weakSignalAlertsEnabled,
+    });
+    if (await this.isTakenOver(resolvedScope, snapshotContext, alerts) || isWithinQuietHours({
       now,
       timezone: config.timezone,
       quietHoursStart: config.quietHoursStart,
@@ -267,13 +289,7 @@ export class OperatorAlertService {
     }
 
     const user = await this.prismaClient.user.findUnique({ where: { id: userId }, select: { email: true } });
-    const minimumSeverity = normalizeMinimumSeverity(config.minimumSeverity);
     const detailsUrl = buildReportDetailsUrl(process.env.FRONTEND_URL, snapshotContext.range, snapshotContext.reportRunId);
-    const alerts = buildOperatorAlertCandidates({
-      snapshot: snapshotContext.snapshot,
-      minimumSeverity,
-      weakSignalAlertsEnabled: config.weakSignalAlertsEnabled,
-    });
     const dedupedAlerts = await this.filterDedupedAlerts(resolvedScope, alerts, now);
 
     if (dedupedAlerts.length === 0) {

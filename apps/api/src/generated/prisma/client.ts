@@ -428,6 +428,28 @@ export type ReleaseMaintenance = Prisma.ReleaseMaintenanceModel
  */
 export type OperatorAlertState = Prisma.OperatorAlertStateModel
 /**
+ * Model AlertPolicy
+ * The alert rules of one workspace and where its incident messages go. An edition defines what `rules` holds. The community
+ * edition never writes this table or the three incident tables below.
+ */
+export type AlertPolicy = Prisma.AlertPolicyModel
+/**
+ * Model Incident
+ * One problem of one workspace. The same problem keeps its row, and `episode` counts how often it was opened. The unique
+ * key is what stops two processes from opening it twice.
+ */
+export type Incident = Prisma.IncidentModel
+/**
+ * Model IncidentEvent
+ * What happened to an incident. Rows are only added.
+ */
+export type IncidentEvent = Prisma.IncidentEventModel
+/**
+ * Model IncidentNotice
+ * One message to one place. The unique key allows each kind once per episode, however many processes run.
+ */
+export type IncidentNotice = Prisma.IncidentNoticeModel
+/**
  * Model ReportRun
  * 
  */

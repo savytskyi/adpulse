@@ -128,6 +128,10 @@ export const ModelName = {
   ScheduledReportDelivery: 'ScheduledReportDelivery',
   ReleaseMaintenance: 'ReleaseMaintenance',
   OperatorAlertState: 'OperatorAlertState',
+  AlertPolicy: 'AlertPolicy',
+  Incident: 'Incident',
+  IncidentEvent: 'IncidentEvent',
+  IncidentNotice: 'IncidentNotice',
   ReportRun: 'ReportRun',
   FxRate: 'FxRate',
   FxNonPublicationDate: 'FxNonPublicationDate',
@@ -1706,6 +1710,82 @@ export const OperatorAlertStateScalarFieldEnum = {
 } as const
 
 export type OperatorAlertStateScalarFieldEnum = (typeof OperatorAlertStateScalarFieldEnum)[keyof typeof OperatorAlertStateScalarFieldEnum]
+
+
+export const AlertPolicyScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  isEnabled: 'isEnabled',
+  rules: 'rules',
+  channels: 'channels',
+  recipientUserIds: 'recipientUserIds',
+  escalationUserId: 'escalationUserId',
+  escalateAfterMinutes: 'escalateAfterMinutes',
+  quietHoursStart: 'quietHoursStart',
+  quietHoursEnd: 'quietHoursEnd',
+  minimumSeverity: 'minimumSeverity',
+  evaluatedAt: 'evaluatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AlertPolicyScalarFieldEnum = (typeof AlertPolicyScalarFieldEnum)[keyof typeof AlertPolicyScalarFieldEnum]
+
+
+export const IncidentScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  ruleKey: 'ruleKey',
+  entityKey: 'entityKey',
+  category: 'category',
+  severity: 'severity',
+  status: 'status',
+  title: 'title',
+  evidence: 'evidence',
+  episode: 'episode',
+  firstSeenAt: 'firstSeenAt',
+  openedAt: 'openedAt',
+  lastSeenAt: 'lastSeenAt',
+  acknowledgedAt: 'acknowledgedAt',
+  assigneeUserId: 'assigneeUserId',
+  resolvedAt: 'resolvedAt',
+  resolution: 'resolution',
+  clearedAt: 'clearedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
+
+
+export const IncidentEventScalarFieldEnum = {
+  id: 'id',
+  incidentId: 'incidentId',
+  kind: 'kind',
+  actorUserId: 'actorUserId',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type IncidentEventScalarFieldEnum = (typeof IncidentEventScalarFieldEnum)[keyof typeof IncidentEventScalarFieldEnum]
+
+
+export const IncidentNoticeScalarFieldEnum = {
+  id: 'id',
+  incidentId: 'incidentId',
+  episode: 'episode',
+  kind: 'kind',
+  channel: 'channel',
+  recipientKey: 'recipientKey',
+  status: 'status',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  deliveredAt: 'deliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncidentNoticeScalarFieldEnum = (typeof IncidentNoticeScalarFieldEnum)[keyof typeof IncidentNoticeScalarFieldEnum]
 
 
 export const ReportRunScalarFieldEnum = {
