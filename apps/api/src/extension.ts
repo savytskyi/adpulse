@@ -53,5 +53,28 @@ export { normalizeCurrency } from './modules/adPulse/money/reportCurrency';
 export { fetchMetaProfile } from './modules/adPulse/conversations/metaProfile';
 export { adDailySyncService } from './modules/adPulse/adAccounts/adDailySyncService';
 export { ReportingService } from './modules/adPulse/reporting/reportingService';
+export { getPlatformDisplayName } from './modules/adPulse/adMetrics/platformCatalog';
 export { EmailService } from './services/emailService';
 export { workspaceService } from './services/workspaceService';
+
+// Reading the stored daily reports of several workspaces at once, by the rules of the core.
+export { resolveAccountInterpretation } from './modules/adPulse/adMetrics/accountInterpretation';
+export { buildAccountScopeKey } from './modules/adPulse/adMetrics/scopeKeys';
+export { compareInsightsByPriority } from './modules/adPulse/insights/priority';
+export { getEffectiveInsightPriorityGroup, getInsightStatusLabel } from './modules/adPulse/insights/classification';
+export type { DailyInsight } from './modules/adPulse/insights/types';
+export { canonicalReportingTimezone, shiftDateString, zonedDateString } from './modules/adPulse/reportContract/reportCalendar';
+export { readOptionalReportRange } from './modules/adPulse/reportContract/reportDateRange';
+export { formatPeriodLabelFromRange, listDateRangeDays, resolveReportRanges, toUtcDate } from './modules/adPulse/reportContract/reportRanges';
+export { isCompleteDailySnapshot, isUsableHistoryRun } from './modules/adPulse/reportData/reportRunEligibility';
+export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope } from './modules/adPulse/reportData/reportScope';
+export { percentDelta } from './modules/adPulse/reportData/reportSummaries';
+export { extractStoredReportSummary } from './modules/adPulse/reportData/storedRuns';
+export { accumulateMetricValues, createMetricAccumulator, finalizeMoneyMetrics } from './modules/adPulse/reportMetricPolicy';
+export type { MetricInputs } from './modules/adPulse/reportMetricPolicy';
+export { platformDbToSlug } from './modules/adPulse/types';
+export type { DateRange } from './modules/adPulse/types';
+
+// Personal scheduled emails, with the due rules of the scheduled reports.
+export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';
+export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerService';

@@ -408,6 +408,7 @@ export const ModelName = {
   BillingAccount: 'BillingAccount',
   ProviderSyncCompletion: 'ProviderSyncCompletion',
   OwnerTrial: 'OwnerTrial',
+  MemberDigest: 'MemberDigest',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -512,7 +513,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1327,6 +1328,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OwnerTrialCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OwnerTrialCountAggregateOutputType> | number
+        }
+      }
+    }
+    MemberDigest: {
+      payload: Prisma.$MemberDigestPayload<ExtArgs>
+      fields: Prisma.MemberDigestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MemberDigestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MemberDigestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        findFirst: {
+          args: Prisma.MemberDigestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MemberDigestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        findMany: {
+          args: Prisma.MemberDigestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>[]
+        }
+        create: {
+          args: Prisma.MemberDigestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        createMany: {
+          args: Prisma.MemberDigestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MemberDigestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>[]
+        }
+        delete: {
+          args: Prisma.MemberDigestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        update: {
+          args: Prisma.MemberDigestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        deleteMany: {
+          args: Prisma.MemberDigestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MemberDigestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MemberDigestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>[]
+        }
+        upsert: {
+          args: Prisma.MemberDigestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberDigestPayload>
+        }
+        aggregate: {
+          args: Prisma.MemberDigestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMemberDigest>
+        }
+        groupBy: {
+          args: Prisma.MemberDigestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MemberDigestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MemberDigestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MemberDigestCountAggregateOutputType> | number
         }
       }
     }
@@ -8131,6 +8206,24 @@ export const OwnerTrialScalarFieldEnum = {
 export type OwnerTrialScalarFieldEnum = (typeof OwnerTrialScalarFieldEnum)[keyof typeof OwnerTrialScalarFieldEnum]
 
 
+export const MemberDigestScalarFieldEnum = {
+  userId: 'userId',
+  isEnabled: 'isEnabled',
+  timezone: 'timezone',
+  deliveryTime: 'deliveryTime',
+  lastSlot: 'lastSlot',
+  lastStatus: 'lastStatus',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  lastDeliveredAt: 'lastDeliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MemberDigestScalarFieldEnum = (typeof MemberDigestScalarFieldEnum)[keyof typeof MemberDigestScalarFieldEnum]
+
+
 export const BillingAccountWorkspaceScalarFieldEnum = {
   workspaceId: 'workspaceId',
   billingAccountId: 'billingAccountId',
@@ -10277,6 +10370,20 @@ export type ListEnumSubscriptionProviderFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'ScheduledReportDeliveryStatus'
+ */
+export type EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledReportDeliveryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ScheduledReportDeliveryStatus[]'
+ */
+export type ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledReportDeliveryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'PaymentMethodType'
  */
 export type EnumPaymentMethodTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethodType'>
@@ -10795,20 +10902,6 @@ export type ListEnumReportComparisonModeFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
- * Reference to a field of type 'ScheduledReportDeliveryStatus'
- */
-export type EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledReportDeliveryStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ScheduledReportDeliveryStatus[]'
- */
-export type ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledReportDeliveryStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'ReportRunStatus'
  */
 export type EnumReportRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportRunStatus'>
@@ -11095,6 +11188,7 @@ export type GlobalOmitConfig = {
   billingAccount?: Prisma.BillingAccountOmit
   providerSyncCompletion?: Prisma.ProviderSyncCompletionOmit
   ownerTrial?: Prisma.OwnerTrialOmit
+  memberDigest?: Prisma.MemberDigestOmit
   billingAccountWorkspace?: Prisma.BillingAccountWorkspaceOmit
   paymentMethod?: Prisma.PaymentMethodOmit
   transaction?: Prisma.TransactionOmit

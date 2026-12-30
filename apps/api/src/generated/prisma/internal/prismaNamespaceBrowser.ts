@@ -62,6 +62,7 @@ export const ModelName = {
   BillingAccount: 'BillingAccount',
   ProviderSyncCompletion: 'ProviderSyncCompletion',
   OwnerTrial: 'OwnerTrial',
+  MemberDigest: 'MemberDigest',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -343,6 +344,24 @@ export const OwnerTrialScalarFieldEnum = {
 } as const
 
 export type OwnerTrialScalarFieldEnum = (typeof OwnerTrialScalarFieldEnum)[keyof typeof OwnerTrialScalarFieldEnum]
+
+
+export const MemberDigestScalarFieldEnum = {
+  userId: 'userId',
+  isEnabled: 'isEnabled',
+  timezone: 'timezone',
+  deliveryTime: 'deliveryTime',
+  lastSlot: 'lastSlot',
+  lastStatus: 'lastStatus',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  lastDeliveredAt: 'lastDeliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MemberDigestScalarFieldEnum = (typeof MemberDigestScalarFieldEnum)[keyof typeof MemberDigestScalarFieldEnum]
 
 
 export const BillingAccountWorkspaceScalarFieldEnum = {

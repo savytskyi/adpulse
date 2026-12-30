@@ -79,6 +79,7 @@ async function eraseUser(tx: Tx, userId: string) {
   await tx.emailVerification.deleteMany({ where: { userId } });
   await tx.paymentMethod.deleteMany({ where: { userId } });
   await tx.supportRequest.deleteMany({ where: { userId } });
+  await tx.memberDigest.deleteMany({ where: { userId } });
   await tx.user.update({
     where: { id: userId },
     data: {

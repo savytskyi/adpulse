@@ -8,11 +8,15 @@ export { lazyPage } from './lib/lazyPage';
 export { useAuth } from './context/AuthContext';
 export { useWorkspace } from './context/WorkspaceContext';
 export { StatusBadge } from './components/StatusBadge';
+export { DateRangePicker } from './components/filters/DateRangePicker';
 
 /** Sends JSON and empty-response requests with the app session, workspace, and token refresh. */
 export { request, requestEmpty, storedReportsApi } from './lib/api';
 export { getStoredAttributionContext } from './lib/attribution';
 export { browserRoute } from './lib/browserRoutes';
-export { formatMoney, formatRelativeDate } from './lib/formatters';
+export { getQuickDateRange } from './lib/dateRanges';
+export type { DateRangeValue } from './lib/dateRanges';
+export { formatMoney, formatNumber, formatRelativeDate } from './lib/formatters';
+export { formatReportDateRange, validateReportDateRange } from './lib/reportDateRange';
 export { captureFrontendException, clearLegacyAnalyticsStorage, privatePostHogOptions, trackEvent } from './lib/telemetry';
 export type { AttributionContext, AttributionData } from './lib/types';

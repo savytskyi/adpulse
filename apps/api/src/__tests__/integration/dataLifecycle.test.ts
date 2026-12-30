@@ -218,6 +218,7 @@ describe('deleting an account', () => {
     await prisma.workspaceMember.create({ data: { workspaceId: 'other', userId: owner.id, role: 'GUEST' } });
     await prisma.refreshTokenSession.create({ data: { id: 'session', userId: owner.id, tokenHash: 'session', expiresAt: new Date(Date.now() + day) } });
     await prisma.supportRequest.create({ data: { userId: owner.id, title: 'Help', email: 'a@example.com', description: 'Text' } });
+    await prisma.memberDigest.create({ data: { userId: owner.id, isEnabled: true, timezone: 'Europe/Kyiv', deliveryTime: '08:00' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
 
@@ -229,6 +230,7 @@ describe('deleting an account', () => {
     expect(user).toMatchObject({ isDeleted: true, isActive: false, name: 'Deleted user', email: null, passwordHash: null });
     expect(await prisma.refreshTokenSession.count({ where: { userId: owner.id } })).toBe(0);
     expect(await prisma.supportRequest.count()).toBe(0);
+    expect(await prisma.memberDigest.count()).toBe(0);
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 
     await run();

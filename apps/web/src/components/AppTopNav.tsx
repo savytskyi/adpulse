@@ -607,6 +607,7 @@ export function AppTopNav({
               <nav aria-label="Account links" className="adpulse-user-menu__links">
                 {[{ label: 'Integrations', to: '/app/integrations' }, ...webExtension().accountMenuItems, { label: 'Settings', to: '/app/settings' }]
                   .filter((item) => !('requiresWrite' in item && item.requiresWrite) || selectedWorkspace?.canWrite === true)
+                  .filter((item) => !('minWorkspaces' in item && item.minWorkspaces) || (workspaces?.length ?? 0) >= item.minWorkspaces)
                   .map((item) => (
                     <Link
                       aria-current={isActiveNavItem(pathname, item.to) ? 'page' : undefined}

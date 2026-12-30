@@ -74,6 +74,12 @@ export type ProviderSyncCompletion = Prisma.ProviderSyncCompletionModel
  */
 export type OwnerTrial = Prisma.OwnerTrialModel
 /**
+ * Model MemberDigest
+ * One person's choice to get a summary of all their workspaces by email. The community edition never writes it. It names
+ * no workspace on purpose: who may see what is decided when the summary is sent.
+ */
+export type MemberDigest = Prisma.MemberDigestModel
+/**
  * Model BillingAccountWorkspace
  * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
  */

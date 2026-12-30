@@ -355,6 +355,23 @@ export type EnumSubscriptionProviderWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumSubscriptionProviderFilter<$PrismaModel>
 }
 
+export type EnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScheduledReportDeliveryStatus | Prisma.EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel> | $Enums.ScheduledReportDeliveryStatus | null
+}
+
+export type EnumScheduledReportDeliveryStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScheduledReportDeliveryStatus | Prisma.EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.ScheduledReportDeliveryStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel>
+}
+
 export type EnumPaymentMethodTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.PaymentMethodType | Prisma.EnumPaymentMethodTypeFieldRefInput<$PrismaModel>
   in?: $Enums.PaymentMethodType[] | Prisma.ListEnumPaymentMethodTypeFieldRefInput<$PrismaModel>
@@ -1701,6 +1718,23 @@ export type NestedEnumSubscriptionProviderWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSubscriptionProviderFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSubscriptionProviderFilter<$PrismaModel>
+}
+
+export type NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScheduledReportDeliveryStatus | Prisma.EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel> | $Enums.ScheduledReportDeliveryStatus | null
+}
+
+export type NestedEnumScheduledReportDeliveryStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScheduledReportDeliveryStatus | Prisma.EnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ScheduledReportDeliveryStatus[] | Prisma.ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.ScheduledReportDeliveryStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumScheduledReportDeliveryStatusNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumPaymentMethodTypeFilter<$PrismaModel = never> = {

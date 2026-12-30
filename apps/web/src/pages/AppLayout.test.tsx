@@ -637,6 +637,23 @@ describe('AppLayout', () => {
     vi.restoreAllMocks();
   });
 
+  it.each([[1, false], [2, true]])('with %i workspaces, shows a page for several workspaces: %s', async (count, isShown) => {
+    const user = userEvent.setup();
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension, accountMenuItems: [{ label: 'Clients', to: '/app/clients', minWorkspaces: 2 }],
+    });
+    // A read-only workspace is selected: the condition is about how many there are, not about write access.
+    const guestWorkspace = { ...ownerWorkspace, role: 'GUEST' as const, canWrite: false };
+    render(
+      <MemoryRouter initialEntries={['/app/insights']}>
+        <AppTopNav selectedWorkspace={guestWorkspace} user={{ id: 'user-1', email: 'test@example.com', name: 'Test User' }} workspaces={[guestWorkspace, { ...ownerWorkspace, id: 'second' }].slice(0, count)} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open account menu' }));
+    expect(screen.queryAllByRole('link', { name: 'Clients' })).toHaveLength(isShown ? 1 : 0);
+    vi.restoreAllMocks();
+  });
+
   it('hides owner-only pages of the edition for read-only workspaces', async () => {
     const user = userEvent.setup();
     addPlansPage();

@@ -360,6 +360,7 @@ model User {
   paymentMethods PaymentMethod[]
   billingAccount BillingAccount?
   trial          OwnerTrial?
+  digest         MemberDigest?
   ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
@@ -698,6 +699,30 @@ model OwnerTrial {
   owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
 
   @@index([endsAt])
+}
+
+/// One person's choice to get a summary of all their workspaces by email. The community edition never writes it. It names
+/// no workspace on purpose: who may see what is decided when the summary is sent.
+model MemberDigest {
+  userId          String                         @id
+  isEnabled       Boolean                        @default(false)
+  timezone        String
+  /// "HH:mm" in `timezone`.
+  deliveryTime    String
+  /// The last claimed delivery, such as "daily:2027-01-03". The row stays when the choice is switched off, so switching it
+  /// on again cannot send the same day twice.
+  lastSlot        String?
+  lastStatus      ScheduledReportDeliveryStatus?
+  attempts        Int                            @default(0)
+  attemptedAt     DateTime?
+  retryAt         DateTime?
+  lastDeliveredAt DateTime?
+  createdAt       DateTime                       @default(now())
+  updatedAt       DateTime                       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([isEnabled])
 }
 
 /// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
