@@ -1,4 +1,4 @@
-import { isLinkedInAdsEnabled, isSelfHosted, isYouTubeEnabled } from '../../config/deployment';
+import { isLinkedInAdsEnabled, isSelfHosted, isYouTubeEnabled, listProvidersOffWithCredentials } from '../../config/deployment';
 import { validateProductionConfig } from '../../config/productionConfig';
 import { YouTubeAudienceService } from '../../modules/adPulse/socialAudience/youtubeService';
 import { isYouTubeConfigured } from '../../modules/adPulse/providers/youtubeApp';
@@ -15,8 +15,25 @@ describe('deployment modes', () => {
     expect(isSelfHosted({ ADPULSE_DEPLOYMENT: 'Hosted ' })).toBe(true);
     const hosted = { ADPULSE_DEPLOYMENT: 'hosted' };
     expect(isSelfHosted(hosted)).toBe(false);
-    expect(isLinkedInAdsEnabled(hosted)).toBe(true);
-    expect(isYouTubeEnabled(hosted)).toBe(true);
+  });
+
+  it.each([
+    ['LinkedIn', isLinkedInAdsEnabled, 'ADPULSE_LINKEDIN_ADS_ENABLED', 'linkedin', { AD_PULSE_LINKEDIN_CLIENT_ID: 'id', AD_PULSE_LINKEDIN_CLIENT_SECRET: 'secret' }],
+    ['YouTube', isYouTubeEnabled, 'ADPULSE_YOUTUBE_ENABLED', 'youtube', { AD_PULSE_YOUTUBE_CLIENT_ID: 'id', AD_PULSE_YOUTUBE_CLIENT_SECRET: 'secret' }],
+  ] as const)('needs the %s switch and active retention in hosted mode', (_name, isEnabled, setting, provider, credentials) => {
+    const hosted = { NODE_ENV: 'production', ADPULSE_DEPLOYMENT: 'hosted', GOOGLE_CLIENT_ID_WEB: 'sign-in', GOOGLE_CLIENT_SECRET: 'sign-in', ...credentials };
+    const enforced = { ...hosted, ADPULSE_PROVIDER_RETENTION: 'enforce' };
+    expect(isEnabled(hosted)).toBe(false);
+    expect(isEnabled(enforced)).toBe(false);
+    expect(isEnabled({ ...hosted, [setting]: 'true' })).toBe(false);
+    expect(isEnabled({ ...enforced, [setting]: 'true', ADPULSE_LIFECYCLE_ENABLED: 'false' })).toBe(false);
+    expect(isEnabled({ ...enforced, [setting]: 'true' })).toBe(true);
+
+    expect(listProvidersOffWithCredentials(hosted)).toEqual([provider]);
+    expect(listProvidersOffWithCredentials({ ...enforced, [setting]: 'true' })).toEqual([]);
+    // A switch without its condition is refused before anything starts.
+    expect(validateProductionConfig({ ...hosted, [setting]: 'true' }).invalid).toContainEqual(expect.stringContaining(setting));
+    expect(validateProductionConfig({ ...enforced, [setting]: 'true' }).invalid).not.toContainEqual(expect.stringContaining(setting));
   });
 
   it('keeps retention-limited providers off in a self-hosted install until the operator opts in', () => {

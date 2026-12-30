@@ -1,4 +1,5 @@
 import type { AdPlatform } from '../../../generated/prisma/client';
+import { isLinkedInAdsEnabled } from '../../../config/deployment';
 import prisma from '../../../lib/database';
 import { mapWithConcurrency } from '../../../lib/boundedConcurrency';
 import { logger } from '../../../lib/logger';
@@ -27,6 +28,7 @@ import {
   type DailyAdMetricInput,
 } from '../history/dailyHistoryService';
 import { AdHistoryCoverage, completeDay } from './adHistoryCoverage';
+import { isSyntheticConnection } from '../syntheticData/syntheticData';
 
 const DEFAULT_HISTORY_INITIAL_BACKFILL_DAYS = 30;
 const DEFAULT_HISTORY_SYNC_CONCURRENCY = 4;
@@ -615,7 +617,12 @@ export class AdDailySyncService {
       onIncomplete?.(accountId, error);
     };
 
-    await mapWithConcurrency(accounts, resolvePositiveDays(process.env.ADPULSE_HISTORY_SYNC_CONCURRENCY, DEFAULT_HISTORY_SYNC_CONCURRENCY), async (account) => {
+    // A provider that is off is not a failure to retry. Its stored history stays until its retention rule applies.
+    const offAccounts = isLinkedInAdsEnabled() ? [] : accounts.filter(({ platformConnection }) => (
+      platformConnection.platform === 'LINKEDIN' && !isSyntheticConnection(platformConnection)));
+    if (offAccounts.length) logger.info('ad_daily_history_provider_off', { platform: 'linkedin', stage: 'ads', outcome: 'skipped' });
+    const syncedAccounts = accounts.filter((account) => !offAccounts.includes(account));
+    await mapWithConcurrency(syncedAccounts, resolvePositiveDays(process.env.ADPULSE_HISTORY_SYNC_CONCURRENCY, DEFAULT_HISTORY_SYNC_CONCURRENCY), async (account) => {
       const accountStartedAt = Date.now();
 
       if (!(await hasActiveWorkspaceSubscription({ id: account.workspaceId, ownerUserId: account.userId }, workspaceSubscriptionMaintenanceOptions))) {

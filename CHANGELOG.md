@@ -7,9 +7,16 @@
 - [Provider status file](docs/provider-status.json) with defaults, evidence, limits, live checks and demo scenarios per connector
 - Startup warning when the configured Meta Marketing API version ends. v25.0, the current default, ends on February 23, 2027.
 
+### Changed
+
+- In hosted mode LinkedIn Ads and YouTube are now off by default too. Each needs its own switch and `ADPULSE_PROVIDER_RETENTION=enforce`, and the server refuses a switch without it. Self-hosted installations keep their rule: the switch alone decides.
+- LinkedIn Ads is no longer offered while it is off. An earlier connection stays visible so that its owner can disconnect it, and it is not synced.
+- Startup warning `provider_off_with_credentials` when credentials exist for a connector that is off
+
 ### Fixed
 
 - TikTok Ads reports used a request that TikTok refuses. They now follow the published v1.3 rules for method, dimensions, metrics and date ranges. Currency and time zone come from the ad account details, and rate limits and outages are recognized. Revenue from TikTok is missing instead of wrong, because TikTok reports no total conversion value.
+- The Meta Ads version warning was logged without the version and its end date
 - A failed read of Threads post results no longer replaces stored engagement with zero
 - `.env.example` named Instagram settings that nothing reads. The sync settings are `AD_PULSE_SOCIAL_AUDIENCE_SYNC_ENABLED`, `AD_PULSE_SOCIAL_AUDIENCE_SYNC_INTERVAL_MS` and `AD_PULSE_SOCIAL_AUDIENCE_RECENT_SYNC_DAYS`.
 

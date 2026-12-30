@@ -5,7 +5,7 @@ AdPulse already runs in production as a hosted service. This release is a new ve
 | Column | Meaning |
 | --- | --- |
 | Hosted service | **In use**: the operator of the hosted service confirms that it works there with live accounts, on an earlier version. **Not confirmed**: we have no confirmation either way. It does not mean that the integration fails. |
-| This release | **Automated tests**: tested with mocked responses, and with [contract fixtures](../apps/api/src/__tests__/fixtures/providerContracts/README.md) written from public documentation for some providers. **Live**: also checked with a real account on this version. No integration has this status yet. **Off**: also has automated tests, but is off in self-hosted mode until you switch it on, because AdPulse does not meet the provider's data rules by itself. |
+| This release | **Automated tests**: tested with mocked responses, and with [contract fixtures](../apps/api/src/__tests__/fixtures/providerContracts/README.md) written from public documentation for some providers. **Live**: also checked with a real account on this version. No integration has this status yet. **Off**: also has automated tests, but is off until you switch it on, because AdPulse does not meet the provider's data rules by itself. |
 
 **Demo** says whether the synthetic demo contains data of that provider. It is never evidence that the integration works.
 
@@ -93,7 +93,9 @@ Stripe here is a data source: a workspace connects its own Stripe account to rep
 
 LinkedIn allows ad reporting data to be stored for [one year](https://learn.microsoft.com/en-us/linkedin/marketing/data-storage-requirements). YouTube requires a valid authorization [every 30 days](https://developers.google.com/youtube/terms/developer-policies). AdPulse can now enforce both, but it only counts old data until you set `ADPULSE_PROVIDER_RETENTION=enforce`. Set that before `ADPULSE_LINKEDIN_ADS_ENABLED=true` or `ADPULSE_YOUTUBE_ENABLED=true`. Your backups and exports stay your responsibility.
 
-The two switches exist in self-hosted mode only. In hosted mode the credentials alone turn these connectors on, and YouTube also accepts the Google sign-in credentials. A hosted operator therefore has to set `ADPULSE_PROVIDER_RETENTION=enforce` before any LinkedIn, YouTube or shared Google credentials exist.
+In self-hosted mode the switch alone turns the connector on, so check the retention setting yourself. In hosted mode the switch works only while old data is really deleted, and the server refuses to start with a switch but without that setting. Credentials never turn these connectors on, and neither does Google sign-in. If credentials exist for a connector that is off, the log shows `provider_off_with_credentials` at startup.
+
+While a connector is off, nobody can connect it and nothing is synced. Stored data and credentials stay. Disconnecting, scheduled deletion and the retention rules keep working.
 
 [Data lifecycle](data-lifecycle.md) lists the rule of every provider and what a disconnect deletes.
 

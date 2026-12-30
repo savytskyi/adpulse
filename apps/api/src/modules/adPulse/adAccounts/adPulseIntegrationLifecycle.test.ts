@@ -28,6 +28,9 @@ const mockedPrisma = prisma as jest.Mocked<typeof prisma>;
 const ownerScope = { userId: 'owner-1', workspaceId: 'workspace-1' };
 
 describe('listIntegrations', () => {
+  const linkedInSwitch = process.env.ADPULSE_LINKEDIN_ADS_ENABLED;
+  afterEach(() => { process.env.ADPULSE_LINKEDIN_ADS_ENABLED = linkedInSwitch; });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockedPrisma.workspace.findFirst.mockResolvedValue({ id: 'workspace-1', ownerUserId: 'owner-1' } as any);
@@ -60,5 +63,15 @@ describe('listIntegrations', () => {
     expect(mockedPrisma.notificationChannel.findMany).toHaveBeenCalledWith({
       where: { userId: 'owner-1', workspaceId: 'workspace-2' },
     });
+  });
+
+  it('does not offer LinkedIn while it is off, and keeps an earlier connection visible for its owner', async () => {
+    delete process.env.ADPULSE_LINKEDIN_ADS_ENABLED;
+    const platforms = async () => (await listIntegrations(ownerScope)).map(({ platform }) => platform);
+    expect(await platforms()).not.toContain('linkedin');
+
+    mockedPrisma.platformConnection.findMany.mockResolvedValue([{ platform: 'LINKEDIN', status: 'RECONNECT_REQUIRED', adAccounts: [] }] as any);
+    (mockedPrisma as any).adPulseDailySyncState = { findMany: jest.fn().mockResolvedValue([]) };
+    expect(await platforms()).toContain('linkedin');
   });
 });

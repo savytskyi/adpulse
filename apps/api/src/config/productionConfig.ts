@@ -1,5 +1,5 @@
 import type { ServerExtension } from '../serverExtension';
-import { isYouTubeEnabled, isLinkedInAdsEnabled } from './deployment';
+import { isYouTubeEnabled, isLinkedInAdsEnabled, listOptInProblems } from './deployment';
 
 type Env = NodeJS.ProcessEnv;
 
@@ -326,7 +326,7 @@ export function validateProductionConfig(env: Env = process.env, extension?: Pic
     .filter((name) => readEnv(env, name) && !isValidProductionUrl(readEnv(env, name)))
     .map((name) => `${name} must be a valid HTTPS URL unless it uses a local/private host`)
     .concat(validateKnownPlaceholders(env))
-    .concat(validateSecretStrength(env), extra.invalid);
+    .concat(validateSecretStrength(env), listOptInProblems(env), extra.invalid);
 
   return {
     ok: missing.length === 0 && invalid.length === 0,

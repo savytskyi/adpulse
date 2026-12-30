@@ -173,11 +173,3 @@ const day = 24 * 60 * 60 * 1000;
 export function daysAfter(date: Date, days: number) {
   return new Date(date.getTime() + days * day);
 }
-
-/**
- * Data that became too old is only counted until the operator turns deletion on. An update must never remove records of
- * an existing installation without a decision.
- */
-export function isRetentionEnforced(env: NodeJS.ProcessEnv = process.env) {
-  return env.ADPULSE_PROVIDER_RETENTION?.trim().toLowerCase() === 'enforce';
-}

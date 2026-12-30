@@ -4,6 +4,18 @@ import { PrismaClient } from '../../generated/prisma/client';
 import { runWithSchedulerLock, SchedulerLockLostError, schedulerLockKeys } from '../../lib/schedulerLock';
 
 describe('scheduler leases across PostgreSQL clients', () => {
+  it('holds a lease of the length the caller asks for, renews it, and frees it at the end', async () => {
+    const where = { name: 'ad-pulse:short-lease' };
+    const { executed } = await runWithSchedulerLock('short-lease', async () => {
+      const lease = await prisma.adPulseSchedulerLock.findUniqueOrThrow({ where });
+      expect(lease.expiresAt.getTime() - lease.acquiredAt.getTime()).toBe(2000);
+      await new Promise((resolve) => { setTimeout(resolve, 2500); });
+      expect((await prisma.adPulseSchedulerLock.findUniqueOrThrow({ where })).expiresAt.getTime()).toBeGreaterThan(Date.now());
+    }, prisma, 2000);
+    expect(executed).toBe(true);
+    expect(await prisma.adPulseSchedulerLock.findUnique({ where })).toBeNull();
+  });
+
   it('excludes a second worker, hands off an expired lease, and cancels the stale worker', async () => {
     const peer = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
     const previousHeartbeat = process.env.AD_PULSE_SCHEDULER_LOCK_HEARTBEAT_MS;

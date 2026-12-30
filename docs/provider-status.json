@@ -16,8 +16,7 @@
     },
     "defaults": {
       "credentials": "Works as soon as credentials exist. None are included.",
-      "off": "Also needs its switch.",
-      "blocked": "Has no switch in hosted mode, so credentials alone turn it on. Leave them unset until provider retention is enforced."
+      "off": "Also needs its switch. Cloud needs active provider retention as well."
     }
   },
   "demo": {
@@ -271,7 +270,7 @@
       "status": "disabled",
       "defaults": {
         "community": "off",
-        "cloud": "blocked"
+        "cloud": "off"
       },
       "switch": "ADPULSE_LINKEDIN_ADS_ENABLED",
       "credentials": [
@@ -733,7 +732,7 @@
       "status": "disabled",
       "defaults": {
         "community": "off",
-        "cloud": "blocked"
+        "cloud": "off"
       },
       "switch": "ADPULSE_YOUTUBE_ENABLED",
       "credentials": [

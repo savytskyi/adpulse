@@ -241,10 +241,11 @@ export async function runWithSchedulerLock<T>(
   lockKey: number | string,
   task: (signal: AbortSignal) => Promise<T>,
   lockClient: SchedulerLockClient = prisma,
+  /** How long a crashed process keeps others out. A running one renews its lease, however short it is. */
+  leaseMs = resolveSchedulerLockTimeoutMs(),
 ): Promise<SchedulerExecutionResult<T>> {
   const lockName = buildSchedulerLockName(lockKey);
   const ownerId = buildSchedulerLockOwnerId();
-  const leaseMs = resolveSchedulerLockTimeoutMs();
   const expiresAt = await acquireSchedulerLock(lockClient, lockName, ownerId, leaseMs);
 
   if (expiresAt === null) {

@@ -12,6 +12,7 @@ import { lifecycleWorker } from './modules/adPulse/scheduling/lifecycleWorker';
 import { isSyntheticReportingEnabled } from './modules/adPulse/syntheticData/syntheticData';
 import { initializeObservability } from './lib/observability';
 import { createApp } from './app';
+import { listProvidersOffWithCredentials } from './config/deployment';
 import { warnAboutExpiringProviderVersions } from './config/providerVersions';
 import { assertProductionConfig } from './config/productionConfig';
 import { communityExtension, installServerExtension, type ServerExtension } from './serverExtension';
@@ -57,6 +58,7 @@ async function serve(source: ServerExtension) {
   const server = app.listen(port, host, () => {
     logger.info('index_server_running_on_port');
     warnAboutExpiringProviderVersions();
+    for (const provider of listProvidersOffWithCredentials()) logger.warn('provider_off_with_credentials', { provider });
 
     lifecycleWorker.start();
     // The demo has no real provider behind its data. A sync would fail, ask to reconnect the sources and drop the

@@ -1,14 +1,46 @@
+type Env = NodeJS.ProcessEnv;
+
 /** Self-hosted is the default. Only the exact value `hosted` turns the hosted service on. */
-export function isSelfHosted(env: NodeJS.ProcessEnv = process.env): boolean {
+export function isSelfHosted(env: Env = process.env): boolean {
   return env.ADPULSE_DEPLOYMENT?.trim() !== 'hosted';
 }
 
-export function isLinkedInAdsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return !isSelfHosted(env) || env.ADPULSE_LINKEDIN_ADS_ENABLED === 'true';
+/**
+ * Data that became too old is only counted until the operator turns deletion on. An update must never remove records of
+ * an existing installation without a decision.
+ */
+export function isRetentionEnforced(env: Env = process.env): boolean {
+  return env.ADPULSE_PROVIDER_RETENTION?.trim().toLowerCase() === 'enforce';
 }
 
-// The YouTube 30-day rule is enforced only with ADPULSE_PROVIDER_RETENTION=enforce. The explicit switch
-// also stops Google sign-in credentials, which this connector can reuse, from turning it on.
-export function isYouTubeEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return !isSelfHosted(env) || env.ADPULSE_YOUTUBE_ENABLED === 'true';
+/** The data rules of these providers need the daily deletion of old data, so credentials alone never turn them on. */
+export const optInProviders = [
+  { provider: 'linkedin', setting: 'ADPULSE_LINKEDIN_ADS_ENABLED', credentials: ['AD_PULSE_LINKEDIN_CLIENT_ID', 'AD_PULSE_LINKEDIN_CLIENT_SECRET'] },
+  { provider: 'youtube', setting: 'ADPULSE_YOUTUBE_ENABLED', credentials: ['AD_PULSE_YOUTUBE_CLIENT_ID', 'AD_PULSE_YOUTUBE_CLIENT_SECRET'] },
+] as const;
+type OptInProvider = (typeof optInProviders)[number]['provider'];
+
+/** The hosted service holds data of other people, so there the switch counts only while old data is really deleted. */
+const lacksRetention = (env: Env) => !isSelfHosted(env) && (!isRetentionEnforced(env) || env.ADPULSE_LIFECYCLE_ENABLED === 'false');
+
+function isEnabled(name: OptInProvider, env: Env): boolean {
+  return env[optInProviders.find(({ provider }) => provider === name)!.setting] === 'true' && !lacksRetention(env);
+}
+
+export const isLinkedInAdsEnabled = (env: Env = process.env): boolean => isEnabled('linkedin', env);
+/** Google sign-in credentials, which this connector can reuse, do not turn it on. */
+export const isYouTubeEnabled = (env: Env = process.env): boolean => isEnabled('youtube', env);
+
+/** Switches that have no effect because the condition for them is missing. */
+export function listOptInProblems(env: Env = process.env): string[] {
+  if (!lacksRetention(env)) return [];
+  return optInProviders.filter(({ setting }) => env[setting] === 'true')
+    .map(({ setting }) => `${setting} needs ADPULSE_PROVIDER_RETENTION=enforce, and ADPULSE_LIFECYCLE_ENABLED must not be false`);
+}
+
+/** Providers that stay off although somebody set credentials for them. */
+export function listProvidersOffWithCredentials(env: Env = process.env): OptInProvider[] {
+  return optInProviders
+    .filter(({ provider, credentials }) => !isEnabled(provider, env) && credentials.some((name) => env[name]?.trim()))
+    .map(({ provider }) => provider);
 }

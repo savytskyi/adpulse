@@ -2,6 +2,7 @@ import { incompleteCoverageStatuses } from './adHistoryCoverage';
 import { matchesOAuthState } from '../../../utils/oauthState';
 import { randomUUID } from 'crypto';
 import { awaitProviderRequest, withProviderSignal } from '../../../lib/providerRequests';
+import { isLinkedInAdsEnabled } from '../../../config/deployment';
 import prisma from '../../../lib/database';
 import { BadRequestError } from '../../../middleware/errorHandler';
 import { logger } from '../../../lib/logger';
@@ -125,7 +126,10 @@ export async function listIntegrations(scope: AdPulseTenantScope, options: { all
 
   const channelMap = new Map(channels.map((channel) => [channel.type, channel]));
 
-  const platformIntegrations = supportedAdPlatforms.map((platform) => {
+  // A provider that is off is not offered. An earlier connection stays visible, so that its owner can disconnect it.
+  const offered = supportedAdPlatforms.filter((platform) => platform !== 'linkedin' || isLinkedInAdsEnabled()
+    || connections.some((connection) => connection.platform === 'LINKEDIN' && connection.status !== 'DISCONNECTED'));
+  const platformIntegrations = offered.map((platform) => {
     const dbPlatform = platformSlugToDb[platform];
     const connection = connections.find((item) => item.platform === dbPlatform);
     const isUsableConnection = connection ? isUsableAdPulseConnectionStatus(connection.status) : false;

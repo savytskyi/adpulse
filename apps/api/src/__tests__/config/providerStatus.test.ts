@@ -54,9 +54,9 @@ it('states the defaults of both editions as the switches decide them', () => {
   for (const [connector, isEnabled] of [[find('linkedin'), isLinkedInAdsEnabled], [find('youtube'), isYouTubeEnabled]] as const) {
     expect(isEnabled({})).toBe(false);
     expect(isEnabled({ [connector.switch!]: 'true' })).toBe(true);
-    // Hosted mode has no switch. If that changes, "blocked" is no longer the right word for Cloud.
-    expect(isEnabled({ ADPULSE_DEPLOYMENT: 'hosted' })).toBe(true);
-    expect(connector.defaults).toEqual({ community: 'off', cloud: 'blocked' });
+    const hosted = { ADPULSE_DEPLOYMENT: 'hosted', [connector.switch!]: 'true' };
+    expect([hosted, { ...hosted, ADPULSE_PROVIDER_RETENTION: 'enforce' }].map((env) => isEnabled(env))).toEqual([false, true]);
+    expect(connector.defaults).toEqual({ community: 'off', cloud: 'off' });
   }
   expect(connectors.filter((connector) => connector.switch).map(({ key }) => key)).toEqual(['linkedin', 'youtube']);
 });

@@ -94,6 +94,27 @@ const stored = async () => ({
 });
 const nothing = { coverage: 0, metrics: 0, conversions: 0, checkpoints: [null] };
 
+it('skips LinkedIn while it is off, without a retry and without touching what is stored', async () => {
+  await connectAccounts(5);
+  const { service } = collector();
+  await service.syncRecentForAll();
+  const before = await prisma.adPulseDailyAdMetric.count({ where: { platform: 'LINKEDIN' } });
+  expect(before).toBeGreaterThan(0);
+
+  const linkedInSwitch = process.env.ADPULSE_LINKEDIN_ADS_ENABLED;
+  process.env.ADPULSE_LINKEDIN_ADS_ENABLED = 'false';
+  try {
+    const accounts = await prisma.adAccount.findMany({ where: { platformConnection: { platform: 'LINKEDIN' } } });
+    const off = collector();
+    const result = await off.service.syncRecentForAll();
+    expect(result.incompleteAccountIds).toEqual([]);
+    expect(result.processedAccountIds).toHaveLength(4);
+    expect(off.reads.filter((read) => accounts.some(({ externalAccountId }) => read.startsWith(externalAccountId)))).toEqual([]);
+    expect(await prisma.adPulseDailyAdMetric.count({ where: { platform: 'LINKEDIN' } })).toBe(before);
+    expect(await prisma.platformConnection.findFirst({ where: { platform: 'LINKEDIN' } })).toMatchObject({ status: 'CONNECTED' });
+  } finally { process.env.ADPULSE_LINKEDIN_ADS_ENABLED = linkedInSwitch; }
+});
+
 // Four is the default. Seventeen starts every account at once.
 it.each([4, 17])('collects 17 accounts completely with %i at a time', async (concurrency) => {
   process.env.ADPULSE_HISTORY_SYNC_CONCURRENCY = String(concurrency);

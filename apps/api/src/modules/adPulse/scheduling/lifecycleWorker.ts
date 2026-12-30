@@ -1,11 +1,12 @@
 import type { AdPulseDeletionRecord } from '../../../generated/prisma/client';
+import { isRetentionEnforced } from '../../../config/deployment';
 import prisma from '../../../lib/database';
 import { logger } from '../../../lib/logger';
 import { classifyOperationalError } from '../../../lib/operationalError';
 import { resolvePositiveSchedulerSetting, runWithSchedulerLock, schedulerLockKeys } from '../../../lib/schedulerLock';
 import { processExpiredProviderData, purgeProviderData, purgeWorkspace } from '../lifecycle/dataPurge';
 import { findDueDeletions, unfinishedAccountDeletion } from '../lifecycle/deletionLedger';
-import { findProviderPolicy, isRetentionEnforced } from '../lifecycle/retentionPolicies';
+import { findProviderPolicy } from '../lifecycle/retentionPolicies';
 import { closeRecordedSubject } from '../workspaceDeletion/workspaceDeletion';
 
 const DEFAULT_INTERVAL_MS = 10 * 60 * 1000;
