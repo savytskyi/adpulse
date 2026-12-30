@@ -27,7 +27,7 @@ export { requireAccessTo, requireActiveSubscription } from './modules/adPulse/wo
 export { getWorkspaceTenantScope } from './modules/adPulse/workspace/workspaceScope';
 export type { AdPulseTenantScope } from './modules/adPulse/workspace/workspaceTenant';
 export { asyncHandler, BadRequestError, ConflictError, ForbiddenError, NotFoundError } from './middleware/errorHandler';
-export { attributionContextSchema, attributionSchema, validate } from './middleware/validation';
+export { adPulseSchemas, attributionContextSchema, attributionSchema, validate } from './middleware/validation';
 export { requestMethod, requestRoute } from './lib/requestDiagnostics';
 
 // Configuration and logs.
@@ -67,7 +67,7 @@ export { canonicalReportingTimezone, shiftDateString, zonedDateString } from './
 export { readOptionalReportRange } from './modules/adPulse/reportContract/reportDateRange';
 export { formatPeriodLabelFromRange, listDateRangeDays, resolveReportRanges, toUtcDate } from './modules/adPulse/reportContract/reportRanges';
 export { isCompleteDailySnapshot, isUsableHistoryRun } from './modules/adPulse/reportData/reportRunEligibility';
-export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope } from './modules/adPulse/reportData/reportScope';
+export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope, toReportScopeStatus } from './modules/adPulse/reportData/reportScope';
 export { formatMoney, percentDelta } from './modules/adPulse/reportData/reportSummaries';
 export { extractStoredReportSummary } from './modules/adPulse/reportData/storedRuns';
 export { accumulateMetricValues, createMetricAccumulator, finalizeMoneyMetrics } from './modules/adPulse/reportMetricPolicy';
@@ -102,6 +102,9 @@ export type { CampaignReportRow, GeneratedReport, ReportDataWarning, ReportSumma
 // A synthetic demo of an edition, built with the formulas, the attribution and the pages of the core. The data reports only
 // while ADPULSE_SYNTHETIC_DEMO is on, and never in production.
 export { default as bcrypt } from 'bcryptjs';
+export type { UnsavedReport } from './modules/adPulse/reporting/reportGenerationService';
+export { validateCustomReportTemplate } from './modules/adPulse/reportData/customReportTemplate';
+export { comparisonModeSlugToDb, platformSlugToDb, reportPeriodSlugToDb } from './modules/adPulse/types';
 export { SUPPORTED_ATTRIBUTION_MODELS } from './modules/adPulse/attribution/attributionModels';
 export { recomputeAttribution } from './modules/adPulse/attribution/attributionRecomputation';
 export { attributeConversion } from './modules/adPulse/attribution/attributionService';
