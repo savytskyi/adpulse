@@ -371,6 +371,7 @@ model User {
   workspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationOwner")
   sentWorkspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationInviter")
   workspaceGrantEvents    WorkspaceGrantEvent[]
+  clientPortalSessions    ClientPortalSession[]
 
   // Add relations
   supportRequests SupportRequest[]
@@ -474,6 +475,10 @@ model Workspace {
   invitations WorkspaceInvitation[]
   grants      WorkspaceGrant[]
   grantEvents WorkspaceGrantEvent[]
+  clientPortal ClientPortal?
+  clientPortalNotes ClientPortalNote[]
+  clientPortalDomain ClientPortalDomain?
+  clientPortalSessions ClientPortalSession[]
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
   providerSyncCompletions ProviderSyncCompletion[]
@@ -677,6 +682,75 @@ model WorkspaceGrantEvent {
 
   @@index([ownerUserId, createdAt])
   @@index([workspaceId])
+}
+
+/// The lasting page of one workspace for the people of its client. Only an edition writes these four tables.
+model ClientPortal {
+  /// Stands in the address, so that it names no workspace.
+  id          String   @id @default(uuid())
+  workspaceId String   @unique
+  isEnabled   Boolean  @default(false)
+  /// What the client may see, the period and the goals.
+  settings    Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+/// A text for the client. `internalComment` stays with the people who work in the workspace.
+model ClientPortalNote {
+  id              String    @id @default(uuid())
+  workspaceId     String
+  title           String
+  body            String    @db.Text
+  internalComment String    @db.Text
+  /// Null for a draft.
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, publishedAt])
+}
+
+/// A hostname that the owner of a workspace wants to use. It means nothing before `verifiedAt` is set.
+model ClientPortalDomain {
+  id                String    @id @default(uuid())
+  workspaceId       String    @unique
+  hostname          String
+  /// The public value of the DNS record that proves the ownership.
+  verificationValue String
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([hostname])
+  // Raw SQL migration also allows each verified hostname once.
+}
+
+/// A sign-in on such a hostname. It opens the page of one workspace and nothing else.
+model ClientPortalSession {
+  id          String   @id @default(uuid())
+  workspaceId String
+  userId      String
+  hostname    String
+  /// The value of `User.tokenVersion` at the start. Another one ends the session.
+  tokenVersion Int
+  /// SHA-256 of the one-time code first, and of the cookie after the exchange.
+  tokenHash   String   @unique
+  isExchanged Boolean  @default(false)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model SubscriptionPlan {

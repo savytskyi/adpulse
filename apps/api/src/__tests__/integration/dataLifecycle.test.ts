@@ -154,6 +154,16 @@ describe('deleting a workspace', () => {
     const colleague = await createOwner('b', ['other']);
     await prisma.workspaceGrant.createMany({ data: ['one', 'two'].map((workspaceId) => ({ ownerUserId: owner.id, userId: colleague.id, workspaceId, role: 'ANY' })) });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
+    const portalOf = async (workspaceId: string) => {
+      await prisma.clientPortal.create({ data: { workspaceId, isEnabled: true, settings: {} } });
+      await prisma.clientPortalNote.create({ data: { workspaceId, title: 'Note', body: 'Text', internalComment: '' } });
+      await prisma.clientPortalDomain.create({ data: { workspaceId, hostname: `${workspaceId}.example.com`, verificationValue: workspaceId, verifiedAt: new Date() } });
+      await prisma.clientPortalSession.create({
+        data: { workspaceId, userId: colleague.id, hostname: `${workspaceId}.example.com`, tokenVersion: 0, tokenHash: `portal-${workspaceId}`, expiresAt: new Date(Date.now() + day) },
+      });
+    };
+    await portalOf('one');
+    await portalOf('two');
     expect(await countSecrets('one')).toBeGreaterThanOrEqual(12);
 
     const url = '/api/workspaces/current';
@@ -166,6 +176,10 @@ describe('deleting a workspace', () => {
     expect(await countSecrets('one')).toBe(0);
     expect(await prisma.trackingProviderConfig.count({ where: { workspaceId: 'one' } })).toBe(0);
     expect(await prisma.workspaceGrant.findMany({ select: { workspaceId: true } })).toEqual([{ workspaceId: 'two' }]);
+    for (const rows of [
+      await prisma.clientPortal.findMany({ select: { workspaceId: true } }), await prisma.clientPortalDomain.findMany({ select: { workspaceId: true } }),
+      await prisma.clientPortalSession.findMany({ select: { workspaceId: true } }),
+    ]) expect(rows).toEqual([{ workspaceId: 'two' }]);
     await request(app).get('/api/workspaces/current/data').set(await auth(owner, 'one')).expect(403);
     const outcomes = Object.fromEntries(response.body.revocations.map((row: { provider: string; outcome: string }) => [row.provider, row.outcome]));
     // The second workspace of the same person uses the same Google project, so that authorization must stay.
@@ -231,6 +245,9 @@ describe('deleting an account', () => {
       ownerUserId: index ? owner.id : other.id, email, role: 'ANY', workspaceIds: [], tokenHash: email, invitedByUserId: index ? owner.id : other.id, expiresAt: new Date(Date.now() + day),
     })) });
     await prisma.workspaceGrantEvent.create({ data: { ownerUserId: owner.id, actorUserId: owner.id, action: 'invited' } });
+    await prisma.clientPortalSession.create({
+      data: { workspaceId: 'other', userId: owner.id, hostname: 'other.example.com', tokenVersion: 0, tokenHash: 'portal', expiresAt: new Date(Date.now() + day) },
+    });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
 
@@ -244,6 +261,7 @@ describe('deleting an account', () => {
     expect(await prisma.supportRequest.count()).toBe(0);
     expect(await prisma.memberDigest.count()).toBe(0);
     expect(await prisma.reportBrand.count()).toBe(0);
+    expect(await prisma.clientPortalSession.count()).toBe(0);
     expect([await prisma.workspaceGrant.count(), await prisma.workspaceGrantInvitation.count(), await prisma.workspaceGrantEvent.count()]).toEqual([0, 0, 0]);
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 

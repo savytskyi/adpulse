@@ -4,6 +4,7 @@ import { SourceNotice } from '../components/SourceNotice';
 import { SocialAuthButtons, type SocialAuthCredentials } from '../components/SocialAuthButtons';
 import { useEmailAuth } from '../lib/useEmailAuth';
 import { useAuth } from '../context/AuthContext';
+import { memberRoute } from '../lib/browserRoutes';
 import type { SocialAuthProvider } from '../lib/types';
 import { captureFrontendException } from '../lib/telemetry';
 
@@ -19,7 +20,8 @@ export function resolvePostLoginPath(from: unknown): string {
     path === '/app' ||
     path.startsWith('/app/') ||
     path.startsWith('/app?') ||
-    path.startsWith('/app#')
+    path.startsWith('/app#') ||
+    (/^\/[a-z]/i.test(path) && memberRoute(path.split(/[?#]/, 1)[0]) !== null)
   ) {
     return path;
   }

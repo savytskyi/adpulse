@@ -1,4 +1,4 @@
-import type { Request, Router } from 'express';
+import type { Request, RequestHandler, Router } from 'express';
 import type { Prisma } from './generated/prisma/client';
 import { isSelfHosted } from './config/deployment';
 
@@ -95,6 +95,11 @@ export interface ServerExtension {
    * every request, so an answer must not be cached. It can add access and never takes the one of an owner or guest away.
    */
   grantedAccess?(userId: string, workspaceId?: string): Promise<readonly GrantedAccess[]>;
+  /**
+   * Sees every request under /api and /r before any route and before the body is parsed. It can only refuse a request,
+   * for example in a read-only installation. The checks of the routes still run.
+   */
+  readonly requestGuard?: RequestHandler;
   /** Mounted between the account routes and the reporting routes, in this order. */
   readonly routes?: ReadonlyArray<{ path: `/api/${string}`; router: Router }>;
   /** Signed webhooks. They get the raw body and the webhook rate limit instead of the general one. */

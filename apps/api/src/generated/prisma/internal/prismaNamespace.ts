@@ -406,6 +406,10 @@ export const ModelName = {
   WorkspaceGrant: 'WorkspaceGrant',
   WorkspaceGrantInvitation: 'WorkspaceGrantInvitation',
   WorkspaceGrantEvent: 'WorkspaceGrantEvent',
+  ClientPortal: 'ClientPortal',
+  ClientPortalNote: 'ClientPortalNote',
+  ClientPortalDomain: 'ClientPortalDomain',
+  ClientPortalSession: 'ClientPortalSession',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -520,7 +524,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "workspaceGrant" | "workspaceGrantInvitation" | "workspaceGrantEvent" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "workspaceGrant" | "workspaceGrantInvitation" | "workspaceGrantEvent" | "clientPortal" | "clientPortalNote" | "clientPortalDomain" | "clientPortalSession" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1187,6 +1191,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WorkspaceGrantEventCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientPortal: {
+      payload: Prisma.$ClientPortalPayload<ExtArgs>
+      fields: Prisma.ClientPortalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientPortalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientPortalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientPortalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientPortalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        findMany: {
+          args: Prisma.ClientPortalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>[]
+        }
+        create: {
+          args: Prisma.ClientPortalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        createMany: {
+          args: Prisma.ClientPortalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientPortalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientPortalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        update: {
+          args: Prisma.ClientPortalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientPortalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientPortalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientPortalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientPortalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientPortalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientPortal>
+        }
+        groupBy: {
+          args: Prisma.ClientPortalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientPortalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientPortalNote: {
+      payload: Prisma.$ClientPortalNotePayload<ExtArgs>
+      fields: Prisma.ClientPortalNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientPortalNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientPortalNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        findFirst: {
+          args: Prisma.ClientPortalNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientPortalNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        findMany: {
+          args: Prisma.ClientPortalNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>[]
+        }
+        create: {
+          args: Prisma.ClientPortalNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        createMany: {
+          args: Prisma.ClientPortalNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientPortalNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>[]
+        }
+        delete: {
+          args: Prisma.ClientPortalNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        update: {
+          args: Prisma.ClientPortalNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientPortalNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientPortalNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientPortalNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientPortalNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalNotePayload>
+        }
+        aggregate: {
+          args: Prisma.ClientPortalNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientPortalNote>
+        }
+        groupBy: {
+          args: Prisma.ClientPortalNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientPortalNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalNoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientPortalDomain: {
+      payload: Prisma.$ClientPortalDomainPayload<ExtArgs>
+      fields: Prisma.ClientPortalDomainFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientPortalDomainFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientPortalDomainFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientPortalDomainFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientPortalDomainFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        findMany: {
+          args: Prisma.ClientPortalDomainFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>[]
+        }
+        create: {
+          args: Prisma.ClientPortalDomainCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        createMany: {
+          args: Prisma.ClientPortalDomainCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientPortalDomainCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientPortalDomainDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        update: {
+          args: Prisma.ClientPortalDomainUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientPortalDomainDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientPortalDomainUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientPortalDomainUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientPortalDomainUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalDomainPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientPortalDomainAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientPortalDomain>
+        }
+        groupBy: {
+          args: Prisma.ClientPortalDomainGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalDomainGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientPortalDomainCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalDomainCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientPortalSession: {
+      payload: Prisma.$ClientPortalSessionPayload<ExtArgs>
+      fields: Prisma.ClientPortalSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientPortalSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientPortalSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientPortalSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientPortalSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        findMany: {
+          args: Prisma.ClientPortalSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>[]
+        }
+        create: {
+          args: Prisma.ClientPortalSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        createMany: {
+          args: Prisma.ClientPortalSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientPortalSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientPortalSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        update: {
+          args: Prisma.ClientPortalSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientPortalSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientPortalSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientPortalSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientPortalSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPortalSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientPortalSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientPortalSession>
+        }
+        groupBy: {
+          args: Prisma.ClientPortalSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientPortalSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPortalSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -8705,6 +9005,59 @@ export const WorkspaceGrantEventScalarFieldEnum = {
 export type WorkspaceGrantEventScalarFieldEnum = (typeof WorkspaceGrantEventScalarFieldEnum)[keyof typeof WorkspaceGrantEventScalarFieldEnum]
 
 
+export const ClientPortalScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  isEnabled: 'isEnabled',
+  settings: 'settings',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientPortalScalarFieldEnum = (typeof ClientPortalScalarFieldEnum)[keyof typeof ClientPortalScalarFieldEnum]
+
+
+export const ClientPortalNoteScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  title: 'title',
+  body: 'body',
+  internalComment: 'internalComment',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientPortalNoteScalarFieldEnum = (typeof ClientPortalNoteScalarFieldEnum)[keyof typeof ClientPortalNoteScalarFieldEnum]
+
+
+export const ClientPortalDomainScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  hostname: 'hostname',
+  verificationValue: 'verificationValue',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientPortalDomainScalarFieldEnum = (typeof ClientPortalDomainScalarFieldEnum)[keyof typeof ClientPortalDomainScalarFieldEnum]
+
+
+export const ClientPortalSessionScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  userId: 'userId',
+  hostname: 'hostname',
+  tokenVersion: 'tokenVersion',
+  tokenHash: 'tokenHash',
+  isExchanged: 'isExchanged',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientPortalSessionScalarFieldEnum = (typeof ClientPortalSessionScalarFieldEnum)[keyof typeof ClientPortalSessionScalarFieldEnum]
+
+
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -11840,6 +12193,10 @@ export type GlobalOmitConfig = {
   workspaceGrant?: Prisma.WorkspaceGrantOmit
   workspaceGrantInvitation?: Prisma.WorkspaceGrantInvitationOmit
   workspaceGrantEvent?: Prisma.WorkspaceGrantEventOmit
+  clientPortal?: Prisma.ClientPortalOmit
+  clientPortalNote?: Prisma.ClientPortalNoteOmit
+  clientPortalDomain?: Prisma.ClientPortalDomainOmit
+  clientPortalSession?: Prisma.ClientPortalSessionOmit
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   subscription?: Prisma.SubscriptionOmit
   billingAccount?: Prisma.BillingAccountOmit

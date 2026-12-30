@@ -384,6 +384,7 @@ export type UserWhereInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationListRelationFilter
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationListRelationFilter
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventListRelationFilter
+  clientPortalSessions?: Prisma.ClientPortalSessionListRelationFilter
   supportRequests?: Prisma.SupportRequestListRelationFilter
   platformConnections?: Prisma.PlatformConnectionListRelationFilter
   adAccounts?: Prisma.AdAccountListRelationFilter
@@ -491,6 +492,7 @@ export type UserOrderByWithRelationInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationOrderByRelationAggregateInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationOrderByRelationAggregateInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventOrderByRelationAggregateInput
+  clientPortalSessions?: Prisma.ClientPortalSessionOrderByRelationAggregateInput
   supportRequests?: Prisma.SupportRequestOrderByRelationAggregateInput
   platformConnections?: Prisma.PlatformConnectionOrderByRelationAggregateInput
   adAccounts?: Prisma.AdAccountOrderByRelationAggregateInput
@@ -601,6 +603,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationListRelationFilter
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationListRelationFilter
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventListRelationFilter
+  clientPortalSessions?: Prisma.ClientPortalSessionListRelationFilter
   supportRequests?: Prisma.SupportRequestListRelationFilter
   platformConnections?: Prisma.PlatformConnectionListRelationFilter
   adAccounts?: Prisma.AdAccountListRelationFilter
@@ -770,6 +773,7 @@ export type UserCreateInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -877,6 +881,7 @@ export type UserUncheckedCreateInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -984,6 +989,7 @@ export type UserUpdateInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -1091,6 +1097,7 @@ export type UserUncheckedUpdateInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1509,6 +1516,20 @@ export type UserUpdateOneRequiredWithoutWorkspaceGrantEventsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutWorkspaceGrantEventsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkspaceGrantEventsInput, Prisma.UserUpdateWithoutWorkspaceGrantEventsInput>, Prisma.UserUncheckedUpdateWithoutWorkspaceGrantEventsInput>
+}
+
+export type UserCreateNestedOneWithoutClientPortalSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClientPortalSessionsInput, Prisma.UserUncheckedCreateWithoutClientPortalSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClientPortalSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutClientPortalSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClientPortalSessionsInput, Prisma.UserUncheckedCreateWithoutClientPortalSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClientPortalSessionsInput
+  upsert?: Prisma.UserUpsertWithoutClientPortalSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClientPortalSessionsInput, Prisma.UserUpdateWithoutClientPortalSessionsInput>, Prisma.UserUncheckedUpdateWithoutClientPortalSessionsInput>
 }
 
 export type UserCreateNestedOneWithoutSubscriptionsInput = {
@@ -2540,6 +2561,7 @@ export type UserCreateWithoutRefreshTokenSessionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -2646,6 +2668,7 @@ export type UserUncheckedCreateWithoutRefreshTokenSessionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -2768,6 +2791,7 @@ export type UserUpdateWithoutRefreshTokenSessionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -2874,6 +2898,7 @@ export type UserUncheckedUpdateWithoutRefreshTokenSessionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2979,6 +3004,7 @@ export type UserCreateWithoutOwnedWorkspacesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -3085,6 +3111,7 @@ export type UserUncheckedCreateWithoutOwnedWorkspacesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -3207,6 +3234,7 @@ export type UserUpdateWithoutOwnedWorkspacesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -3313,6 +3341,7 @@ export type UserUncheckedUpdateWithoutOwnedWorkspacesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -3419,6 +3448,7 @@ export type UserCreateWithoutWorkspaceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -3525,6 +3555,7 @@ export type UserUncheckedCreateWithoutWorkspaceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -3647,6 +3678,7 @@ export type UserUpdateWithoutWorkspaceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -3753,6 +3785,7 @@ export type UserUncheckedUpdateWithoutWorkspaceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -3859,6 +3892,7 @@ export type UserCreateWithoutSentWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -3965,6 +3999,7 @@ export type UserUncheckedCreateWithoutSentWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -4076,6 +4111,7 @@ export type UserCreateWithoutAcceptedWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -4182,6 +4218,7 @@ export type UserUncheckedCreateWithoutAcceptedWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -4304,6 +4341,7 @@ export type UserUpdateWithoutSentWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -4410,6 +4448,7 @@ export type UserUncheckedUpdateWithoutSentWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4527,6 +4566,7 @@ export type UserUpdateWithoutAcceptedWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -4633,6 +4673,7 @@ export type UserUncheckedUpdateWithoutAcceptedWorkspaceInvitationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4739,6 +4780,7 @@ export type UserCreateWithoutGivenWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -4845,6 +4887,7 @@ export type UserUncheckedCreateWithoutGivenWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -4956,6 +4999,7 @@ export type UserCreateWithoutWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -5062,6 +5106,7 @@ export type UserUncheckedCreateWithoutWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -5184,6 +5229,7 @@ export type UserUpdateWithoutGivenWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -5290,6 +5336,7 @@ export type UserUncheckedUpdateWithoutGivenWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5407,6 +5454,7 @@ export type UserUpdateWithoutWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -5513,6 +5561,7 @@ export type UserUncheckedUpdateWithoutWorkspaceGrantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5619,6 +5668,7 @@ export type UserCreateWithoutWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -5725,6 +5775,7 @@ export type UserUncheckedCreateWithoutWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -5836,6 +5887,7 @@ export type UserCreateWithoutSentWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantCreateNestedManyWithoutOwnerInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -5942,6 +5994,7 @@ export type UserUncheckedCreateWithoutSentWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutOwnerInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -6064,6 +6117,7 @@ export type UserUpdateWithoutWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -6170,6 +6224,7 @@ export type UserUncheckedUpdateWithoutWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6287,6 +6342,7 @@ export type UserUpdateWithoutSentWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUpdateManyWithoutOwnerNestedInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -6393,6 +6449,7 @@ export type UserUncheckedUpdateWithoutSentWorkspaceGrantInvitationsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6499,6 +6556,7 @@ export type UserCreateWithoutWorkspaceGrantEventsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantCreateNestedManyWithoutOwnerInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -6605,6 +6663,7 @@ export type UserUncheckedCreateWithoutWorkspaceGrantEventsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutOwnerInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -6727,6 +6786,7 @@ export type UserUpdateWithoutWorkspaceGrantEventsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUpdateManyWithoutOwnerNestedInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -6833,6 +6893,451 @@ export type UserUncheckedUpdateWithoutWorkspaceGrantEventsInput = {
   givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
+  supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
+  adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedUpdateManyWithoutUserNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedUpdateManyWithoutUserNestedInput
+  reportConfigs?: Prisma.ReportConfigUncheckedUpdateManyWithoutUserNestedInput
+  reportRuns?: Prisma.ReportRunUncheckedUpdateManyWithoutUserNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedUpdateManyWithoutUserNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutUserNestedInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutUserNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedUpdateManyWithoutUserNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedUpdateManyWithoutUserNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedUpdateManyWithoutUserNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedUpdateManyWithoutUserNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedUpdateManyWithoutUserNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedUpdateManyWithoutUserNestedInput
+  attributions?: Prisma.UserAttributionUncheckedUpdateManyWithoutUserNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedUpdateManyWithoutUserNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedUpdateManyWithoutUserNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedUpdateManyWithoutUserNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedUpdateManyWithoutUserNestedInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutUserNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedUpdateManyWithoutUserNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedUpdateManyWithoutUserNestedInput
+  attributionApps?: Prisma.AttributionAppUncheckedUpdateManyWithoutUserNestedInput
+  attributionEvents?: Prisma.AttributionEventUncheckedUpdateManyWithoutUserNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedUpdateManyWithoutUserNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedUpdateManyWithoutUserNestedInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedUpdateManyWithoutUserNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedUpdateManyWithoutProjectNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePeople?: Prisma.PersonUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedUpdateManyWithoutProjectNestedInput
+  audienceSources?: Prisma.AudienceSourceUncheckedUpdateManyWithoutProjectNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedUpdateManyWithoutProjectNestedInput
+  personEvents?: Prisma.PersonEventUncheckedUpdateManyWithoutProjectNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedUpdateManyWithoutProjectNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedUpdateManyWithoutProjectNestedInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutClientPortalSessionsInput = {
+  id?: string
+  email?: string | null
+  phoneNumber?: string | null
+  googleId?: string | null
+  appleId?: string | null
+  facebookId?: string | null
+  name: string
+  bio?: string | null
+  birthdate?: Date | string | null
+  passwordHash?: string | null
+  profilePhotoUrl?: string | null
+  emailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  preferredCurrency?: string
+  stripeCustomerId?: string | null
+  tokenVersion?: number
+  status?: $Enums.UserStatus
+  isStaff?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastSeenAt?: Date | string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
+  trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
+  digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
+  ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
+  workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutAcceptedByUserInput
+  workspaceGrants?: Prisma.WorkspaceGrantCreateNestedManyWithoutUserInput
+  givenWorkspaceGrants?: Prisma.WorkspaceGrantCreateNestedManyWithoutOwnerInput
+  workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
+  sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
+  workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
+  platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
+  adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutUserInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionCreateNestedManyWithoutUserInput
+  messagingConnections?: Prisma.MessagingConnectionCreateNestedManyWithoutUserInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionCreateNestedManyWithoutUserInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricCreateNestedManyWithoutUserInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionCreateNestedManyWithoutUserInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricCreateNestedManyWithoutUserInput
+  reportConfigs?: Prisma.ReportConfigCreateNestedManyWithoutUserInput
+  reportRuns?: Prisma.ReportRunCreateNestedManyWithoutUserInput
+  changeMarkers?: Prisma.ChangeMarkerCreateNestedManyWithoutUserInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutUserInput
+  operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutUserInput
+  notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutUserInput
+  telegramIntegrations?: Prisma.TelegramIntegrationCreateNestedManyWithoutUserInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderCreateNestedManyWithoutUserInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionCreateNestedManyWithoutUserInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkCreateNestedManyWithoutUserInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventCreateNestedManyWithoutUserInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateCreateNestedManyWithoutUserInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickCreateNestedManyWithoutUserInput
+  attributions?: Prisma.UserAttributionCreateNestedManyWithoutUserInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileCreateNestedManyWithoutUserInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchCreateNestedManyWithoutUserInput
+  adPulseEvents?: Prisma.AdPulseEventCreateNestedManyWithoutUserInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseCreateNestedManyWithoutUserInput
+  attributedConversions?: Prisma.AttributedConversionCreateNestedManyWithoutProjectInput
+  paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutUserInput
+  paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutUserInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutUserInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricCreateNestedManyWithoutUserInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricCreateNestedManyWithoutUserInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateCreateNestedManyWithoutUserInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountCreateNestedManyWithoutUserInput
+  attributionApps?: Prisma.AttributionAppCreateNestedManyWithoutUserInput
+  attributionEvents?: Prisma.AttributionEventCreateNestedManyWithoutUserInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointCreateNestedManyWithoutUserInput
+  attributionCohorts?: Prisma.AttributionCohortCreateNestedManyWithoutUserInput
+  attributionLinks?: Prisma.AttributionLinkCreateNestedManyWithoutUserInput
+  smartLinkPages?: Prisma.SmartLinkPageCreateNestedManyWithoutUserInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantCreateNestedManyWithoutUserInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaCreateNestedManyWithoutUserInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitCreateNestedManyWithoutUserInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickCreateNestedManyWithoutUserInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenCreateNestedManyWithoutUserInput
+  trackingProfiles?: Prisma.TrackingProfileCreateNestedManyWithoutProjectInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigCreateNestedManyWithoutProjectInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventCreateNestedManyWithoutProjectInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentCreateNestedManyWithoutProjectInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleCreateNestedManyWithoutProjectInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightCreateNestedManyWithoutProjectInput
+  audiencePeople?: Prisma.PersonCreateNestedManyWithoutProjectInput
+  audiencePersonIdentities?: Prisma.PersonIdentityCreateNestedManyWithoutProjectInput
+  audienceSources?: Prisma.AudienceSourceCreateNestedManyWithoutProjectInput
+  audienceMemberships?: Prisma.AudienceMembershipCreateNestedManyWithoutProjectInput
+  personEvents?: Prisma.PersonEventCreateNestedManyWithoutProjectInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretCreateNestedManyWithoutProjectInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogCreateNestedManyWithoutProjectInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateCreateNestedManyWithoutProjectInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionCreateNestedManyWithoutUserInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutClientPortalSessionsInput = {
+  id?: string
+  email?: string | null
+  phoneNumber?: string | null
+  googleId?: string | null
+  appleId?: string | null
+  facebookId?: string | null
+  name: string
+  bio?: string | null
+  birthdate?: Date | string | null
+  passwordHash?: string | null
+  profilePhotoUrl?: string | null
+  emailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  preferredCurrency?: string
+  stripeCustomerId?: string | null
+  tokenVersion?: number
+  status?: $Enums.UserStatus
+  isStaff?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastSeenAt?: Date | string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
+  trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
+  digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
+  ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
+  workspaceGrants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutUserInput
+  givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutOwnerInput
+  workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
+  sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
+  adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedCreateNestedManyWithoutUserInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedCreateNestedManyWithoutUserInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedCreateNestedManyWithoutUserInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedCreateNestedManyWithoutUserInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedCreateNestedManyWithoutUserInput
+  reportConfigs?: Prisma.ReportConfigUncheckedCreateNestedManyWithoutUserInput
+  reportRuns?: Prisma.ReportRunUncheckedCreateNestedManyWithoutUserInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedCreateNestedManyWithoutUserInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutUserInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutUserInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutUserInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedCreateNestedManyWithoutUserInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedCreateNestedManyWithoutUserInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedCreateNestedManyWithoutUserInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedCreateNestedManyWithoutUserInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedCreateNestedManyWithoutUserInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedCreateNestedManyWithoutUserInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedCreateNestedManyWithoutUserInput
+  attributions?: Prisma.UserAttributionUncheckedCreateNestedManyWithoutUserInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedCreateNestedManyWithoutUserInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedCreateNestedManyWithoutUserInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedCreateNestedManyWithoutUserInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedCreateNestedManyWithoutUserInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedCreateNestedManyWithoutProjectInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutUserInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutUserInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedCreateNestedManyWithoutUserInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedCreateNestedManyWithoutUserInput
+  attributionApps?: Prisma.AttributionAppUncheckedCreateNestedManyWithoutUserInput
+  attributionEvents?: Prisma.AttributionEventUncheckedCreateNestedManyWithoutUserInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedCreateNestedManyWithoutUserInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedCreateNestedManyWithoutUserInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedCreateNestedManyWithoutUserInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedCreateNestedManyWithoutUserInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedCreateNestedManyWithoutProjectInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedCreateNestedManyWithoutProjectInput
+  audiencePeople?: Prisma.PersonUncheckedCreateNestedManyWithoutProjectInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedCreateNestedManyWithoutProjectInput
+  audienceSources?: Prisma.AudienceSourceUncheckedCreateNestedManyWithoutProjectInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedCreateNestedManyWithoutProjectInput
+  personEvents?: Prisma.PersonEventUncheckedCreateNestedManyWithoutProjectInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedCreateNestedManyWithoutProjectInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedCreateNestedManyWithoutProjectInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedCreateNestedManyWithoutProjectInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutClientPortalSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClientPortalSessionsInput, Prisma.UserUncheckedCreateWithoutClientPortalSessionsInput>
+}
+
+export type UserUpsertWithoutClientPortalSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClientPortalSessionsInput, Prisma.UserUncheckedUpdateWithoutClientPortalSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClientPortalSessionsInput, Prisma.UserUncheckedCreateWithoutClientPortalSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClientPortalSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClientPortalSessionsInput, Prisma.UserUncheckedUpdateWithoutClientPortalSessionsInput>
+}
+
+export type UserUpdateWithoutClientPortalSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
+  trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
+  digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
+  ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutAcceptedByUserNestedInput
+  workspaceGrants?: Prisma.WorkspaceGrantUpdateManyWithoutUserNestedInput
+  givenWorkspaceGrants?: Prisma.WorkspaceGrantUpdateManyWithoutOwnerNestedInput
+  workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
+  sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
+  workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
+  platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
+  adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutUserNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUpdateManyWithoutUserNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUpdateManyWithoutUserNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUpdateManyWithoutUserNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUpdateManyWithoutUserNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUpdateManyWithoutUserNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUpdateManyWithoutUserNestedInput
+  reportConfigs?: Prisma.ReportConfigUpdateManyWithoutUserNestedInput
+  reportRuns?: Prisma.ReportRunUpdateManyWithoutUserNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUpdateManyWithoutUserNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutUserNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutUserNestedInput
+  notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutUserNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUpdateManyWithoutUserNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUpdateManyWithoutUserNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUpdateManyWithoutUserNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUpdateManyWithoutUserNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUpdateManyWithoutUserNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUpdateManyWithoutUserNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUpdateManyWithoutUserNestedInput
+  attributions?: Prisma.UserAttributionUpdateManyWithoutUserNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUpdateManyWithoutUserNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUpdateManyWithoutUserNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUpdateManyWithoutUserNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUpdateManyWithoutUserNestedInput
+  attributedConversions?: Prisma.AttributedConversionUpdateManyWithoutProjectNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutUserNestedInput
+  paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutUserNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutUserNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUpdateManyWithoutUserNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUpdateManyWithoutUserNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUpdateManyWithoutUserNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUpdateManyWithoutUserNestedInput
+  attributionApps?: Prisma.AttributionAppUpdateManyWithoutUserNestedInput
+  attributionEvents?: Prisma.AttributionEventUpdateManyWithoutUserNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUpdateManyWithoutUserNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUpdateManyWithoutUserNestedInput
+  attributionLinks?: Prisma.AttributionLinkUpdateManyWithoutUserNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUpdateManyWithoutUserNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUpdateManyWithoutUserNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUpdateManyWithoutUserNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUpdateManyWithoutUserNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUpdateManyWithoutUserNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUpdateManyWithoutUserNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUpdateManyWithoutProjectNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUpdateManyWithoutProjectNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUpdateManyWithoutProjectNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUpdateManyWithoutProjectNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUpdateManyWithoutProjectNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUpdateManyWithoutProjectNestedInput
+  audiencePeople?: Prisma.PersonUpdateManyWithoutProjectNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUpdateManyWithoutProjectNestedInput
+  audienceSources?: Prisma.AudienceSourceUpdateManyWithoutProjectNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUpdateManyWithoutProjectNestedInput
+  personEvents?: Prisma.PersonEventUpdateManyWithoutProjectNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUpdateManyWithoutProjectNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUpdateManyWithoutProjectNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUpdateManyWithoutProjectNestedInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUpdateManyWithoutUserNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClientPortalSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
+  trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
+  digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
+  ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
+  workspaceGrants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutUserNestedInput
+  givenWorkspaceGrants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutOwnerNestedInput
+  workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
+  sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6939,6 +7444,7 @@ export type UserCreateWithoutSubscriptionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -7045,6 +7551,7 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -7167,6 +7674,7 @@ export type UserUpdateWithoutSubscriptionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -7273,6 +7781,7 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7379,6 +7888,7 @@ export type UserCreateWithoutBillingAccountInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -7485,6 +7995,7 @@ export type UserUncheckedCreateWithoutBillingAccountInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -7607,6 +8118,7 @@ export type UserUpdateWithoutBillingAccountInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -7713,6 +8225,7 @@ export type UserUncheckedUpdateWithoutBillingAccountInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7819,6 +8332,7 @@ export type UserCreateWithoutTrialInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -7925,6 +8439,7 @@ export type UserUncheckedCreateWithoutTrialInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -8047,6 +8562,7 @@ export type UserUpdateWithoutTrialInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -8153,6 +8669,7 @@ export type UserUncheckedUpdateWithoutTrialInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8259,6 +8776,7 @@ export type UserCreateWithoutDigestInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -8365,6 +8883,7 @@ export type UserUncheckedCreateWithoutDigestInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -8487,6 +9006,7 @@ export type UserUpdateWithoutDigestInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -8593,6 +9113,7 @@ export type UserUncheckedUpdateWithoutDigestInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8699,6 +9220,7 @@ export type UserCreateWithoutReportBrandInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -8805,6 +9327,7 @@ export type UserUncheckedCreateWithoutReportBrandInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -8927,6 +9450,7 @@ export type UserUpdateWithoutReportBrandInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -9033,6 +9557,7 @@ export type UserUncheckedUpdateWithoutReportBrandInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -9139,6 +9664,7 @@ export type UserCreateWithoutPaymentMethodsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -9245,6 +9771,7 @@ export type UserUncheckedCreateWithoutPaymentMethodsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -9367,6 +9894,7 @@ export type UserUpdateWithoutPaymentMethodsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -9473,6 +10001,7 @@ export type UserUncheckedUpdateWithoutPaymentMethodsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -9579,6 +10108,7 @@ export type UserCreateWithoutTransactionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -9685,6 +10215,7 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -9807,6 +10338,7 @@ export type UserUpdateWithoutTransactionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -9913,6 +10445,7 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10020,6 +10553,7 @@ export type UserCreateWithoutSupportRequestsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutUserInput
@@ -10126,6 +10660,7 @@ export type UserUncheckedCreateWithoutSupportRequestsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutUserInput
@@ -10248,6 +10783,7 @@ export type UserUpdateWithoutSupportRequestsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutUserNestedInput
@@ -10354,6 +10890,7 @@ export type UserUncheckedUpdateWithoutSupportRequestsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
@@ -10460,6 +10997,7 @@ export type UserCreateWithoutPlatformConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutUserInput
@@ -10566,6 +11104,7 @@ export type UserUncheckedCreateWithoutPlatformConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutUserInput
@@ -10688,6 +11227,7 @@ export type UserUpdateWithoutPlatformConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutUserNestedInput
@@ -10794,6 +11334,7 @@ export type UserUncheckedUpdateWithoutPlatformConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
@@ -10900,6 +11441,7 @@ export type UserCreateWithoutPaymentIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -11006,6 +11548,7 @@ export type UserUncheckedCreateWithoutPaymentIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -11128,6 +11671,7 @@ export type UserUpdateWithoutPaymentIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -11234,6 +11778,7 @@ export type UserUncheckedUpdateWithoutPaymentIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -11340,6 +11885,7 @@ export type UserCreateWithoutPaymentRecordsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -11446,6 +11992,7 @@ export type UserUncheckedCreateWithoutPaymentRecordsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -11568,6 +12115,7 @@ export type UserUpdateWithoutPaymentRecordsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -11674,6 +12222,7 @@ export type UserUncheckedUpdateWithoutPaymentRecordsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -11780,6 +12329,7 @@ export type UserCreateWithoutPaymentRefundsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -11886,6 +12436,7 @@ export type UserUncheckedCreateWithoutPaymentRefundsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -12008,6 +12559,7 @@ export type UserUpdateWithoutPaymentRefundsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -12114,6 +12666,7 @@ export type UserUncheckedUpdateWithoutPaymentRefundsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -12220,6 +12773,7 @@ export type UserCreateWithoutAttributionProviderAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -12326,6 +12880,7 @@ export type UserUncheckedCreateWithoutAttributionProviderAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -12448,6 +13003,7 @@ export type UserUpdateWithoutAttributionProviderAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -12554,6 +13110,7 @@ export type UserUncheckedUpdateWithoutAttributionProviderAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -12660,6 +13217,7 @@ export type UserCreateWithoutAttributionAppsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -12766,6 +13324,7 @@ export type UserUncheckedCreateWithoutAttributionAppsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -12888,6 +13447,7 @@ export type UserUpdateWithoutAttributionAppsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -12994,6 +13554,7 @@ export type UserUncheckedUpdateWithoutAttributionAppsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -13100,6 +13661,7 @@ export type UserCreateWithoutAttributionTouchpointsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -13206,6 +13768,7 @@ export type UserUncheckedCreateWithoutAttributionTouchpointsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -13328,6 +13891,7 @@ export type UserUpdateWithoutAttributionTouchpointsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -13434,6 +13998,7 @@ export type UserUncheckedUpdateWithoutAttributionTouchpointsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -13540,6 +14105,7 @@ export type UserCreateWithoutAttributionEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -13646,6 +14212,7 @@ export type UserUncheckedCreateWithoutAttributionEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -13768,6 +14335,7 @@ export type UserUpdateWithoutAttributionEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -13874,6 +14442,7 @@ export type UserUncheckedUpdateWithoutAttributionEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -13980,6 +14549,7 @@ export type UserCreateWithoutAttributionCohortsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -14086,6 +14656,7 @@ export type UserUncheckedCreateWithoutAttributionCohortsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -14208,6 +14779,7 @@ export type UserUpdateWithoutAttributionCohortsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -14314,6 +14886,7 @@ export type UserUncheckedUpdateWithoutAttributionCohortsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -14420,6 +14993,7 @@ export type UserCreateWithoutAttributionLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -14526,6 +15100,7 @@ export type UserUncheckedCreateWithoutAttributionLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -14648,6 +15223,7 @@ export type UserUpdateWithoutAttributionLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -14754,6 +15330,7 @@ export type UserUncheckedUpdateWithoutAttributionLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -14860,6 +15437,7 @@ export type UserCreateWithoutSocialAudienceAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -14966,6 +15544,7 @@ export type UserUncheckedCreateWithoutSocialAudienceAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -15088,6 +15667,7 @@ export type UserUpdateWithoutSocialAudienceAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -15194,6 +15774,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -15300,6 +15881,7 @@ export type UserCreateWithoutSocialAudienceConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -15406,6 +15988,7 @@ export type UserUncheckedCreateWithoutSocialAudienceConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -15528,6 +16111,7 @@ export type UserUpdateWithoutSocialAudienceConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -15634,6 +16218,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -15740,6 +16325,7 @@ export type UserCreateWithoutMessagingConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -15846,6 +16432,7 @@ export type UserUncheckedCreateWithoutMessagingConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -15968,6 +16555,7 @@ export type UserUpdateWithoutMessagingConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -16074,6 +16662,7 @@ export type UserUncheckedUpdateWithoutMessagingConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -16180,6 +16769,7 @@ export type UserCreateWithoutSocialAudienceDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -16286,6 +16876,7 @@ export type UserUncheckedCreateWithoutSocialAudienceDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -16408,6 +16999,7 @@ export type UserUpdateWithoutSocialAudienceDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -16514,6 +17106,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -16620,6 +17213,7 @@ export type UserCreateWithoutOrganicSocialAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -16726,6 +17320,7 @@ export type UserUncheckedCreateWithoutOrganicSocialAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -16848,6 +17443,7 @@ export type UserUpdateWithoutOrganicSocialAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -16954,6 +17550,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialAuthConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -17060,6 +17657,7 @@ export type UserCreateWithoutOrganicSocialConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -17166,6 +17764,7 @@ export type UserUncheckedCreateWithoutOrganicSocialConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -17288,6 +17887,7 @@ export type UserUpdateWithoutOrganicSocialConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -17394,6 +17994,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -17500,6 +18101,7 @@ export type UserCreateWithoutOrganicSocialDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -17606,6 +18208,7 @@ export type UserUncheckedCreateWithoutOrganicSocialDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -17728,6 +18331,7 @@ export type UserUpdateWithoutOrganicSocialDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -17834,6 +18438,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialDailyMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -17940,6 +18545,7 @@ export type UserCreateWithoutAdAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutUserInput
@@ -18046,6 +18652,7 @@ export type UserUncheckedCreateWithoutAdAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutUserInput
@@ -18168,6 +18775,7 @@ export type UserUpdateWithoutAdAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutUserNestedInput
@@ -18274,6 +18882,7 @@ export type UserUncheckedUpdateWithoutAdAccountsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
@@ -18380,6 +18989,7 @@ export type UserCreateWithoutNotificationChannelsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -18486,6 +19096,7 @@ export type UserUncheckedCreateWithoutNotificationChannelsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -18608,6 +19219,7 @@ export type UserUpdateWithoutNotificationChannelsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -18714,6 +19326,7 @@ export type UserUncheckedUpdateWithoutNotificationChannelsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -18820,6 +19433,7 @@ export type UserCreateWithoutTelegramIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -18926,6 +19540,7 @@ export type UserUncheckedCreateWithoutTelegramIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -19048,6 +19663,7 @@ export type UserUpdateWithoutTelegramIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -19154,6 +19770,7 @@ export type UserUncheckedUpdateWithoutTelegramIntegrationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -19260,6 +19877,7 @@ export type UserCreateWithoutTelegramCustomerBotSendersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -19366,6 +19984,7 @@ export type UserUncheckedCreateWithoutTelegramCustomerBotSendersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -19488,6 +20107,7 @@ export type UserUpdateWithoutTelegramCustomerBotSendersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -19594,6 +20214,7 @@ export type UserUncheckedUpdateWithoutTelegramCustomerBotSendersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -19700,6 +20321,7 @@ export type UserCreateWithoutTelegramChatConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -19806,6 +20428,7 @@ export type UserUncheckedCreateWithoutTelegramChatConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -19928,6 +20551,7 @@ export type UserUpdateWithoutTelegramChatConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -20034,6 +20658,7 @@ export type UserUncheckedUpdateWithoutTelegramChatConnectionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -20140,6 +20765,7 @@ export type UserCreateWithoutTelegramTrackedLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -20246,6 +20872,7 @@ export type UserUncheckedCreateWithoutTelegramTrackedLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -20368,6 +20995,7 @@ export type UserUpdateWithoutTelegramTrackedLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -20474,6 +21102,7 @@ export type UserUncheckedUpdateWithoutTelegramTrackedLinksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -20580,6 +21209,7 @@ export type UserCreateWithoutTelegramInboundEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -20686,6 +21316,7 @@ export type UserUncheckedCreateWithoutTelegramInboundEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -20808,6 +21439,7 @@ export type UserUpdateWithoutTelegramInboundEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -20914,6 +21546,7 @@ export type UserUncheckedUpdateWithoutTelegramInboundEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -21020,6 +21653,7 @@ export type UserCreateWithoutTelegramDailyAggregatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -21126,6 +21760,7 @@ export type UserUncheckedCreateWithoutTelegramDailyAggregatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -21248,6 +21883,7 @@ export type UserUpdateWithoutTelegramDailyAggregatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -21354,6 +21990,7 @@ export type UserUncheckedUpdateWithoutTelegramDailyAggregatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -21460,6 +22097,7 @@ export type UserCreateWithoutTelegramRedirectClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -21566,6 +22204,7 @@ export type UserUncheckedCreateWithoutTelegramRedirectClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -21688,6 +22327,7 @@ export type UserUpdateWithoutTelegramRedirectClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -21794,6 +22434,7 @@ export type UserUncheckedUpdateWithoutTelegramRedirectClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -21900,6 +22541,7 @@ export type UserCreateWithoutSmartLinkPagesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -22006,6 +22648,7 @@ export type UserUncheckedCreateWithoutSmartLinkPagesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -22128,6 +22771,7 @@ export type UserUpdateWithoutSmartLinkPagesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -22234,6 +22878,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPagesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -22340,6 +22985,7 @@ export type UserCreateWithoutSmartLinkPageVariantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -22446,6 +23092,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageVariantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -22568,6 +23215,7 @@ export type UserUpdateWithoutSmartLinkPageVariantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -22674,6 +23322,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageVariantsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -22780,6 +23429,7 @@ export type UserCreateWithoutSmartLinkPageCtasInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -22886,6 +23536,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageCtasInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -23008,6 +23659,7 @@ export type UserUpdateWithoutSmartLinkPageCtasInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -23114,6 +23766,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageCtasInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -23220,6 +23873,7 @@ export type UserCreateWithoutSmartLinkPageVisitsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -23326,6 +23980,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageVisitsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -23448,6 +24103,7 @@ export type UserUpdateWithoutSmartLinkPageVisitsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -23554,6 +24210,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageVisitsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -23660,6 +24317,7 @@ export type UserCreateWithoutSmartLinkPageCtaClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -23766,6 +24424,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageCtaClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -23888,6 +24547,7 @@ export type UserUpdateWithoutSmartLinkPageCtaClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -23994,6 +24654,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageCtaClicksInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -24100,6 +24761,7 @@ export type UserCreateWithoutSmartLinkTrackingTokensInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -24206,6 +24868,7 @@ export type UserUncheckedCreateWithoutSmartLinkTrackingTokensInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -24328,6 +24991,7 @@ export type UserUpdateWithoutSmartLinkTrackingTokensInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -24434,6 +25098,7 @@ export type UserUncheckedUpdateWithoutSmartLinkTrackingTokensInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -24540,6 +25205,7 @@ export type UserCreateWithoutTrackingProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -24646,6 +25312,7 @@ export type UserUncheckedCreateWithoutTrackingProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -24768,6 +25435,7 @@ export type UserUpdateWithoutTrackingProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -24874,6 +25542,7 @@ export type UserUncheckedUpdateWithoutTrackingProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -24980,6 +25649,7 @@ export type UserCreateWithoutTrackingProviderConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -25086,6 +25756,7 @@ export type UserUncheckedCreateWithoutTrackingProviderConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -25208,6 +25879,7 @@ export type UserUpdateWithoutTrackingProviderConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -25314,6 +25986,7 @@ export type UserUncheckedUpdateWithoutTrackingProviderConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -25420,6 +26093,7 @@ export type UserCreateWithoutSmartLinkPageEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -25526,6 +26200,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -25648,6 +26323,7 @@ export type UserUpdateWithoutSmartLinkPageEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -25754,6 +26430,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -25860,6 +26537,7 @@ export type UserCreateWithoutSmartLinkPageExperimentsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -25966,6 +26644,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageExperimentsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -26088,6 +26767,7 @@ export type UserUpdateWithoutSmartLinkPageExperimentsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -26194,6 +26874,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageExperimentsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -26300,6 +26981,7 @@ export type UserCreateWithoutSmartLinkPageRoutingRulesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -26406,6 +27088,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageRoutingRulesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -26528,6 +27211,7 @@ export type UserUpdateWithoutSmartLinkPageRoutingRulesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -26634,6 +27318,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageRoutingRulesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -26740,6 +27425,7 @@ export type UserCreateWithoutSmartLinkPageInsightsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -26846,6 +27532,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageInsightsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -26968,6 +27655,7 @@ export type UserUpdateWithoutSmartLinkPageInsightsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -27074,6 +27762,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageInsightsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -27180,6 +27869,7 @@ export type UserCreateWithoutAttributedConversionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -27286,6 +27976,7 @@ export type UserUncheckedCreateWithoutAttributedConversionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -27408,6 +28099,7 @@ export type UserUpdateWithoutAttributedConversionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -27514,6 +28206,7 @@ export type UserUncheckedUpdateWithoutAttributedConversionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -27620,6 +28313,7 @@ export type UserCreateWithoutAudiencePeopleInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -27726,6 +28420,7 @@ export type UserUncheckedCreateWithoutAudiencePeopleInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -27848,6 +28543,7 @@ export type UserUpdateWithoutAudiencePeopleInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -27954,6 +28650,7 @@ export type UserUncheckedUpdateWithoutAudiencePeopleInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -28060,6 +28757,7 @@ export type UserCreateWithoutAudiencePersonIdentitiesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -28166,6 +28864,7 @@ export type UserUncheckedCreateWithoutAudiencePersonIdentitiesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -28288,6 +28987,7 @@ export type UserUpdateWithoutAudiencePersonIdentitiesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -28394,6 +29094,7 @@ export type UserUncheckedUpdateWithoutAudiencePersonIdentitiesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -28500,6 +29201,7 @@ export type UserCreateWithoutAudienceSourcesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -28606,6 +29308,7 @@ export type UserUncheckedCreateWithoutAudienceSourcesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -28728,6 +29431,7 @@ export type UserUpdateWithoutAudienceSourcesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -28834,6 +29538,7 @@ export type UserUncheckedUpdateWithoutAudienceSourcesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -28940,6 +29645,7 @@ export type UserCreateWithoutAudienceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -29046,6 +29752,7 @@ export type UserUncheckedCreateWithoutAudienceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -29168,6 +29875,7 @@ export type UserUpdateWithoutAudienceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -29274,6 +29982,7 @@ export type UserUncheckedUpdateWithoutAudienceMembershipsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -29380,6 +30089,7 @@ export type UserCreateWithoutPersonEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -29486,6 +30196,7 @@ export type UserUncheckedCreateWithoutPersonEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -29608,6 +30319,7 @@ export type UserUpdateWithoutPersonEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -29714,6 +30426,7 @@ export type UserUncheckedUpdateWithoutPersonEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -29820,6 +30533,7 @@ export type UserCreateWithoutAudienceWebhookSecretsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -29926,6 +30640,7 @@ export type UserUncheckedCreateWithoutAudienceWebhookSecretsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -30048,6 +30763,7 @@ export type UserUpdateWithoutAudienceWebhookSecretsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -30154,6 +30870,7 @@ export type UserUncheckedUpdateWithoutAudienceWebhookSecretsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -30260,6 +30977,7 @@ export type UserCreateWithoutAudienceAuditLogsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -30366,6 +31084,7 @@ export type UserUncheckedCreateWithoutAudienceAuditLogsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -30488,6 +31207,7 @@ export type UserUpdateWithoutAudienceAuditLogsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -30594,6 +31314,7 @@ export type UserUncheckedUpdateWithoutAudienceAuditLogsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -30700,6 +31421,7 @@ export type UserCreateWithoutAudiencePossibleDuplicatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -30806,6 +31528,7 @@ export type UserUncheckedCreateWithoutAudiencePossibleDuplicatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -30928,6 +31651,7 @@ export type UserUpdateWithoutAudiencePossibleDuplicatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -31034,6 +31758,7 @@ export type UserUncheckedUpdateWithoutAudiencePossibleDuplicatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -31140,6 +31865,7 @@ export type UserCreateWithoutReportConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -31246,6 +31972,7 @@ export type UserUncheckedCreateWithoutReportConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -31368,6 +32095,7 @@ export type UserUpdateWithoutReportConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -31474,6 +32202,7 @@ export type UserUncheckedUpdateWithoutReportConfigsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -31580,6 +32309,7 @@ export type UserCreateWithoutOperatorAlertStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -31686,6 +32416,7 @@ export type UserUncheckedCreateWithoutOperatorAlertStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -31808,6 +32539,7 @@ export type UserUpdateWithoutOperatorAlertStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -31914,6 +32646,7 @@ export type UserUncheckedUpdateWithoutOperatorAlertStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -32020,6 +32753,7 @@ export type UserCreateWithoutReportRunsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -32126,6 +32860,7 @@ export type UserUncheckedCreateWithoutReportRunsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -32248,6 +32983,7 @@ export type UserUpdateWithoutReportRunsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -32354,6 +33090,7 @@ export type UserUncheckedUpdateWithoutReportRunsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -32460,6 +33197,7 @@ export type UserCreateWithoutChangeMarkersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -32566,6 +33304,7 @@ export type UserUncheckedCreateWithoutChangeMarkersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -32688,6 +33427,7 @@ export type UserUpdateWithoutChangeMarkersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -32794,6 +33534,7 @@ export type UserUncheckedUpdateWithoutChangeMarkersInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -32900,6 +33641,7 @@ export type UserCreateWithoutDailyInsightSnapshotsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -33006,6 +33748,7 @@ export type UserUncheckedCreateWithoutDailyInsightSnapshotsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -33128,6 +33871,7 @@ export type UserUpdateWithoutDailyInsightSnapshotsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -33234,6 +33978,7 @@ export type UserUncheckedUpdateWithoutDailyInsightSnapshotsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -33340,6 +34085,7 @@ export type UserCreateWithoutAdPulseDailyAdMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -33446,6 +34192,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyAdMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -33568,6 +34315,7 @@ export type UserUpdateWithoutAdPulseDailyAdMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -33674,6 +34422,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyAdMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -33780,6 +34529,7 @@ export type UserCreateWithoutAdPulseDailyConversionMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -33886,6 +34636,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyConversionMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -34008,6 +34759,7 @@ export type UserUpdateWithoutAdPulseDailyConversionMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -34114,6 +34866,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyConversionMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -34220,6 +34973,7 @@ export type UserCreateWithoutAdPulseDailyPaymentMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -34326,6 +35080,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyPaymentMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -34448,6 +35203,7 @@ export type UserUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -34554,6 +35310,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -34660,6 +35417,7 @@ export type UserCreateWithoutAdPulseDailySyncStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -34766,6 +35524,7 @@ export type UserUncheckedCreateWithoutAdPulseDailySyncStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -34888,6 +35647,7 @@ export type UserUpdateWithoutAdPulseDailySyncStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -34994,6 +35754,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailySyncStatesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -35100,6 +35861,7 @@ export type UserCreateWithoutAttributionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -35206,6 +35968,7 @@ export type UserUncheckedCreateWithoutAttributionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -35328,6 +36091,7 @@ export type UserUpdateWithoutAttributionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -35434,6 +36198,7 @@ export type UserUncheckedUpdateWithoutAttributionsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -35540,6 +36305,7 @@ export type UserCreateWithoutAdPulseIdentityProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -35646,6 +36412,7 @@ export type UserUncheckedCreateWithoutAdPulseIdentityProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -35768,6 +36535,7 @@ export type UserUpdateWithoutAdPulseIdentityProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -35874,6 +36642,7 @@ export type UserUncheckedUpdateWithoutAdPulseIdentityProfilesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -35980,6 +36749,7 @@ export type UserCreateWithoutAdPulseAttributionTouchesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -36086,6 +36856,7 @@ export type UserUncheckedCreateWithoutAdPulseAttributionTouchesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -36208,6 +36979,7 @@ export type UserUpdateWithoutAdPulseAttributionTouchesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -36314,6 +37086,7 @@ export type UserUncheckedUpdateWithoutAdPulseAttributionTouchesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -36420,6 +37193,7 @@ export type UserCreateWithoutConversationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -36526,6 +37300,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -36648,6 +37423,7 @@ export type UserUpdateWithoutConversationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -36754,6 +37530,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -36860,6 +37637,7 @@ export type UserCreateWithoutAdPulsePurchasesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -36966,6 +37744,7 @@ export type UserUncheckedCreateWithoutAdPulsePurchasesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -37088,6 +37867,7 @@ export type UserUpdateWithoutAdPulsePurchasesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -37194,6 +37974,7 @@ export type UserUncheckedUpdateWithoutAdPulsePurchasesInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -37300,6 +38081,7 @@ export type UserCreateWithoutAdPulseEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
@@ -37406,6 +38188,7 @@ export type UserUncheckedCreateWithoutAdPulseEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutOwnerInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutUserInput
   supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
@@ -37528,6 +38311,7 @@ export type UserUpdateWithoutAdPulseEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
@@ -37634,6 +38418,7 @@ export type UserUncheckedUpdateWithoutAdPulseEventsInput = {
   workspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceGrantInvitations?: Prisma.WorkspaceGrantInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   workspaceGrantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutOwnerNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutUserNestedInput
   supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -37717,6 +38502,7 @@ export type UserCountOutputType = {
   workspaceGrantInvitations: number
   sentWorkspaceGrantInvitations: number
   workspaceGrantEvents: number
+  clientPortalSessions: number
   supportRequests: number
   platformConnections: number
   adAccounts: number
@@ -37796,6 +38582,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   workspaceGrantInvitations?: boolean | UserCountOutputTypeCountWorkspaceGrantInvitationsArgs
   sentWorkspaceGrantInvitations?: boolean | UserCountOutputTypeCountSentWorkspaceGrantInvitationsArgs
   workspaceGrantEvents?: boolean | UserCountOutputTypeCountWorkspaceGrantEventsArgs
+  clientPortalSessions?: boolean | UserCountOutputTypeCountClientPortalSessionsArgs
   supportRequests?: boolean | UserCountOutputTypeCountSupportRequestsArgs
   platformConnections?: boolean | UserCountOutputTypeCountPlatformConnectionsArgs
   adAccounts?: boolean | UserCountOutputTypeCountAdAccountsArgs
@@ -37954,6 +38741,13 @@ export type UserCountOutputTypeCountSentWorkspaceGrantInvitationsArgs<ExtArgs ex
  */
 export type UserCountOutputTypeCountWorkspaceGrantEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WorkspaceGrantEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClientPortalSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientPortalSessionWhereInput
 }
 
 /**
@@ -38446,6 +39240,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   workspaceGrantInvitations?: boolean | Prisma.User$workspaceGrantInvitationsArgs<ExtArgs>
   sentWorkspaceGrantInvitations?: boolean | Prisma.User$sentWorkspaceGrantInvitationsArgs<ExtArgs>
   workspaceGrantEvents?: boolean | Prisma.User$workspaceGrantEventsArgs<ExtArgs>
+  clientPortalSessions?: boolean | Prisma.User$clientPortalSessionsArgs<ExtArgs>
   supportRequests?: boolean | Prisma.User$supportRequestsArgs<ExtArgs>
   platformConnections?: boolean | Prisma.User$platformConnectionsArgs<ExtArgs>
   adAccounts?: boolean | Prisma.User$adAccountsArgs<ExtArgs>
@@ -38612,6 +39407,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   workspaceGrantInvitations?: boolean | Prisma.User$workspaceGrantInvitationsArgs<ExtArgs>
   sentWorkspaceGrantInvitations?: boolean | Prisma.User$sentWorkspaceGrantInvitationsArgs<ExtArgs>
   workspaceGrantEvents?: boolean | Prisma.User$workspaceGrantEventsArgs<ExtArgs>
+  clientPortalSessions?: boolean | Prisma.User$clientPortalSessionsArgs<ExtArgs>
   supportRequests?: boolean | Prisma.User$supportRequestsArgs<ExtArgs>
   platformConnections?: boolean | Prisma.User$platformConnectionsArgs<ExtArgs>
   adAccounts?: boolean | Prisma.User$adAccountsArgs<ExtArgs>
@@ -38700,6 +39496,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     workspaceGrantInvitations: Prisma.$WorkspaceGrantInvitationPayload<ExtArgs>[]
     sentWorkspaceGrantInvitations: Prisma.$WorkspaceGrantInvitationPayload<ExtArgs>[]
     workspaceGrantEvents: Prisma.$WorkspaceGrantEventPayload<ExtArgs>[]
+    clientPortalSessions: Prisma.$ClientPortalSessionPayload<ExtArgs>[]
     supportRequests: Prisma.$SupportRequestPayload<ExtArgs>[]
     platformConnections: Prisma.$PlatformConnectionPayload<ExtArgs>[]
     adAccounts: Prisma.$AdAccountPayload<ExtArgs>[]
@@ -39200,6 +39997,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   workspaceGrantInvitations<T extends Prisma.User$workspaceGrantInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceGrantInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceGrantInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentWorkspaceGrantInvitations<T extends Prisma.User$sentWorkspaceGrantInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentWorkspaceGrantInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceGrantInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workspaceGrantEvents<T extends Prisma.User$workspaceGrantEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceGrantEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceGrantEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clientPortalSessions<T extends Prisma.User$clientPortalSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clientPortalSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPortalSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supportRequests<T extends Prisma.User$supportRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$supportRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   platformConnections<T extends Prisma.User$platformConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$platformConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adAccounts<T extends Prisma.User$adAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -40071,6 +40869,30 @@ export type User$workspaceGrantEventsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.WorkspaceGrantEventScalarFieldEnum | Prisma.WorkspaceGrantEventScalarFieldEnum[]
+}
+
+/**
+ * User.clientPortalSessions
+ */
+export type User$clientPortalSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientPortalSession
+   */
+  select?: Prisma.ClientPortalSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientPortalSession
+   */
+  omit?: Prisma.ClientPortalSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientPortalSessionInclude<ExtArgs> | null
+  where?: Prisma.ClientPortalSessionWhereInput
+  orderBy?: Prisma.ClientPortalSessionOrderByWithRelationInput | Prisma.ClientPortalSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClientPortalSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientPortalSessionScalarFieldEnum | Prisma.ClientPortalSessionScalarFieldEnum[]
 }
 
 /**

@@ -26,6 +26,11 @@ export interface WebExtension {
   /** Pages under /app, for signed-in people. `path` is relative, such as "billing". */
   readonly appRoutes: ReadonlyArray<{ path: string; element: ReactElement }>;
   /**
+   * Pages for signed-in people who may have no workspace, such as "portal/:id". They stand outside /app, without its
+   * navigation, and nothing about a workspace is loaded for them.
+   */
+  readonly memberRoutes?: ReadonlyArray<{ path: string; element: ReactElement }>;
+  /**
    * Links in the account menu, before Settings. `minWorkspaces` hides one from people with fewer workspaces, and
    * `isVisible` from people whose access to the selected workspace does not reach the page.
    */

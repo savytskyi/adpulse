@@ -24,6 +24,9 @@ async function closeWorkspace(tx: Tx, workspaceId: string, reason: DeletionReaso
   await eraseWorkspaceCredentials(tx, workspaceId);
   await tx.workspaceMember.deleteMany({ where: { workspaceId } });
   await tx.workspaceGrant.deleteMany({ where: { workspaceId } });
+  await tx.clientPortal.deleteMany({ where: { workspaceId } });
+  await tx.clientPortalDomain.deleteMany({ where: { workspaceId } });
+  await tx.clientPortalSession.deleteMany({ where: { workspaceId } });
   await tx.reportConfig.updateMany({ where: { workspaceId }, data: { isEnabled: false } });
   await tx.smartLinkPage.updateMany({ where: { workspaceId }, data: { status: 'ARCHIVED', revision: { increment: 1 } } });
   const now = new Date();
@@ -82,6 +85,7 @@ async function eraseUser(tx: Tx, userId: string) {
   await tx.workspaceGrantEvent.deleteMany({ where: { ownerUserId: userId } });
   if (user.email) await tx.workspaceInvitation.deleteMany({ where: { email: sameEmail(user.email) } });
   await tx.refreshTokenSession.deleteMany({ where: { userId } });
+  await tx.clientPortalSession.deleteMany({ where: { userId } });
   await tx.emailVerification.deleteMany({ where: { userId } });
   await tx.paymentMethod.deleteMany({ where: { userId } });
   await tx.supportRequest.deleteMany({ where: { userId } });

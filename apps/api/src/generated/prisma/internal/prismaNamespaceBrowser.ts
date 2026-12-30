@@ -60,6 +60,10 @@ export const ModelName = {
   WorkspaceGrant: 'WorkspaceGrant',
   WorkspaceGrantInvitation: 'WorkspaceGrantInvitation',
   WorkspaceGrantEvent: 'WorkspaceGrantEvent',
+  ClientPortal: 'ClientPortal',
+  ClientPortalNote: 'ClientPortalNote',
+  ClientPortalDomain: 'ClientPortalDomain',
+  ClientPortalSession: 'ClientPortalSession',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -325,6 +329,59 @@ export const WorkspaceGrantEventScalarFieldEnum = {
 } as const
 
 export type WorkspaceGrantEventScalarFieldEnum = (typeof WorkspaceGrantEventScalarFieldEnum)[keyof typeof WorkspaceGrantEventScalarFieldEnum]
+
+
+export const ClientPortalScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  isEnabled: 'isEnabled',
+  settings: 'settings',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientPortalScalarFieldEnum = (typeof ClientPortalScalarFieldEnum)[keyof typeof ClientPortalScalarFieldEnum]
+
+
+export const ClientPortalNoteScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  title: 'title',
+  body: 'body',
+  internalComment: 'internalComment',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientPortalNoteScalarFieldEnum = (typeof ClientPortalNoteScalarFieldEnum)[keyof typeof ClientPortalNoteScalarFieldEnum]
+
+
+export const ClientPortalDomainScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  hostname: 'hostname',
+  verificationValue: 'verificationValue',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientPortalDomainScalarFieldEnum = (typeof ClientPortalDomainScalarFieldEnum)[keyof typeof ClientPortalDomainScalarFieldEnum]
+
+
+export const ClientPortalSessionScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  userId: 'userId',
+  hostname: 'hostname',
+  tokenVersion: 'tokenVersion',
+  tokenHash: 'tokenHash',
+  isExchanged: 'isExchanged',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientPortalSessionScalarFieldEnum = (typeof ClientPortalSessionScalarFieldEnum)[keyof typeof ClientPortalSessionScalarFieldEnum]
 
 
 export const SubscriptionPlanScalarFieldEnum = {

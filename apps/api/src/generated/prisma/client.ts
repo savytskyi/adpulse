@@ -86,6 +86,26 @@ export type WorkspaceGrantInvitation = Prisma.WorkspaceGrantInvitationModel
  */
 export type WorkspaceGrantEvent = Prisma.WorkspaceGrantEventModel
 /**
+ * Model ClientPortal
+ * The lasting page of one workspace for the people of its client. Only an edition writes these four tables.
+ */
+export type ClientPortal = Prisma.ClientPortalModel
+/**
+ * Model ClientPortalNote
+ * A text for the client. `internalComment` stays with the people who work in the workspace.
+ */
+export type ClientPortalNote = Prisma.ClientPortalNoteModel
+/**
+ * Model ClientPortalDomain
+ * A hostname that the owner of a workspace wants to use. It means nothing before `verifiedAt` is set.
+ */
+export type ClientPortalDomain = Prisma.ClientPortalDomainModel
+/**
+ * Model ClientPortalSession
+ * A sign-in on such a hostname. It opens the page of one workspace and nothing else.
+ */
+export type ClientPortalSession = Prisma.ClientPortalSessionModel
+/**
  * Model SubscriptionPlan
  * 
  */

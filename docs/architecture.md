@@ -118,7 +118,7 @@ This repository is the complete application. A commercial edition can add to it 
 | Start | `startServer(extension)` | `renderAdPulse(extension)` |
 | Exports for an edition | `apps/api/src/extension.ts` | `apps/web/src/extension.ts` |
 
-An API extension can set the entitlement policy, give people access to workspaces, add routes, name webhooks that need the raw body, check its own configuration, run startup work and workers, and receive product events and signups. A web extension can add pages, account links, settings panels, a notice above every page, the text for missing access, and a telemetry sink.
+An API extension can set the entitlement policy, give people access to workspaces, add routes, refuse requests before every route, name webhooks that need the raw body, check its own configuration, run startup work and workers, and receive product events and signups. A web extension can add pages in the app and outside it, account links, settings panels, a notice above every page, the text for missing access, and a telemetry sink.
 
 - The extension is fixed when the process starts. A second one is refused, and its policy object is frozen.
 - `ADPULSE_DEPLOYMENT=hosted` without an extension stops the server. Otherwise a wrong build would give paid access away.
@@ -128,6 +128,8 @@ An API extension can set the entitlement policy, give people access to workspace
 - `OwnerTrial`, `MemberDigest`, `ReportBrand`, `ClientReportProfile`, `ClientReport` and `ClientReportShare` belong to editions. This repository only defines the tables. It writes nothing in them, and only deletes the digest choice and the brand with the account. A `ClientReport` holds figures of its run, so it is deleted with the run.
 - A workspace has one owner and read-only guests. `grantedAccess` lets an edition add access for other people. The core asks it for every request and for the list of workspaces, and keeps the answer nowhere. `canWrite` means work in the workspace. Members, workspace settings, disconnecting a provider and every deletion stay with the owner (`requireWorkspaceOwner`), whatever the edition answers. In this edition only the owner can write, so both checks give the same result.
 - `WorkspaceGrant`, `WorkspaceGrantInvitation` and `WorkspaceGrantEvent` belong to editions too. This repository only deletes them with the workspace or the account.
+- `ClientPortal`, `ClientPortalNote`, `ClientPortalDomain` and `ClientPortalSession` belong to editions as well. Closing a workspace deletes the page, its hostname and its sign-ins at once, and the notes with the rest of the rows.
+- `memberRoutes` of a web extension are for signed-in people who may have no workspace. They stand outside `/app`, and the core loads no workspace for them.
 - An account menu link of a web extension can name `minWorkspaces`, for pages that make no sense with one workspace, and `isVisible`, for pages that depend on the access to the selected workspace.
 - The API answers missing access with the code `ENTITLEMENT_REQUIRED`. The web app reads the code and never the message.
 - The database schema and all migrations are here, including the tables that only a commercial edition fills. Both editions therefore run the same migrations on the same database.

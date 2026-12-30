@@ -321,6 +321,23 @@ describe('App routing', () => {
     expect(mockUseAuth).not.toHaveBeenCalled();
   });
 
+  it('opens the member pages of an edition without the app around them, and asks for a sign-in first', async () => {
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension, memberRoutes: [{ path: 'shared/:id', element: <div>Member screen</div> }],
+    });
+    window.history.replaceState({}, '', '/shared/one');
+    const { unmount } = render(<App />);
+    expect(await screen.findByText('Member screen')).toBeInTheDocument();
+    expect(screen.queryByRole('banner')).toBeNull();
+    expect(screen.queryByRole('navigation')).toBeNull();
+    unmount();
+
+    mockUseAuth.mockReturnValue({ token: null, loading: false, loadingMessage: 'Loading...', user: null });
+    window.history.replaceState({}, '', '/shared/join#code');
+    render(<App />);
+    expect(await screen.findByText('Requested route: /shared/join#code')).toBeInTheDocument();
+  });
+
   it('has no billing page, and adds the pages of an edition for signed-in people', async () => {
     mockUseAuth.mockReturnValue({ token: 'token-1', loading: false, loadingMessage: '', user: { id: 'user-1', name: 'Operator' } });
     window.history.pushState({}, '', '/app/billing');

@@ -102,6 +102,25 @@ describe('access purposes', () => {
 });
 
 describe('extension routes', () => {
+  it('lets the edition refuse a request before any route and its body', async () => {
+    const module = load('hosted');
+    const seen: string[] = [];
+    const extension = commercial(module, {
+      requestGuard: (req, res, next) => {
+        seen.push(`${req.originalUrl} ${String(req.body)}`);
+        if (req.method === 'POST') res.status(403).json({ code: 'READ_ONLY' });
+        else next();
+      },
+    });
+    const { createApp } = require('../app') as typeof import('../app');
+    const app = createApp({ extension });
+
+    await request(app).post('/api/auth/register').send({ email: 'a@example.test' }).expect(403, { code: 'READ_ONLY' });
+    await request(app).get('/api/auth/capabilities').expect(200);
+    await request(app).get('/health').expect(200);
+    expect(seen).toEqual(['/api/auth/register undefined', '/api/auth/capabilities undefined']);
+  });
+
   it('mounts the routes of the edition and hands its signed webhooks the raw body', async () => {
     const module = load('hosted');
     const router = express.Router();

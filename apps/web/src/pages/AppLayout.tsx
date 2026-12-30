@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from '@sentry/react';
 import { PageLoadError } from '../lib/pageLoadError';
 import { Outlet, useLocation } from 'react-router-dom';
@@ -30,7 +30,8 @@ export function AppLayout() {
   );
 }
 
-function WorkspacePage() {
+/** Loading and failure of one page. */
+export function PageFrame({ children }: { children: ReactNode }) {
   return (
     <ErrorBoundary fallback={({ error, resetError }) => (
       <div>
@@ -41,7 +42,7 @@ function WorkspacePage() {
       </div>
     )}>
       <Suspense fallback={<p role="status">Loading page…</p>}>
-        <Outlet />
+        {children}
       </Suspense>
     </ErrorBoundary>
   );
@@ -119,7 +120,7 @@ function AppLayoutFrame() {
     workspaceContent = (
       <WorkspaceFeatureAccess.Provider value={featureAccess}>
         {usesAccess && !isWorkspaceInviteRoute && featureAccess === 'unavailable' ? accessCheckFailed : null}
-        <WorkspacePage key={JSON.stringify([isWorkspaceInviteRoute ? 'workspace-invite' : workspaceId, pageKey])} />
+        <PageFrame key={JSON.stringify([isWorkspaceInviteRoute ? 'workspace-invite' : workspaceId, pageKey])}><Outlet /></PageFrame>
       </WorkspaceFeatureAccess.Provider>
     );
   }

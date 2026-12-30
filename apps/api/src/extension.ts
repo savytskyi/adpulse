@@ -11,7 +11,7 @@ export { installServerExtension } from './serverExtension';
 
 // One copy of each runtime package for both editions.
 export { default as express } from 'express';
-export type { Request, Response } from 'express';
+export type { Request, RequestHandler, Response } from 'express';
 export { default as Joi } from 'joi';
 export { default as prisma } from './lib/database';
 export { Prisma, SubscriptionInterval } from './generated/prisma/client';
@@ -67,6 +67,8 @@ export { canonicalReportingTimezone, shiftDateString, zonedDateString } from './
 export { readOptionalReportRange } from './modules/adPulse/reportContract/reportDateRange';
 export { formatPeriodLabelFromRange, listDateRangeDays, resolveReportRanges, toUtcDate } from './modules/adPulse/reportContract/reportRanges';
 export { isCompleteDailySnapshot, isUsableHistoryRun } from './modules/adPulse/reportData/reportRunEligibility';
+/** The only model of the runs that `isUsableHistoryRun` accepts. */
+export { CANONICAL_ATTRIBUTION_MODEL } from './modules/adPulse/attribution/attributionModels';
 export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope } from './modules/adPulse/reportData/reportScope';
 export { formatMoney, percentDelta } from './modules/adPulse/reportData/reportSummaries';
 export { extractStoredReportSummary } from './modules/adPulse/reportData/storedRuns';
