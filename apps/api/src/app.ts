@@ -64,7 +64,7 @@ export async function checkReadiness(): Promise<void> {
 }
 
 export function createApp(options: { readinessCheck?: ReadinessCheck; extension?: ServerExtension } = {}) {
-  const { rawBodyWebhooks = [], routes = [] } = installServerExtension(options.extension);
+  const { rawBodyWebhooks = [], requestGuard, routes = [] } = installServerExtension(options.extension);
   const app = express();
   const readinessCheck = options.readinessCheck || checkReadiness;
   // Trust local/private ingress hops so req.ip and rate limiting use the forwarded client IP in containerized deployments.
@@ -99,6 +99,7 @@ export function createApp(options: { readinessCheck?: ReadinessCheck; extension?
   const publicWriteLimiter = createPublicWriteLimiter();
 
   app.use('/api/', apiLimiter);
+  if (requestGuard) app.use(['/api', '/r'], requestGuard);
   app.use('/api/integrations/telegram/customer-bot/webhook', webhookLimiter);
   app.use('/api/integrations/telegram/channel-tracker/webhook', webhookLimiter);
   app.use('/api/ad-pulse/telegram/webhook', webhookLimiter);

@@ -544,6 +544,51 @@ export const conversionEventFilter: Prisma.AdPulseEventWhereInput[] = [
   { purchaseId: { not: null } },
 ];
 
+/**
+ * The rules alone, without a database: what every model says about one conversion. `events` are the other events of the
+ * same profile in the same workspace, oldest first. Events outside the window are ignored.
+ */
+export function attributeConversion(
+  conversionEvent: StoredConversionEvent,
+  events: StoredConversionEvent[],
+  { attributionModels, attributionWindowDays = DEFAULT_ATTRIBUTION_WINDOW_DAYS }: { attributionModels: readonly AttributionModel[]; attributionWindowDays?: number },
+): CanonicalAttributionResult[] {
+  const normalizedConversion = normalizeAdPulseEventForAttribution(conversionEvent);
+  if (!normalizedConversion || normalizedConversion.type !== 'purchase') return [];
+  const conversionTime = conversionEvent.purchase?.occurredAt || conversionEvent.occurredAt;
+  const lookbackStart = subtractDays(conversionTime, attributionWindowDays);
+  const interactions = mergeInteractions(events
+    .map((event) => ({ event, normalized: normalizeAdPulseEventForAttribution(event) }))
+    .filter((entry): entry is { event: StoredConversionEvent; normalized: NormalizedAttributionEvent } => Boolean(entry.normalized))
+    .filter(({ event, normalized }) => isEligibleTouchpoint(event, normalized, lookbackStart, conversionTime))
+    .map(({ normalized }): AttributionInteraction => normalized));
+  const revenue = resolveConversionRevenue(conversionEvent);
+
+  return attributionModels.map((attributionModel) => {
+    const credits = buildAttributionCredits(selectInteractions(attributionModel, interactions), revenue.amount);
+    // The header keeps one winner. A conversion shared by several interactions has none.
+    const winner = credits.length === 1 ? credits[0] : null;
+    return {
+      conversionEventId: conversionEvent.id,
+      projectId: normalizedConversion.projectId,
+      workspaceId: normalizedConversion.workspaceId,
+      userId: normalizedConversion.userId,
+      source: winner?.source || 'multi_touch',
+      campaignId: winner?.campaignId || null,
+      adId: winner?.adId || null,
+      touchpointId: winner?.touchpointId || null,
+      conversionTime,
+      attributedTouchTime: winner?.touchTime || null,
+      revenueAmount: revenue.amount,
+      currency: revenue.currency,
+      attributionModel,
+      attributionModelVersion: CANONICAL_ATTRIBUTION_MODEL_VERSION,
+      attributionWindowDays,
+      credits,
+    };
+  });
+}
+
 export class CanonicalAttributionService {
   async computeAttributionForConversion(
     conversionEventOrId: string | StoredConversionEvent,
@@ -589,7 +634,7 @@ export class CanonicalAttributionService {
     }
 
     const attributionWindowDays = options.attributionWindowDays || DEFAULT_ATTRIBUTION_WINDOW_DAYS;
-    const attributionModelVersion = requireCurrentVersion(options.attributionModelVersion);
+    requireCurrentVersion(options.attributionModelVersion);
     const conversionTime = conversionEvent.purchase?.occurredAt || conversionEvent.occurredAt;
     const lookbackStart = subtractDays(conversionTime, attributionWindowDays);
     const events = await this.loadUserEventsForWindow({
@@ -600,36 +645,7 @@ export class CanonicalAttributionService {
       conversionTime,
       conversionEventId: conversionEvent.id,
     });
-    const interactions = mergeInteractions(events
-      .map((event) => ({ event, normalized: normalizeAdPulseEventForAttribution(event) }))
-      .filter((entry): entry is { event: StoredConversionEvent; normalized: NormalizedAttributionEvent } => Boolean(entry.normalized))
-      .filter(({ event, normalized }) => isEligibleTouchpoint(event, normalized, lookbackStart, conversionTime))
-      .map(({ normalized }): AttributionInteraction => normalized));
-    const revenue = resolveConversionRevenue(conversionEvent);
-
-    return attributionModels.map((attributionModel) => {
-      const credits = buildAttributionCredits(selectInteractions(attributionModel, interactions), revenue.amount);
-      // The header keeps one winner. A conversion shared by several interactions has none.
-      const winner = credits.length === 1 ? credits[0] : null;
-      return {
-        conversionEventId: conversionEvent.id,
-        projectId: normalizedConversion.projectId,
-        workspaceId: normalizedConversion.workspaceId,
-        userId: normalizedConversion.userId,
-        source: winner?.source || 'multi_touch',
-        campaignId: winner?.campaignId || null,
-        adId: winner?.adId || null,
-        touchpointId: winner?.touchpointId || null,
-        conversionTime,
-        attributedTouchTime: winner?.touchTime || null,
-        revenueAmount: revenue.amount,
-        currency: revenue.currency,
-        attributionModel,
-        attributionModelVersion,
-        attributionWindowDays,
-        credits,
-      };
-    });
+    return attributeConversion(conversionEvent, events, { attributionModels, attributionWindowDays });
   }
 
   async recomputeAttribution(projectId: string, fromDate: string | Date, options: WorkspaceScopedOptions): Promise<AttributionRecomputeResult> {

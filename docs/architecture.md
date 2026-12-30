@@ -118,7 +118,7 @@ This repository is the complete application. A commercial edition can add to it 
 | Start | `startServer(extension)` | `renderAdPulse(extension)` |
 | Exports for an edition | `apps/api/src/extension.ts` | `apps/web/src/extension.ts` |
 
-An API extension can set the entitlement policy, add routes, name webhooks that need the raw body, check its own configuration, run startup work and workers, and receive product events and signups. A web extension can add pages, account links, settings panels, a notice above every page, the text for missing access, and a telemetry sink.
+An API extension can set the entitlement policy, add routes, refuse requests before every route, name webhooks that need the raw body, check its own configuration, run startup work and workers, and receive product events and signups. A web extension can add pages, account links, settings panels, a notice above every page, the text for missing access, and a telemetry sink.
 
 - The extension is fixed when the process starts. A second one is refused, and its policy object is frozen.
 - `ADPULSE_DEPLOYMENT=hosted` without an extension stops the server. Otherwise a wrong build would give paid access away.

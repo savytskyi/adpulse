@@ -1,5 +1,5 @@
 import { isSyntheticConnection, SEEDED_CONNECTION_SOURCE } from '../syntheticData/syntheticData';
-import { buildSyntheticCampaignRow, splitSyntheticCampaignDay, sumSyntheticCampaignDays, type SyntheticChangeEffect } from '../syntheticData/syntheticAdData';
+import { buildSyntheticCampaignRow, isSyntheticCampaignActive, splitSyntheticCampaignDay, sumSyntheticCampaignDays, type SyntheticChangeEffect } from '../syntheticData/syntheticAdData';
 import { IncompleteProviderResponseError, nextProviderUrl } from '../../../lib/providerPagination';
 import axios from 'axios';
 import { mapProviderReads, withProviderRetry as withRetry } from '../../../lib/providerRequests';
@@ -479,6 +479,10 @@ type SeededMockCampaignTemplate = {
   revenueMultiplier: number;
   instagramFollowsBase?: number | null;
   instagramProfileVisitsBase?: number | null;
+  startDate: string | null;
+  endDate: string | null;
+  objective: string | null;
+  dailyBudgetMinor: number | null;
 };
 
 function readRecord(value: unknown): Record<string, unknown> | null {
@@ -511,6 +515,10 @@ function readSeededMockCampaignTemplates(account: ProviderAdAccount): SeededMock
       revenueMultiplier: Math.max(1, safeNumber(row.revenueMultiplier)),
       instagramFollowsBase: row.instagramFollowsBase === null || row.instagramFollowsBase === undefined ? null : Math.max(0, safeNumber(row.instagramFollowsBase)),
       instagramProfileVisitsBase: row.instagramProfileVisitsBase === null || row.instagramProfileVisitsBase === undefined ? null : Math.max(0, safeNumber(row.instagramProfileVisitsBase)),
+      startDate: typeof row.startDate === 'string' ? row.startDate : null,
+      endDate: typeof row.endDate === 'string' ? row.endDate : null,
+      objective: typeof row.objective === 'string' ? row.objective : null,
+      dailyBudgetMinor: safeNumber(row.dailyBudgetMinor) || null,
     }];
   });
 }
@@ -565,21 +573,30 @@ function buildMockCampaignInsights(
   const seededTemplates = readSeededMockCampaignTemplates(account);
   if (seededTemplates.length > 0) {
     const effects = readSeededChangeEffects(account);
-    return seededTemplates.map((template) => sumSyntheticCampaignDays(listDateRangeDays(dateRange).map((day) => buildSyntheticCampaignRow({
-      platform,
-      accountId: account.accountId,
-      accountName: account.accountName,
-      campaignId: template.id,
-      campaignName: template.name,
-      status: template.status || 'ACTIVE',
-      spendBase: template.spendBase,
-      impressionBase: template.impressionBase,
-      clickBase: template.clickBase,
-      conversionBase: template.conversionBase,
-      revenueMultiplier: template.revenueMultiplier,
-      instagramFollowsBase: template.instagramFollowsBase ?? null,
-      instagramProfileVisitsBase: template.instagramProfileVisitsBase ?? null,
-    }, day, effects))));
+    const days = listDateRangeDays(dateRange);
+    return seededTemplates.flatMap((template) => {
+      const activeDays = days.filter((day) => isSyntheticCampaignActive(template, day));
+      if (activeDays.length === 0) return [];
+      return [sumSyntheticCampaignDays(activeDays.map((day) => buildSyntheticCampaignRow({
+        platform,
+        accountId: account.accountId,
+        accountName: account.accountName,
+        campaignId: template.id,
+        campaignName: template.name,
+        status: template.status || 'ACTIVE',
+        spendBase: template.spendBase,
+        impressionBase: template.impressionBase,
+        clickBase: template.clickBase,
+        conversionBase: template.conversionBase,
+        revenueMultiplier: template.revenueMultiplier,
+        instagramFollowsBase: template.instagramFollowsBase ?? null,
+        instagramProfileVisitsBase: template.instagramProfileVisitsBase ?? null,
+        startDate: template.startDate,
+        endDate: template.endDate,
+        objective: template.objective,
+        dailyBudgetMinor: template.dailyBudgetMinor,
+      }, day, effects)))];
+    });
   }
 
   const templates = mockCampaignTemplates.map((template) => ({

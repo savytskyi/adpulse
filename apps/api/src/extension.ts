@@ -11,7 +11,7 @@ export { installServerExtension } from './serverExtension';
 
 // One copy of each runtime package for both editions.
 export { default as express } from 'express';
-export type { Request, Response } from 'express';
+export type { Request, RequestHandler, Response } from 'express';
 export { default as Joi } from 'joi';
 export { default as prisma } from './lib/database';
 export { Prisma, SubscriptionInterval } from './generated/prisma/client';
@@ -81,3 +81,17 @@ export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerServic
 
 // Reports for clients. The figures and their formats stay those of the core.
 export type { CampaignReportRow, GeneratedReport, ReportDataWarning, ReportSummary } from './modules/adPulse/types';
+
+// A synthetic demo of an edition, built with the formulas, the attribution and the pages of the core. The data reports only
+// while ADPULSE_SYNTHETIC_DEMO is on, and never in production.
+export { default as bcrypt } from 'bcryptjs';
+export { SUPPORTED_ATTRIBUTION_MODELS } from './modules/adPulse/attribution/attributionModels';
+export { recomputeAttribution } from './modules/adPulse/attribution/attributionRecomputation';
+export { attributeConversion } from './modules/adPulse/attribution/attributionService';
+export { calculatePurchaseAttributionModels } from './modules/adPulse/attribution/purchaseAttribution';
+export { normalizePlatformAccountId } from './modules/adPulse/adMetrics/accountIds';
+export { InsightsService } from './modules/adPulse/insights/service';
+export { smartLinkPagesService } from './modules/adPulse/smartLinks/smartLinkPagesService';
+export { isSyntheticReportingEnabled, SEEDED_CONNECTION_SOURCE } from './modules/adPulse/syntheticData/syntheticData';
+export { buildSyntheticCampaignRow, isSyntheticCampaignActive } from './modules/adPulse/syntheticData/syntheticAdData';
+export type { SyntheticChangeEffect } from './modules/adPulse/syntheticData/syntheticAdData';

@@ -17,6 +17,11 @@ export type SyntheticCampaign = {
   revenueMultiplier: number;
   instagramFollowsBase: number | null;
   instagramProfileVisitsBase: number | null;
+  /** First and last day with activity. Without them the campaign always runs. */
+  startDate?: string | null;
+  endDate?: string | null;
+  objective?: string | null;
+  dailyBudgetMinor?: number | null;
 };
 
 export type ChangeEffectMultipliers = {
@@ -133,6 +138,11 @@ function applyChangeEffects(row: CampaignReportRow, activeMarkers: SyntheticChan
   };
 }
 
+/** A provider reports nothing for a campaign before its start and after its end. */
+export function isSyntheticCampaignActive({ startDate, endDate }: Pick<SyntheticCampaign, 'startDate' | 'endDate'>, date: string): boolean {
+  return (!startDate || date >= startDate) && (!endDate || date <= endDate);
+}
+
 /** One synthetic campaign on one day. The seed and the mock provider both use it, so saved and live figures agree. */
 export function buildSyntheticCampaignRow(campaign: SyntheticCampaign, date: string, changeMarkers: SyntheticChangeEffect[] = []): CampaignReportRow {
   const dateIndex = getDateIndex(date);
@@ -158,6 +168,10 @@ export function buildSyntheticCampaignRow(campaign: SyntheticCampaign, date: str
     campaignId: campaign.campaignId,
     campaignName: campaign.campaignName,
     status: campaign.status,
+    ...(campaign.startDate ? { startDate: campaign.startDate } : {}),
+    ...(campaign.endDate ? { endDate: campaign.endDate } : {}),
+    ...(campaign.objective ? { objective: campaign.objective } : {}),
+    ...(campaign.dailyBudgetMinor ? { dailyBudgetMinor: campaign.dailyBudgetMinor } : {}),
     spend,
     impressions,
     clicks,
