@@ -445,6 +445,19 @@ describe('SettingsPage', () => {
     expect(screen.getByRole('button', { name: 'Accept invitation' })).toBeDisabled();
   });
 
+  it('keeps members, details and deletion with the owner when somebody else may write', async () => {
+    workspaceContextMock.canWrite = true;
+    workspaceContextMock.selectedWorkspace = { ...workspaceContextMock.selectedWorkspace, role: 'GUEST', canWrite: true };
+
+    renderSettingsPage();
+
+    expect(await screen.findByText('You can work in this workspace, but only the owner can invite teammates or change workspace settings.')).toBeInTheDocument();
+    expect(screen.getByText('Only the workspace owner can change workspace details.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Delete workspace/ })).toBeNull();
+    expect(workspaceApiMock.listMembers).not.toHaveBeenCalled();
+    expect(await screen.findByRole('button', { name: 'Save report settings' })).toBeEnabled();
+  });
+
   it('keeps workspace report settings read-only for guest workspaces', async () => {
     const user = userEvent.setup();
     workspaceContextMock.canWrite = false;

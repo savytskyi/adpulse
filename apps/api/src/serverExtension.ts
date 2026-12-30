@@ -68,6 +68,15 @@ export interface ProductTelemetry {
   identify(user: ObservedUser): Promise<void>;
 }
 
+/** Access to one workspace of a person who neither owns it nor is a guest there. */
+export type GrantedAccess = {
+  workspaceId: string;
+  /** The name of the role in the edition. This repository only hands it on. */
+  role: string;
+  /** Whether the person may work in the workspace. What only the owner may do stays with the owner. */
+  canWrite: boolean;
+};
+
 export type ProviderSync = { workspace: WorkspaceRef; provider: string };
 
 /** A background job of the extension. It coordinates processes itself, for example with `runWithSchedulerLock`. */
@@ -81,6 +90,11 @@ export type ConfigurationProblems = { missing: string[]; invalid: string[] };
  */
 export interface ServerExtension {
   readonly entitlements: EntitlementPolicy;
+  /**
+   * The access that this edition gives a person at this moment, in all workspaces or in the named one. It is asked for
+   * every request, so an answer must not be cached. It can add access and never takes the one of an owner or guest away.
+   */
+  grantedAccess?(userId: string, workspaceId?: string): Promise<readonly GrantedAccess[]>;
   /** Mounted between the account routes and the reporting routes, in this order. */
   readonly routes?: ReadonlyArray<{ path: `/api/${string}`; router: Router }>;
   /** Signed webhooks. They get the raw body and the webhook rate limit instead of the general one. */

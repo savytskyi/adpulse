@@ -163,7 +163,7 @@ function normalizeWorkspaceName(name: string) {
 
 function buildWorkspaceOptionLabel(workspace: WorkspaceSummary, duplicateNameSet: Set<string>) {
   const isDuplicateName = duplicateNameSet.has(normalizeWorkspaceName(workspace.name));
-  const ownerLabel = workspace.canWrite
+  const ownerLabel = workspace.role === 'OWNER'
     ? 'owned by you'
     : workspace.ownerEmail || workspace.ownerName || 'guest access';
   const disambiguatedName = isDuplicateName ? `${workspace.name} - ${ownerLabel}` : workspace.name;
@@ -608,6 +608,7 @@ export function AppTopNav({
                 {[{ label: 'Integrations', to: '/app/integrations' }, ...webExtension().accountMenuItems, { label: 'Settings', to: '/app/settings' }]
                   .filter((item) => !('requiresWrite' in item && item.requiresWrite) || selectedWorkspace?.canWrite === true)
                   .filter((item) => !('minWorkspaces' in item && item.minWorkspaces) || (workspaces?.length ?? 0) >= item.minWorkspaces)
+                  .filter((item) => !('isVisible' in item && item.isVisible) || (selectedWorkspace != null && item.isVisible(selectedWorkspace)))
                   .map((item) => (
                     <Link
                       aria-current={isActiveNavItem(pathname, item.to) ? 'page' : undefined}

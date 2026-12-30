@@ -3,6 +3,7 @@ import { Prisma, type User, type WorkspaceRole } from '../generated/prisma/clien
 import prisma from '../lib/database';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../middleware/errorHandler';
 import { normalizeDomainRatingTarget } from '../modules/adPulse/domainRating/domainRatingService';
+import { serverExtension, type GrantedAccess } from '../serverExtension';
 import { EmailService } from './emailService';
 import { findUserByEmail, sameEmail } from './userEmail';
 
@@ -51,8 +52,14 @@ export type WorkspaceAccess = {
   ownerUserId: string;
   role: WorkspaceRole;
   canWrite: boolean;
+  grantedRole?: string;
   isDefaultOwnerWorkspace?: boolean;
 };
+
+/** The owner is always the owner. A grant only adds to what a guest may do. */
+function describeAccess(isActualOwner: boolean, granted: GrantedAccess | undefined) {
+  return { canWrite: isActualOwner || granted?.canWrite === true, ...(granted && !isActualOwner ? { grantedRole: granted.role } : {}) };
+}
 
 export function toWorkspaceAccess(input: {
   workspace: {
@@ -62,6 +69,7 @@ export function toWorkspaceAccess(input: {
   };
   role: WorkspaceRole;
   userId: string;
+  granted?: GrantedAccess;
   isDefaultOwnerWorkspace?: boolean;
 }): WorkspaceAccess {
   const isActualOwner = input.workspace.ownerUserId === input.userId;
@@ -71,7 +79,7 @@ export function toWorkspaceAccess(input: {
     name: input.workspace.name,
     ownerUserId: input.workspace.ownerUserId,
     role: isActualOwner ? 'OWNER' : 'GUEST',
-    canWrite: isActualOwner,
+    ...describeAccess(isActualOwner, input.granted),
     ...(input.isDefaultOwnerWorkspace === undefined ? {} : { isDefaultOwnerWorkspace: input.isDefaultOwnerWorkspace }),
   };
 }
@@ -114,36 +122,46 @@ export class WorkspaceService {
     });
   }
 
+  private async findGranted(userId: string, workspaceId?: string): Promise<readonly GrantedAccess[]> {
+    return await serverExtension().grantedAccess?.(userId, workspaceId) ?? [];
+  }
+
   async listForUser(user: User) {
     await this.ensureDefaultWorkspace(user);
 
-    const memberships = await prisma.workspaceMember.findMany({
-      where: { userId: user.id },
-      include: {
-        workspace: {
-          include: {
-            owner: { select: { id: true, name: true, email: true } },
-            _count: { select: { members: true } },
-          },
-        },
-      },
-      orderBy: { createdAt: 'asc' },
+    const include = {
+      owner: { select: { id: true, name: true, email: true } },
+      _count: { select: { members: true } },
+    } as const;
+    const [memberships, granted] = await Promise.all([
+      prisma.workspaceMember.findMany({
+        where: { userId: user.id },
+        include: { workspace: { include } },
+        orderBy: { createdAt: 'asc' },
+      }),
+      this.findGranted(user.id),
+    ]);
+    const grants = new Map(granted.map((grant) => [grant.workspaceId, grant]));
+    const known = new Set(memberships.map(({ workspaceId }) => workspaceId));
+    const addedIds = [...grants.keys()].filter((id) => !known.has(id));
+    const added = addedIds.length === 0 ? [] : await prisma.workspace.findMany({
+      where: { id: { in: addedIds }, deletionRequestedAt: null }, include, orderBy: [{ name: 'asc' }, { id: 'asc' }],
     });
 
-    return memberships.map((membership) => {
-      const isActualOwner = membership.workspace.ownerUserId === user.id;
+    return [...memberships.map(({ workspace }) => workspace), ...added].map((workspace) => {
+      const isActualOwner = workspace.ownerUserId === user.id;
 
       return {
-        id: membership.workspace.id,
-        name: membership.workspace.name,
-        ownerUserId: membership.workspace.ownerUserId,
-        ownerName: membership.workspace.owner.name,
-        ownerEmail: membership.workspace.owner.email,
-        domainRatingTarget: membership.workspace.domainRatingTarget,
+        id: workspace.id,
+        name: workspace.name,
+        ownerUserId: workspace.ownerUserId,
+        ownerName: workspace.owner.name,
+        ownerEmail: workspace.owner.email,
+        domainRatingTarget: workspace.domainRatingTarget,
         role: isActualOwner ? 'OWNER' : 'GUEST',
-        canWrite: isActualOwner,
-        memberCount: membership.workspace._count.members,
-        createdAt: membership.workspace.createdAt.toISOString(),
+        ...describeAccess(isActualOwner, grants.get(workspace.id)),
+        memberCount: workspace._count.members,
+        createdAt: workspace.createdAt.toISOString(),
       };
     });
   }
@@ -198,27 +216,34 @@ export class WorkspaceService {
       include: { workspace: true },
     });
 
-    if (!membership) {
+    const granted = membership?.workspace.ownerUserId === user.id
+      ? undefined
+      : (await this.findGranted(user.id, workspaceId)).find((grant) => grant.workspaceId === workspaceId);
+    const workspace = membership?.workspace
+      ?? (granted ? await prisma.workspace.findFirst({ where: { id: workspaceId, deletionRequestedAt: null } }) : null);
+
+    if (!workspace) {
       throw new ForbiddenError('Workspace access is required');
     }
 
-    const ownerDefaultMembership = membership.workspace.ownerUserId === user.id
+    const ownerDefaultMembership = workspace.ownerUserId === user.id
       ? null
-      : await this.findDefaultOwnerMembership(membership.workspace.ownerUserId);
-    const defaultOwnerWorkspaceId = membership.workspace.ownerUserId === user.id
+      : await this.findDefaultOwnerMembership(workspace.ownerUserId);
+    const defaultOwnerWorkspaceId = workspace.ownerUserId === user.id
       ? actorDefaultWorkspace.id
       : ownerDefaultMembership?.workspaceId || null;
 
     return toWorkspaceAccess({
-      workspace: membership.workspace,
-      role: membership.role,
+      workspace,
+      role: membership?.role ?? 'GUEST',
       userId: user.id,
-      isDefaultOwnerWorkspace: membership.workspace.id === defaultOwnerWorkspaceId,
+      granted,
+      isDefaultOwnerWorkspace: workspace.id === defaultOwnerWorkspaceId,
     });
   }
 
   async listMembers(access: WorkspaceAccess) {
-    if (!access.canWrite) {
+    if (access.role !== 'OWNER') {
       throw new ForbiddenError('Workspace owner access is required');
     }
 
@@ -265,7 +290,7 @@ export class WorkspaceService {
   }
 
   async updateSettings(access: WorkspaceAccess, input: { name?: string; domainRatingTarget?: string | null }) {
-    if (!access.canWrite) {
+    if (access.role !== 'OWNER') {
       throw new ForbiddenError('Workspace owner access is required');
     }
 
@@ -299,7 +324,7 @@ export class WorkspaceService {
   }
 
   async invite(access: WorkspaceAccess, inviter: User, emailInput: string) {
-    if (!access.canWrite) {
+    if (access.role !== 'OWNER') {
       throw new ForbiddenError('Workspace owner access is required');
     }
 
@@ -493,7 +518,7 @@ export class WorkspaceService {
   }
 
   async revokeInvitation(access: WorkspaceAccess, invitationId: string) {
-    if (!access.canWrite) {
+    if (access.role !== 'OWNER') {
       throw new ForbiddenError('Workspace owner access is required');
     }
 
@@ -512,7 +537,7 @@ export class WorkspaceService {
   }
 
   async removeMember(access: WorkspaceAccess, memberId: string) {
-    if (!access.canWrite) {
+    if (access.role !== 'OWNER') {
       throw new ForbiddenError('Workspace owner access is required');
     }
 

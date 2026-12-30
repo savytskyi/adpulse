@@ -64,7 +64,10 @@ export interface WorkspaceAccess {
   name: string;
   ownerUserId: string;
   role: WorkspaceRole;
+  /** To work in the workspace. Only `role` says who owns it. */
   canWrite: boolean;
+  /** The role that an edition gave this person. */
+  grantedRole?: string;
 }
 
 export interface WorkspaceSummary extends WorkspaceAccess {

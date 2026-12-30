@@ -23,6 +23,7 @@ async function closeWorkspace(tx: Tx, workspaceId: string, reason: DeletionReaso
   const grants = await readProviderGrants(tx, { workspaceId });
   await eraseWorkspaceCredentials(tx, workspaceId);
   await tx.workspaceMember.deleteMany({ where: { workspaceId } });
+  await tx.workspaceGrant.deleteMany({ where: { workspaceId } });
   await tx.reportConfig.updateMany({ where: { workspaceId }, data: { isEnabled: false } });
   await tx.smartLinkPage.updateMany({ where: { workspaceId }, data: { status: 'ARCHIVED', revision: { increment: 1 } } });
   const now = new Date();
@@ -74,6 +75,11 @@ export async function deleteWorkspace(workspaceId: string, ownerUserId: string):
 async function eraseUser(tx: Tx, userId: string) {
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true, deletedAt: true } });
   await tx.workspaceMember.deleteMany({ where: { userId } });
+  await tx.workspaceGrant.deleteMany({ where: { OR: [{ userId }, { ownerUserId: userId }] } });
+  await tx.workspaceGrantInvitation.deleteMany({
+    where: { OR: [{ ownerUserId: userId }, { invitedByUserId: userId }, ...(user.email ? [{ email: sameEmail(user.email) }] : [])] },
+  });
+  await tx.workspaceGrantEvent.deleteMany({ where: { ownerUserId: userId } });
   if (user.email) await tx.workspaceInvitation.deleteMany({ where: { email: sameEmail(user.email) } });
   await tx.refreshTokenSession.deleteMany({ where: { userId } });
   await tx.emailVerification.deleteMany({ where: { userId } });

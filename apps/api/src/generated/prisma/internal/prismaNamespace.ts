@@ -403,6 +403,9 @@ export const ModelName = {
   AhrefsDomainRating: 'AhrefsDomainRating',
   WorkspaceMember: 'WorkspaceMember',
   WorkspaceInvitation: 'WorkspaceInvitation',
+  WorkspaceGrant: 'WorkspaceGrant',
+  WorkspaceGrantInvitation: 'WorkspaceGrantInvitation',
+  WorkspaceGrantEvent: 'WorkspaceGrantEvent',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -517,7 +520,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "workspaceGrant" | "workspaceGrantInvitation" | "workspaceGrantEvent" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -962,6 +965,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WorkspaceInvitationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WorkspaceInvitationCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkspaceGrant: {
+      payload: Prisma.$WorkspaceGrantPayload<ExtArgs>
+      fields: Prisma.WorkspaceGrantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkspaceGrantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkspaceGrantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkspaceGrantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkspaceGrantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        findMany: {
+          args: Prisma.WorkspaceGrantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>[]
+        }
+        create: {
+          args: Prisma.WorkspaceGrantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        createMany: {
+          args: Prisma.WorkspaceGrantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkspaceGrantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkspaceGrantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        update: {
+          args: Prisma.WorkspaceGrantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkspaceGrantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkspaceGrantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkspaceGrantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkspaceGrantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkspaceGrantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkspaceGrant>
+        }
+        groupBy: {
+          args: Prisma.WorkspaceGrantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkspaceGrantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkspaceGrantInvitation: {
+      payload: Prisma.$WorkspaceGrantInvitationPayload<ExtArgs>
+      fields: Prisma.WorkspaceGrantInvitationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkspaceGrantInvitationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkspaceGrantInvitationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkspaceGrantInvitationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkspaceGrantInvitationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        findMany: {
+          args: Prisma.WorkspaceGrantInvitationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>[]
+        }
+        create: {
+          args: Prisma.WorkspaceGrantInvitationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        createMany: {
+          args: Prisma.WorkspaceGrantInvitationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkspaceGrantInvitationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkspaceGrantInvitationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        update: {
+          args: Prisma.WorkspaceGrantInvitationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkspaceGrantInvitationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkspaceGrantInvitationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkspaceGrantInvitationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkspaceGrantInvitationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantInvitationPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkspaceGrantInvitationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkspaceGrantInvitation>
+        }
+        groupBy: {
+          args: Prisma.WorkspaceGrantInvitationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantInvitationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkspaceGrantInvitationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantInvitationCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkspaceGrantEvent: {
+      payload: Prisma.$WorkspaceGrantEventPayload<ExtArgs>
+      fields: Prisma.WorkspaceGrantEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkspaceGrantEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkspaceGrantEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkspaceGrantEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkspaceGrantEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        findMany: {
+          args: Prisma.WorkspaceGrantEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>[]
+        }
+        create: {
+          args: Prisma.WorkspaceGrantEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        createMany: {
+          args: Prisma.WorkspaceGrantEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkspaceGrantEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkspaceGrantEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        update: {
+          args: Prisma.WorkspaceGrantEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkspaceGrantEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkspaceGrantEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkspaceGrantEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkspaceGrantEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkspaceGrantEventPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkspaceGrantEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkspaceGrantEvent>
+        }
+        groupBy: {
+          args: Prisma.WorkspaceGrantEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkspaceGrantEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkspaceGrantEventCountAggregateOutputType> | number
         }
       }
     }
@@ -8435,6 +8660,51 @@ export const WorkspaceInvitationScalarFieldEnum = {
 export type WorkspaceInvitationScalarFieldEnum = (typeof WorkspaceInvitationScalarFieldEnum)[keyof typeof WorkspaceInvitationScalarFieldEnum]
 
 
+export const WorkspaceGrantScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  workspaceId: 'workspaceId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkspaceGrantScalarFieldEnum = (typeof WorkspaceGrantScalarFieldEnum)[keyof typeof WorkspaceGrantScalarFieldEnum]
+
+
+export const WorkspaceGrantInvitationScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  email: 'email',
+  role: 'role',
+  workspaceIds: 'workspaceIds',
+  tokenHash: 'tokenHash',
+  invitedByUserId: 'invitedByUserId',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkspaceGrantInvitationScalarFieldEnum = (typeof WorkspaceGrantInvitationScalarFieldEnum)[keyof typeof WorkspaceGrantInvitationScalarFieldEnum]
+
+
+export const WorkspaceGrantEventScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  workspaceId: 'workspaceId',
+  actorUserId: 'actorUserId',
+  subjectUserId: 'subjectUserId',
+  action: 'action',
+  fromRole: 'fromRole',
+  toRole: 'toRole',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkspaceGrantEventScalarFieldEnum = (typeof WorkspaceGrantEventScalarFieldEnum)[keyof typeof WorkspaceGrantEventScalarFieldEnum]
+
+
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -8567,6 +8837,7 @@ export const ClientReportScalarFieldEnum = {
   slot: 'slot',
   document: 'document',
   pdf: 'pdf',
+  clientVisibleAt: 'clientVisibleAt',
   createdAt: 'createdAt'
 } as const
 
@@ -8586,6 +8857,7 @@ export const ClientReportShareScalarFieldEnum = {
   attemptedAt: 'attemptedAt',
   retryAt: 'retryAt',
   deliveredAt: 'deliveredAt',
+  requestedByUserId: 'requestedByUserId',
   createdAt: 'createdAt'
 } as const
 
@@ -11565,6 +11837,9 @@ export type GlobalOmitConfig = {
   ahrefsDomainRating?: Prisma.AhrefsDomainRatingOmit
   workspaceMember?: Prisma.WorkspaceMemberOmit
   workspaceInvitation?: Prisma.WorkspaceInvitationOmit
+  workspaceGrant?: Prisma.WorkspaceGrantOmit
+  workspaceGrantInvitation?: Prisma.WorkspaceGrantInvitationOmit
+  workspaceGrantEvent?: Prisma.WorkspaceGrantEventOmit
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   subscription?: Prisma.SubscriptionOmit
   billingAccount?: Prisma.BillingAccountOmit

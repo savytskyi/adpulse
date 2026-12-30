@@ -151,6 +151,8 @@ describe('deleting a workspace', () => {
     await connectEverything('one', owner.id);
     await connectEverything('two', owner.id);
     await prisma.reportBrand.create({ data: { ownerUserId: owner.id, name: 'Example agency', color: '#123456', contactEmail: 'a@example.com' } });
+    const colleague = await createOwner('b', ['other']);
+    await prisma.workspaceGrant.createMany({ data: ['one', 'two'].map((workspaceId) => ({ ownerUserId: owner.id, userId: colleague.id, workspaceId, role: 'ANY' })) });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     expect(await countSecrets('one')).toBeGreaterThanOrEqual(12);
 
@@ -163,6 +165,7 @@ describe('deleting a workspace', () => {
     // Before any background job ran:
     expect(await countSecrets('one')).toBe(0);
     expect(await prisma.trackingProviderConfig.count({ where: { workspaceId: 'one' } })).toBe(0);
+    expect(await prisma.workspaceGrant.findMany({ select: { workspaceId: true } })).toEqual([{ workspaceId: 'two' }]);
     await request(app).get('/api/workspaces/current/data').set(await auth(owner, 'one')).expect(403);
     const outcomes = Object.fromEntries(response.body.revocations.map((row: { provider: string; outcome: string }) => [row.provider, row.outcome]));
     // The second workspace of the same person uses the same Google project, so that authorization must stay.
@@ -221,6 +224,13 @@ describe('deleting an account', () => {
     await prisma.supportRequest.create({ data: { userId: owner.id, title: 'Help', email: 'a@example.com', description: 'Text' } });
     await prisma.memberDigest.create({ data: { userId: owner.id, isEnabled: true, timezone: 'Europe/Kyiv', deliveryTime: '08:00' } });
     await prisma.reportBrand.create({ data: { ownerUserId: owner.id, name: 'Example agency', color: '#123456', contactEmail: 'a@example.com' } });
+    await prisma.workspaceGrant.createMany({ data: [
+      { ownerUserId: owner.id, userId: other.id, role: 'ANY' }, { ownerUserId: other.id, userId: owner.id, workspaceId: 'other', role: 'ANY' },
+    ] });
+    await prisma.workspaceGrantInvitation.createMany({ data: ['A@example.com', 'c@example.com'].map((email, index) => ({
+      ownerUserId: index ? owner.id : other.id, email, role: 'ANY', workspaceIds: [], tokenHash: email, invitedByUserId: index ? owner.id : other.id, expiresAt: new Date(Date.now() + day),
+    })) });
+    await prisma.workspaceGrantEvent.create({ data: { ownerUserId: owner.id, actorUserId: owner.id, action: 'invited' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
 
@@ -234,6 +244,7 @@ describe('deleting an account', () => {
     expect(await prisma.supportRequest.count()).toBe(0);
     expect(await prisma.memberDigest.count()).toBe(0);
     expect(await prisma.reportBrand.count()).toBe(0);
+    expect([await prisma.workspaceGrant.count(), await prisma.workspaceGrantInvitation.count(), await prisma.workspaceGrantEvent.count()]).toEqual([0, 0, 0]);
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 
     await run();

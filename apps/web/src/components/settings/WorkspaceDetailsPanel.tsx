@@ -56,7 +56,7 @@ export function WorkspaceDetailsPanel({ feedback: { run, showError, showMessage 
           <p className="muted-text">Rename this workspace and track one Ahrefs Domain Rating on the Business report.</p>
         </div>
       </div>
-      {!workspace.canWrite ? (
+      {workspace.role !== 'OWNER' ? (
         <p className="muted-text">Only the workspace owner can change workspace details.</p>
       ) : (
         <form className="settings-form" onSubmit={handleSubmit}>

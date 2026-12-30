@@ -102,12 +102,12 @@ export function useSettingsData(token: string | null, workspaceId: string, hasFe
 }
 
 /** Only the owner may read the members. */
-export function useWorkspaceMembers(token: string | null, canWrite: boolean) {
+export function useWorkspaceMembers(token: string | null, isOwner: boolean) {
   const [members, setMembers] = useState<WorkspaceMembersResponse | null>(null);
 
   const reloadMembers = useCallback(async () => {
-    setMembers(token && canWrite ? await workspaceApi.listMembers(token) : null);
-  }, [canWrite, token]);
+    setMembers(token && isOwner ? await workspaceApi.listMembers(token) : null);
+  }, [isOwner, token]);
 
   useEffect(() => {
     reloadMembers().catch((error) => captureFrontendException(error, { area: 'settings_workspace_members' }));

@@ -57,6 +57,9 @@ export const ModelName = {
   AhrefsDomainRating: 'AhrefsDomainRating',
   WorkspaceMember: 'WorkspaceMember',
   WorkspaceInvitation: 'WorkspaceInvitation',
+  WorkspaceGrant: 'WorkspaceGrant',
+  WorkspaceGrantInvitation: 'WorkspaceGrantInvitation',
+  WorkspaceGrantEvent: 'WorkspaceGrantEvent',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -279,6 +282,51 @@ export const WorkspaceInvitationScalarFieldEnum = {
 export type WorkspaceInvitationScalarFieldEnum = (typeof WorkspaceInvitationScalarFieldEnum)[keyof typeof WorkspaceInvitationScalarFieldEnum]
 
 
+export const WorkspaceGrantScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  workspaceId: 'workspaceId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkspaceGrantScalarFieldEnum = (typeof WorkspaceGrantScalarFieldEnum)[keyof typeof WorkspaceGrantScalarFieldEnum]
+
+
+export const WorkspaceGrantInvitationScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  email: 'email',
+  role: 'role',
+  workspaceIds: 'workspaceIds',
+  tokenHash: 'tokenHash',
+  invitedByUserId: 'invitedByUserId',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkspaceGrantInvitationScalarFieldEnum = (typeof WorkspaceGrantInvitationScalarFieldEnum)[keyof typeof WorkspaceGrantInvitationScalarFieldEnum]
+
+
+export const WorkspaceGrantEventScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  workspaceId: 'workspaceId',
+  actorUserId: 'actorUserId',
+  subjectUserId: 'subjectUserId',
+  action: 'action',
+  fromRole: 'fromRole',
+  toRole: 'toRole',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkspaceGrantEventScalarFieldEnum = (typeof WorkspaceGrantEventScalarFieldEnum)[keyof typeof WorkspaceGrantEventScalarFieldEnum]
+
+
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -411,6 +459,7 @@ export const ClientReportScalarFieldEnum = {
   slot: 'slot',
   document: 'document',
   pdf: 'pdf',
+  clientVisibleAt: 'clientVisibleAt',
   createdAt: 'createdAt'
 } as const
 
@@ -430,6 +479,7 @@ export const ClientReportShareScalarFieldEnum = {
   attemptedAt: 'attemptedAt',
   retryAt: 'retryAt',
   deliveredAt: 'deliveredAt',
+  requestedByUserId: 'requestedByUserId',
   createdAt: 'createdAt'
 } as const
 

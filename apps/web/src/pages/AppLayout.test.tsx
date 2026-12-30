@@ -654,6 +654,22 @@ describe('AppLayout', () => {
     vi.restoreAllMocks();
   });
 
+  it.each([['OWNER', undefined, true], ['GUEST', 'HELPER', true], ['GUEST', undefined, false]] as const)('lets the edition decide who sees a page (%s, %s): %s', async (role, grantedRole, isShown) => {
+    const user = userEvent.setup();
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension,
+      accountMenuItems: [{ label: 'Tasks', to: '/app/tasks', isVisible: (workspace) => workspace.role === 'OWNER' || workspace.grantedRole === 'HELPER' }],
+    });
+    render(
+      <MemoryRouter initialEntries={['/app/insights']}>
+        <AppTopNav selectedWorkspace={{ ...ownerWorkspace, role, canWrite: false, grantedRole }} user={{ id: 'user-1', email: 'test@example.com', name: 'Test User' }} workspaces={[]} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open account menu' }));
+    expect(screen.queryAllByRole('link', { name: 'Tasks' })).toHaveLength(isShown ? 1 : 0);
+    vi.restoreAllMocks();
+  });
+
   it('hides owner-only pages of the edition for read-only workspaces', async () => {
     const user = userEvent.setup();
     addPlansPage();

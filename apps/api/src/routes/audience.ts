@@ -1,7 +1,7 @@
 import express from 'express';
 import { asyncHandler } from '../middleware/errorHandler';
 import { authenticate } from '../middleware/auth';
-import { requireWorkspaceHeader, resolveWorkspace, requireWorkspaceWrite } from '../middleware/workspace';
+import { requireWorkspaceHeader, requireWorkspaceOwner, resolveWorkspace, requireWorkspaceWrite } from '../middleware/workspace';
 import { requireAccessTo, requireActiveSubscription } from '../modules/adPulse/workspace/subscriptionAccess';
 import { audienceSchemas, validate } from '../middleware/validation';
 import {
@@ -24,14 +24,14 @@ router.use(authenticate);
 router.use(requireWorkspaceHeader);
 router.use(resolveWorkspace);
 
-// Deleting personal data needs no access.
+// Deleting personal data needs no access. Only the owner erases a whole person.
 
 router.get('/overview', requireAccessTo('read'), asyncHandler(getAudienceOverview));
 router.get('/webhook', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(getAudienceWebhookSetup));
 router.post('/webhook/rotate', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(rotateAudienceWebhookSecret));
 router.get('/people', requireAccessTo('read'), asyncHandler(listAudiencePeople));
 router.get('/people/:id', requireAccessTo('read'), asyncHandler(getAudiencePerson));
-router.delete('/people/:id', requireWorkspaceWrite, asyncHandler(deleteAudiencePerson));
+router.delete('/people/:id', requireWorkspaceOwner, asyncHandler(deleteAudiencePerson));
 router.post('/people/:id/merge', requireActiveSubscription, requireWorkspaceWrite, validate(audienceSchemas.mergePeople), asyncHandler(mergeAudiencePeople));
 router.post('/people/:id/identity', requireActiveSubscription, requireWorkspaceWrite, validate(audienceSchemas.addIdentity), asyncHandler(addAudienceIdentity));
 router.delete('/people/:id/identity/:identityId', requireWorkspaceWrite, asyncHandler(deleteAudienceIdentity));

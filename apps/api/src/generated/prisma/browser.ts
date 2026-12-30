@@ -48,6 +48,22 @@ export type WorkspaceMember = Prisma.WorkspaceMemberModel
  */
 export type WorkspaceInvitation = Prisma.WorkspaceInvitationModel
 /**
+ * Model WorkspaceGrant
+ * Access of a person who is neither the owner nor a guest. Only an edition writes these rows and gives the roles a
+ * meaning. They are not in WorkspaceMember, so that a release that does not know them gives no access at all.
+ */
+export type WorkspaceGrant = Prisma.WorkspaceGrantModel
+/**
+ * Model WorkspaceGrantInvitation
+ * An invitation to such access. The rights of the inviter are checked again when it is accepted.
+ */
+export type WorkspaceGrantInvitation = Prisma.WorkspaceGrantInvitationModel
+/**
+ * Model WorkspaceGrantEvent
+ * Who changed the access of whom, and when. It holds ids and roles, and no name, address or token.
+ */
+export type WorkspaceGrantEvent = Prisma.WorkspaceGrantEventModel
+/**
  * Model SubscriptionPlan
  * 
  */

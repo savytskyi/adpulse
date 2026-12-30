@@ -4,7 +4,7 @@
 export { startServer } from './server';
 export { deployWithMigrations } from './scripts/deployWithMigrations';
 export type {
-  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, ProductTelemetry, ProviderSync, ServerExtension,
+  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, GrantedAccess, ProductTelemetry, ProviderSync, ServerExtension,
   SignupTracking, WorkspaceRef,
 } from './serverExtension';
 export { installServerExtension } from './serverExtension';

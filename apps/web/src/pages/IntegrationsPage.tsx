@@ -173,7 +173,10 @@ export function IntegrationsPage() {
     return (...args: Args) => (isWorkspaceReadOnly ? setError(READ_ONLY_INTEGRATIONS_MESSAGE) : change(...args));
   }
 
-  const requestDisconnect = writable((platform: string) => setDisconnectConfirmationPlatform(platform));
+  const requestDisconnect = writable((platform: string) => {
+    if (selectedWorkspace?.role === 'OWNER') setDisconnectConfirmationPlatform(platform);
+    else setError('Only the workspace owner can disconnect a provider, because that can delete its data.');
+  });
 
   useEffect(() => {
     if (!selectedWorkspaceId) {

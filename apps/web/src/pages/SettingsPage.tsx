@@ -60,7 +60,7 @@ function WorkspaceSettings({ initialMessage, token, workspace }: { initialMessag
   const featureAccess = useWorkspaceFeatureAccess();
   const hasFeatureAccess = featureAccess === 'active';
   const { config, integrations, latestReport, loadError, profile, reportConfigDenied, reportConfigError, reloadIntegrations, reloadProfile, setConfig, setProfile } = useSettingsData(token, workspace.id, hasFeatureAccess);
-  const { members, reloadMembers } = useWorkspaceMembers(token, workspace.canWrite);
+  const { members, reloadMembers } = useWorkspaceMembers(token, workspace.role === 'OWNER');
   const [openAccess, setOpenAccess] = useState<AccessRevocation[] | null>(null);
   const readOnly = !workspace.canWrite;
 
@@ -145,7 +145,7 @@ function WorkspaceSettings({ initialMessage, token, workspace }: { initialMessag
         </section>
       )}
 
-      {workspace.canWrite && !openAccess ? (
+      {workspace.role === 'OWNER' && !openAccess ? (
         <WorkspaceDataPanel onDeleted={() => refreshWorkspaces()} token={token} workspace={workspace} />
       ) : null}
 

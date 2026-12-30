@@ -1,7 +1,7 @@
 import express from 'express';
 import { asyncHandler } from '../../middleware/errorHandler';
 import { authenticate, requireStaffAccess } from '../../middleware/auth';
-import { requireWorkspaceHeader, resolveWorkspace, requireWorkspaceWrite } from '../../middleware/workspace';
+import { requireWorkspaceHeader, requireWorkspaceOwner, resolveWorkspace, requireWorkspaceWrite } from '../../middleware/workspace';
 import { adPulseSchemas, validate } from '../../middleware/validation';
 import { requireAccessTo, requireActiveSubscription } from './workspace/subscriptionAccess';
 import {
@@ -240,7 +240,8 @@ router.use(authenticate);
 router.use(requireWorkspaceHeader);
 router.use(resolveWorkspace);
 
-// Disconnecting a provider needs no access, so that an owner can always end it.
+// Disconnecting a provider needs no access, so that an owner can always end it. It is for the owner alone, because it
+// erases the credentials and can start the deletion of the data that the provider asks for.
 
 router.get('/dashboard', asyncHandler(getDashboard));
 router.get('/dashboard/core-funnel', requireActiveSubscription, validate(adPulseSchemas.coreFunnelQuery, 'query'), asyncHandler(getCoreFunnelDashboard));
@@ -278,7 +279,7 @@ router.post('/integrations/meta-messaging/token', requireActiveSubscription, req
 router.get('/integrations/meta-messaging/available', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.metaMessagingProviderQuery, 'query'), asyncHandler(listMetaMessagingAccounts));
 router.post('/integrations/meta-messaging/select', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.selectMetaMessagingAccounts), asyncHandler(selectMetaMessagingAccounts));
 router.post('/integrations/meta-messaging/manual-connect', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.manualConnectMetaMessaging), asyncHandler(manualConnectMetaMessaging));
-router.post('/integrations/messaging/:provider/disconnect', requireWorkspaceWrite, asyncHandler(disconnectMessagingProvider));
+router.post('/integrations/messaging/:provider/disconnect', requireWorkspaceOwner, asyncHandler(disconnectMessagingProvider));
 router.post('/integrations/whatsapp-messaging/start', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.startWhatsAppMessagingAuth), asyncHandler(startWhatsAppMessagingAuth));
 router.post('/integrations/whatsapp-messaging/token', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.completeWhatsAppMessagingAuth), asyncHandler(completeWhatsAppMessagingAuth));
 router.get('/integrations/whatsapp-messaging/available', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(listWhatsAppMessagingAccounts));
@@ -288,62 +289,62 @@ router.get('/integrations/payments/overview', asyncHandler(getPaymentConnections
 router.get('/integrations/attribution/overview', requireActiveSubscription, asyncHandler(getAttributionConnectionsOverview));
 router.post('/integrations/attribution/:provider/connect', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.connectAttributionProvider), asyncHandler(connectAttributionProvider));
 router.post('/integrations/attribution/:provider/sync', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.syncAttributionProvider), asyncHandler(syncAttributionProvider));
-router.post('/integrations/attribution/:provider/disconnect', requireWorkspaceWrite, asyncHandler(disconnectAttributionProvider));
+router.post('/integrations/attribution/:provider/disconnect', requireWorkspaceOwner, asyncHandler(disconnectAttributionProvider));
 router.post('/integrations/payments/stripe/connect', requireWorkspaceWrite, requireAccessTo('connect', 'stripe'), validate(adPulseSchemas.connectStripePayments), asyncHandler(connectStripePayments));
 router.post('/integrations/payments/stripe/sync', requireWorkspaceWrite, requireAccessTo('connect', 'stripe'), asyncHandler(syncStripePayments));
-router.post('/integrations/payments/stripe/disconnect', requireWorkspaceWrite, asyncHandler(disconnectStripePayments));
+router.post('/integrations/payments/stripe/disconnect', requireWorkspaceOwner, asyncHandler(disconnectStripePayments));
 router.post('/integrations/payments/apple-iap/connect', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.connectAppleIapPayments), asyncHandler(connectAppleIapPayments));
-router.post('/integrations/payments/apple-iap/disconnect', requireWorkspaceWrite, asyncHandler(disconnectAppleIapPayments));
+router.post('/integrations/payments/apple-iap/disconnect', requireWorkspaceOwner, asyncHandler(disconnectAppleIapPayments));
 router.post('/integrations/payments/google-play/connect', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.connectGooglePlayPayments), asyncHandler(connectGooglePlayPayments));
-router.post('/integrations/payments/google-play/disconnect', requireWorkspaceWrite, asyncHandler(disconnectGooglePlayPayments));
+router.post('/integrations/payments/google-play/disconnect', requireWorkspaceOwner, asyncHandler(disconnectGooglePlayPayments));
 router.post('/integrations/payments/wayforpay/connect', requireWorkspaceWrite, requireAccessTo('connect', 'wayforpay'), validate(adPulseSchemas.connectWayForPayPayments), asyncHandler(connectWayForPayPayments));
 router.post('/integrations/payments/wayforpay/sync', requireWorkspaceWrite, requireAccessTo('connect', 'wayforpay'), asyncHandler(syncWayForPayPayments));
-router.post('/integrations/payments/wayforpay/disconnect', requireWorkspaceWrite, asyncHandler(disconnectWayForPayPayments));
+router.post('/integrations/payments/wayforpay/disconnect', requireWorkspaceOwner, asyncHandler(disconnectWayForPayPayments));
 router.post('/integrations/payments/shopify/start', requireWorkspaceWrite, requireAccessTo('connect', 'shopify'), validate(adPulseSchemas.startShopifyPayments), asyncHandler(startShopifyPayments));
 router.post('/integrations/payments/shopify/complete', requireWorkspaceWrite, requireAccessTo('connect', 'shopify'), validate(adPulseSchemas.completeShopifyPayments), asyncHandler(completeShopifyPayments));
 router.post('/integrations/payments/shopify/sync', requireWorkspaceWrite, requireAccessTo('connect', 'shopify'), asyncHandler(syncShopifyPayments));
-router.post('/integrations/payments/shopify/disconnect', requireWorkspaceWrite, asyncHandler(disconnectShopifyPayments));
+router.post('/integrations/payments/shopify/disconnect', requireWorkspaceOwner, asyncHandler(disconnectShopifyPayments));
 router.post('/integrations/payments/paddle/connect', requireWorkspaceWrite, requireAccessTo('connect', 'paddle'), validate(adPulseSchemas.connectPaddlePayments), asyncHandler(connectPaddlePayments));
 router.post('/integrations/payments/paddle/sync', requireWorkspaceWrite, requireAccessTo('connect', 'paddle'), asyncHandler(syncPaddlePayments));
-router.post('/integrations/payments/paddle/disconnect', requireWorkspaceWrite, asyncHandler(disconnectPaddlePayments));
+router.post('/integrations/payments/paddle/disconnect', requireWorkspaceOwner, asyncHandler(disconnectPaddlePayments));
 router.post('/integrations/organic-social/:provider/start', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.startOrganicSocialAuth), asyncHandler(startOrganicSocialAuth));
 router.post('/integrations/organic-social/:provider/token', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.completeOrganicSocialAuth), asyncHandler(completeOrganicSocialAuth));
 router.post('/integrations/organic-social/:provider/sync', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.syncOrganicSocialProvider), asyncHandler(syncOrganicSocialProvider));
-router.post('/integrations/organic-social/:provider/disconnect', requireWorkspaceWrite, asyncHandler(disconnectOrganicSocialProvider));
+router.post('/integrations/organic-social/:provider/disconnect', requireWorkspaceOwner, asyncHandler(disconnectOrganicSocialProvider));
 router.post('/integrations/instagram/start', requireWorkspaceWrite, requireAccessTo('connect', 'instagram'), validate(adPulseSchemas.startAudienceSource), asyncHandler(startInstagramAuth));
 router.post('/integrations/instagram/token', requireWorkspaceWrite, requireAccessTo('connect', 'instagram'), validate(adPulseSchemas.completeAudienceSource), asyncHandler(completeInstagramAuth));
 router.get('/integrations/instagram/status', asyncHandler(getInstagramStatus));
 router.get('/integrations/instagram/available', requireWorkspaceWrite, requireAccessTo('connect', 'instagram'), asyncHandler(listInstagramAccounts));
 router.post('/integrations/instagram/select', requireWorkspaceWrite, requireAccessTo('connect', 'instagram'), validate(adPulseSchemas.selectAudienceSources), asyncHandler(selectInstagramAccounts));
 router.post('/integrations/instagram/sync', requireWorkspaceWrite, requireAccessTo('connect', 'instagram'), validate(adPulseSchemas.syncAudienceSource), asyncHandler(syncInstagram));
-router.post('/integrations/instagram/disconnect', requireWorkspaceWrite, asyncHandler(disconnectInstagram));
+router.post('/integrations/instagram/disconnect', requireWorkspaceOwner, asyncHandler(disconnectInstagram));
 router.post('/integrations/facebook-pages/start', requireWorkspaceWrite, requireAccessTo('connect', 'facebook_page'), validate(adPulseSchemas.startAudienceSource), asyncHandler(startFacebookPagesAuth));
 router.post('/integrations/facebook-pages/token', requireWorkspaceWrite, requireAccessTo('connect', 'facebook_page'), validate(adPulseSchemas.completeAudienceSource), asyncHandler(completeFacebookPagesAuth));
 router.get('/integrations/facebook-pages/status', asyncHandler(getFacebookPagesStatus));
 router.get('/integrations/facebook-pages/available', requireWorkspaceWrite, requireAccessTo('connect', 'facebook_page'), asyncHandler(listFacebookPages));
 router.post('/integrations/facebook-pages/select', requireWorkspaceWrite, requireAccessTo('connect', 'facebook_page'), validate(adPulseSchemas.selectAudienceSources), asyncHandler(selectFacebookPages));
 router.post('/integrations/facebook-pages/sync', requireWorkspaceWrite, requireAccessTo('connect', 'facebook_page'), validate(adPulseSchemas.syncAudienceSource), asyncHandler(syncFacebookPages));
-router.post('/integrations/facebook-pages/disconnect', requireWorkspaceWrite, asyncHandler(disconnectFacebookPages));
+router.post('/integrations/facebook-pages/disconnect', requireWorkspaceOwner, asyncHandler(disconnectFacebookPages));
 router.post('/integrations/slack/start', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.startAudienceSource), asyncHandler(startSlackAuth));
 router.post('/integrations/slack/token', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.completeAudienceSource), asyncHandler(completeSlackAuth));
 router.post('/integrations/slack/select', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.selectAudienceSources), asyncHandler(selectSlackChannels));
 router.post('/integrations/slack/sync', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(syncSlackChannels));
-router.post('/integrations/slack/disconnect', requireWorkspaceWrite, asyncHandler(disconnectSlack));
+router.post('/integrations/slack/disconnect', requireWorkspaceOwner, asyncHandler(disconnectSlack));
 router.post('/integrations/slack/tracked-link', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.createSlackTrackedLink), asyncHandler(createSlackTrackedLink));
 router.post('/integrations/discord/start', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.startAudienceSource), asyncHandler(startDiscordAuth));
 router.post('/integrations/discord/token', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.completeAudienceSource), asyncHandler(completeDiscordAuth));
 router.post('/integrations/discord/select', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.selectAudienceSources), asyncHandler(selectDiscordServers));
 router.post('/integrations/discord/sync', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(syncDiscordServers));
-router.post('/integrations/discord/disconnect', requireWorkspaceWrite, asyncHandler(disconnectDiscord));
+router.post('/integrations/discord/disconnect', requireWorkspaceOwner, asyncHandler(disconnectDiscord));
 router.post('/integrations/discord/tracked-link', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.createDiscordTrackedLink), asyncHandler(createDiscordTrackedLink));
 router.post('/integrations/youtube/start', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.startAudienceSource), asyncHandler(startYouTubeAuth));
 router.post('/integrations/youtube/token', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.completeAudienceSource), asyncHandler(completeYouTubeAuth));
 router.post('/integrations/youtube/select', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.selectAudienceSources), asyncHandler(selectYouTubeChannels));
 router.post('/integrations/youtube/sync', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.syncAudienceSource), asyncHandler(syncYouTubeChannels));
-router.post('/integrations/youtube/disconnect', requireWorkspaceWrite, asyncHandler(disconnectYouTube));
+router.post('/integrations/youtube/disconnect', requireWorkspaceOwner, asyncHandler(disconnectYouTube));
 router.post('/integrations/:platform/connect/start', requireWorkspaceWrite, requireAccessTo('connect'), validate(adPulseSchemas.startIntegration), asyncHandler(startIntegration));
 router.post('/integrations/:platform/connect/callback', requireWorkspaceWrite, requireAccessTo('connect'), validate(adPulseSchemas.completeIntegration), asyncHandler(completeIntegration));
-router.post('/integrations/:platform/disconnect', requireWorkspaceWrite, asyncHandler(disconnectIntegration));
+router.post('/integrations/:platform/disconnect', requireWorkspaceOwner, asyncHandler(disconnectIntegration));
 router.post('/integrations/:platform/accounts/sync', requireWorkspaceWrite, requireAccessTo('connect'), asyncHandler(syncIntegrationAccounts));
 router.post('/integrations/:platform/accounts/select', requireWorkspaceWrite, requireAccessTo('connect'), validate(adPulseSchemas.selectAccounts), asyncHandler(selectIntegrationAccounts));
 
@@ -355,7 +356,7 @@ router.patch('/telegram/settings', requireActiveSubscription, requireWorkspaceWr
 router.get('/telegram/customer-bot-sender', asyncHandler(getTelegramCustomerBotSenderSettings));
 router.patch('/telegram/customer-bot-sender', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.updateTelegramCustomerBotSenderSettings), asyncHandler(updateTelegramCustomerBotSenderSettings));
 router.post('/telegram/customer-bot-sender/test', requireActiveSubscription, requireWorkspaceWrite, asyncHandler(testTelegramCustomerBotSender));
-router.post('/telegram/customer-bot-sender/disconnect', requireWorkspaceWrite, asyncHandler(disconnectTelegramCustomerBotSender));
+router.post('/telegram/customer-bot-sender/disconnect', requireWorkspaceOwner, asyncHandler(disconnectTelegramCustomerBotSender));
 router.post('/telegram/channels', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.connectTelegramChannel), asyncHandler(connectTelegramChannel));
 router.get('/telegram/links', asyncHandler(listTelegramTrackedLinks));
 router.post('/telegram/links', requireActiveSubscription, requireWorkspaceWrite, validate(adPulseSchemas.createTelegramTrackedLink), asyncHandler(createTelegramTrackedLink));

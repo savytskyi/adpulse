@@ -42,6 +42,7 @@ export type ClientReportMinAggregateOutputType = {
   version: number | null
   slot: string | null
   pdf: runtime.Bytes | null
+  clientVisibleAt: Date | null
   createdAt: Date | null
 }
 
@@ -52,6 +53,7 @@ export type ClientReportMaxAggregateOutputType = {
   version: number | null
   slot: string | null
   pdf: runtime.Bytes | null
+  clientVisibleAt: Date | null
   createdAt: Date | null
 }
 
@@ -63,6 +65,7 @@ export type ClientReportCountAggregateOutputType = {
   slot: number
   document: number
   pdf: number
+  clientVisibleAt: number
   createdAt: number
   _all: number
 }
@@ -83,6 +86,7 @@ export type ClientReportMinAggregateInputType = {
   version?: true
   slot?: true
   pdf?: true
+  clientVisibleAt?: true
   createdAt?: true
 }
 
@@ -93,6 +97,7 @@ export type ClientReportMaxAggregateInputType = {
   version?: true
   slot?: true
   pdf?: true
+  clientVisibleAt?: true
   createdAt?: true
 }
 
@@ -104,6 +109,7 @@ export type ClientReportCountAggregateInputType = {
   slot?: true
   document?: true
   pdf?: true
+  clientVisibleAt?: true
   createdAt?: true
   _all?: true
 }
@@ -202,6 +208,7 @@ export type ClientReportGroupByOutputType = {
   slot: string | null
   document: runtime.JsonValue
   pdf: runtime.Bytes | null
+  clientVisibleAt: Date | null
   createdAt: Date
   _count: ClientReportCountAggregateOutputType | null
   _avg: ClientReportAvgAggregateOutputType | null
@@ -236,6 +243,7 @@ export type ClientReportWhereInput = {
   slot?: Prisma.StringNullableFilter<"ClientReport"> | string | null
   document?: Prisma.JsonFilter<"ClientReport">
   pdf?: Prisma.BytesNullableFilter<"ClientReport"> | runtime.Bytes | null
+  clientVisibleAt?: Prisma.DateTimeNullableFilter<"ClientReport"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReport"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   reportRun?: Prisma.XOR<Prisma.ReportRunScalarRelationFilter, Prisma.ReportRunWhereInput>
@@ -250,6 +258,7 @@ export type ClientReportOrderByWithRelationInput = {
   slot?: Prisma.SortOrderInput | Prisma.SortOrder
   document?: Prisma.SortOrder
   pdf?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientVisibleAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   workspace?: Prisma.WorkspaceOrderByWithRelationInput
   reportRun?: Prisma.ReportRunOrderByWithRelationInput
@@ -269,6 +278,7 @@ export type ClientReportWhereUniqueInput = Prisma.AtLeast<{
   slot?: Prisma.StringNullableFilter<"ClientReport"> | string | null
   document?: Prisma.JsonFilter<"ClientReport">
   pdf?: Prisma.BytesNullableFilter<"ClientReport"> | runtime.Bytes | null
+  clientVisibleAt?: Prisma.DateTimeNullableFilter<"ClientReport"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReport"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   reportRun?: Prisma.XOR<Prisma.ReportRunScalarRelationFilter, Prisma.ReportRunWhereInput>
@@ -283,6 +293,7 @@ export type ClientReportOrderByWithAggregationInput = {
   slot?: Prisma.SortOrderInput | Prisma.SortOrder
   document?: Prisma.SortOrder
   pdf?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientVisibleAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ClientReportCountOrderByAggregateInput
   _avg?: Prisma.ClientReportAvgOrderByAggregateInput
@@ -302,6 +313,7 @@ export type ClientReportScalarWhereWithAggregatesInput = {
   slot?: Prisma.StringNullableWithAggregatesFilter<"ClientReport"> | string | null
   document?: Prisma.JsonWithAggregatesFilter<"ClientReport">
   pdf?: Prisma.BytesNullableWithAggregatesFilter<"ClientReport"> | runtime.Bytes | null
+  clientVisibleAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClientReport"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClientReport"> | Date | string
 }
 
@@ -311,6 +323,7 @@ export type ClientReportCreateInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutClientReportsInput
   reportRun: Prisma.ReportRunCreateNestedOneWithoutClientReportsInput
@@ -325,6 +338,7 @@ export type ClientReportUncheckedCreateInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   shares?: Prisma.ClientReportShareUncheckedCreateNestedManyWithoutClientReportInput
 }
@@ -335,6 +349,7 @@ export type ClientReportUpdateInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutClientReportsNestedInput
   reportRun?: Prisma.ReportRunUpdateOneRequiredWithoutClientReportsNestedInput
@@ -349,6 +364,7 @@ export type ClientReportUncheckedUpdateInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.ClientReportShareUncheckedUpdateManyWithoutClientReportNestedInput
 }
@@ -361,6 +377,7 @@ export type ClientReportCreateManyInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -370,6 +387,7 @@ export type ClientReportUpdateManyMutationInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -381,6 +399,7 @@ export type ClientReportUncheckedUpdateManyInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -412,6 +431,7 @@ export type ClientReportCountOrderByAggregateInput = {
   slot?: Prisma.SortOrder
   document?: Prisma.SortOrder
   pdf?: Prisma.SortOrder
+  clientVisibleAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -426,6 +446,7 @@ export type ClientReportMaxOrderByAggregateInput = {
   version?: Prisma.SortOrder
   slot?: Prisma.SortOrder
   pdf?: Prisma.SortOrder
+  clientVisibleAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -436,6 +457,7 @@ export type ClientReportMinOrderByAggregateInput = {
   version?: Prisma.SortOrder
   slot?: Prisma.SortOrder
   pdf?: Prisma.SortOrder
+  clientVisibleAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -552,6 +574,7 @@ export type ClientReportCreateWithoutWorkspaceInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   reportRun: Prisma.ReportRunCreateNestedOneWithoutClientReportsInput
   shares?: Prisma.ClientReportShareCreateNestedManyWithoutClientReportInput
@@ -564,6 +587,7 @@ export type ClientReportUncheckedCreateWithoutWorkspaceInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   shares?: Prisma.ClientReportShareUncheckedCreateNestedManyWithoutClientReportInput
 }
@@ -605,6 +629,7 @@ export type ClientReportScalarWhereInput = {
   slot?: Prisma.StringNullableFilter<"ClientReport"> | string | null
   document?: Prisma.JsonFilter<"ClientReport">
   pdf?: Prisma.BytesNullableFilter<"ClientReport"> | runtime.Bytes | null
+  clientVisibleAt?: Prisma.DateTimeNullableFilter<"ClientReport"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReport"> | Date | string
 }
 
@@ -614,6 +639,7 @@ export type ClientReportCreateWithoutSharesInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutClientReportsInput
   reportRun: Prisma.ReportRunCreateNestedOneWithoutClientReportsInput
@@ -627,6 +653,7 @@ export type ClientReportUncheckedCreateWithoutSharesInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -652,6 +679,7 @@ export type ClientReportUpdateWithoutSharesInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutClientReportsNestedInput
   reportRun?: Prisma.ReportRunUpdateOneRequiredWithoutClientReportsNestedInput
@@ -665,6 +693,7 @@ export type ClientReportUncheckedUpdateWithoutSharesInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -674,6 +703,7 @@ export type ClientReportCreateWithoutReportRunInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutClientReportsInput
   shares?: Prisma.ClientReportShareCreateNestedManyWithoutClientReportInput
@@ -686,6 +716,7 @@ export type ClientReportUncheckedCreateWithoutReportRunInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
   shares?: Prisma.ClientReportShareUncheckedCreateNestedManyWithoutClientReportInput
 }
@@ -723,6 +754,7 @@ export type ClientReportCreateManyWorkspaceInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -732,6 +764,7 @@ export type ClientReportUpdateWithoutWorkspaceInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reportRun?: Prisma.ReportRunUpdateOneRequiredWithoutClientReportsNestedInput
   shares?: Prisma.ClientReportShareUpdateManyWithoutClientReportNestedInput
@@ -744,6 +777,7 @@ export type ClientReportUncheckedUpdateWithoutWorkspaceInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.ClientReportShareUncheckedUpdateManyWithoutClientReportNestedInput
 }
@@ -755,6 +789,7 @@ export type ClientReportUncheckedUpdateManyWithoutWorkspaceInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -765,6 +800,7 @@ export type ClientReportCreateManyReportRunInput = {
   slot?: string | null
   document: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: runtime.Bytes | null
+  clientVisibleAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -774,6 +810,7 @@ export type ClientReportUpdateWithoutReportRunInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutClientReportsNestedInput
   shares?: Prisma.ClientReportShareUpdateManyWithoutClientReportNestedInput
@@ -786,6 +823,7 @@ export type ClientReportUncheckedUpdateWithoutReportRunInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.ClientReportShareUncheckedUpdateManyWithoutClientReportNestedInput
 }
@@ -797,6 +835,7 @@ export type ClientReportUncheckedUpdateManyWithoutReportRunInput = {
   slot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   document?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   pdf?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  clientVisibleAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -839,6 +878,7 @@ export type ClientReportSelect<ExtArgs extends runtime.Types.Extensions.Internal
   slot?: boolean
   document?: boolean
   pdf?: boolean
+  clientVisibleAt?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   reportRun?: boolean | Prisma.ReportRunDefaultArgs<ExtArgs>
@@ -854,6 +894,7 @@ export type ClientReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   slot?: boolean
   document?: boolean
   pdf?: boolean
+  clientVisibleAt?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   reportRun?: boolean | Prisma.ReportRunDefaultArgs<ExtArgs>
@@ -867,6 +908,7 @@ export type ClientReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   slot?: boolean
   document?: boolean
   pdf?: boolean
+  clientVisibleAt?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   reportRun?: boolean | Prisma.ReportRunDefaultArgs<ExtArgs>
@@ -880,10 +922,11 @@ export type ClientReportSelectScalar = {
   slot?: boolean
   document?: boolean
   pdf?: boolean
+  clientVisibleAt?: boolean
   createdAt?: boolean
 }
 
-export type ClientReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "reportRunId" | "version" | "slot" | "document" | "pdf" | "createdAt", ExtArgs["result"]["clientReport"]>
+export type ClientReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "reportRunId" | "version" | "slot" | "document" | "pdf" | "clientVisibleAt" | "createdAt", ExtArgs["result"]["clientReport"]>
 export type ClientReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   reportRun?: boolean | Prisma.ReportRunDefaultArgs<ExtArgs>
@@ -920,6 +963,10 @@ export type $ClientReportPayload<ExtArgs extends runtime.Types.Extensions.Intern
      * The rendered file, once somebody needed it.
      */
     pdf: runtime.Bytes | null
+    /**
+     * Set while the client may open this version after a sign-in. Nothing sets it by itself.
+     */
+    clientVisibleAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["clientReport"]>
   composites: {}
@@ -1354,6 +1401,7 @@ export interface ClientReportFieldRefs {
   readonly slot: Prisma.FieldRef<"ClientReport", 'String'>
   readonly document: Prisma.FieldRef<"ClientReport", 'Json'>
   readonly pdf: Prisma.FieldRef<"ClientReport", 'Bytes'>
+  readonly clientVisibleAt: Prisma.FieldRef<"ClientReport", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ClientReport", 'DateTime'>
 }
     

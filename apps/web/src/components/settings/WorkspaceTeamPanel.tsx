@@ -16,6 +16,7 @@ export function WorkspaceTeamPanel({ emailConfigured, feedback: { run, showMessa
 }) {
   const [inviteEmail, setInviteEmail] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const isOwner = workspace.role === 'OWNER';
 
   async function handleInvite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,13 +71,13 @@ export function WorkspaceTeamPanel({ emailConfigured, feedback: { run, showMessa
         <div>
           <h3>Workspace team</h3>
           <p className="muted-text">
-            {`${workspace.name} - ${workspace.canWrite ? 'owner access' : 'read-only guest access'}`}
+            {`${workspace.name} - ${isOwner ? 'owner access' : workspace.canWrite ? 'member access' : 'read-only guest access'}`}
           </p>
         </div>
-        <StatusBadge status={workspace.canWrite ? 'connected' : 'pending'} />
+        <StatusBadge status={isOwner ? 'connected' : 'pending'} />
       </div>
-      {!workspace.canWrite ? (
-        <p className="muted-text">You can view this workspace, but only the owner can invite teammates or change workspace settings.</p>
+      {!isOwner ? (
+        <p className="muted-text">You can {workspace.canWrite ? 'work in' : 'view'} this workspace, but only the owner can invite teammates or change workspace settings.</p>
       ) : (
         <div className="settings-form">
           <form className="settings-form settings-inline-form" onSubmit={handleInvite}>

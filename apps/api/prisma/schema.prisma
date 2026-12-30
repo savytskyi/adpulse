@@ -366,6 +366,11 @@ model User {
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
   acceptedWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationAccepter")
+  workspaceGrants         WorkspaceGrant[]      @relation("WorkspaceGrantUser")
+  givenWorkspaceGrants    WorkspaceGrant[]      @relation("WorkspaceGrantOwner")
+  workspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationOwner")
+  sentWorkspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationInviter")
+  workspaceGrantEvents    WorkspaceGrantEvent[]
 
   // Add relations
   supportRequests SupportRequest[]
@@ -467,6 +472,8 @@ model Workspace {
   owner       User                  @relation("WorkspaceOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
   members     WorkspaceMember[]
   invitations WorkspaceInvitation[]
+  grants      WorkspaceGrant[]
+  grantEvents WorkspaceGrantEvent[]
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
   providerSyncCompletions ProviderSyncCompletion[]
@@ -604,6 +611,72 @@ model WorkspaceInvitation {
   @@index([workspaceId, email])
   @@index([email, status])
   // Raw SQL migration also enforces one pending invite per workspace/lower(email).
+}
+
+/// Access of a person who is neither the owner nor a guest. Only an edition writes these rows and gives the roles a
+/// meaning. They are not in WorkspaceMember, so that a release that does not know them gives no access at all.
+model WorkspaceGrant {
+  id          String   @id @default(uuid())
+  /// Who owned the workspace when the access was given. Under another owner the grant means nothing.
+  ownerUserId String
+  /// Null covers every workspace of the owner, also later ones.
+  workspaceId String?
+  userId      String
+  role        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner     User       @relation("WorkspaceGrantOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  user      User       @relation("WorkspaceGrantUser", fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@index([ownerUserId])
+  // Raw SQL migration also enforces one grant without a workspace per owner and person.
+}
+
+/// An invitation to such access. The rights of the inviter are checked again when it is accepted.
+model WorkspaceGrantInvitation {
+  id              String    @id @default(uuid())
+  ownerUserId     String
+  email           String
+  role            String
+  /// Empty covers every workspace of the owner.
+  workspaceIds    String[]
+  /// SHA-256 of the token. The token itself is never stored.
+  tokenHash       String    @unique
+  invitedByUserId String
+  expiresAt       DateTime
+  acceptedAt      DateTime?
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  owner         User @relation("WorkspaceGrantInvitationOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  invitedByUser User @relation("WorkspaceGrantInvitationInviter", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId])
+  @@index([invitedByUserId])
+}
+
+/// Who changed the access of whom, and when. It holds ids and roles, and no name, address or token.
+model WorkspaceGrantEvent {
+  id            String   @id @default(uuid())
+  ownerUserId   String
+  workspaceId   String?
+  actorUserId   String
+  /// Null while an invitation is open, because nobody has accepted it.
+  subjectUserId String?
+  action        String
+  fromRole      String?
+  toRole        String?
+  createdAt     DateTime @default(now())
+
+  owner     User       @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, createdAt])
+  @@index([workspaceId])
 }
 
 model SubscriptionPlan {
@@ -785,6 +858,8 @@ model ClientReport {
   document    Json
   /// The rendered file, once somebody needed it.
   pdf         Bytes?
+  /// Set while the client may open this version after a sign-in. Nothing sets it by itself.
+  clientVisibleAt DateTime?
   createdAt   DateTime @default(now())
 
   workspace Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
@@ -811,6 +886,8 @@ model ClientReportShare {
   attemptedAt    DateTime?
   retryAt        DateTime?
   deliveredAt    DateTime?
+  /// Who asked for it. Null for a scheduled report. An id without a relation, so the record outlives the person.
+  requestedByUserId String?
   createdAt      DateTime                       @default(now())
 
   workspace    Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
