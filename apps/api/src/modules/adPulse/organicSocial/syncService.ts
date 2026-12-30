@@ -729,6 +729,7 @@ async function syncThreadsConnection(connection: OrganicConnectionForSync, graph
     paginateThreadsReplies(graphVersion, accessToken, dateFrom, dateTo),
   ]);
   const syncedMediaIds = new Set<string>();
+  const unreadRows = new Set<OrganicSocialMetricInput>();
 
   for (const thread of threads) {
     const date = toMetricDate(thread.timestamp);
@@ -750,7 +751,8 @@ async function syncThreadsConnection(connection: OrganicConnectionForSync, graph
       objectId: mediaId,
       metric: threadsMediaInsightMetricNames.join(','),
     });
-    applyThreadsMediaInsights(row, metrics);
+    if (metrics.length) applyThreadsMediaInsights(row, metrics);
+    else unreadRows.add(row);
   }
 
   for (const reply of replies) {
@@ -770,8 +772,12 @@ async function syncThreadsConnection(connection: OrganicConnectionForSync, graph
       objectId: mediaId,
       metric: threadsMediaInsightMetricNames.join(','),
     });
-    applyThreadsMediaInsights(row, metrics);
+    if (metrics.length) applyThreadsMediaInsights(row, metrics);
+    else unreadRows.add(row);
   }
+
+  // Without the insights of every post the day has no total. Null keeps the figures of an earlier sync.
+  for (const row of unreadRows) Object.assign(row, { views: null, impressions: null, repliesReceived: null, engagements: null });
 
   await applyThreadsUserInsights(dailyRows, connection, graphVersion, accessToken, dateTo);
 

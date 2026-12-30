@@ -1,0 +1,1176 @@
+{
+  "about": "Status of every connector for this source revision. docs/provider-support.md explains the words. A test compares this file with the code and with that page.",
+  "checkedOn": "2026-12-30",
+  "vocabulary": {
+    "status": {
+      "implemented": "The code exists, without a test of the provider answers.",
+      "simulated": "Automated tests pass with simulated answers. No live account was used.",
+      "live": "Checked with a live account on this revision. Needs a liveVerification record.",
+      "disabled": "Simulated tests pass, but the connector is off until the operator switches it on.",
+      "blocked": "Cannot be used until a named requirement is met.",
+      "failed": "A check found that it does not work."
+    },
+    "historicalHostedUse": {
+      "in_use": "The operator confirms use in the hosted service on an earlier version. This says nothing about this revision.",
+      "not_confirmed": "No confirmation either way."
+    },
+    "defaults": {
+      "credentials": "Works as soon as credentials exist. None are included.",
+      "off": "Also needs its switch.",
+      "blocked": "Has no switch in hosted mode, so credentials alone turn it on. Leave them unset until provider retention is enforced."
+    }
+  },
+  "demo": {
+    "rule": "The demo may show only the connectors with a scenario here, always labelled as synthetic data. A scenario is not evidence that a connector works.",
+    "scenarios": {
+      "large": "Portfolio with every seeded connector",
+      "minimal": "One small business"
+    }
+  },
+  "connectors": [
+    {
+      "key": "meta",
+      "label": "Meta Ads",
+      "category": "advertising",
+      "historicalHostedUse": "in_use",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_META_APP_ID",
+        "AD_PULSE_META_APP_SECRET"
+      ],
+      "review": "App Review, Advanced Access and business verification for accounts you do not own",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta",
+      "capabilities": [
+        "Accounts, campaigns, ad sets and ads",
+        "Daily and hourly results",
+        "Conversion breakdown",
+        "Token refresh"
+      ],
+      "evidence": [
+        "modules/adPulse/providers.test.ts",
+        "lib/providerThrottle.test.ts"
+      ],
+      "demo": {
+        "seed": "META",
+        "scenarios": [
+          "large",
+          "minimal"
+        ]
+      },
+      "limitations": [
+        "v25.0 ends for the Marketing API on February 23, 2027. Move to a newer version after a live check.",
+        "Instagram follows and profile visits appear only when Meta returns them."
+      ],
+      "liveCheck": "Use a Meta test ad account or an operator-owned account without customer data. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account. Repeat with the next Graph version before February 23, 2027.",
+      "failureCases": {
+        "expiredAccess": [
+          "modules/adPulse/providers.test.ts",
+          "refreshes Meta tokens with the long-lived token exchange and keeps connection metadata"
+        ],
+        "reconnect": [
+          "modules/adPulse/providers.test.ts",
+          "marks Meta OAuth code 190 errors as reconnect-required even without a 401 status"
+        ],
+        "pagination": [
+          "modules/adPulse/providers.test.ts",
+          "returns all Meta ad accounts across continuation pages"
+        ],
+        "duplicates": null,
+        "partialAnswer": [
+          "integration/reportingCompleteness.test.ts",
+          "does not count the first page when a later page fails"
+        ],
+        "zeroOrMissing": [
+          "integration/reportingCompleteness.test.ts",
+          "keeps a genuine zero as zero"
+        ],
+        "rateLimit": [
+          "lib/providerThrottle.test.ts",
+          "applies Meta code %s to %s"
+        ]
+      }
+    },
+    {
+      "key": "google",
+      "label": "Google Ads",
+      "category": "advertising",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_GOOGLE_ADS_CLIENT_ID",
+        "AD_PULSE_GOOGLE_ADS_CLIENT_SECRET"
+      ],
+      "review": "API access level for production accounts, and OAuth brand verification",
+      "apiVersion": "v26",
+      "retentionPolicy": "google",
+      "capabilities": [
+        "Accounts, campaigns and ad groups",
+        "Daily and hourly results",
+        "Conversion breakdown"
+      ],
+      "evidence": [
+        "modules/adPulse/providers.test.ts",
+        "modules/adPulse/providerVersionContracts.test.ts"
+      ],
+      "demo": {
+        "seed": "GOOGLE",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "The requested fields were compared with the published v26 definitions only.",
+        "A manager account needs AD_PULSE_GOOGLE_ADS_LOGIN_CUSTOMER_ID."
+      ],
+      "liveCheck": "Create a Google Ads test manager account with one test client. It checks connecting, listing and refresh, but has no spend. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account. That part needs an operator-owned production account.",
+      "failureCases": {
+        "expiredAccess": [
+          "integration/concurrencyWorkflows.test.ts",
+          "coalesces overlapping refreshes and preserves a newer OAuth reconnect"
+        ],
+        "reconnect": [
+          "modules/adPulse/providers.test.ts",
+          "marks Google Ads reconnect-required errors while fetching account metadata"
+        ],
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": [
+          "integration/reportingCompleteness.test.ts",
+          "marks spend as partial and draws no ratio when one account fails"
+        ],
+        "zeroOrMissing": [
+          "integration/reportingCompleteness.test.ts",
+          "reports unavailable spend as null, never as zero, and keeps cash"
+        ],
+        "rateLimit": [
+          "lib/providerThrottle.test.ts",
+          "holds back queued reads of the throttled workspace and leaves the others alone"
+        ]
+      }
+    },
+    {
+      "key": "tiktok",
+      "label": "TikTok Ads",
+      "category": "advertising",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_TIKTOK_APP_ID",
+        "AD_PULSE_TIKTOK_APP_SECRET"
+      ],
+      "review": "Developer app and Marketing API permissions, including the ad account details",
+      "apiVersion": "v1.3",
+      "retentionPolicy": "tiktok",
+      "capabilities": [
+        "Accounts, campaigns and ad groups",
+        "Daily and hourly results",
+        "Conversion breakdown"
+      ],
+      "evidence": [
+        "modules/adPulse/providers.test.ts",
+        "modules/adPulse/tiktokContract.test.ts"
+      ],
+      "demo": {
+        "seed": "TIKTOK",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Until December 30, 2026 the report request used a method that TikTok refuses, so earlier builds could not read reports.",
+        "TikTok has no total conversion value. Revenue and ROAS from TikTok are missing, not zero.",
+        "Reports leave out deleted campaigns and ad groups."
+      ],
+      "liveCheck": "Use a TikTok sandbox ad account for connecting and listing. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account. That part needs an operator-owned account with spend. Confirm that the currency and time zone are filled in.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/tiktokContract.test.ts",
+          "asks for a reconnect on %i"
+        ],
+        "pagination": [
+          "modules/adPulse/tiktokContract.test.ts",
+          "finds the campaign of an ad group row and joins pages without dropping or doubling spend"
+        ],
+        "duplicates": null,
+        "partialAnswer": [
+          "modules/adPulse/providers.test.ts",
+          "maps live TikTok daily timeline responses and fills missing days"
+        ],
+        "zeroOrMissing": [
+          "modules/adPulse/tiktokContract.test.ts",
+          "keeps a reported zero apart from a value that TikTok does not report"
+        ],
+        "rateLimit": [
+          "modules/adPulse/tiktokContract.test.ts",
+          "treats %i as a throttle that the scheduler retries later"
+        ]
+      }
+    },
+    {
+      "key": "reddit",
+      "label": "Reddit Ads",
+      "category": "advertising",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_REDDIT_CLIENT_ID",
+        "AD_PULSE_REDDIT_CLIENT_SECRET"
+      ],
+      "review": "Developer app",
+      "apiVersion": "v3",
+      "retentionPolicy": "reddit",
+      "capabilities": [
+        "Accounts, campaigns and ad groups",
+        "Daily and hourly results",
+        "Conversion breakdown"
+      ],
+      "evidence": [
+        "modules/adPulse/providers.test.ts"
+      ],
+      "demo": {
+        "seed": "REDDIT",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Uses v3 while Reddit documents v4."
+      ],
+      "liveCheck": "Create an app, connect an operator-owned ad account and confirm that v3 accepts it. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account."
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Ads",
+      "category": "advertising",
+      "historicalHostedUse": "not_confirmed",
+      "status": "disabled",
+      "defaults": {
+        "community": "off",
+        "cloud": "blocked"
+      },
+      "switch": "ADPULSE_LINKEDIN_ADS_ENABLED",
+      "credentials": [
+        "AD_PULSE_LINKEDIN_CLIENT_ID",
+        "AD_PULSE_LINKEDIN_CLIENT_SECRET"
+      ],
+      "review": "Advertising API access",
+      "apiVersion": "202611",
+      "retentionPolicy": "linkedin",
+      "capabilities": [
+        "Accounts, campaigns and creatives",
+        "Daily results",
+        "Conversion breakdown"
+      ],
+      "evidence": [
+        "modules/adPulse/providers.test.ts",
+        "modules/adPulse/providerVersionContracts.test.ts",
+        "integration/dataLifecycle.test.ts"
+      ],
+      "demo": {
+        "seed": "LINKEDIN",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Reporting data may be stored for one year. AdPulse only counts older data until ADPULSE_PROVIDER_RETENTION=enforce."
+      ],
+      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then connect a LinkedIn test ad account. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account."
+    },
+    {
+      "key": "stripe",
+      "label": "Stripe",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [],
+      "review": "None known. Each workspace enters a restricted key",
+      "apiVersion": null,
+      "retentionPolicy": "stripe",
+      "capabilities": [
+        "Charges and refunds",
+        "Webhooks",
+        "Invoice allocation"
+      ],
+      "evidence": [
+        "modules/adPulse/stripePaymentService.test.ts",
+        "integration/paymentFinancialWorkflows.test.ts"
+      ],
+      "demo": {
+        "seed": "STRIPE",
+        "scenarios": [
+          "large",
+          "minimal"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "This is payment reporting for the account of a workspace. It is not subscription billing for AdPulse."
+      ],
+      "liveCheck": "Use a Stripe sandbox and a restricted key that starts with rk_test_. Create a charge, a partial refund and more than 100 charges, then compare the totals with the Stripe Dashboard. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": [
+          "modules/adPulse/stripePaymentService.test.ts",
+          "reads every Stripe page from the last ID, and fails instead of keeping part of a broken list"
+        ],
+        "duplicates": [
+          "modules/adPulse/stripePaymentService.test.ts",
+          "treats an already claimed webhook event as a duplicate before side effects"
+        ],
+        "partialAnswer": [
+          "modules/adPulse/stripePaymentService.test.ts",
+          "reads every Stripe page from the last ID, and fails instead of keeping part of a broken list"
+        ],
+        "zeroOrMissing": [
+          "integration/paymentFinancialWorkflows.test.ts",
+          "requires scoped charge and refund enumeration before an absent movement becomes verified zero"
+        ],
+        "rateLimit": null
+      }
+    },
+    {
+      "key": "shopify",
+      "label": "Shopify",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "SHOPIFY_CLIENT_ID",
+        "SHOPIFY_CLIENT_SECRET"
+      ],
+      "review": "App access scopes, and protected customer data access",
+      "apiVersion": "2026-10",
+      "retentionPolicy": "shopify",
+      "capabilities": [
+        "Orders and refunds",
+        "Webhooks, including the compliance topics",
+        "Expiring access tokens"
+      ],
+      "evidence": [
+        "modules/adPulse/shopifyPaymentService.test.ts",
+        "integration/shopifyLifecycle.test.ts"
+      ],
+      "demo": {
+        "seed": "SHOPIFY",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Uses the REST API, which Shopify calls legacy. New public apps must use GraphQL.",
+        "Without the read_all_orders scope Shopify returns the last 60 days only."
+      ],
+      "liveCheck": "Create a development store and an app in the Shopify Dev Dashboard. Place test orders with the Bogus Gateway, refund one in part, and compare them with the store admin. Send the same event twice and confirm one record. Wait for a token refresh.",
+      "failureCases": {
+        "expiredAccess": [
+          "integration/shopifyLifecycle.test.ts",
+          "refreshes once for parallel callers and stores both new tokens"
+        ],
+        "reconnect": [
+          "integration/shopifyLifecycle.test.ts",
+          "asks for a reconnect when the refresh token is refused, but not when Shopify is down"
+        ],
+        "pagination": [
+          "modules/adPulse/shopifyPaymentService.test.ts",
+          "follows the page link of Shopify to the last order page"
+        ],
+        "duplicates": [
+          "modules/adPulse/shopifyPaymentService.test.ts",
+          "verifies Shopify webhooks before processing order payloads"
+        ],
+        "partialAnswer": [
+          "integration/shopifyLifecycle.test.ts",
+          "does not import a provider page that returns after disconnect"
+        ],
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
+    },
+    {
+      "key": "paddle",
+      "label": "Paddle",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [],
+      "review": "Seller account",
+      "apiVersion": null,
+      "retentionPolicy": "paddle",
+      "capabilities": [
+        "Transactions and refunds",
+        "Webhooks"
+      ],
+      "evidence": [
+        "modules/adPulse/paddlePaymentService.test.ts",
+        "integration/paymentFinancialWorkflows.test.ts"
+      ],
+      "demo": {
+        "seed": "PADDLE",
+        "scenarios": [
+          "large",
+          "minimal"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Use a Paddle sandbox account with a sandbox API key. Complete and partly refund one transaction. Send the same event twice and confirm one record."
+    },
+    {
+      "key": "apple_iap",
+      "label": "Apple in-app purchases",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "APPLE_IAP_ROOT_CERT_PEM"
+      ],
+      "review": "App Store Connect API key",
+      "apiVersion": null,
+      "retentionPolicy": "apple_iap",
+      "capabilities": [
+        "Server notifications V2",
+        "Transactions and refunds"
+      ],
+      "evidence": [
+        "modules/adPulse/appleIapPaymentService.test.ts",
+        "integration/paymentFinancialWorkflows.test.ts"
+      ],
+      "demo": {
+        "seed": "APPLE_IAP",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Use a sandbox tester and the sandbox notification URL. Buy, refund and request a test notification."
+    },
+    {
+      "key": "google_play",
+      "label": "Google Play",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [],
+      "review": "Play Console and Pub/Sub access",
+      "apiVersion": null,
+      "retentionPolicy": "google_play",
+      "capabilities": [
+        "Real-time notifications",
+        "Orders and refunds"
+      ],
+      "evidence": [
+        "modules/adPulse/googlePlayPaymentService.test.ts",
+        "integration/paymentFinancialWorkflows.test.ts"
+      ],
+      "demo": {
+        "seed": "GOOGLE_PLAY",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Use a license tester and an internal test track with its own Pub/Sub topic. Buy and refund one product."
+    },
+    {
+      "key": "wayforpay",
+      "label": "WayForPay",
+      "category": "payments",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [],
+      "review": "Merchant account",
+      "apiVersion": null,
+      "retentionPolicy": "wayforpay",
+      "capabilities": [
+        "Transactions and refunds"
+      ],
+      "evidence": [
+        "modules/adPulse/wayForPayPaymentService.test.ts",
+        "integration/paymentFinancialWorkflows.test.ts"
+      ],
+      "demo": {
+        "seed": "WAYFORPAY",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Ask WayForPay for a test merchant. Compare one payment and one refund with the merchant account."
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram",
+      "category": "audience",
+      "historicalHostedUse": "in_use",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_META_APP_ID",
+        "AD_PULSE_META_APP_SECRET"
+      ],
+      "review": "App Review for each permission",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta_pages",
+      "capabilities": [
+        "Followers and follower movement",
+        "Post results"
+      ],
+      "evidence": [
+        "modules/adPulse/metaGraphAdapter.test.ts",
+        "modules/adPulse/socialAudienceService.test.ts",
+        "modules/adPulse/organicSocialSyncService.test.ts"
+      ],
+      "demo": {
+        "seed": "INSTAGRAM",
+        "scenarios": [
+          "large",
+          "minimal"
+        ]
+      },
+      "limitations": [
+        "Needs a professional account that is linked to a Facebook Page.",
+        "The follower count of the current day is not available.",
+        "Recent account history only. Older days fill up from the day of the connection."
+      ],
+      "liveCheck": "Use an operator-owned professional test account. Compare followers and one post with Instagram Insights after a full day.",
+      "failureCases": {
+        "expiredAccess": [
+          "modules/adPulse/metaAudienceAuthService.test.ts",
+          "refreshes expiring auth tokens before returning a usable connection"
+        ],
+        "reconnect": [
+          "modules/adPulse/metaAudienceAuthService.test.ts",
+          "marks the auth connection for reconnect when a token refresh is rejected by Meta"
+        ],
+        "pagination": [
+          "modules/adPulse/socialAudienceMetaDiscovery.test.ts",
+          "follows Meta account pagination when a user manages many pages"
+        ],
+        "duplicates": null,
+        "partialAnswer": [
+          "modules/adPulse/metaGraphAdapter.test.ts",
+          "fetches Instagram follower snapshots in Meta API chunks and skips malformed values"
+        ],
+        "zeroOrMissing": [
+          "modules/adPulse/metaGraphAdapter.test.ts",
+          "marks Instagram movement unavailable when Meta returns no follow/unfollow breakdown"
+        ],
+        "rateLimit": [
+          "lib/providerThrottle.test.ts",
+          "applies Meta code %s to %s"
+        ]
+      }
+    },
+    {
+      "key": "facebook_page",
+      "label": "Facebook Pages",
+      "category": "audience",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_META_APP_ID",
+        "AD_PULSE_META_APP_SECRET"
+      ],
+      "review": "App Review for each permission",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta_pages",
+      "capabilities": [
+        "Followers",
+        "Post results"
+      ],
+      "evidence": [
+        "modules/adPulse/metaGraphAdapter.test.ts",
+        "modules/adPulse/organicSocialSyncService.test.ts"
+      ],
+      "demo": {
+        "seed": "FACEBOOK_PAGE",
+        "scenarios": [
+          "large",
+          "minimal"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Use an operator-owned test Page. Compare followers and one post with Page insights."
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "category": "audience",
+      "historicalHostedUse": "in_use",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_THREADS_ORGANIC_CLIENT_ID",
+        "AD_PULSE_THREADS_ORGANIC_CLIENT_SECRET"
+      ],
+      "review": "App Review for each permission",
+      "apiVersion": "v1.0",
+      "retentionPolicy": "threads",
+      "capabilities": [
+        "Posts and replies",
+        "Post results",
+        "Follower count"
+      ],
+      "evidence": [
+        "modules/adPulse/organicSocialSyncService.test.ts"
+      ],
+      "demo": {
+        "seed": "THREADS",
+        "scenarios": []
+      },
+      "limitations": [
+        "The follower count is stored from the day of the connection. There is no follower history.",
+        "Until December 30, 2026 a failed read of post results could replace stored engagement with zero."
+      ],
+      "liveCheck": "Add an operator-owned account as a Threads tester of the app. Publish a post and a reply, then compare views and likes with the Threads app.",
+      "failureCases": {
+        "expiredAccess": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "refreshes expired Threads tokens without requiring the app secret during scheduled sync"
+        ],
+        "reconnect": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "marks Threads reconnect-required when required insight scopes are missing"
+        ],
+        "pagination": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "joins Threads pages, and stores a day whose insights could not be read as unknown instead of zero"
+        ],
+        "duplicates": null,
+        "partialAnswer": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "joins Threads pages, and stores a day whose insights could not be read as unknown instead of zero"
+        ],
+        "zeroOrMissing": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "joins Threads pages, and stores a day whose insights could not be read as unknown instead of zero"
+        ],
+        "rateLimit": null
+      }
+    },
+    {
+      "key": "youtube",
+      "label": "YouTube",
+      "category": "audience",
+      "historicalHostedUse": "not_confirmed",
+      "status": "disabled",
+      "defaults": {
+        "community": "off",
+        "cloud": "blocked"
+      },
+      "switch": "ADPULSE_YOUTUBE_ENABLED",
+      "credentials": [
+        "AD_PULSE_YOUTUBE_CLIENT_ID",
+        "AD_PULSE_YOUTUBE_CLIENT_SECRET"
+      ],
+      "review": "OAuth consent verification",
+      "apiVersion": null,
+      "retentionPolicy": "youtube",
+      "capabilities": [
+        "Subscribers",
+        "Channel results"
+      ],
+      "evidence": [
+        "modules/adPulse/youtubeAudienceService.test.ts",
+        "integration/dataLifecycle.test.ts"
+      ],
+      "demo": {
+        "seed": "YOUTUBE",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "The authorization has to be confirmed every 30 days. AdPulse only counts data past that limit until ADPULSE_PROVIDER_RETENTION=enforce.",
+        "Falls back to the Google sign-in credentials when its own are empty."
+      ],
+      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then use a separate Google Cloud project and an operator-owned channel, and compare one week with YouTube Studio."
+    },
+    {
+      "key": "x",
+      "label": "X",
+      "category": "audience",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_X_ORGANIC_CLIENT_ID",
+        "AD_PULSE_X_ORGANIC_CLIENT_SECRET"
+      ],
+      "review": "API plan",
+      "apiVersion": null,
+      "retentionPolicy": "x",
+      "capabilities": [
+        "Posts and replies",
+        "Post results"
+      ],
+      "evidence": [
+        "modules/adPulse/organicSocialSyncService.test.ts"
+      ],
+      "demo": {
+        "seed": "X",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "X charges your developer account for each request."
+      ],
+      "liveCheck": "Set a spending limit in the X Developer Console first. Then connect an operator-owned account and compare one post."
+    },
+    {
+      "key": "reddit_organic",
+      "label": "Reddit organic",
+      "category": "audience",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_REDDIT_ORGANIC_CLIENT_ID",
+        "AD_PULSE_REDDIT_ORGANIC_CLIENT_SECRET"
+      ],
+      "review": "Data access approval",
+      "apiVersion": null,
+      "retentionPolicy": "reddit",
+      "capabilities": [
+        "Posts and comments",
+        "Scores"
+      ],
+      "evidence": [
+        "modules/adPulse/organicSocialSyncService.test.ts"
+      ],
+      "demo": {
+        "seed": "REDDIT_ORGANIC",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Connect an operator-owned account and compare one post and one comment."
+    },
+    {
+      "key": "telegram",
+      "label": "Telegram",
+      "category": "community",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_TELEGRAM_CHANNEL_TRACKER_BOT_TOKEN",
+        "AD_PULSE_TELEGRAM_CHANNEL_TRACKER_BOT_USERNAME"
+      ],
+      "review": "None known",
+      "apiVersion": null,
+      "retentionPolicy": "telegram",
+      "capabilities": [
+        "Channel members and joins",
+        "Bot starts",
+        "Tracked links"
+      ],
+      "evidence": [
+        "modules/adPulse/telegramTrackingService.test.ts",
+        "modules/adPulse/telegramTrackingWebhook.test.ts",
+        "modules/adPulse/telegramWebhookRoute.test.ts",
+        "modules/adPulse/telegramApiClient.test.ts"
+      ],
+      "demo": {
+        "seed": "telegram",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "The bot must be an administrator of the channel.",
+        "Joins from before the connection are not known."
+      ],
+      "liveCheck": "Create a bot with BotFather and a private test channel. Join through a tracked link with a second test account. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": [
+          "modules/adPulse/telegramTrackingWebhook.test.ts",
+          "builds stable dedupe keys per bot key and update"
+        ],
+        "partialAnswer": [
+          "modules/adPulse/telegramTrackingService.test.ts",
+          "keeps snapshot failures isolated to the affected channel"
+        ],
+        "zeroOrMissing": null,
+        "rateLimit": [
+          "modules/adPulse/telegramApiClient.test.ts",
+          "classifies retryable Telegram failures without retrying permanent user errors"
+        ]
+      }
+    },
+    {
+      "key": "slack",
+      "label": "Slack",
+      "category": "community",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_SLACK_CLIENT_ID",
+        "AD_PULSE_SLACK_CLIENT_SECRET",
+        "AD_PULSE_SLACK_SIGNING_SECRET"
+      ],
+      "review": "Installation by a workspace admin",
+      "apiVersion": null,
+      "retentionPolicy": "slack",
+      "capabilities": [
+        "Channel members and joins",
+        "Tracked links"
+      ],
+      "evidence": [
+        "modules/adPulse/slackAudienceService.test.ts"
+      ],
+      "demo": {
+        "seed": "SLACK",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Install the app in an empty Slack workspace, join a channel with a second test member and compare the count."
+    },
+    {
+      "key": "discord",
+      "label": "Discord",
+      "category": "community",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_DISCORD_CLIENT_ID",
+        "AD_PULSE_DISCORD_CLIENT_SECRET",
+        "AD_PULSE_DISCORD_BOT_TOKEN"
+      ],
+      "review": "Installation by a server admin",
+      "apiVersion": null,
+      "retentionPolicy": "discord",
+      "capabilities": [
+        "Server members and joins",
+        "Tracked links"
+      ],
+      "evidence": [
+        "modules/adPulse/discordAudienceService.test.ts"
+      ],
+      "demo": {
+        "seed": "DISCORD",
+        "scenarios": [
+          "large"
+        ]
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Add the bot to an empty test server, join with a second test account and compare the count."
+    },
+    {
+      "key": "facebook_messenger",
+      "label": "Messenger",
+      "category": "messaging",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_META_APP_ID",
+        "AD_PULSE_META_APP_SECRET"
+      ],
+      "review": "App Review and business verification",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta_messaging",
+      "capabilities": [
+        "Received conversations",
+        "Attribution of first contact"
+      ],
+      "evidence": [
+        "modules/adPulse/metaMessagingService.test.ts",
+        "modules/adPulse/metaMessagingAuthService.test.ts"
+      ],
+      "demo": {
+        "seed": "FACEBOOK_MESSENGER",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Stores personal message data. Check your privacy obligations first."
+      ],
+      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record."
+    },
+    {
+      "key": "instagram_messaging",
+      "label": "Instagram messaging",
+      "category": "messaging",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_META_APP_ID",
+        "AD_PULSE_META_APP_SECRET"
+      ],
+      "review": "App Review and business verification",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta_messaging",
+      "capabilities": [
+        "Received conversations",
+        "Attribution of first contact"
+      ],
+      "evidence": [
+        "modules/adPulse/metaMessagingService.test.ts",
+        "modules/adPulse/metaMessagingAuthService.test.ts"
+      ],
+      "demo": {
+        "seed": "INSTAGRAM_MESSAGING",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Stores personal message data. Check your privacy obligations first."
+      ],
+      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record."
+    },
+    {
+      "key": "whatsapp_business",
+      "label": "WhatsApp",
+      "category": "messaging",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_WHATSAPP_MESSAGING_APP_ID",
+        "AD_PULSE_WHATSAPP_MESSAGING_APP_SECRET"
+      ],
+      "review": "App Review and business verification",
+      "apiVersion": "v25.0",
+      "retentionPolicy": "meta_messaging",
+      "capabilities": [
+        "Received conversations",
+        "Attribution of first contact"
+      ],
+      "evidence": [
+        "modules/adPulse/whatsappMessagingService.test.ts",
+        "modules/adPulse/whatsappMessagingAuthService.test.ts"
+      ],
+      "demo": {
+        "seed": "WHATSAPP_BUSINESS",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Stores personal message data. Check your privacy obligations first."
+      ],
+      "liveCheck": "Use the free test number of a WhatsApp Business app and send one message to it from a test account. Send the same event twice and confirm one record."
+    },
+    {
+      "key": "appsflyer",
+      "label": "AppsFlyer",
+      "category": "mobile_attribution",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [],
+      "review": "Account with API or push access",
+      "apiVersion": null,
+      "retentionPolicy": "appsflyer",
+      "capabilities": [
+        "Raw installs and events",
+        "Aggregate reports",
+        "Push events"
+      ],
+      "evidence": [
+        "modules/adPulse/appsflyerAttributionProvider.test.ts"
+      ],
+      "demo": {
+        "seed": "APPSFLYER",
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account.",
+        "Branch, Adjust and Singular are not implemented."
+      ],
+      "liveCheck": "Use a test app with registered test devices. Compare installs of one closed day with the AppsFlyer dashboard."
+    },
+    {
+      "key": "telegram_reports",
+      "label": "Telegram reports",
+      "category": "delivery",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_TELEGRAM_REPORTER_BOT_TOKEN",
+        "AD_PULSE_TELEGRAM_REPORTER_BOT_USERNAME"
+      ],
+      "review": "None known",
+      "apiVersion": null,
+      "retentionPolicy": null,
+      "capabilities": [
+        "Scheduled and manual reports"
+      ],
+      "evidence": [
+        "modules/adPulse/telegramService.test.ts",
+        "modules/adPulse/deliveryChannels.test.ts"
+      ],
+      "demo": {
+        "seed": null,
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Create a second bot and a chat that contains only you. Send one test report and one scheduled report."
+    },
+    {
+      "key": "mailgun",
+      "label": "Mailgun",
+      "category": "delivery",
+      "historicalHostedUse": "not_confirmed",
+      "status": "simulated",
+      "defaults": {
+        "community": "credentials",
+        "cloud": "credentials"
+      },
+      "switch": null,
+      "credentials": [
+        "MAILGUN_API_KEY",
+        "MAILGUN_DOMAIN"
+      ],
+      "review": "Verified sending domain",
+      "apiVersion": null,
+      "retentionPolicy": null,
+      "capabilities": [
+        "Reports, verification and reset messages"
+      ],
+      "evidence": [
+        "services/emailService.test.ts",
+        "services/emailService.adPulse.test.ts"
+      ],
+      "demo": {
+        "seed": null,
+        "scenarios": []
+      },
+      "limitations": [
+        "The requests have not been compared with a live account."
+      ],
+      "liveCheck": "Use a Mailgun sandbox domain with your own address as the only authorized recipient. Send a report, a verification and a reset message."
+    }
+  ]
+}

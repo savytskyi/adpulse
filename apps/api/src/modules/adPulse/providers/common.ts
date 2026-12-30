@@ -3,6 +3,7 @@ import { buildSyntheticCampaignRow, splitSyntheticCampaignDay, sumSyntheticCampa
 import { IncompleteProviderResponseError, nextProviderUrl } from '../../../lib/providerPagination';
 import axios from 'axios';
 import { mapProviderReads, withProviderRetry as withRetry } from '../../../lib/providerRequests';
+import { ProviderThrottledError } from '../../../lib/providerThrottle';
 import { logger } from '../../../lib/logger';
 import {
   AdsProvider,
@@ -201,6 +202,25 @@ function parseTikTokData(payload: unknown): Record<string, unknown> {
     : {};
 }
 
+// https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3 (read 2026-12-30). TikTok sends these with HTTP 200.
+const tikTokThrottleCodes = new Set([40016, 40100, 40133]);
+const tikTokReconnectCodes = new Set([40102, 40103, 40104, 40105, 40107, 40110]);
+const tikTokOutageCodes = new Set([50000, 50002, 60001]);
+/** The wait that TikTok asks for after the limit per minute. */
+const tikTokThrottleWaitMs = 5 * 60_000;
+
+/** Shaped like a failed HTTP response, because the return code takes precedence over TikTok's HTTP status. */
+export class TikTokApiError extends Error {
+  readonly isAxiosError = true;
+  readonly response: { status: number; headers: Record<string, string>; data: unknown };
+
+  constructor(message: string, readonly tikTokCode: number, data: unknown) {
+    super(message);
+    this.name = 'TikTokApiError';
+    this.response = { status: tikTokOutageCodes.has(tikTokCode) ? 503 : tikTokCode === 40001 ? 403 : 400, headers: {}, data };
+  }
+}
+
 function assertTikTokSuccess(payload: unknown) {
   const response = payload as { code?: unknown; message?: unknown } | null;
   const code = response?.code;
@@ -209,11 +229,14 @@ function assertTikTokSuccess(payload: unknown) {
   }
 
   const message = typeof response?.message === 'string' ? response.message : 'TikTok API request failed';
-  if (/access token|refresh_token|auth_code/i.test(message)) {
+  if (tikTokThrottleCodes.has(Number(code))) {
+    throw new ProviderThrottledError('tiktok', tikTokThrottleWaitMs);
+  }
+  if (tikTokReconnectCodes.has(Number(code)) || /access token|refresh_token|auth_code/i.test(message)) {
     throw new ProviderReconnectRequiredError(message);
   }
 
-  throw new Error(message);
+  throw new TikTokApiError(message, Number(code), payload);
 }
 
 function toRedditNextUrl(value: unknown): string | null {

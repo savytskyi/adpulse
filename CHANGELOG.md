@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- [Provider status file](docs/provider-status.json) with defaults, evidence, limits, live checks and demo scenarios per connector
+- Startup warning when the configured Meta Marketing API version ends. v25.0, the current default, ends on February 23, 2027.
+
+### Fixed
+
+- TikTok Ads reports used a request that TikTok refuses. They now follow the published v1.3 rules for method, dimensions, metrics and date ranges. Currency and time zone come from the ad account details, and rate limits and outages are recognized. Revenue from TikTok is missing instead of wrong, because TikTok reports no total conversion value.
+- A failed read of Threads post results no longer replaces stored engagement with zero
+- `.env.example` named Instagram settings that nothing reads. The sync settings are `AD_PULSE_SOCIAL_AUDIENCE_SYNC_ENABLED`, `AD_PULSE_SOCIAL_AUDIENCE_SYNC_INTERVAL_MS` and `AD_PULSE_SOCIAL_AUDIENCE_RECENT_SYNC_DAYS`.
+
 ## 0.1.0
 
 First public Community release for self-hosted evaluation. Integration tests use simulated provider responses. See [provider support](docs/provider-support.md) for live verification status.

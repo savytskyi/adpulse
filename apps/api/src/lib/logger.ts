@@ -42,6 +42,7 @@ const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 
 const sunsetVersionFormats: ReadonlyMap<string, RegExp> = new Map([
   ['google_ads', /^v[1-9]\d{0,2}$/],
+  ['meta_ads', /^v[1-9]\d{0,2}\.\d$/],
   ['linkedin', /^20\d{2}(?:0[1-9]|1[0-2])$/],
   ['shopify', /^20\d{2}-(?:0[1-9]|1[0-2])$/],
 ]);

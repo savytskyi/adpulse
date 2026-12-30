@@ -14,7 +14,8 @@ import {
   sumNullableValues,
 } from './common';
 
-const tikTokCoreReportMetrics = ['spend', 'impressions', 'clicks', 'ctr', 'cpc', 'cpm', 'conversion', 'conversion_value'] as const;
+// TikTok has no metric for the value of all conversions. Values exist only per event, in the conversion breakdown.
+const tikTokCoreReportMetrics = ['spend', 'impressions', 'clicks', 'ctr', 'cpc', 'cpm', 'conversion'] as const;
 
 function readRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === 'object' ? (value as Record<string, unknown>) : null;
@@ -89,7 +90,6 @@ function resolveTikTokMetricSummary(row: Record<string, unknown>) {
   const impressions = Math.round(safeNumber(row.impressions ?? metrics?.impressions));
   const clicks = Math.round(safeNumber(row.clicks ?? metrics?.clicks));
   const conversions = safeNullable(row.conversion ?? row.conversions ?? metrics?.conversion ?? metrics?.conversions);
-  const revenue = safeNullable(row.conversion_value ?? metrics?.conversion_value);
 
   return {
     spend: round(spend),
@@ -100,8 +100,8 @@ function resolveTikTokMetricSummary(row: Record<string, unknown>) {
     cpm: round(safeNumber(row.cpm ?? metrics?.cpm) || (impressions > 0 ? (spend / impressions) * 1000 : 0)),
     conversions,
     cpa: safeRate(spend, conversions),
-    revenue,
-    roas: safeRate(revenue, spend),
+    revenue: null,
+    roas: null,
   };
 }
 

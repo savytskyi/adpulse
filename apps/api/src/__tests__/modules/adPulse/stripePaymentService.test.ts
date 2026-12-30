@@ -147,6 +147,24 @@ describe('StripePaymentService', () => {
     service = new StripePaymentService();
   });
 
+  it('reads every Stripe page from the last ID, and fails instead of keeping part of a broken list', async () => {
+    mockedPrisma.paymentIntegration.findUnique.mockResolvedValue({
+      ...scope, id: 'payment-integration-1', generation: 1, status: 'CONNECTED', encryptedApiKey: tokenEncryptionService.encrypt('rk_test_fixture'),
+    } as any);
+    // Unpaid charges are read and skipped, so only the paging is under test.
+    const charge = (id: string) => ({ id, created: 1712887200, paid: false, amount_captured: 0, currency: 'usd' });
+    stripeInstance.refunds.list.mockResolvedValue({ data: [], has_more: false });
+    stripeInstance.charges.list
+      .mockResolvedValueOnce({ data: [charge('ch_1'), charge('ch_2')], has_more: true })
+      .mockResolvedValueOnce({ data: [charge('ch_3')], has_more: false });
+
+    await service.syncRecent(scope, 30);
+    expect(stripeInstance.charges.list.mock.calls.map(([params]: any[]) => params.starting_after)).toEqual([undefined, 'ch_2']);
+
+    stripeInstance.charges.list.mockResolvedValueOnce({ data: [], has_more: true });
+    await expect(service.syncRecent(scope, 30)).rejects.toThrow('Stripe returned a malformed list page');
+  });
+
   it('connects Stripe, registers a webhook endpoint, and triggers an initial sync', async () => {
     mockedPrisma.paymentIntegration.findUnique.mockResolvedValue({
       ...scope, id: 'payment-integration-1', generation: 1, status: 'CONNECTED',

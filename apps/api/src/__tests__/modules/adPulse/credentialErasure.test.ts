@@ -25,7 +25,7 @@ describe('credential inventory', () => {
   it('lets a workspace deletion reach every table that belongs to a workspace', () => {
     const outside = models
       .filter(({ body }) => /^ {2}workspaceId\s+String/m.test(body))
-      .filter(({ body }) => !/^ {2}workspace\s+Workspace\s+@relation\(.*onDelete: Cascade/m.test(body))
+      .filter(({ body }) => !/^ {2}workspace\s+Workspace\??\s+@relation\(.*onDelete: Cascade/m.test(body))
       .map(({ name }) => name).sort();
     // AdPulse's own charges stay. A permit lives for seconds.
     expect(outside).toEqual(['AdPulseProviderPermit', 'Transaction']);

@@ -7,3 +7,5 @@ which integrations the hosted service uses, and which were checked live on this 
 
 `google-ads-v26.json` also holds a field list. That part is copied from the published v26 protocol definitions, so
 the test finds a report query that asks for a field which v26 does not have.
+
+`tiktok-v1.3.json` lists the report rules and the metric names that AdPulse uses, as published on December 30, 2026.

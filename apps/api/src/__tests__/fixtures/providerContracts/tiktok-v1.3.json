@@ -1,0 +1,130 @@
+{
+  "origin": "simulated",
+  "documentation": "https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3",
+  "alsoRead": [
+    "https://business-api.tiktok.com/portal/docs/basic-reports-supported-metrics/v1.3",
+    "https://business-api.tiktok.com/portal/docs/basic-reports-supported-dimensions/v1.3",
+    "https://business-api.tiktok.com/portal/docs/get-authorized-ad-accounts/v1.3",
+    "https://business-api.tiktok.com/portal/docs/get-ad-account-details/v1.3",
+    "https://business-api.tiktok.com/portal/docs/return-codes-appendix/v1.3",
+    "https://business-api.tiktok.com/portal/docs/rate-limits/v1.3"
+  ],
+  "readOn": "2026-12-30",
+  "apiVersion": "v1.3",
+  "report": {
+    "method": "GET",
+    "maxDaysWithDailyRows": 30,
+    "maxDaysWithHourlyRows": 1,
+    "idDimensions": [
+      "advertiser_id",
+      "campaign_id",
+      "adgroup_id",
+      "ad_id"
+    ],
+    "supportedMetrics": [
+      "spend",
+      "impressions",
+      "clicks",
+      "ctr",
+      "cpc",
+      "cpm",
+      "conversion",
+      "app_install",
+      "button_click",
+      "complete_payment",
+      "custom_app_events",
+      "custom_app_events_value",
+      "custom_page_events",
+      "custom_page_events_value",
+      "download_start",
+      "initiate_checkout",
+      "offline_add_payment_info_events",
+      "offline_add_payment_info_events_value",
+      "offline_add_to_cart_events",
+      "offline_add_to_cart_events_value",
+      "offline_add_to_wishlist_events",
+      "offline_add_to_wishlist_events_value",
+      "offline_click_button_events",
+      "offline_click_button_events_value",
+      "offline_complete_registration_events",
+      "offline_complete_registration_events_value",
+      "offline_contact_events",
+      "offline_contact_events_value",
+      "offline_crm_event_value",
+      "offline_download_events",
+      "offline_download_events_value",
+      "offline_form_events",
+      "offline_form_events_value",
+      "offline_initiate_checkout_events",
+      "offline_initiate_checkout_events_value",
+      "offline_place_order_events",
+      "offline_place_order_events_value",
+      "offline_search_events",
+      "offline_search_events_value",
+      "offline_shopping_events",
+      "offline_shopping_events_value",
+      "offline_subscribe_events",
+      "offline_subscribe_events_value",
+      "offline_total_crm_events",
+      "offline_total_custom_event_value",
+      "offline_total_custom_events",
+      "offline_view_content_events",
+      "offline_view_content_events_value",
+      "on_web_subscribe",
+      "total_add_payment_info",
+      "total_add_to_wishlist",
+      "total_add_to_wishlist_value",
+      "total_app_event_add_to_cart",
+      "total_app_event_add_to_cart_value",
+      "total_checkout",
+      "total_checkout_value",
+      "total_complete_tutorial",
+      "total_complete_tutorial_value",
+      "total_purchase",
+      "total_purchase_value",
+      "total_registration",
+      "total_sales_lead",
+      "total_sales_lead_value",
+      "total_search",
+      "total_subscribe",
+      "total_subscribe_value",
+      "total_view_content",
+      "total_view_content_value",
+      "value_per_button_click",
+      "value_per_complete_payment",
+      "value_per_download_start",
+      "value_per_initiate_checkout",
+      "value_per_on_web_subscribe",
+      "value_per_web_event_add_to_cart",
+      "web_event_add_to_cart"
+    ]
+  },
+  "authorizedAccounts": {
+    "code": 0,
+    "message": "OK",
+    "data": {
+      "list": [
+        {
+          "advertiser_id": "7000000000000000001",
+          "advertiser_name": "Example shop"
+        }
+      ]
+    }
+  },
+  "accountDetails": {
+    "code": 0,
+    "message": "OK",
+    "data": {
+      "list": [
+        {
+          "advertiser_id": "7000000000000000001",
+          "name": "Example shop",
+          "currency": "EUR",
+          "timezone": "Etc/GMT+8",
+          "display_timezone": "America/Los_Angeles",
+          "status": "STATUS_ENABLE"
+        }
+      ]
+    }
+  }
+}

@@ -32,9 +32,10 @@ afterAll(() => { process.env = originalEnv; });
 it('labels every fixture as simulated and keeps it on the default version', () => {
   const directory = join(__dirname, '../../fixtures/providerContracts');
   const files = readdirSync(directory).filter((name) => name.endsWith('.json'));
-  expect(files).toHaveLength(3);
+  expect(files).toHaveLength(4);
   for (const name of files) expect(JSON.parse(readFileSync(join(directory, name), 'utf8'))).toMatchObject({ origin: 'simulated', documentation: expect.stringMatching(/^https:/) });
-  expect([google.apiVersion, linkedin.apiVersion, shopify.apiVersion]).toEqual(Object.values(versionedApis).map(({ defaultVersion }) => defaultVersion));
+  const { googleAds, linkedin: linkedinApi, shopify: shopifyApi } = versionedApis;
+  expect([google.apiVersion, linkedin.apiVersion, shopify.apiVersion]).toEqual([googleAds, linkedinApi, shopifyApi].map(({ defaultVersion }) => defaultVersion));
 });
 
 describe('Google Ads v26', () => {
@@ -104,9 +105,14 @@ describe('Shopify 2026-10', () => {
 describe('version expiry', () => {
   const at = (date: string) => new Date(`${date}T00:00:00Z`);
 
-  it('has at least 90 days left on every default, and says so when an old value is still configured', () => {
-    expect(listExpiringProviderVersions({}, at('2026-12-23'))).toEqual([]);
-    expect(listExpiringProviderVersions({ AD_PULSE_GOOGLE_ADS_API_VERSION: '23', AD_PULSE_LINKEDIN_API_VERSION: '202603', SHOPIFY_API_VERSION: '2026-01' }, at('2026-12-23'))).toEqual([
+  it('names the default that ends within 90 days, and an old value that is still configured', () => {
+    expect(listExpiringProviderVersions({}, at('2026-12-23'))).toEqual([
+      { provider: 'meta_ads', version: 'v25.0', sunset: '2027-02-23', daysLeft: 62, recommended: null },
+    ]);
+    expect(listExpiringProviderVersions({ AD_PULSE_META_API_VERSION: '24.0' }, at('2026-12-23'))).toEqual([
+      { provider: 'meta_ads', version: 'v24.0', sunset: '2026-11-10', daysLeft: -43, recommended: 'v25.0' },
+    ]);
+    expect(listExpiringProviderVersions({ AD_PULSE_META_API_VERSION: 'v27.0', AD_PULSE_GOOGLE_ADS_API_VERSION: '23', AD_PULSE_LINKEDIN_API_VERSION: '202603', SHOPIFY_API_VERSION: '2026-01' }, at('2026-12-23'))).toEqual([
       { provider: 'google_ads', version: 'v23', sunset: '2027-02-01', daysLeft: 40, recommended: 'v26' },
       { provider: 'linkedin', version: '202603', sunset: '2027-03-16', daysLeft: 83, recommended: '202611' },
       { provider: 'shopify', version: '2026-01', sunset: '2027-01-16', daysLeft: 24, recommended: '2026-10' },
@@ -114,9 +120,9 @@ describe('version expiry', () => {
   });
 
   it('reports versions that are gone, warns about today’s defaults in time, and leaves a newer one alone', () => {
-    expect(listExpiringProviderVersions({ AD_PULSE_GOOGLE_ADS_API_VERSION: 'v20' }, at('2026-12-23'))).toEqual([expect.objectContaining({ version: 'v20', sunset: null, daysLeft: 0 })]);
-    expect(listExpiringProviderVersions({ AD_PULSE_GOOGLE_ADS_API_VERSION: 'v27' }, at('2026-12-23'))).toEqual([]);
-    expect(listExpiringProviderVersions({}, at('2027-09-01')).map(({ provider }) => provider)).toEqual(['google_ads', 'linkedin', 'shopify']);
+    expect(listExpiringProviderVersions({ AD_PULSE_META_API_VERSION: 'v27.0', AD_PULSE_GOOGLE_ADS_API_VERSION: 'v20' }, at('2026-12-23'))).toEqual([expect.objectContaining({ version: 'v20', sunset: null, daysLeft: 0 })]);
+    expect(listExpiringProviderVersions({ AD_PULSE_META_API_VERSION: 'v27.0', AD_PULSE_GOOGLE_ADS_API_VERSION: 'v27' }, at('2026-12-23'))).toEqual([]);
+    expect(listExpiringProviderVersions({ AD_PULSE_META_API_VERSION: 'v27.0' }, at('2027-09-01')).map(({ provider }) => provider)).toEqual(['google_ads', 'linkedin', 'shopify']);
     expect(readProviderVersion('googleAds', { AD_PULSE_GOOGLE_ADS_API_VERSION: ' ' })).toBe('v26');
   });
 });

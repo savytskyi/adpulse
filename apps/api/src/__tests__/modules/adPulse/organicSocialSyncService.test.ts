@@ -710,6 +710,31 @@ describe('OrganicSocialSyncService', () => {
     expect(emptyThreadsMetricWrites.some((call) => call[11] === 0 && call[18] === 0)).toBe(true);
   });
 
+  it('joins Threads pages, and stores a day whose insights could not be read as unknown instead of zero', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    mockPrisma.$queryRaw.mockResolvedValueOnce([{
+      id: 'threads-connection-1', workspaceId: 'workspace-1', authConnectionId: 'threads-auth-1', provider: 'threads',
+      externalAccountId: 'threads-user-1', externalAccountName: 'Threads Brand',
+      encryptedAccessToken: new TokenEncryptionService().encrypt('threads-access-token'), encryptedRefreshToken: null, tokenExpiresAt: null, metadata: null,
+    }]);
+    const next = 'https://graph.threads.net/v1.0/me/threads?after=page-2';
+    const readable = { data: { data: [{ name: 'views', values: [{ value: 100 }] }, { name: 'likes', values: [{ value: 7 }] }] } };
+    mockedAxios.get.mockImplementation(async (url) => {
+      if (url === next) return { data: { data: [{ id: 'unreadable', timestamp: `${today}T00:00:00+0000` }], paging: {} } };
+      if (url.endsWith('/me/threads')) return { data: { data: [{ id: 'readable', timestamp: `${today}T00:00:00+0000` }], paging: { next } } };
+      if (url.endsWith('/readable/insights')) return readable;
+      if (url.endsWith('/unreadable/insights')) throw Object.assign(new Error('refused'), { isAxiosError: true, response: { status: 400, data: {} } });
+      return { data: { data: [], paging: {} } };
+    });
+
+    await new OrganicSocialSyncService().syncProvider(testScope, 'threads', 2);
+
+    const [day] = mockPrisma.$executeRaw.mock.calls.filter((call) => call[4] === 'threads' && call[9] === 2);
+    // Posts, replies sent, replies received, then impressions, views and engagements.
+    expect(day!.slice(9, 12)).toEqual([2, 0, null]);
+    expect([day![14], day![15], day![18]]).toEqual([null, null, null]);
+  });
+
   it('keeps Threads same-day syncs from failing before the provider content window opens', async () => {
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-06-12T00:00:05.000Z'));

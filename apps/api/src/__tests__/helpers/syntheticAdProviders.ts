@@ -111,10 +111,13 @@ export function createSyntheticAdProviders(account: SyntheticAccount) {
   function tikTok(url: string, input: Record<string, any>) {
     if (url.includes('/campaign/get/')) return tikTokPage(campaigns.map((id) => ({ campaign_id: id, campaign_name: `Campaign ${id}`, operation_status: 'ENABLE' })), 1, 1000);
     if (url.includes('/adgroup/get/')) return tikTokPage(groups.map((group) => ({ adgroup_id: group.id, campaign_id: group.campaign, adgroup_name: `Group ${group.id}`, operation_status: 'ENABLE' })), 1, 1000);
-    const daily = input.dimensions.includes('stat_time_day');
+    // TikTok reads both lists as JSON from the query, and takes one ID dimension.
+    const dimensions = JSON.parse(input.dimensions) as string[];
+    if (dimensions.filter((name) => name.endsWith('_id')).length !== 1) return { code: 40002, message: 'One ID dimension is allowed' };
+    const daily = dimensions.includes('stat_time_day');
     return tikTokPage(activity(input.start_date, input.end_date, daily).map((row) => ({
-      dimensions: { campaign_id: row.campaign, adgroup_id: row.id, ...(daily ? { stat_time_day: `${row.day} 00:00:00` } : {}) },
-      metrics: Object.fromEntries((input.metrics as string[]).map((metric) => [metric, String({ spend: row.spend, impressions: row.impressions, clicks: row.clicks }[metric] ?? row.conversions)])),
+      dimensions: { adgroup_id: row.id, ...(daily ? { stat_time_day: `${row.day} 00:00:00` } : {}) },
+      metrics: Object.fromEntries((JSON.parse(input.metrics) as string[]).map((metric) => [metric, String({ spend: row.spend, impressions: row.impressions, clicks: row.clicks }[metric] ?? row.conversions)])),
     })), input.page, input.page_size);
   }
 
@@ -146,7 +149,6 @@ export function createSyntheticAdProviders(account: SyntheticAccount) {
     },
     post: (url: string, body: any) => {
       if (url.includes('googleads.googleapis.com')) return google(body.query);
-      if (url.includes('tiktok.com')) return tikTok(url, body);
       if (url.includes('reddit.com')) return reddit(url, body);
       throw new Error(`Unexpected synthetic POST ${url}`);
     },

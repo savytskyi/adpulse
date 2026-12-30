@@ -37,6 +37,14 @@ import {
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 const mockedLogger = logger as jest.Mocked<typeof logger>;
 
+/** Reports and objects are both GET requests, so each kind gets its own queue of answers. */
+function routeTikTokRequests() {
+  const reports = jest.fn();
+  const objects = jest.fn();
+  mockedAxios.get.mockImplementation((url, config) => (url.includes('/report/integrated/get/') ? reports : objects)(url, config));
+  return { reports, objects };
+}
+
 describe('ad pulse providers', () => {
   const originalMetaAppId = process.env.AD_PULSE_META_APP_ID;
   const originalMetaAppSecret = process.env.AD_PULSE_META_APP_SECRET;
@@ -2855,6 +2863,7 @@ describe('ad pulse providers', () => {
   it('maps live TikTok Ads responses', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
     mockedAxios.post
       .mockResolvedValueOnce({
@@ -2869,7 +2878,8 @@ describe('ad pulse providers', () => {
             open_id: 'tt-user',
           },
         },
-      } as any)
+      } as any);
+    tikTok.reports
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -2884,21 +2894,23 @@ describe('ad pulse providers', () => {
                 cpc: '1.62',
                 cpm: '40.5',
                 conversion: '5',
-                conversion_value: '200',
               },
             ],
             page_info: { page: 1, total_page: 1 },
           },
         },
       } as any);
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
           data: {
-            list: [{ advertiser_id: '123', advertiser_name: 'TT Main', currency: 'USD', timezone: 'UTC', status: 'ACTIVE' }],
+            list: [{ advertiser_id: '123', advertiser_name: 'TT Main' }],
           },
         },
+      } as any)
+      .mockResolvedValueOnce({
+        data: { code: 0, data: { list: [{ advertiser_id: '123', currency: 'USD', timezone: 'Etc/GMT', status: 'STATUS_ENABLE' }] } },
       } as any)
       .mockResolvedValueOnce({
         data: {
@@ -2927,7 +2939,7 @@ describe('ad pulse providers', () => {
     await expect(provider.listAdAccounts(context)).resolves.toEqual([
       expect.objectContaining({ accountId: '123', accountName: 'TT Main', currency: 'USD' }),
     ]);
-    expect(mockedAxios.get).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/oauth2/advertiser/get/', expect.objectContaining({
+    expect(tikTok.objects).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/oauth2/advertiser/get/', expect.objectContaining({
       headers: { 'Access-Token': 'tt-access' },
       params: expect.objectContaining({
         app_id: 'tt-app',
@@ -2936,9 +2948,9 @@ describe('ad pulse providers', () => {
       }),
     }));
     await expect(provider.fetchCampaignInsights(context, { accountId: '123', accountName: 'TT Main' }, { start: '2026-04-10', end: '2026-04-10' })).resolves.toEqual([
-      expect.objectContaining({ campaignId: '456', spend: 40.5, conversions: 5, revenue: 200, roas: 4.94 }),
+      expect.objectContaining({ campaignId: '456', spend: 40.5, conversions: 5, revenue: null, roas: null }),
     ]);
-    expect(mockedAxios.get).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/campaign/get/', expect.objectContaining({
+    expect(tikTok.objects).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/campaign/get/', expect.objectContaining({
       headers: { 'Access-Token': 'tt-access' },
       params: expect.objectContaining({
         advertiser_id: '123',
@@ -2952,8 +2964,9 @@ describe('ad pulse providers', () => {
   it('marks TikTok rows with missing provider status as unknown', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get.mockResolvedValueOnce({
+    tikTok.objects.mockResolvedValueOnce({
       data: {
         code: 0,
         data: {
@@ -2962,7 +2975,7 @@ describe('ad pulse providers', () => {
         },
       },
     } as any);
-    mockedAxios.post.mockResolvedValueOnce({
+    tikTok.reports.mockResolvedValueOnce({
       data: {
         code: 0,
         data: {
@@ -2973,7 +2986,6 @@ describe('ad pulse providers', () => {
               impressions: '1000',
               clicks: '25',
               conversion: '5',
-              conversion_value: '200',
             },
           ],
           page_info: { page: 1, total_page: 1 },
@@ -3005,8 +3017,9 @@ describe('ad pulse providers', () => {
   it('maps live TikTok hourly responses', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get.mockResolvedValueOnce({
+    tikTok.objects.mockResolvedValueOnce({
       data: {
         code: 0,
         data: {
@@ -3015,7 +3028,7 @@ describe('ad pulse providers', () => {
         },
       },
     } as any);
-    mockedAxios.post.mockResolvedValueOnce({
+    tikTok.reports.mockResolvedValueOnce({
         data: {
           code: 0,
           data: {
@@ -3030,7 +3043,6 @@ describe('ad pulse providers', () => {
                 cpc: '1.25',
                 cpm: '31.25',
                 conversion: '2',
-                conversion_value: '60',
               },
             ],
             page_info: { page: 1, total_page: 1 },
@@ -3049,15 +3061,16 @@ describe('ad pulse providers', () => {
       metadata: null,
       isMock: false,
     }, { accountId: '123', accountName: 'TT Main' }, { start: '2026-04-10', end: '2026-04-10' })).resolves.toEqual([
-      expect.objectContaining({ dayOfWeek: 5, hour: 14, rows: [expect.objectContaining({ spend: 12.5, revenue: 60 })] }),
+      expect.objectContaining({ dayOfWeek: 5, hour: 14, rows: [expect.objectContaining({ spend: 12.5, revenue: null })] }),
     ]);
   });
 
   it('maps live TikTok daily timeline responses and fills missing days', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get.mockResolvedValueOnce({
+    tikTok.objects.mockResolvedValueOnce({
       data: {
         code: 0,
         data: {
@@ -3066,7 +3079,7 @@ describe('ad pulse providers', () => {
         },
       },
     } as any);
-    mockedAxios.post.mockResolvedValueOnce({
+    tikTok.reports.mockResolvedValueOnce({
         data: {
           code: 0,
           data: {
@@ -3081,7 +3094,6 @@ describe('ad pulse providers', () => {
                   impressions: '600',
                   clicks: '24',
                   conversion: '3',
-                  conversion_value: '90',
                 },
               },
             ],
@@ -3101,7 +3113,7 @@ describe('ad pulse providers', () => {
       metadata: null,
       isMock: false,
     }, { accountId: '123', accountName: 'TT Main' }, { start: '2026-04-10', end: '2026-04-11' })).resolves.toEqual([
-      expect.objectContaining({ date: '2026-04-10', rows: [expect.objectContaining({ campaignId: '456', spend: 18, revenue: 90, rawPayload: expect.objectContaining({ dimensions: expect.objectContaining({ campaign_id: '456', stat_time_day: '2026-04-10' }) }) })] }),
+      expect.objectContaining({ date: '2026-04-10', rows: [expect.objectContaining({ campaignId: '456', spend: 18, revenue: null, rawPayload: expect.objectContaining({ dimensions: expect.objectContaining({ campaign_id: '456', stat_time_day: '2026-04-10' }) }) })] }),
       expect.objectContaining({ date: '2026-04-11', rows: [] }),
     ]);
   });
@@ -3109,8 +3121,9 @@ describe('ad pulse providers', () => {
   it('maps live TikTok ad group performance rows', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3129,14 +3142,13 @@ describe('ad pulse providers', () => {
           },
         },
       } as any);
-    mockedAxios.post.mockResolvedValueOnce({
+    tikTok.reports.mockResolvedValueOnce({
         data: {
           code: 0,
           data: {
             list: [
               {
                 dimensions: {
-                  campaign_id: '456',
                   adgroup_id: '789',
                 },
                 metrics: {
@@ -3144,7 +3156,6 @@ describe('ad pulse providers', () => {
                   impressions: '700',
                   clicks: '14',
                   conversion: '4',
-                  conversion_value: '80',
                 },
               },
             ],
@@ -3172,10 +3183,10 @@ describe('ad pulse providers', () => {
         campaignId: '456',
         spend: 21.5,
         conversions: 4,
-        revenue: 80,
+        revenue: null,
       }),
     ]);
-    expect(mockedAxios.get).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/adgroup/get/', expect.objectContaining({
+    expect(tikTok.objects).toHaveBeenCalledWith('https://business-api.tiktok.com/open_api/v1.3/adgroup/get/', expect.objectContaining({
       headers: { 'Access-Token': 'tt-access' },
       params: expect.objectContaining({
         advertiser_id: '123',
@@ -3189,8 +3200,9 @@ describe('ad pulse providers', () => {
   it('maps TikTok event metrics into a full conversion breakdown', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3209,7 +3221,7 @@ describe('ad pulse providers', () => {
           },
         },
       } as any);
-    mockedAxios.post
+    tikTok.reports
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3315,8 +3327,9 @@ describe('ad pulse providers', () => {
   it('retries TikTok conversion breakdown requests without unsupported metric fields', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3336,7 +3349,7 @@ describe('ad pulse providers', () => {
         },
       } as any);
 
-    mockedAxios.post
+    tikTok.reports
       .mockRejectedValueOnce(new Error('Metric offline_total_custom_event_value is invalid for this advertiser'))
       .mockResolvedValueOnce({
         data: {
@@ -3390,14 +3403,15 @@ describe('ad pulse providers', () => {
     expect(result.rows).toEqual([
       expect.objectContaining({ conversionKey: 'total_purchase', count: 2, value: 50 }),
     ]);
-    expect(mockedAxios.post).toHaveBeenCalledTimes(3);
+    expect(tikTok.reports).toHaveBeenCalledTimes(3);
   });
 
   it('retries TikTok conversion breakdown requests when the unsupported metric is only present in the provider payload', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3417,7 +3431,7 @@ describe('ad pulse providers', () => {
         },
       } as any);
 
-    mockedAxios.post
+    tikTok.reports
       .mockRejectedValueOnce({
         isAxiosError: true,
         message: 'Request failed with status code 400',
@@ -3475,8 +3489,9 @@ describe('ad pulse providers', () => {
   it('falls back to TikTok optimization-event mapping when event metrics are unavailable for a campaign', async () => {
     process.env.AD_PULSE_TIKTOK_APP_ID = 'tt-app';
     process.env.AD_PULSE_TIKTOK_APP_SECRET = 'tt-secret';
+    const tikTok = routeTikTokRequests();
 
-    mockedAxios.get
+    tikTok.objects
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3496,7 +3511,7 @@ describe('ad pulse providers', () => {
         },
       } as any);
 
-    mockedAxios.post
+    tikTok.reports
       .mockResolvedValueOnce({
         data: {
           code: 0,
@@ -3510,7 +3525,7 @@ describe('ad pulse providers', () => {
         data: {
           code: 0,
           data: {
-            list: [{ dimensions: { campaign_id: '456', adgroup_id: '789' }, metrics: { conversion: '4', conversion_value: '120' } }],
+            list: [{ dimensions: { adgroup_id: '789' }, metrics: { conversion: '4' } }],
             page_info: { page: 1, total_page: 1 },
           },
         },
@@ -3538,7 +3553,7 @@ describe('ad pulse providers', () => {
         conversionLabel: 'Purchase',
         sourceLabel: 'TikTok optimized event',
         count: 4,
-        value: 120,
+        value: null,
       }),
     ]);
   });

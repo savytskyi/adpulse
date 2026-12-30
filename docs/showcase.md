@@ -2,6 +2,17 @@
 
 The screenshots come from the public app running with the same synthetic advertising, audience, attribution, and payment seed used by the release browser tests. The seed uses a rolling UTC calendar and repeatable values relative to the seed date. Generate and capture on the same UTC day for the intended comparison window. The capture script adds a fictional Signal Academy Smart Page through the normal Community API.
 
+## What the demo may show
+
+`demo` in [`provider-status.json`](provider-status.json) lists the scenarios of each connector.
+
+| Scenario | Advertising | Payments | Audience and community |
+| --- | --- | --- | --- |
+| Large | Meta, Google, TikTok, Reddit, LinkedIn | Stripe, Paddle, Apple in-app purchases, Google Play | Instagram, Facebook Pages, Telegram, Discord |
+| Minimal | Meta | Stripe, Paddle | Instagram, Facebook Pages |
+
+The Smart Page of the capture script is synthetic too. **There is no scenario for Threads, Shopify**, YouTube, X, Reddit organic, Slack, WayForPay, messaging, AppsFlyer or report delivery, so do not show them with data. Label every demo and screenshot as synthetic. LinkedIn data in the demo does not mean that the connector is on.
+
 ## Start a fresh demo
 
 Use Docker with Compose 2.24.4 or newer, OpenSSL, Node.js 24, and `cwebp` from the WebP tools. Run these commands from the repository root. The dedicated project and port keep this demo separate from your regular demo and self-hosted installation.

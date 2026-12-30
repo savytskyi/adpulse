@@ -635,6 +635,24 @@ describe('ShopifyPaymentService', () => {
     }));
   });
 
+  it('follows the page link of Shopify to the last order page', async () => {
+    mockedPrisma.paymentIntegration.findUnique.mockResolvedValue({
+      ...scope, id: 'shopify-int-1', provider: 'SHOPIFY', status: 'CONNECTED', externalAccountId: 'demo-store.myshopify.com',
+      encryptedApiKey: tokenEncryptionService.encrypt('offline-token-1'), metadata: { shopDomain: 'demo-store.myshopify.com' },
+    } as any);
+    const link = '<https://demo-store.myshopify.com/admin/api/2026-10/orders.json?limit=250&page_info=second>; rel="next"';
+    mockedAxios.get
+      .mockResolvedValueOnce({ data: { orders: [] }, headers: { link } } as any)
+      .mockResolvedValueOnce({ data: { orders: [] }, headers: { link: link.replace('next', 'previous') } } as any);
+
+    await service.syncRecent(scope, 30);
+
+    // Shopify rejects any filter next to page_info.
+    expect(mockedAxios.get.mock.calls.map(([, config]) => config!.params)).toEqual([
+      expect.objectContaining({ status: 'any', limit: 250 }), { limit: 250, page_info: 'second' },
+    ]);
+  });
+
   it('verifies Shopify webhooks before processing order payloads', async () => {
     const order = {
       id: 1002,

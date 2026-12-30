@@ -68,6 +68,9 @@ describe('structured logs', () => {
       expect(JSON.parse(warn.mock.calls[0][0])).toMatchObject({
         event: 'provider_api_version_expiring', provider: 'google_ads', version: 'v23', sunset: '2027-02-01', daysLeft: 40, recommended: 'v26',
       });
+      expect(warn.mock.calls.map(([line]) => JSON.parse(line))).toContainEqual(expect.objectContaining({
+        provider: 'meta_ads', version: 'v25.0', sunset: '2027-02-23', daysLeft: 62,
+      }));
       logger.warn('provider_api_version_expiring', {
         provider: 'google_ads', version: 'https://example.test/secret', sunset: '2026-02-31', recommended: 'secret',
       });

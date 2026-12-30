@@ -1,4 +1,5 @@
 import { logger } from '../lib/logger';
+import { DEFAULT_META_GRAPH_API_VERSION } from '../modules/adPulse/providers/metaGraphVersion';
 
 type Env = NodeJS.ProcessEnv;
 type VersionedApi = {
@@ -10,12 +11,18 @@ type VersionedApi = {
   source: string;
 };
 
-/** Read from the providers' own pages on 2026-12-23. Add a row when a version is announced. */
+/** Read from the providers' own pages on 2026-12-23, Meta on 2026-12-30. Add a row when a version is announced. */
 export const versionedApis = {
   googleAds: {
     name: 'google_ads', variables: ['AD_PULSE_GOOGLE_ADS_API_VERSION'], defaultVersion: 'v26',
     sunsets: { v23: '2027-02-01', v24: '2027-05-01', v25: '2027-08-01', v26: '2027-11-01' },
     source: 'https://developers.google.com/google-ads/api/docs/sunset-dates',
+  },
+  // Marketing API dates. The Graph API keeps the same version numbers for longer.
+  metaAds: {
+    name: 'meta_ads', variables: ['AD_PULSE_META_API_VERSION'], defaultVersion: DEFAULT_META_GRAPH_API_VERSION,
+    sunsets: { 'v24.0': '2026-11-10', 'v25.0': '2027-02-23' },
+    source: 'https://developers.facebook.com/docs/marketing-api/marketing-api-changelog/',
   },
   linkedin: {
     name: 'linkedin', variables: ['AD_PULSE_LINKEDIN_API_VERSION'], defaultVersion: '202611',
@@ -32,7 +39,7 @@ export const versionedApis = {
 export function readProviderVersion(api: keyof typeof versionedApis, env: Env = process.env) {
   const { variables, defaultVersion } = versionedApis[api] as VersionedApi;
   const configured = variables.map((name) => env[name]?.trim()).find(Boolean) || defaultVersion;
-  return api === 'googleAds' && !configured.startsWith('v') ? `v${configured}` : configured;
+  return (api === 'googleAds' || api === 'metaAds') && !configured.startsWith('v') ? `v${configured}` : configured;
 }
 
 const warningDays = 90;
@@ -46,7 +53,7 @@ export function listExpiringProviderVersions(env: Env = process.env, now = new D
     // A version that is not listed and sorts before every listed one is already gone.
     const isOlder = !sunset && version.localeCompare(Object.keys(sunsets).sort()[0]!, undefined, { numeric: true }) < 0;
     const daysLeft = sunset ? Math.floor((Date.parse(sunset) - now.getTime()) / 86_400_000) : isOlder ? 0 : Infinity;
-    return daysLeft <= warningDays ? [{ provider: name, version, sunset: sunset ?? null, daysLeft, recommended: defaultVersion }] : [];
+    return daysLeft <= warningDays ? [{ provider: name, version, sunset: sunset ?? null, daysLeft, recommended: version === defaultVersion ? null : defaultVersion }] : [];
   });
 }
 

@@ -71,7 +71,6 @@ const shareableConfigKeys = new Set(['headers', 'params', 'timeout', 'signal', '
 // These POST endpoints only read. Every other POST may have an effect and is always sent.
 const readOnlyPosts = [
   /^https:\/\/googleads\.googleapis\.com\/[^?]+\/googleAds:searchStream$/,
-  /^https:\/\/business-api\.tiktok\.com\/open_api\/[^/]+\/report\/integrated\/get\/$/,
   /^https:\/\/ads-api\.reddit\.com\/api\/v3\/ad_accounts\/[^/?]+\/reports(?:\?.*)?$/,
 ];
 

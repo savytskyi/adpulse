@@ -1,4 +1,5 @@
-import { providerAxios as axios } from '../../../lib/providerRequests';
+import { mapProviderReads, providerAxios as axios } from '../../../lib/providerRequests';
+import { logger } from '../../../lib/logger';
 import type {
   CampaignReportHourlyPoint,
   CampaignReportRow,
@@ -20,6 +21,7 @@ import {
   type DatedPerformanceRow,
   ProviderConfigurationError,
   ProviderReconnectRequiredError,
+  TikTokApiError,
   aggregateTikTokConversionBreakdownRows,
   assertTikTokSuccess,
   buildTikTokCampaignReportRow,
@@ -51,6 +53,11 @@ import {
   PartialProviderResponseError,
   withRetry,
 } from './internal';
+
+/** The longest range of one report: https://business-api.tiktok.com/portal/docs/run-a-synchronous-report/v1.3 */
+const maxDaysPerReport = { stat_time_hour: 1, stat_time_day: 30 } as const;
+// TikTok rejects too many IDs with 40011, but does not publish the limit of this endpoint.
+const advertiserInfoBatchSize = 50;
 
 function readTikTokString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
@@ -87,6 +94,15 @@ function readTikTokPageCount(pageInfo: Record<string, unknown> | null, page: num
   return total;
 }
 
+type TikTokReportInput = {
+  // TikTok accepts one ID dimension and one time dimension at most.
+  metrics?: string[];
+  dateRange: DateRange;
+} & (
+  | { dataLevel: 'AUCTION_CAMPAIGN'; dimensions: ['campaign_id', ('stat_time_day' | 'stat_time_hour')?] }
+  | { dataLevel: 'AUCTION_ADGROUP'; dimensions: ['adgroup_id', 'stat_time_day'?] }
+);
+
 export class TikTokAdsProvider extends BaseAdsProvider {
   constructor() {
     super('tiktok');
@@ -102,6 +118,31 @@ export class TikTokAdsProvider extends BaseAdsProvider {
 
   private isLiveConfigured(): boolean {
     return Boolean(this.appId && this.appSecret);
+  }
+
+  /** The list of authorized accounts has only IDs and names. Currency and time zone are on this endpoint. */
+  private async fetchAdvertiserDetails(accessToken: string, advertiserIds: string[]) {
+    const batches = Array.from({ length: Math.ceil(advertiserIds.length / advertiserInfoBatchSize) },
+      (_, index) => advertiserIds.slice(index * advertiserInfoBatchSize, (index + 1) * advertiserInfoBatchSize));
+    try {
+      const rows = (await mapProviderReads(batches, 2, async (ids) => {
+        const response = await withRetry(() => axios.get('https://business-api.tiktok.com/open_api/v1.3/advertiser/info/', {
+          headers: buildTikTokHeaders(accessToken),
+          params: {
+            advertiser_ids: JSON.stringify(ids),
+            fields: JSON.stringify(['advertiser_id', 'name', 'currency', 'timezone', 'display_timezone', 'status']),
+          },
+        }));
+        assertTikTokSuccess(response.data);
+        return requireProviderRows(parseTikTokData(response.data).list);
+      })).flat();
+      return new Map(rows.map((row) => [requireProviderId(row.advertiser_id), row]));
+    } catch (error) {
+      // Without this permission the accounts are still listed, marked as missing currency and time zone.
+      if (!(error instanceof TikTokApiError) || error.tikTokCode !== 40001) throw error;
+      logger.warn('tiktok_account_details_not_permitted', { error });
+      return new Map<string, Record<string, unknown>>();
+    }
   }
 
   private async fetchCampaignMap(accessToken: string, advertiserId: string) {
@@ -212,16 +253,20 @@ export class TikTokAdsProvider extends BaseAdsProvider {
     return adGroups;
   }
 
-  private async fetchIntegratedReportRows(
-    accessToken: string,
-    advertiserId: string,
-    input: {
-      dataLevel: 'AUCTION_CAMPAIGN' | 'AUCTION_ADGROUP';
-      dimensions: string[];
-      metrics?: string[];
-      dateRange: DateRange;
-    },
-  ) {
+  private async fetchIntegratedReportRows(accessToken: string, advertiserId: string, input: TikTokReportInput) {
+    const timeDimension = input.dimensions[1];
+    if (!timeDimension) return this.fetchReportWindow(accessToken, advertiserId, input);
+
+    const days = listDateRangeDays(input.dateRange);
+    const size = maxDaysPerReport[timeDimension];
+    const windows = Array.from({ length: Math.ceil(days.length / size) }, (_, index) => days.slice(index * size, (index + 1) * size));
+    const reports = await mapProviderReads(windows, 2, (window) => this.fetchReportWindow(accessToken, advertiserId, {
+      ...input, dateRange: { start: window[0]!, end: window.at(-1)! },
+    }));
+    return { rows: reports.flatMap(({ rows }) => rows), omittedMetrics: reports.some(({ omittedMetrics }) => omittedMetrics) };
+  }
+
+  private async fetchReportWindow(accessToken: string, advertiserId: string, input: TikTokReportInput) {
     const requestedMetrics = input.metrics || [...tikTokCoreReportMetrics];
     const skippedMetrics = new Set<string>();
 
@@ -235,27 +280,21 @@ export class TikTokAdsProvider extends BaseAdsProvider {
       try {
         do {
           const response = await withRetry(() =>
-            axios.post(
-              'https://business-api.tiktok.com/open_api/v1.3/report/integrated/get/',
-              {
+            axios.get('https://business-api.tiktok.com/open_api/v1.3/report/integrated/get/', {
+              headers: buildTikTokHeaders(accessToken),
+              params: {
                 advertiser_id: advertiserId,
                 service_type: 'AUCTION',
                 report_type: 'BASIC',
                 data_level: input.dataLevel,
-                dimensions: input.dimensions,
-                metrics: activeMetrics,
+                dimensions: JSON.stringify(input.dimensions),
+                metrics: JSON.stringify(activeMetrics),
                 start_date: input.dateRange.start,
                 end_date: input.dateRange.end,
                 page,
                 page_size: 1000,
               },
-              {
-                headers: {
-                  ...buildTikTokHeaders(accessToken),
-                  'Content-Type': 'application/json',
-                },
-              },
-            ),
+            }),
           );
           assertTikTokSuccess(response.data);
           const data = parseTikTokData(response.data);
@@ -268,7 +307,6 @@ export class TikTokAdsProvider extends BaseAdsProvider {
             const adGroupId = row.adgroup_id ?? row.ad_group_id ?? dimensions?.adgroup_id ?? dimensions?.ad_group_id;
             const metrics = readRecord(row.metrics) ?? row;
             requireProviderId(input.dataLevel === 'AUCTION_CAMPAIGN' ? campaignId : adGroupId);
-            if (input.dimensions.includes('campaign_id')) requireProviderId(campaignId);
             validateProviderNumbers(metrics, activeMetrics);
             if (!activeMetrics.some((metric) => metrics[metric] != null)) {
               if (!input.metrics || !readRecord(row.metrics)) {
@@ -440,13 +478,18 @@ export class TikTokAdsProvider extends BaseAdsProvider {
         throw new IncompleteProviderResponseError('TikTok returned unexpected advertiser pagination');
       }
 
-      return list.map((providerAccount) => ({
-        accountId: requireProviderId(providerAccount.advertiser_id),
-        accountName: String(providerAccount.advertiser_name || `TikTok Ads ${String(providerAccount.advertiser_id || '')}`),
-        currency: typeof providerAccount.currency === 'string' && providerAccount.currency.trim() ? providerAccount.currency.trim().toUpperCase() : null,
-        timezone: typeof providerAccount.timezone === 'string' && providerAccount.timezone.trim() ? providerAccount.timezone.trim() : null,
-        metadata: { status: providerAccount.status },
-      }));
+      const details = await this.fetchAdvertiserDetails(accessToken, list.map((row) => requireProviderId(row.advertiser_id)));
+      return list.map((row) => {
+        const accountId = requireProviderId(row.advertiser_id);
+        const detail = details.get(accountId);
+        return {
+          accountId,
+          accountName: readTikTokString(row.advertiser_name) ?? readTikTokString(detail?.name) ?? `TikTok Ads ${accountId}`,
+          currency: readTikTokString(detail?.currency)?.toUpperCase() ?? null,
+          timezone: readTikTokString(detail?.timezone) ?? readTikTokString(detail?.display_timezone),
+          metadata: { status: detail?.status },
+        };
+      });
     } catch (error) {
       throwIfReconnectRequired(error);
       throw error;
@@ -591,7 +634,7 @@ export class TikTokAdsProvider extends BaseAdsProvider {
         this.fetchAdGroupMap(accessToken, advertiserId),
         this.fetchIntegratedReportRows(accessToken, advertiserId, {
           dataLevel: 'AUCTION_ADGROUP',
-          dimensions: ['campaign_id', 'adgroup_id', ...(daily ? ['stat_time_day'] : [])],
+          dimensions: daily ? ['adgroup_id', 'stat_time_day'] : ['adgroup_id'],
           dateRange,
         }),
       ]);
@@ -604,7 +647,7 @@ export class TikTokAdsProvider extends BaseAdsProvider {
         }
 
         const adGroup = adGroupMap.get(adGroupId);
-        const campaignId = resolveTikTokCampaignId(row) || adGroup?.campaignId || '';
+        const campaignId = requireProviderId(resolveTikTokCampaignId(row) || adGroup?.campaignId);
         const campaign = campaignMap.get(campaignId);
 
         const status = resolveTikTokStatus(adGroup?.status, campaign?.status, row.operation_status, row.status, row.secondary_status);
@@ -737,18 +780,13 @@ export class TikTokAdsProvider extends BaseAdsProvider {
         this.fetchAdGroupMap(connection.accessToken, advertiserId),
         this.fetchIntegratedReportRows(connection.accessToken, advertiserId, {
           dataLevel: 'AUCTION_ADGROUP',
-          dimensions: ['campaign_id', 'adgroup_id'],
-          metrics: ['conversion', 'conversion_value'],
+          dimensions: ['adgroup_id'],
+          metrics: ['conversion'],
           dateRange,
         }),
       ]);
 
       const fallbackRows = adGroupRows.flatMap((row): ConversionBreakdownRow[] => {
-        const campaignId = resolveTikTokCampaignId(row);
-        if (!campaignId || coveredCampaignIds.has(campaignId)) {
-          return [];
-        }
-
         const dimensions = readRecord(row.dimensions);
         const adGroupId = String(row.adgroup_id || row.ad_group_id || dimensions?.adgroup_id || dimensions?.ad_group_id || '');
         if (!adGroupId) {
@@ -761,6 +799,10 @@ export class TikTokAdsProvider extends BaseAdsProvider {
         }
 
         const adGroup = adGroupMap.get(adGroupId);
+        const campaignId = requireProviderId(resolveTikTokCampaignId(row) || adGroup?.campaignId);
+        if (coveredCampaignIds.has(campaignId)) {
+          return [];
+        }
         const campaign = campaignMap.get(campaignId);
 
         const status = resolveTikTokStatus(adGroup?.status, campaign?.status, row.operation_status, row.status, row.secondary_status);
@@ -781,7 +823,7 @@ export class TikTokAdsProvider extends BaseAdsProvider {
           conversionLabel: resolveTikTokOptimizationEventLabel(adGroup?.optimizationEvent || null, adGroup?.customConversionId || null),
           sourceLabel: 'TikTok optimized event',
           count,
-          value: readTikTokMetricValue(row, 'conversion_value'),
+          value: null,
           availability: 'full',
           metadata: {
             sourceType: 'tiktok_platform_reported',
