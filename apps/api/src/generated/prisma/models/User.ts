@@ -374,6 +374,7 @@ export type UserWhereInput = {
   billingAccount?: Prisma.XOR<Prisma.BillingAccountNullableScalarRelationFilter, Prisma.BillingAccountWhereInput> | null
   trial?: Prisma.XOR<Prisma.OwnerTrialNullableScalarRelationFilter, Prisma.OwnerTrialWhereInput> | null
   digest?: Prisma.XOR<Prisma.MemberDigestNullableScalarRelationFilter, Prisma.MemberDigestWhereInput> | null
+  reportBrand?: Prisma.XOR<Prisma.ReportBrandNullableScalarRelationFilter, Prisma.ReportBrandWhereInput> | null
   ownedWorkspaces?: Prisma.WorkspaceListRelationFilter
   workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationListRelationFilter
@@ -475,6 +476,7 @@ export type UserOrderByWithRelationInput = {
   billingAccount?: Prisma.BillingAccountOrderByWithRelationInput
   trial?: Prisma.OwnerTrialOrderByWithRelationInput
   digest?: Prisma.MemberDigestOrderByWithRelationInput
+  reportBrand?: Prisma.ReportBrandOrderByWithRelationInput
   ownedWorkspaces?: Prisma.WorkspaceOrderByRelationAggregateInput
   workspaceMemberships?: Prisma.WorkspaceMemberOrderByRelationAggregateInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationOrderByRelationAggregateInput
@@ -579,6 +581,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   billingAccount?: Prisma.XOR<Prisma.BillingAccountNullableScalarRelationFilter, Prisma.BillingAccountWhereInput> | null
   trial?: Prisma.XOR<Prisma.OwnerTrialNullableScalarRelationFilter, Prisma.OwnerTrialWhereInput> | null
   digest?: Prisma.XOR<Prisma.MemberDigestNullableScalarRelationFilter, Prisma.MemberDigestWhereInput> | null
+  reportBrand?: Prisma.XOR<Prisma.ReportBrandNullableScalarRelationFilter, Prisma.ReportBrandWhereInput> | null
   ownedWorkspaces?: Prisma.WorkspaceListRelationFilter
   workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationListRelationFilter
@@ -742,6 +745,7 @@ export type UserCreateInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -843,6 +847,7 @@ export type UserUncheckedCreateInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -944,6 +949,7 @@ export type UserUpdateInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -1045,6 +1051,7 @@ export type UserUncheckedUpdateInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -1453,6 +1460,20 @@ export type UserUpdateOneRequiredWithoutDigestNestedInput = {
   upsert?: Prisma.UserUpsertWithoutDigestInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDigestInput, Prisma.UserUpdateWithoutDigestInput>, Prisma.UserUncheckedUpdateWithoutDigestInput>
+}
+
+export type UserCreateNestedOneWithoutReportBrandInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportBrandInput, Prisma.UserUncheckedCreateWithoutReportBrandInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportBrandInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReportBrandNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportBrandInput, Prisma.UserUncheckedCreateWithoutReportBrandInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportBrandInput
+  upsert?: Prisma.UserUpsertWithoutReportBrandInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReportBrandInput, Prisma.UserUpdateWithoutReportBrandInput>, Prisma.UserUncheckedUpdateWithoutReportBrandInput>
 }
 
 export type UserCreateNestedOneWithoutPaymentMethodsInput = {
@@ -2404,6 +2425,7 @@ export type UserCreateWithoutRefreshTokenSessionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -2504,6 +2526,7 @@ export type UserUncheckedCreateWithoutRefreshTokenSessionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -2620,6 +2643,7 @@ export type UserUpdateWithoutRefreshTokenSessionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -2720,6 +2744,7 @@ export type UserUncheckedUpdateWithoutRefreshTokenSessionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -2820,6 +2845,7 @@ export type UserCreateWithoutOwnedWorkspacesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutAcceptedByUserInput
@@ -2920,6 +2946,7 @@ export type UserUncheckedCreateWithoutOwnedWorkspacesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
@@ -3036,6 +3063,7 @@ export type UserUpdateWithoutOwnedWorkspacesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutAcceptedByUserNestedInput
@@ -3136,6 +3164,7 @@ export type UserUncheckedUpdateWithoutOwnedWorkspacesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
@@ -3236,6 +3265,7 @@ export type UserCreateWithoutWorkspaceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutAcceptedByUserInput
@@ -3336,6 +3366,7 @@ export type UserUncheckedCreateWithoutWorkspaceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
@@ -3452,6 +3483,7 @@ export type UserUpdateWithoutWorkspaceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutAcceptedByUserNestedInput
@@ -3552,6 +3584,7 @@ export type UserUncheckedUpdateWithoutWorkspaceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
@@ -3652,6 +3685,7 @@ export type UserCreateWithoutSentWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutAcceptedByUserInput
@@ -3752,6 +3786,7 @@ export type UserUncheckedCreateWithoutSentWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
@@ -3857,6 +3892,7 @@ export type UserCreateWithoutAcceptedWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -3957,6 +3993,7 @@ export type UserUncheckedCreateWithoutAcceptedWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -4073,6 +4110,7 @@ export type UserUpdateWithoutSentWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutAcceptedByUserNestedInput
@@ -4173,6 +4211,7 @@ export type UserUncheckedUpdateWithoutSentWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
@@ -4284,6 +4323,7 @@ export type UserUpdateWithoutAcceptedWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -4384,6 +4424,7 @@ export type UserUncheckedUpdateWithoutAcceptedWorkspaceInvitationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -4483,6 +4524,7 @@ export type UserCreateWithoutSubscriptionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -4583,6 +4625,7 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -4699,6 +4742,7 @@ export type UserUpdateWithoutSubscriptionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -4799,6 +4843,7 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -4899,6 +4944,7 @@ export type UserCreateWithoutBillingAccountInput = {
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -4999,6 +5045,7 @@ export type UserUncheckedCreateWithoutBillingAccountInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -5115,6 +5162,7 @@ export type UserUpdateWithoutBillingAccountInput = {
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -5215,6 +5263,7 @@ export type UserUncheckedUpdateWithoutBillingAccountInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -5315,6 +5364,7 @@ export type UserCreateWithoutTrialInput = {
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -5415,6 +5465,7 @@ export type UserUncheckedCreateWithoutTrialInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -5531,6 +5582,7 @@ export type UserUpdateWithoutTrialInput = {
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -5631,6 +5683,7 @@ export type UserUncheckedUpdateWithoutTrialInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -5731,6 +5784,7 @@ export type UserCreateWithoutDigestInput = {
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -5831,6 +5885,7 @@ export type UserUncheckedCreateWithoutDigestInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -5947,6 +6002,7 @@ export type UserUpdateWithoutDigestInput = {
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -6047,6 +6103,427 @@ export type UserUncheckedUpdateWithoutDigestInput = {
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
+  ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
+  supportRequests?: Prisma.SupportRequestUncheckedUpdateManyWithoutUserNestedInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutUserNestedInput
+  adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedUpdateManyWithoutUserNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedUpdateManyWithoutUserNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedUpdateManyWithoutUserNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedUpdateManyWithoutUserNestedInput
+  reportConfigs?: Prisma.ReportConfigUncheckedUpdateManyWithoutUserNestedInput
+  reportRuns?: Prisma.ReportRunUncheckedUpdateManyWithoutUserNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedUpdateManyWithoutUserNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutUserNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutUserNestedInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutUserNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedUpdateManyWithoutUserNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedUpdateManyWithoutUserNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedUpdateManyWithoutUserNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedUpdateManyWithoutUserNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedUpdateManyWithoutUserNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedUpdateManyWithoutUserNestedInput
+  attributions?: Prisma.UserAttributionUncheckedUpdateManyWithoutUserNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedUpdateManyWithoutUserNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedUpdateManyWithoutUserNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedUpdateManyWithoutUserNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedUpdateManyWithoutUserNestedInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedUpdateManyWithoutProjectNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutUserNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedUpdateManyWithoutUserNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedUpdateManyWithoutUserNestedInput
+  attributionApps?: Prisma.AttributionAppUncheckedUpdateManyWithoutUserNestedInput
+  attributionEvents?: Prisma.AttributionEventUncheckedUpdateManyWithoutUserNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedUpdateManyWithoutUserNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedUpdateManyWithoutUserNestedInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedUpdateManyWithoutUserNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedUpdateManyWithoutUserNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedUpdateManyWithoutProjectNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedUpdateManyWithoutProjectNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePeople?: Prisma.PersonUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedUpdateManyWithoutProjectNestedInput
+  audienceSources?: Prisma.AudienceSourceUncheckedUpdateManyWithoutProjectNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedUpdateManyWithoutProjectNestedInput
+  personEvents?: Prisma.PersonEventUncheckedUpdateManyWithoutProjectNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedUpdateManyWithoutProjectNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedUpdateManyWithoutProjectNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedUpdateManyWithoutProjectNestedInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUncheckedUpdateManyWithoutUserNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReportBrandInput = {
+  id?: string
+  email?: string | null
+  phoneNumber?: string | null
+  googleId?: string | null
+  appleId?: string | null
+  facebookId?: string | null
+  name: string
+  bio?: string | null
+  birthdate?: Date | string | null
+  passwordHash?: string | null
+  profilePhotoUrl?: string | null
+  emailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  preferredCurrency?: string
+  stripeCustomerId?: string | null
+  tokenVersion?: number
+  status?: $Enums.UserStatus
+  isStaff?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastSeenAt?: Date | string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutUserInput
+  billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
+  trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
+  digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
+  workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutAcceptedByUserInput
+  supportRequests?: Prisma.SupportRequestCreateNestedManyWithoutUserInput
+  platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutUserInput
+  adAccounts?: Prisma.AdAccountCreateNestedManyWithoutUserInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutUserInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionCreateNestedManyWithoutUserInput
+  messagingConnections?: Prisma.MessagingConnectionCreateNestedManyWithoutUserInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionCreateNestedManyWithoutUserInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricCreateNestedManyWithoutUserInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionCreateNestedManyWithoutUserInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricCreateNestedManyWithoutUserInput
+  reportConfigs?: Prisma.ReportConfigCreateNestedManyWithoutUserInput
+  reportRuns?: Prisma.ReportRunCreateNestedManyWithoutUserInput
+  changeMarkers?: Prisma.ChangeMarkerCreateNestedManyWithoutUserInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutUserInput
+  operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutUserInput
+  notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutUserInput
+  telegramIntegrations?: Prisma.TelegramIntegrationCreateNestedManyWithoutUserInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderCreateNestedManyWithoutUserInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionCreateNestedManyWithoutUserInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkCreateNestedManyWithoutUserInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventCreateNestedManyWithoutUserInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateCreateNestedManyWithoutUserInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickCreateNestedManyWithoutUserInput
+  attributions?: Prisma.UserAttributionCreateNestedManyWithoutUserInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileCreateNestedManyWithoutUserInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchCreateNestedManyWithoutUserInput
+  adPulseEvents?: Prisma.AdPulseEventCreateNestedManyWithoutUserInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseCreateNestedManyWithoutUserInput
+  attributedConversions?: Prisma.AttributedConversionCreateNestedManyWithoutProjectInput
+  paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutUserInput
+  paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutUserInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutUserInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricCreateNestedManyWithoutUserInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricCreateNestedManyWithoutUserInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateCreateNestedManyWithoutUserInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountCreateNestedManyWithoutUserInput
+  attributionApps?: Prisma.AttributionAppCreateNestedManyWithoutUserInput
+  attributionEvents?: Prisma.AttributionEventCreateNestedManyWithoutUserInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointCreateNestedManyWithoutUserInput
+  attributionCohorts?: Prisma.AttributionCohortCreateNestedManyWithoutUserInput
+  attributionLinks?: Prisma.AttributionLinkCreateNestedManyWithoutUserInput
+  smartLinkPages?: Prisma.SmartLinkPageCreateNestedManyWithoutUserInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantCreateNestedManyWithoutUserInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaCreateNestedManyWithoutUserInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitCreateNestedManyWithoutUserInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickCreateNestedManyWithoutUserInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenCreateNestedManyWithoutUserInput
+  trackingProfiles?: Prisma.TrackingProfileCreateNestedManyWithoutProjectInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigCreateNestedManyWithoutProjectInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventCreateNestedManyWithoutProjectInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentCreateNestedManyWithoutProjectInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleCreateNestedManyWithoutProjectInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightCreateNestedManyWithoutProjectInput
+  audiencePeople?: Prisma.PersonCreateNestedManyWithoutProjectInput
+  audiencePersonIdentities?: Prisma.PersonIdentityCreateNestedManyWithoutProjectInput
+  audienceSources?: Prisma.AudienceSourceCreateNestedManyWithoutProjectInput
+  audienceMemberships?: Prisma.AudienceMembershipCreateNestedManyWithoutProjectInput
+  personEvents?: Prisma.PersonEventCreateNestedManyWithoutProjectInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretCreateNestedManyWithoutProjectInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogCreateNestedManyWithoutProjectInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateCreateNestedManyWithoutProjectInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionCreateNestedManyWithoutUserInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReportBrandInput = {
+  id?: string
+  email?: string | null
+  phoneNumber?: string | null
+  googleId?: string | null
+  appleId?: string | null
+  facebookId?: string | null
+  name: string
+  bio?: string | null
+  birthdate?: Date | string | null
+  passwordHash?: string | null
+  profilePhotoUrl?: string | null
+  emailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  preferredCurrency?: string
+  stripeCustomerId?: string | null
+  tokenVersion?: number
+  status?: $Enums.UserStatus
+  isStaff?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastSeenAt?: Date | string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutUserInput
+  billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
+  trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
+  digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
+  supportRequests?: Prisma.SupportRequestUncheckedCreateNestedManyWithoutUserInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutUserInput
+  adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedCreateNestedManyWithoutUserInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedCreateNestedManyWithoutUserInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedCreateNestedManyWithoutUserInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedCreateNestedManyWithoutUserInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedCreateNestedManyWithoutUserInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedCreateNestedManyWithoutUserInput
+  reportConfigs?: Prisma.ReportConfigUncheckedCreateNestedManyWithoutUserInput
+  reportRuns?: Prisma.ReportRunUncheckedCreateNestedManyWithoutUserInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedCreateNestedManyWithoutUserInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutUserInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutUserInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutUserInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedCreateNestedManyWithoutUserInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedCreateNestedManyWithoutUserInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedCreateNestedManyWithoutUserInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedCreateNestedManyWithoutUserInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedCreateNestedManyWithoutUserInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedCreateNestedManyWithoutUserInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedCreateNestedManyWithoutUserInput
+  attributions?: Prisma.UserAttributionUncheckedCreateNestedManyWithoutUserInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedCreateNestedManyWithoutUserInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedCreateNestedManyWithoutUserInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedCreateNestedManyWithoutUserInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedCreateNestedManyWithoutUserInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedCreateNestedManyWithoutProjectInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutUserInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutUserInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedCreateNestedManyWithoutUserInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedCreateNestedManyWithoutUserInput
+  attributionApps?: Prisma.AttributionAppUncheckedCreateNestedManyWithoutUserInput
+  attributionEvents?: Prisma.AttributionEventUncheckedCreateNestedManyWithoutUserInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedCreateNestedManyWithoutUserInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedCreateNestedManyWithoutUserInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedCreateNestedManyWithoutUserInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedCreateNestedManyWithoutUserInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedCreateNestedManyWithoutUserInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedCreateNestedManyWithoutProjectInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedCreateNestedManyWithoutProjectInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedCreateNestedManyWithoutProjectInput
+  audiencePeople?: Prisma.PersonUncheckedCreateNestedManyWithoutProjectInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedCreateNestedManyWithoutProjectInput
+  audienceSources?: Prisma.AudienceSourceUncheckedCreateNestedManyWithoutProjectInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedCreateNestedManyWithoutProjectInput
+  personEvents?: Prisma.PersonEventUncheckedCreateNestedManyWithoutProjectInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedCreateNestedManyWithoutProjectInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedCreateNestedManyWithoutProjectInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedCreateNestedManyWithoutProjectInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUncheckedCreateNestedManyWithoutUserInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReportBrandInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportBrandInput, Prisma.UserUncheckedCreateWithoutReportBrandInput>
+}
+
+export type UserUpsertWithoutReportBrandInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReportBrandInput, Prisma.UserUncheckedUpdateWithoutReportBrandInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportBrandInput, Prisma.UserUncheckedCreateWithoutReportBrandInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReportBrandInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReportBrandInput, Prisma.UserUncheckedUpdateWithoutReportBrandInput>
+}
+
+export type UserUpdateWithoutReportBrandInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutUserNestedInput
+  billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
+  trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
+  digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
+  workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
+  acceptedWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutAcceptedByUserNestedInput
+  supportRequests?: Prisma.SupportRequestUpdateManyWithoutUserNestedInput
+  platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutUserNestedInput
+  adAccounts?: Prisma.AdAccountUpdateManyWithoutUserNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutUserNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUpdateManyWithoutUserNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUpdateManyWithoutUserNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUpdateManyWithoutUserNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUpdateManyWithoutUserNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUpdateManyWithoutUserNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUpdateManyWithoutUserNestedInput
+  reportConfigs?: Prisma.ReportConfigUpdateManyWithoutUserNestedInput
+  reportRuns?: Prisma.ReportRunUpdateManyWithoutUserNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUpdateManyWithoutUserNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutUserNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutUserNestedInput
+  notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutUserNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUpdateManyWithoutUserNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUpdateManyWithoutUserNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUpdateManyWithoutUserNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUpdateManyWithoutUserNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUpdateManyWithoutUserNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUpdateManyWithoutUserNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUpdateManyWithoutUserNestedInput
+  attributions?: Prisma.UserAttributionUpdateManyWithoutUserNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUpdateManyWithoutUserNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUpdateManyWithoutUserNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUpdateManyWithoutUserNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUpdateManyWithoutUserNestedInput
+  attributedConversions?: Prisma.AttributedConversionUpdateManyWithoutProjectNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutUserNestedInput
+  paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutUserNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutUserNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUpdateManyWithoutUserNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUpdateManyWithoutUserNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUpdateManyWithoutUserNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUpdateManyWithoutUserNestedInput
+  attributionApps?: Prisma.AttributionAppUpdateManyWithoutUserNestedInput
+  attributionEvents?: Prisma.AttributionEventUpdateManyWithoutUserNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUpdateManyWithoutUserNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUpdateManyWithoutUserNestedInput
+  attributionLinks?: Prisma.AttributionLinkUpdateManyWithoutUserNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUpdateManyWithoutUserNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUpdateManyWithoutUserNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUpdateManyWithoutUserNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUpdateManyWithoutUserNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUpdateManyWithoutUserNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUpdateManyWithoutUserNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUpdateManyWithoutProjectNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUpdateManyWithoutProjectNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUpdateManyWithoutProjectNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUpdateManyWithoutProjectNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUpdateManyWithoutProjectNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUpdateManyWithoutProjectNestedInput
+  audiencePeople?: Prisma.PersonUpdateManyWithoutProjectNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUpdateManyWithoutProjectNestedInput
+  audienceSources?: Prisma.AudienceSourceUpdateManyWithoutProjectNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUpdateManyWithoutProjectNestedInput
+  personEvents?: Prisma.PersonEventUpdateManyWithoutProjectNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUpdateManyWithoutProjectNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUpdateManyWithoutProjectNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUpdateManyWithoutProjectNestedInput
+  refreshTokenSessions?: Prisma.RefreshTokenSessionUpdateManyWithoutUserNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReportBrandInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isStaff?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutUserNestedInput
+  billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
+  trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
+  digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -6147,6 +6624,7 @@ export type UserCreateWithoutPaymentMethodsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -6247,6 +6725,7 @@ export type UserUncheckedCreateWithoutPaymentMethodsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -6363,6 +6842,7 @@ export type UserUpdateWithoutPaymentMethodsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -6463,6 +6943,7 @@ export type UserUncheckedUpdateWithoutPaymentMethodsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -6563,6 +7044,7 @@ export type UserCreateWithoutTransactionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -6663,6 +7145,7 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -6779,6 +7262,7 @@ export type UserUpdateWithoutTransactionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -6879,6 +7363,7 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -6980,6 +7465,7 @@ export type UserCreateWithoutSupportRequestsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -7080,6 +7566,7 @@ export type UserUncheckedCreateWithoutSupportRequestsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -7196,6 +7683,7 @@ export type UserUpdateWithoutSupportRequestsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -7296,6 +7784,7 @@ export type UserUncheckedUpdateWithoutSupportRequestsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -7396,6 +7885,7 @@ export type UserCreateWithoutPlatformConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -7496,6 +7986,7 @@ export type UserUncheckedCreateWithoutPlatformConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -7612,6 +8103,7 @@ export type UserUpdateWithoutPlatformConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -7712,6 +8204,7 @@ export type UserUncheckedUpdateWithoutPlatformConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -7812,6 +8305,7 @@ export type UserCreateWithoutPaymentIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -7912,6 +8406,7 @@ export type UserUncheckedCreateWithoutPaymentIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -8028,6 +8523,7 @@ export type UserUpdateWithoutPaymentIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -8128,6 +8624,7 @@ export type UserUncheckedUpdateWithoutPaymentIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -8228,6 +8725,7 @@ export type UserCreateWithoutPaymentRecordsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -8328,6 +8826,7 @@ export type UserUncheckedCreateWithoutPaymentRecordsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -8444,6 +8943,7 @@ export type UserUpdateWithoutPaymentRecordsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -8544,6 +9044,7 @@ export type UserUncheckedUpdateWithoutPaymentRecordsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -8644,6 +9145,7 @@ export type UserCreateWithoutPaymentRefundsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -8744,6 +9246,7 @@ export type UserUncheckedCreateWithoutPaymentRefundsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -8860,6 +9363,7 @@ export type UserUpdateWithoutPaymentRefundsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -8960,6 +9464,7 @@ export type UserUncheckedUpdateWithoutPaymentRefundsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -9060,6 +9565,7 @@ export type UserCreateWithoutAttributionProviderAccountsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -9160,6 +9666,7 @@ export type UserUncheckedCreateWithoutAttributionProviderAccountsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -9276,6 +9783,7 @@ export type UserUpdateWithoutAttributionProviderAccountsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -9376,6 +9884,7 @@ export type UserUncheckedUpdateWithoutAttributionProviderAccountsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -9476,6 +9985,7 @@ export type UserCreateWithoutAttributionAppsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -9576,6 +10086,7 @@ export type UserUncheckedCreateWithoutAttributionAppsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -9692,6 +10203,7 @@ export type UserUpdateWithoutAttributionAppsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -9792,6 +10304,7 @@ export type UserUncheckedUpdateWithoutAttributionAppsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -9892,6 +10405,7 @@ export type UserCreateWithoutAttributionTouchpointsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -9992,6 +10506,7 @@ export type UserUncheckedCreateWithoutAttributionTouchpointsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -10108,6 +10623,7 @@ export type UserUpdateWithoutAttributionTouchpointsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -10208,6 +10724,7 @@ export type UserUncheckedUpdateWithoutAttributionTouchpointsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -10308,6 +10825,7 @@ export type UserCreateWithoutAttributionEventsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -10408,6 +10926,7 @@ export type UserUncheckedCreateWithoutAttributionEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -10524,6 +11043,7 @@ export type UserUpdateWithoutAttributionEventsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -10624,6 +11144,7 @@ export type UserUncheckedUpdateWithoutAttributionEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -10724,6 +11245,7 @@ export type UserCreateWithoutAttributionCohortsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -10824,6 +11346,7 @@ export type UserUncheckedCreateWithoutAttributionCohortsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -10940,6 +11463,7 @@ export type UserUpdateWithoutAttributionCohortsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -11040,6 +11564,7 @@ export type UserUncheckedUpdateWithoutAttributionCohortsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -11140,6 +11665,7 @@ export type UserCreateWithoutAttributionLinksInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -11240,6 +11766,7 @@ export type UserUncheckedCreateWithoutAttributionLinksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -11356,6 +11883,7 @@ export type UserUpdateWithoutAttributionLinksInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -11456,6 +11984,7 @@ export type UserUncheckedUpdateWithoutAttributionLinksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -11556,6 +12085,7 @@ export type UserCreateWithoutSocialAudienceAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -11656,6 +12186,7 @@ export type UserUncheckedCreateWithoutSocialAudienceAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -11772,6 +12303,7 @@ export type UserUpdateWithoutSocialAudienceAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -11872,6 +12404,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -11972,6 +12505,7 @@ export type UserCreateWithoutSocialAudienceConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -12072,6 +12606,7 @@ export type UserUncheckedCreateWithoutSocialAudienceConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -12188,6 +12723,7 @@ export type UserUpdateWithoutSocialAudienceConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -12288,6 +12824,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -12388,6 +12925,7 @@ export type UserCreateWithoutMessagingConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -12488,6 +13026,7 @@ export type UserUncheckedCreateWithoutMessagingConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -12604,6 +13143,7 @@ export type UserUpdateWithoutMessagingConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -12704,6 +13244,7 @@ export type UserUncheckedUpdateWithoutMessagingConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -12804,6 +13345,7 @@ export type UserCreateWithoutSocialAudienceDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -12904,6 +13446,7 @@ export type UserUncheckedCreateWithoutSocialAudienceDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -13020,6 +13563,7 @@ export type UserUpdateWithoutSocialAudienceDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -13120,6 +13664,7 @@ export type UserUncheckedUpdateWithoutSocialAudienceDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -13220,6 +13765,7 @@ export type UserCreateWithoutOrganicSocialAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -13320,6 +13866,7 @@ export type UserUncheckedCreateWithoutOrganicSocialAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -13436,6 +13983,7 @@ export type UserUpdateWithoutOrganicSocialAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -13536,6 +14084,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialAuthConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -13636,6 +14185,7 @@ export type UserCreateWithoutOrganicSocialConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -13736,6 +14286,7 @@ export type UserUncheckedCreateWithoutOrganicSocialConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -13852,6 +14403,7 @@ export type UserUpdateWithoutOrganicSocialConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -13952,6 +14504,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -14052,6 +14605,7 @@ export type UserCreateWithoutOrganicSocialDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -14152,6 +14706,7 @@ export type UserUncheckedCreateWithoutOrganicSocialDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -14268,6 +14823,7 @@ export type UserUpdateWithoutOrganicSocialDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -14368,6 +14924,7 @@ export type UserUncheckedUpdateWithoutOrganicSocialDailyMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -14468,6 +15025,7 @@ export type UserCreateWithoutAdAccountsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -14568,6 +15126,7 @@ export type UserUncheckedCreateWithoutAdAccountsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -14684,6 +15243,7 @@ export type UserUpdateWithoutAdAccountsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -14784,6 +15344,7 @@ export type UserUncheckedUpdateWithoutAdAccountsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -14884,6 +15445,7 @@ export type UserCreateWithoutNotificationChannelsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -14984,6 +15546,7 @@ export type UserUncheckedCreateWithoutNotificationChannelsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -15100,6 +15663,7 @@ export type UserUpdateWithoutNotificationChannelsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -15200,6 +15764,7 @@ export type UserUncheckedUpdateWithoutNotificationChannelsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -15300,6 +15865,7 @@ export type UserCreateWithoutTelegramIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -15400,6 +15966,7 @@ export type UserUncheckedCreateWithoutTelegramIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -15516,6 +16083,7 @@ export type UserUpdateWithoutTelegramIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -15616,6 +16184,7 @@ export type UserUncheckedUpdateWithoutTelegramIntegrationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -15716,6 +16285,7 @@ export type UserCreateWithoutTelegramCustomerBotSendersInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -15816,6 +16386,7 @@ export type UserUncheckedCreateWithoutTelegramCustomerBotSendersInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -15932,6 +16503,7 @@ export type UserUpdateWithoutTelegramCustomerBotSendersInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -16032,6 +16604,7 @@ export type UserUncheckedUpdateWithoutTelegramCustomerBotSendersInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -16132,6 +16705,7 @@ export type UserCreateWithoutTelegramChatConnectionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -16232,6 +16806,7 @@ export type UserUncheckedCreateWithoutTelegramChatConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -16348,6 +16923,7 @@ export type UserUpdateWithoutTelegramChatConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -16448,6 +17024,7 @@ export type UserUncheckedUpdateWithoutTelegramChatConnectionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -16548,6 +17125,7 @@ export type UserCreateWithoutTelegramTrackedLinksInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -16648,6 +17226,7 @@ export type UserUncheckedCreateWithoutTelegramTrackedLinksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -16764,6 +17343,7 @@ export type UserUpdateWithoutTelegramTrackedLinksInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -16864,6 +17444,7 @@ export type UserUncheckedUpdateWithoutTelegramTrackedLinksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -16964,6 +17545,7 @@ export type UserCreateWithoutTelegramInboundEventsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -17064,6 +17646,7 @@ export type UserUncheckedCreateWithoutTelegramInboundEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -17180,6 +17763,7 @@ export type UserUpdateWithoutTelegramInboundEventsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -17280,6 +17864,7 @@ export type UserUncheckedUpdateWithoutTelegramInboundEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -17380,6 +17965,7 @@ export type UserCreateWithoutTelegramDailyAggregatesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -17480,6 +18066,7 @@ export type UserUncheckedCreateWithoutTelegramDailyAggregatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -17596,6 +18183,7 @@ export type UserUpdateWithoutTelegramDailyAggregatesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -17696,6 +18284,7 @@ export type UserUncheckedUpdateWithoutTelegramDailyAggregatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -17796,6 +18385,7 @@ export type UserCreateWithoutTelegramRedirectClicksInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -17896,6 +18486,7 @@ export type UserUncheckedCreateWithoutTelegramRedirectClicksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -18012,6 +18603,7 @@ export type UserUpdateWithoutTelegramRedirectClicksInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -18112,6 +18704,7 @@ export type UserUncheckedUpdateWithoutTelegramRedirectClicksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -18212,6 +18805,7 @@ export type UserCreateWithoutSmartLinkPagesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -18312,6 +18906,7 @@ export type UserUncheckedCreateWithoutSmartLinkPagesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -18428,6 +19023,7 @@ export type UserUpdateWithoutSmartLinkPagesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -18528,6 +19124,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPagesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -18628,6 +19225,7 @@ export type UserCreateWithoutSmartLinkPageVariantsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -18728,6 +19326,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageVariantsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -18844,6 +19443,7 @@ export type UserUpdateWithoutSmartLinkPageVariantsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -18944,6 +19544,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageVariantsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -19044,6 +19645,7 @@ export type UserCreateWithoutSmartLinkPageCtasInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -19144,6 +19746,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageCtasInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -19260,6 +19863,7 @@ export type UserUpdateWithoutSmartLinkPageCtasInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -19360,6 +19964,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageCtasInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -19460,6 +20065,7 @@ export type UserCreateWithoutSmartLinkPageVisitsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -19560,6 +20166,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageVisitsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -19676,6 +20283,7 @@ export type UserUpdateWithoutSmartLinkPageVisitsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -19776,6 +20384,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageVisitsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -19876,6 +20485,7 @@ export type UserCreateWithoutSmartLinkPageCtaClicksInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -19976,6 +20586,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageCtaClicksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -20092,6 +20703,7 @@ export type UserUpdateWithoutSmartLinkPageCtaClicksInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -20192,6 +20804,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageCtaClicksInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -20292,6 +20905,7 @@ export type UserCreateWithoutSmartLinkTrackingTokensInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -20392,6 +21006,7 @@ export type UserUncheckedCreateWithoutSmartLinkTrackingTokensInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -20508,6 +21123,7 @@ export type UserUpdateWithoutSmartLinkTrackingTokensInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -20608,6 +21224,7 @@ export type UserUncheckedUpdateWithoutSmartLinkTrackingTokensInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -20708,6 +21325,7 @@ export type UserCreateWithoutTrackingProfilesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -20808,6 +21426,7 @@ export type UserUncheckedCreateWithoutTrackingProfilesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -20924,6 +21543,7 @@ export type UserUpdateWithoutTrackingProfilesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -21024,6 +21644,7 @@ export type UserUncheckedUpdateWithoutTrackingProfilesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -21124,6 +21745,7 @@ export type UserCreateWithoutTrackingProviderConfigsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -21224,6 +21846,7 @@ export type UserUncheckedCreateWithoutTrackingProviderConfigsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -21340,6 +21963,7 @@ export type UserUpdateWithoutTrackingProviderConfigsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -21440,6 +22064,7 @@ export type UserUncheckedUpdateWithoutTrackingProviderConfigsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -21540,6 +22165,7 @@ export type UserCreateWithoutSmartLinkPageEventsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -21640,6 +22266,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -21756,6 +22383,7 @@ export type UserUpdateWithoutSmartLinkPageEventsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -21856,6 +22484,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -21956,6 +22585,7 @@ export type UserCreateWithoutSmartLinkPageExperimentsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -22056,6 +22686,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageExperimentsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -22172,6 +22803,7 @@ export type UserUpdateWithoutSmartLinkPageExperimentsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -22272,6 +22904,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageExperimentsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -22372,6 +23005,7 @@ export type UserCreateWithoutSmartLinkPageRoutingRulesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -22472,6 +23106,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageRoutingRulesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -22588,6 +23223,7 @@ export type UserUpdateWithoutSmartLinkPageRoutingRulesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -22688,6 +23324,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageRoutingRulesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -22788,6 +23425,7 @@ export type UserCreateWithoutSmartLinkPageInsightsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -22888,6 +23526,7 @@ export type UserUncheckedCreateWithoutSmartLinkPageInsightsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -23004,6 +23643,7 @@ export type UserUpdateWithoutSmartLinkPageInsightsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -23104,6 +23744,7 @@ export type UserUncheckedUpdateWithoutSmartLinkPageInsightsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -23204,6 +23845,7 @@ export type UserCreateWithoutAttributedConversionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -23304,6 +23946,7 @@ export type UserUncheckedCreateWithoutAttributedConversionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -23420,6 +24063,7 @@ export type UserUpdateWithoutAttributedConversionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -23520,6 +24164,7 @@ export type UserUncheckedUpdateWithoutAttributedConversionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -23620,6 +24265,7 @@ export type UserCreateWithoutAudiencePeopleInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -23720,6 +24366,7 @@ export type UserUncheckedCreateWithoutAudiencePeopleInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -23836,6 +24483,7 @@ export type UserUpdateWithoutAudiencePeopleInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -23936,6 +24584,7 @@ export type UserUncheckedUpdateWithoutAudiencePeopleInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -24036,6 +24685,7 @@ export type UserCreateWithoutAudiencePersonIdentitiesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -24136,6 +24786,7 @@ export type UserUncheckedCreateWithoutAudiencePersonIdentitiesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -24252,6 +24903,7 @@ export type UserUpdateWithoutAudiencePersonIdentitiesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -24352,6 +25004,7 @@ export type UserUncheckedUpdateWithoutAudiencePersonIdentitiesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -24452,6 +25105,7 @@ export type UserCreateWithoutAudienceSourcesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -24552,6 +25206,7 @@ export type UserUncheckedCreateWithoutAudienceSourcesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -24668,6 +25323,7 @@ export type UserUpdateWithoutAudienceSourcesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -24768,6 +25424,7 @@ export type UserUncheckedUpdateWithoutAudienceSourcesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -24868,6 +25525,7 @@ export type UserCreateWithoutAudienceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -24968,6 +25626,7 @@ export type UserUncheckedCreateWithoutAudienceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -25084,6 +25743,7 @@ export type UserUpdateWithoutAudienceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -25184,6 +25844,7 @@ export type UserUncheckedUpdateWithoutAudienceMembershipsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -25284,6 +25945,7 @@ export type UserCreateWithoutPersonEventsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -25384,6 +26046,7 @@ export type UserUncheckedCreateWithoutPersonEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -25500,6 +26163,7 @@ export type UserUpdateWithoutPersonEventsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -25600,6 +26264,7 @@ export type UserUncheckedUpdateWithoutPersonEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -25700,6 +26365,7 @@ export type UserCreateWithoutAudienceWebhookSecretsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -25800,6 +26466,7 @@ export type UserUncheckedCreateWithoutAudienceWebhookSecretsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -25916,6 +26583,7 @@ export type UserUpdateWithoutAudienceWebhookSecretsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -26016,6 +26684,7 @@ export type UserUncheckedUpdateWithoutAudienceWebhookSecretsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -26116,6 +26785,7 @@ export type UserCreateWithoutAudienceAuditLogsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -26216,6 +26886,7 @@ export type UserUncheckedCreateWithoutAudienceAuditLogsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -26332,6 +27003,7 @@ export type UserUpdateWithoutAudienceAuditLogsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -26432,6 +27104,7 @@ export type UserUncheckedUpdateWithoutAudienceAuditLogsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -26532,6 +27205,7 @@ export type UserCreateWithoutAudiencePossibleDuplicatesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -26632,6 +27306,7 @@ export type UserUncheckedCreateWithoutAudiencePossibleDuplicatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -26748,6 +27423,7 @@ export type UserUpdateWithoutAudiencePossibleDuplicatesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -26848,6 +27524,7 @@ export type UserUncheckedUpdateWithoutAudiencePossibleDuplicatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -26948,6 +27625,7 @@ export type UserCreateWithoutReportConfigsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -27048,6 +27726,7 @@ export type UserUncheckedCreateWithoutReportConfigsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -27164,6 +27843,7 @@ export type UserUpdateWithoutReportConfigsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -27264,6 +27944,7 @@ export type UserUncheckedUpdateWithoutReportConfigsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -27364,6 +28045,7 @@ export type UserCreateWithoutOperatorAlertStatesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -27464,6 +28146,7 @@ export type UserUncheckedCreateWithoutOperatorAlertStatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -27580,6 +28263,7 @@ export type UserUpdateWithoutOperatorAlertStatesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -27680,6 +28364,7 @@ export type UserUncheckedUpdateWithoutOperatorAlertStatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -27780,6 +28465,7 @@ export type UserCreateWithoutReportRunsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -27880,6 +28566,7 @@ export type UserUncheckedCreateWithoutReportRunsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -27996,6 +28683,7 @@ export type UserUpdateWithoutReportRunsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -28096,6 +28784,7 @@ export type UserUncheckedUpdateWithoutReportRunsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -28196,6 +28885,7 @@ export type UserCreateWithoutChangeMarkersInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -28296,6 +28986,7 @@ export type UserUncheckedCreateWithoutChangeMarkersInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -28412,6 +29103,7 @@ export type UserUpdateWithoutChangeMarkersInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -28512,6 +29204,7 @@ export type UserUncheckedUpdateWithoutChangeMarkersInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -28612,6 +29305,7 @@ export type UserCreateWithoutDailyInsightSnapshotsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -28712,6 +29406,7 @@ export type UserUncheckedCreateWithoutDailyInsightSnapshotsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -28828,6 +29523,7 @@ export type UserUpdateWithoutDailyInsightSnapshotsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -28928,6 +29624,7 @@ export type UserUncheckedUpdateWithoutDailyInsightSnapshotsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -29028,6 +29725,7 @@ export type UserCreateWithoutAdPulseDailyAdMetricsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -29128,6 +29826,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyAdMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -29244,6 +29943,7 @@ export type UserUpdateWithoutAdPulseDailyAdMetricsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -29344,6 +30044,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyAdMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -29444,6 +30145,7 @@ export type UserCreateWithoutAdPulseDailyConversionMetricsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -29544,6 +30246,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyConversionMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -29660,6 +30363,7 @@ export type UserUpdateWithoutAdPulseDailyConversionMetricsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -29760,6 +30464,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyConversionMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -29860,6 +30565,7 @@ export type UserCreateWithoutAdPulseDailyPaymentMetricsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -29960,6 +30666,7 @@ export type UserUncheckedCreateWithoutAdPulseDailyPaymentMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -30076,6 +30783,7 @@ export type UserUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -30176,6 +30884,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -30276,6 +30985,7 @@ export type UserCreateWithoutAdPulseDailySyncStatesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -30376,6 +31086,7 @@ export type UserUncheckedCreateWithoutAdPulseDailySyncStatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -30492,6 +31203,7 @@ export type UserUpdateWithoutAdPulseDailySyncStatesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -30592,6 +31304,7 @@ export type UserUncheckedUpdateWithoutAdPulseDailySyncStatesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -30692,6 +31405,7 @@ export type UserCreateWithoutAttributionsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -30792,6 +31506,7 @@ export type UserUncheckedCreateWithoutAttributionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -30908,6 +31623,7 @@ export type UserUpdateWithoutAttributionsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -31008,6 +31724,7 @@ export type UserUncheckedUpdateWithoutAttributionsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -31108,6 +31825,7 @@ export type UserCreateWithoutAdPulseIdentityProfilesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -31208,6 +31926,7 @@ export type UserUncheckedCreateWithoutAdPulseIdentityProfilesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -31324,6 +32043,7 @@ export type UserUpdateWithoutAdPulseIdentityProfilesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -31424,6 +32144,7 @@ export type UserUncheckedUpdateWithoutAdPulseIdentityProfilesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -31524,6 +32245,7 @@ export type UserCreateWithoutAdPulseAttributionTouchesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -31624,6 +32346,7 @@ export type UserUncheckedCreateWithoutAdPulseAttributionTouchesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -31740,6 +32463,7 @@ export type UserUpdateWithoutAdPulseAttributionTouchesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -31840,6 +32564,7 @@ export type UserUncheckedUpdateWithoutAdPulseAttributionTouchesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -31940,6 +32665,7 @@ export type UserCreateWithoutConversationsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -32040,6 +32766,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -32156,6 +32883,7 @@ export type UserUpdateWithoutConversationsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -32256,6 +32984,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -32356,6 +33085,7 @@ export type UserCreateWithoutAdPulsePurchasesInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -32456,6 +33186,7 @@ export type UserUncheckedCreateWithoutAdPulsePurchasesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -32572,6 +33303,7 @@ export type UserUpdateWithoutAdPulsePurchasesInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -32672,6 +33404,7 @@ export type UserUncheckedUpdateWithoutAdPulsePurchasesInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -32772,6 +33505,7 @@ export type UserCreateWithoutAdPulseEventsInput = {
   billingAccount?: Prisma.BillingAccountCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutInvitedByUserInput
@@ -32872,6 +33606,7 @@ export type UserUncheckedCreateWithoutAdPulseEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedCreateNestedOneWithoutOwnerInput
   trial?: Prisma.OwnerTrialUncheckedCreateNestedOneWithoutOwnerInput
   digest?: Prisma.MemberDigestUncheckedCreateNestedOneWithoutUserInput
+  reportBrand?: Prisma.ReportBrandUncheckedCreateNestedOneWithoutOwnerInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
@@ -32988,6 +33723,7 @@ export type UserUpdateWithoutAdPulseEventsInput = {
   billingAccount?: Prisma.BillingAccountUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUpdateManyWithoutInvitedByUserNestedInput
@@ -33088,6 +33824,7 @@ export type UserUncheckedUpdateWithoutAdPulseEventsInput = {
   billingAccount?: Prisma.BillingAccountUncheckedUpdateOneWithoutOwnerNestedInput
   trial?: Prisma.OwnerTrialUncheckedUpdateOneWithoutOwnerNestedInput
   digest?: Prisma.MemberDigestUncheckedUpdateOneWithoutUserNestedInput
+  reportBrand?: Prisma.ReportBrandUncheckedUpdateOneWithoutOwnerNestedInput
   ownedWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   sentWorkspaceInvitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
@@ -33849,6 +34586,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   billingAccount?: boolean | Prisma.User$billingAccountArgs<ExtArgs>
   trial?: boolean | Prisma.User$trialArgs<ExtArgs>
   digest?: boolean | Prisma.User$digestArgs<ExtArgs>
+  reportBrand?: boolean | Prisma.User$reportBrandArgs<ExtArgs>
   ownedWorkspaces?: boolean | Prisma.User$ownedWorkspacesArgs<ExtArgs>
   workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   sentWorkspaceInvitations?: boolean | Prisma.User$sentWorkspaceInvitationsArgs<ExtArgs>
@@ -34009,6 +34747,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   billingAccount?: boolean | Prisma.User$billingAccountArgs<ExtArgs>
   trial?: boolean | Prisma.User$trialArgs<ExtArgs>
   digest?: boolean | Prisma.User$digestArgs<ExtArgs>
+  reportBrand?: boolean | Prisma.User$reportBrandArgs<ExtArgs>
   ownedWorkspaces?: boolean | Prisma.User$ownedWorkspacesArgs<ExtArgs>
   workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
   sentWorkspaceInvitations?: boolean | Prisma.User$sentWorkspaceInvitationsArgs<ExtArgs>
@@ -34091,6 +34830,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     billingAccount: Prisma.$BillingAccountPayload<ExtArgs> | null
     trial: Prisma.$OwnerTrialPayload<ExtArgs> | null
     digest: Prisma.$MemberDigestPayload<ExtArgs> | null
+    reportBrand: Prisma.$ReportBrandPayload<ExtArgs> | null
     ownedWorkspaces: Prisma.$WorkspacePayload<ExtArgs>[]
     workspaceMemberships: Prisma.$WorkspaceMemberPayload<ExtArgs>[]
     sentWorkspaceInvitations: Prisma.$WorkspaceInvitationPayload<ExtArgs>[]
@@ -34585,6 +35325,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   billingAccount<T extends Prisma.User$billingAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$billingAccountArgs<ExtArgs>>): Prisma.Prisma__BillingAccountClient<runtime.Types.Result.GetResult<Prisma.$BillingAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   trial<T extends Prisma.User$trialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trialArgs<ExtArgs>>): Prisma.Prisma__OwnerTrialClient<runtime.Types.Result.GetResult<Prisma.$OwnerTrialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   digest<T extends Prisma.User$digestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$digestArgs<ExtArgs>>): Prisma.Prisma__MemberDigestClient<runtime.Types.Result.GetResult<Prisma.$MemberDigestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reportBrand<T extends Prisma.User$reportBrandArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportBrandArgs<ExtArgs>>): Prisma.Prisma__ReportBrandClient<runtime.Types.Result.GetResult<Prisma.$ReportBrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ownedWorkspaces<T extends Prisma.User$ownedWorkspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedWorkspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workspaceMemberships<T extends Prisma.User$workspaceMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentWorkspaceInvitations<T extends Prisma.User$sentWorkspaceInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentWorkspaceInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -35225,6 +35966,25 @@ export type User$digestArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.MemberDigestInclude<ExtArgs> | null
   where?: Prisma.MemberDigestWhereInput
+}
+
+/**
+ * User.reportBrand
+ */
+export type User$reportBrandArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportBrand
+   */
+  select?: Prisma.ReportBrandSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportBrand
+   */
+  omit?: Prisma.ReportBrandOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportBrandInclude<ExtArgs> | null
+  where?: Prisma.ReportBrandWhereInput
 }
 
 /**

@@ -321,7 +321,7 @@ JS
     sql adpulse -v previous="${keys% *}" -v current="${keys#* }" -v stale="${2:-}" <<'SQL'
 BEGIN;
 ALTER TABLE public."Subscription" DROP COLUMN "billingAccountId" CASCADE, ALTER COLUMN "workspaceId" SET NOT NULL;
-DROP TABLE public."MemberDigest", public."OwnerTrial", public."ProviderSyncCompletion", public."BillingAccountWorkspace", public."BillingAccount";
+DROP TABLE public."ClientReportShare", public."ClientReport", public."ClientReportProfile", public."ReportBrand", public."MemberDigest", public."OwnerTrial", public."ProviderSyncCompletion", public."BillingAccountWorkspace", public."BillingAccount";
 DROP TABLE public."PaymentCoverageWindow", public."ShopifyRedaction";
 DROP INDEX public."AdPulseAttributionTouch_workspaceId_externalSourceId_idx";
 ALTER TABLE public."PaymentIntegration"
@@ -340,7 +340,7 @@ ALTER TABLE public.attributed_conversions ALTER COLUMN revenue_amount TYPE DECIM
 ALTER TABLE public.attributed_conversion_credits ALTER COLUMN revenue_amount TYPE DECIMAL(18, 6);
 DELETE FROM public."_prisma_migrations" WHERE migration_name IN (
   '20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup',
-  '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest'
+  '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports'
 );
 UPDATE public."ReleaseMaintenance" SET "releaseKey" = :'previous'
 WHERE "releaseKey" = :'current' AND :'stale' = '';
@@ -390,8 +390,8 @@ SQL
     compose build migrate app
     compose run --rm --no-deps -T migrate
     check_migration_history adpulse after
-    applied=$(sql adpulse -c "SELECT count(*) FROM public._prisma_migrations WHERE migration_name IN ('20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup', '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest') AND applied_steps_count > 0 AND finished_at IS NOT NULL AND rolled_back_at IS NULL")
-    [ "$applied" = 7 ] || fail "A target migration has no applied steps"
+    applied=$(sql adpulse -c "SELECT count(*) FROM public._prisma_migrations WHERE migration_name IN ('20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup', '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports') AND applied_steps_count > 0 AND finished_at IS NOT NULL AND rolled_back_at IS NULL")
+    [ "$applied" = 8 ] || fail "A target migration has no applied steps"
     index=$(sql adpulse < scripts/upgrade-index.sql)
     [ "$index" = t ] || fail "Expected campaign-row index is absent or invalid"
     schema=$(sql adpulse <<'SQL'
@@ -402,13 +402,13 @@ WHERE table_schema = 'public' AND (
     ('ReportRun', 'snapshotAdFxKeys'), ('ReportRun', 'schedulerLeaseOwnerId'),
     ('PaymentCoverageWindow', 'coveredUntil'), ('ShopifyRedaction', 'digest'),
     ('Subscription', 'billingAccountId'), ('BillingAccountWorkspace', 'activatedAt'),
-    ('ProviderSyncCompletion', 'completedAt'), ('OwnerTrial', 'startedAt'), ('MemberDigest', 'lastSlot')
+    ('ProviderSyncCompletion', 'completedAt'), ('OwnerTrial', 'startedAt'), ('MemberDigest', 'lastSlot'), ('ClientReport', 'slot')
   ) OR (table_name IN ('attributed_conversions', 'attributed_conversion_credits')
     AND column_name = 'revenue_amount' AND numeric_precision = 21 AND numeric_scale = 9)
 );
 SQL
     )
-    [ "$schema" = 13 ] || fail "Expected payment, reporting and billing schema is absent"
+    [ "$schema" = 14 ] || fail "Expected payment, reporting and billing schema is absent"
     marker=$(sql adpulse -v release_key="$release_key" <<'SQL'
 SELECT count(*) FROM public."ReleaseMaintenance"
 WHERE "releaseKey" = :'release_key' AND "completedAt" IS NOT NULL AND "remainingPurchases" = 0;

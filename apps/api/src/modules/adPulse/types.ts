@@ -471,6 +471,8 @@ export interface GeneratedReport {
   deliveryChannels: DeliveryChannelSlug[];
   currentRange: DateRange;
   comparisonRange: DateRange | null;
+  /** Totals of the comparison period. Absent without a comparison, or when the two periods cannot be compared. */
+  comparisonSummary?: ReportSummary;
 }
 
 export interface OnboardingItem {

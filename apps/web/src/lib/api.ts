@@ -373,6 +373,16 @@ async function download(path: string, token: string, skipAuthRetry = false, work
   return response.blob();
 }
 
+/** Saves an answer of the API under this name. */
+export async function downloadFile(path: string, fileName: string, token: string, workspaceId?: string | null) {
+  const url = URL.createObjectURL(await download(path, token, false, workspaceId));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 export const authApi = {
   capabilities() {
     return request<{ emailAuth: boolean }>('/auth/capabilities');
@@ -1396,13 +1406,8 @@ export const adPulseApi = {
     paymentProviders?: string[];
     readRevision?: string;
   }, workspaceId?: string | null) {
-    const blob = await download(`/ad-pulse/reporting/payments/export.csv${buildQueryString(params)}`, token, false, workspaceId);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `adpulse-payments-${params.startDate}-${params.endDate}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    await downloadFile(`/ad-pulse/reporting/payments/export.csv${buildQueryString(params)}`,
+      `adpulse-payments-${params.startDate}-${params.endDate}.csv`, token, workspaceId);
   },
   getOrganicSocialReport(token: string, params: {
     dateFrom: string;
@@ -1507,13 +1512,7 @@ export const adPulseApi = {
     });
   },
   async downloadReportCsv(token: string, runId: string, workspaceId?: string | null) {
-    const blob = await download(`/ad-pulse/reports/${runId}/export.csv`, token, false, workspaceId);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `ad-pulse-${runId}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    await downloadFile(`/ad-pulse/reports/${runId}/export.csv`, `ad-pulse-${runId}.csv`, token, workspaceId);
   },
   runScheduler(token: string, workspaceId?: string | null) {
     return request('/ad-pulse/scheduler/run', { token, workspaceId, method: 'POST', body: {} });

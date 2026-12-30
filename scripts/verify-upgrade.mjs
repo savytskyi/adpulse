@@ -14,6 +14,7 @@ const additions = [
   '20270101090000_billing_accounts',
   '20270102090000_owner_trials',
   '20270103090000_member_digest',
+  '20270104090000_client_reports',
 ];
 assert.deepEqual(migrations.slice(-additions.length - 1), [predecessor, ...additions],
   'Update the upgrade contract for the new release');
@@ -40,7 +41,7 @@ if (mode === 'keys') {
     /^(rows (?:ReleaseMaintenance|_prisma_migrations) )(\d+)$/,
     (_, prefix, count) => prefix + (BigInt(count) + (prefix.includes('_prisma_migrations') ? BigInt(additions.length) : 1n)),
   ));
-  expected.push('rows BillingAccount 0', 'rows BillingAccountWorkspace 0', 'rows MemberDigest 0', 'rows OwnerTrial 0', 'rows PaymentCoverageWindow 0', 'rows ProviderSyncCompletion 0', 'rows ShopifyRedaction 0');
+  expected.push('rows BillingAccount 0', 'rows BillingAccountWorkspace 0', 'rows ClientReport 0', 'rows ClientReportProfile 0', 'rows ClientReportShare 0', 'rows MemberDigest 0', 'rows OwnerTrial 0', 'rows PaymentCoverageWindow 0', 'rows ProviderSyncCompletion 0', 'rows ReportBrand 0', 'rows ShopifyRedaction 0');
   expected.sort();
   assert.deepEqual(readFileSync(second, 'utf8').trimEnd().split('\n'), expected, 'Unexpected upgrade data changes');
 } else {

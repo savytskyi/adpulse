@@ -465,6 +465,7 @@ export class ReportGenerationService {
         deliveryChannels: deliverableChannels,
         currentRange,
         comparisonRange,
+        ...(comparisonSummary ? { comparisonSummary } : {}),
         metricRows,
       } satisfies GeneratedReportSnapshot,
     };

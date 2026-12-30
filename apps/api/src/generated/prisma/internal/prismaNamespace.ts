@@ -409,6 +409,10 @@ export const ModelName = {
   ProviderSyncCompletion: 'ProviderSyncCompletion',
   OwnerTrial: 'OwnerTrial',
   MemberDigest: 'MemberDigest',
+  ReportBrand: 'ReportBrand',
+  ClientReportProfile: 'ClientReportProfile',
+  ClientReport: 'ClientReport',
+  ClientReportShare: 'ClientReportShare',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -513,7 +517,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1402,6 +1406,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MemberDigestCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MemberDigestCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportBrand: {
+      payload: Prisma.$ReportBrandPayload<ExtArgs>
+      fields: Prisma.ReportBrandFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportBrandFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportBrandFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportBrandFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportBrandFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        findMany: {
+          args: Prisma.ReportBrandFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>[]
+        }
+        create: {
+          args: Prisma.ReportBrandCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        createMany: {
+          args: Prisma.ReportBrandCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportBrandCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportBrandDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        update: {
+          args: Prisma.ReportBrandUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportBrandDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportBrandUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportBrandUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportBrandUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportBrandPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportBrandAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportBrand>
+        }
+        groupBy: {
+          args: Prisma.ReportBrandGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportBrandGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportBrandCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportBrandCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientReportProfile: {
+      payload: Prisma.$ClientReportProfilePayload<ExtArgs>
+      fields: Prisma.ClientReportProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientReportProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientReportProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.ClientReportProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientReportProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        findMany: {
+          args: Prisma.ClientReportProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>[]
+        }
+        create: {
+          args: Prisma.ClientReportProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        createMany: {
+          args: Prisma.ClientReportProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientReportProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.ClientReportProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        update: {
+          args: Prisma.ClientReportProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientReportProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientReportProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientReportProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientReportProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.ClientReportProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientReportProfile>
+        }
+        groupBy: {
+          args: Prisma.ClientReportProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientReportProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientReport: {
+      payload: Prisma.$ClientReportPayload<ExtArgs>
+      fields: Prisma.ClientReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        findMany: {
+          args: Prisma.ClientReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>[]
+        }
+        create: {
+          args: Prisma.ClientReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        createMany: {
+          args: Prisma.ClientReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        update: {
+          args: Prisma.ClientReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientReport>
+        }
+        groupBy: {
+          args: Prisma.ClientReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientReportShare: {
+      payload: Prisma.$ClientReportSharePayload<ExtArgs>
+      fields: Prisma.ClientReportShareFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientReportShareFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientReportShareFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        findFirst: {
+          args: Prisma.ClientReportShareFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientReportShareFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        findMany: {
+          args: Prisma.ClientReportShareFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>[]
+        }
+        create: {
+          args: Prisma.ClientReportShareCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        createMany: {
+          args: Prisma.ClientReportShareCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientReportShareCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>[]
+        }
+        delete: {
+          args: Prisma.ClientReportShareDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        update: {
+          args: Prisma.ClientReportShareUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientReportShareDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientReportShareUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientReportShareUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientReportShareUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientReportSharePayload>
+        }
+        aggregate: {
+          args: Prisma.ClientReportShareAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientReportShare>
+        }
+        groupBy: {
+          args: Prisma.ClientReportShareGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportShareGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientReportShareCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientReportShareCountAggregateOutputType> | number
         }
       }
     }
@@ -8224,6 +8524,74 @@ export const MemberDigestScalarFieldEnum = {
 export type MemberDigestScalarFieldEnum = (typeof MemberDigestScalarFieldEnum)[keyof typeof MemberDigestScalarFieldEnum]
 
 
+export const ReportBrandScalarFieldEnum = {
+  ownerUserId: 'ownerUserId',
+  name: 'name',
+  color: 'color',
+  contactEmail: 'contactEmail',
+  contactDetails: 'contactDetails',
+  logo: 'logo',
+  logoType: 'logoType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReportBrandScalarFieldEnum = (typeof ReportBrandScalarFieldEnum)[keyof typeof ReportBrandScalarFieldEnum]
+
+
+export const ClientReportProfileScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  layout: 'layout',
+  recipients: 'recipients',
+  linkDays: 'linkDays',
+  isEnabled: 'isEnabled',
+  cadence: 'cadence',
+  weekday: 'weekday',
+  monthDay: 'monthDay',
+  deliveryTime: 'deliveryTime',
+  lastSlot: 'lastSlot',
+  lastError: 'lastError',
+  retryAt: 'retryAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientReportProfileScalarFieldEnum = (typeof ClientReportProfileScalarFieldEnum)[keyof typeof ClientReportProfileScalarFieldEnum]
+
+
+export const ClientReportScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  reportRunId: 'reportRunId',
+  version: 'version',
+  slot: 'slot',
+  document: 'document',
+  pdf: 'pdf',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientReportScalarFieldEnum = (typeof ClientReportScalarFieldEnum)[keyof typeof ClientReportScalarFieldEnum]
+
+
+export const ClientReportShareScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  clientReportId: 'clientReportId',
+  recipient: 'recipient',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  status: 'status',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  deliveredAt: 'deliveredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientReportShareScalarFieldEnum = (typeof ClientReportShareScalarFieldEnum)[keyof typeof ClientReportShareScalarFieldEnum]
+
+
 export const BillingAccountWorkspaceScalarFieldEnum = {
   workspaceId: 'workspaceId',
   billingAccountId: 'billingAccountId',
@@ -10384,6 +10752,20 @@ export type ListEnumScheduledReportDeliveryStatusFieldRefInput<$PrismaModel> = F
 
 
 /**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
+
+
+/**
  * Reference to a field of type 'PaymentMethodType'
  */
 export type EnumPaymentMethodTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethodType'>
@@ -11189,6 +11571,10 @@ export type GlobalOmitConfig = {
   providerSyncCompletion?: Prisma.ProviderSyncCompletionOmit
   ownerTrial?: Prisma.OwnerTrialOmit
   memberDigest?: Prisma.MemberDigestOmit
+  reportBrand?: Prisma.ReportBrandOmit
+  clientReportProfile?: Prisma.ClientReportProfileOmit
+  clientReport?: Prisma.ClientReportOmit
+  clientReportShare?: Prisma.ClientReportShareOmit
   billingAccountWorkspace?: Prisma.BillingAccountWorkspaceOmit
   paymentMethod?: Prisma.PaymentMethodOmit
   transaction?: Prisma.TransactionOmit

@@ -361,6 +361,7 @@ model User {
   billingAccount BillingAccount?
   trial          OwnerTrial?
   digest         MemberDigest?
+  reportBrand    ReportBrand?
   ownedWorkspaces         Workspace[]           @relation("WorkspaceOwner")
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
@@ -475,6 +476,9 @@ model Workspace {
   adAccounts AdAccount[]
   reportConfigs ReportConfig[]
   reportRuns ReportRun[]
+  clientReportProfile ClientReportProfile?
+  clientReports ClientReport[]
+  clientReportShares ClientReportShare[]
   scheduledReportDeliveries ScheduledReportDelivery[]
   changeMarkers ChangeMarker[]
   dailyInsightSnapshots DailyInsightSnapshot[]
@@ -723,6 +727,98 @@ model MemberDigest {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([isEnabled])
+}
+
+/// How an owner signs the reports for their clients. One for all their workspaces. The community edition never writes the
+/// next four tables.
+model ReportBrand {
+  ownerUserId    String   @id
+  name           String
+  color          String
+  contactEmail   String?
+  contactDetails String?  @db.Text
+  logo           Bytes?
+  logoType       String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+}
+
+/// What the client of one workspace gets, and when. Dates follow the reporting timezone of the workspace.
+model ClientReportProfile {
+  workspaceId  String   @id
+  /// Texts, ordered sections, period and comparison.
+  layout       Json
+  recipients   String[] @default([])
+  linkDays     Int
+  isEnabled    Boolean  @default(false)
+  /// "WEEKLY" or "MONTHLY".
+  cadence      String
+  weekday      Int
+  /// 1 to 31. A shorter month uses its last day.
+  monthDay     Int
+  /// "HH:mm".
+  deliveryTime String
+  /// The scheduled date that was handled last, such as "2027-03-31". It never moves back.
+  lastSlot     String?
+  /// Why the due report could not be made yet, and when it is tried again.
+  lastError    String?
+  retryAt      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([isEnabled])
+}
+
+/// One version of a report as the client gets it. It is never changed, a correction is a new version. It holds figures of
+/// its run, so it goes when the run goes: with the workspace, or when the data of a provider is deleted.
+model ClientReport {
+  id          String   @id @default(uuid())
+  workspaceId String
+  reportRunId String
+  version     Int
+  /// The scheduled date. Null for a report that somebody made by hand.
+  slot        String?
+  document    Json
+  /// The rendered file, once somebody needed it.
+  pdf         Bytes?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reportRun ReportRun           @relation(fields: [reportRunId], references: [id], onDelete: Cascade)
+  shares    ClientReportShare[]
+
+  @@unique([workspaceId, slot])
+  @@unique([reportRunId, version])
+  @@index([workspaceId, createdAt])
+}
+
+/// A read-only link to one version. With a recipient it is also the record of that delivery.
+model ClientReportShare {
+  id             String                         @id @default(uuid())
+  workspaceId    String
+  clientReportId String
+  recipient      String?
+  /// SHA-256 of the token. Null until the link exists. The token itself is never stored.
+  tokenHash      String?                        @unique
+  expiresAt      DateTime?
+  revokedAt      DateTime?
+  status         ScheduledReportDeliveryStatus?
+  attempts       Int                            @default(0)
+  attemptedAt    DateTime?
+  retryAt        DateTime?
+  deliveredAt    DateTime?
+  createdAt      DateTime                       @default(now())
+
+  workspace    Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  clientReport ClientReport @relation(fields: [clientReportId], references: [id], onDelete: Cascade)
+
+  @@unique([clientReportId, recipient])
+  @@index([workspaceId])
+  @@index([status, retryAt])
 }
 
 /// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
@@ -2544,6 +2640,7 @@ model ReportRun {
   reportConfig ReportConfig?       @relation(fields: [reportConfigId], references: [id], onDelete: SetNull)
   campaignRows ReportCampaignRow[]
   metricRows   ReportMetricRow[]
+  clientReports ClientReport[]
 
   @@index([userId, periodStart, periodEnd])
   @@index([userId, status, periodStart])

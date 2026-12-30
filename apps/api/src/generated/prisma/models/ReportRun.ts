@@ -339,6 +339,7 @@ export type ReportRunWhereInput = {
   reportConfig?: Prisma.XOR<Prisma.ReportConfigNullableScalarRelationFilter, Prisma.ReportConfigWhereInput> | null
   campaignRows?: Prisma.ReportCampaignRowListRelationFilter
   metricRows?: Prisma.ReportMetricRowListRelationFilter
+  clientReports?: Prisma.ClientReportListRelationFilter
 }
 
 export type ReportRunOrderByWithRelationInput = {
@@ -373,6 +374,7 @@ export type ReportRunOrderByWithRelationInput = {
   reportConfig?: Prisma.ReportConfigOrderByWithRelationInput
   campaignRows?: Prisma.ReportCampaignRowOrderByRelationAggregateInput
   metricRows?: Prisma.ReportMetricRowOrderByRelationAggregateInput
+  clientReports?: Prisma.ClientReportOrderByRelationAggregateInput
 }
 
 export type ReportRunWhereUniqueInput = Prisma.AtLeast<{
@@ -410,6 +412,7 @@ export type ReportRunWhereUniqueInput = Prisma.AtLeast<{
   reportConfig?: Prisma.XOR<Prisma.ReportConfigNullableScalarRelationFilter, Prisma.ReportConfigWhereInput> | null
   campaignRows?: Prisma.ReportCampaignRowListRelationFilter
   metricRows?: Prisma.ReportMetricRowListRelationFilter
+  clientReports?: Prisma.ClientReportListRelationFilter
 }, "id">
 
 export type ReportRunOrderByWithAggregationInput = {
@@ -505,6 +508,7 @@ export type ReportRunCreateInput = {
   reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
   campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateInput = {
@@ -536,6 +540,7 @@ export type ReportRunUncheckedCreateInput = {
   updatedAt?: Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUpdateInput = {
@@ -567,6 +572,7 @@ export type ReportRunUpdateInput = {
   reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
   campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateInput = {
@@ -598,6 +604,7 @@ export type ReportRunUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunCreateManyInput = {
@@ -694,6 +701,11 @@ export type ReportRunOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ReportRunScalarRelationFilter = {
+  is?: Prisma.ReportRunWhereInput
+  isNot?: Prisma.ReportRunWhereInput
+}
+
 export type ReportRunCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -771,11 +783,6 @@ export type ReportRunMinOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ReportRunScalarRelationFilter = {
-  is?: Prisma.ReportRunWhereInput
-  isNot?: Prisma.ReportRunWhereInput
 }
 
 export type ReportRunCreateNestedManyWithoutUserInput = {
@@ -860,6 +867,20 @@ export type ReportRunUncheckedUpdateManyWithoutWorkspaceNestedInput = {
   update?: Prisma.ReportRunUpdateWithWhereUniqueWithoutWorkspaceInput | Prisma.ReportRunUpdateWithWhereUniqueWithoutWorkspaceInput[]
   updateMany?: Prisma.ReportRunUpdateManyWithWhereWithoutWorkspaceInput | Prisma.ReportRunUpdateManyWithWhereWithoutWorkspaceInput[]
   deleteMany?: Prisma.ReportRunScalarWhereInput | Prisma.ReportRunScalarWhereInput[]
+}
+
+export type ReportRunCreateNestedOneWithoutClientReportsInput = {
+  create?: Prisma.XOR<Prisma.ReportRunCreateWithoutClientReportsInput, Prisma.ReportRunUncheckedCreateWithoutClientReportsInput>
+  connectOrCreate?: Prisma.ReportRunCreateOrConnectWithoutClientReportsInput
+  connect?: Prisma.ReportRunWhereUniqueInput
+}
+
+export type ReportRunUpdateOneRequiredWithoutClientReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportRunCreateWithoutClientReportsInput, Prisma.ReportRunUncheckedCreateWithoutClientReportsInput>
+  connectOrCreate?: Prisma.ReportRunCreateOrConnectWithoutClientReportsInput
+  upsert?: Prisma.ReportRunUpsertWithoutClientReportsInput
+  connect?: Prisma.ReportRunWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportRunUpdateToOneWithWhereWithoutClientReportsInput, Prisma.ReportRunUpdateWithoutClientReportsInput>, Prisma.ReportRunUncheckedUpdateWithoutClientReportsInput>
 }
 
 export type ReportRunCreateNestedManyWithoutReportConfigInput = {
@@ -994,6 +1015,7 @@ export type ReportRunCreateWithoutUserInput = {
   reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
   campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateWithoutUserInput = {
@@ -1024,6 +1046,7 @@ export type ReportRunUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunCreateOrConnectWithoutUserInput = {
@@ -1112,6 +1135,7 @@ export type ReportRunCreateWithoutWorkspaceInput = {
   reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
   campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateWithoutWorkspaceInput = {
@@ -1142,6 +1166,7 @@ export type ReportRunUncheckedCreateWithoutWorkspaceInput = {
   updatedAt?: Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunCreateOrConnectWithoutWorkspaceInput = {
@@ -1168,6 +1193,146 @@ export type ReportRunUpdateWithWhereUniqueWithoutWorkspaceInput = {
 export type ReportRunUpdateManyWithWhereWithoutWorkspaceInput = {
   where: Prisma.ReportRunScalarWhereInput
   data: Prisma.XOR<Prisma.ReportRunUpdateManyMutationInput, Prisma.ReportRunUncheckedUpdateManyWithoutWorkspaceInput>
+}
+
+export type ReportRunCreateWithoutClientReportsInput = {
+  id?: string
+  status?: $Enums.ReportRunStatus
+  schedulerLeaseOwnerId?: string | null
+  kind?: $Enums.ReportRunKind | null
+  dataCompleteness?: $Enums.ReportDataCompleteness | null
+  accountScopeKeys?: Prisma.ReportRunCreateaccountScopeKeysInput | string[]
+  figuresRevision?: string | null
+  inputRevision?: string | null
+  sourceCheckedAt?: Date | string | null
+  refreshFailedAt?: Date | string | null
+  usesProvisionalRates?: boolean | null
+  snapshotAdFxKeys?: Prisma.ReportRunCreatesnapshotAdFxKeysInput | string[]
+  periodStart: Date | string
+  periodEnd: Date | string
+  comparisonStart?: Date | string | null
+  comparisonEnd?: Date | string | null
+  summary: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  message?: string | null
+  deliveryChannels?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutReportRunsInput
+  workspace: Prisma.WorkspaceCreateNestedOneWithoutReportRunsInput
+  reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
+  campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
+  metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+}
+
+export type ReportRunUncheckedCreateWithoutClientReportsInput = {
+  id?: string
+  userId: string
+  workspaceId: string
+  reportConfigId?: string | null
+  status?: $Enums.ReportRunStatus
+  schedulerLeaseOwnerId?: string | null
+  kind?: $Enums.ReportRunKind | null
+  dataCompleteness?: $Enums.ReportDataCompleteness | null
+  accountScopeKeys?: Prisma.ReportRunCreateaccountScopeKeysInput | string[]
+  figuresRevision?: string | null
+  inputRevision?: string | null
+  sourceCheckedAt?: Date | string | null
+  refreshFailedAt?: Date | string | null
+  usesProvisionalRates?: boolean | null
+  snapshotAdFxKeys?: Prisma.ReportRunCreatesnapshotAdFxKeysInput | string[]
+  periodStart: Date | string
+  periodEnd: Date | string
+  comparisonStart?: Date | string | null
+  comparisonEnd?: Date | string | null
+  summary: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  message?: string | null
+  deliveryChannels?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
+  metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+}
+
+export type ReportRunCreateOrConnectWithoutClientReportsInput = {
+  where: Prisma.ReportRunWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportRunCreateWithoutClientReportsInput, Prisma.ReportRunUncheckedCreateWithoutClientReportsInput>
+}
+
+export type ReportRunUpsertWithoutClientReportsInput = {
+  update: Prisma.XOR<Prisma.ReportRunUpdateWithoutClientReportsInput, Prisma.ReportRunUncheckedUpdateWithoutClientReportsInput>
+  create: Prisma.XOR<Prisma.ReportRunCreateWithoutClientReportsInput, Prisma.ReportRunUncheckedCreateWithoutClientReportsInput>
+  where?: Prisma.ReportRunWhereInput
+}
+
+export type ReportRunUpdateToOneWithWhereWithoutClientReportsInput = {
+  where?: Prisma.ReportRunWhereInput
+  data: Prisma.XOR<Prisma.ReportRunUpdateWithoutClientReportsInput, Prisma.ReportRunUncheckedUpdateWithoutClientReportsInput>
+}
+
+export type ReportRunUpdateWithoutClientReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumReportRunStatusFieldUpdateOperationsInput | $Enums.ReportRunStatus
+  schedulerLeaseOwnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.NullableEnumReportRunKindFieldUpdateOperationsInput | $Enums.ReportRunKind | null
+  dataCompleteness?: Prisma.NullableEnumReportDataCompletenessFieldUpdateOperationsInput | $Enums.ReportDataCompleteness | null
+  accountScopeKeys?: Prisma.ReportRunUpdateaccountScopeKeysInput | string[]
+  figuresRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usesProvisionalRates?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  snapshotAdFxKeys?: Prisma.ReportRunUpdatesnapshotAdFxKeysInput | string[]
+  periodStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periodEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comparisonStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comparisonEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  summary?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryChannels?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutReportRunsNestedInput
+  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutReportRunsNestedInput
+  reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
+  campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
+  metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+}
+
+export type ReportRunUncheckedUpdateWithoutClientReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  reportConfigId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumReportRunStatusFieldUpdateOperationsInput | $Enums.ReportRunStatus
+  schedulerLeaseOwnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.NullableEnumReportRunKindFieldUpdateOperationsInput | $Enums.ReportRunKind | null
+  dataCompleteness?: Prisma.NullableEnumReportDataCompletenessFieldUpdateOperationsInput | $Enums.ReportDataCompleteness | null
+  accountScopeKeys?: Prisma.ReportRunUpdateaccountScopeKeysInput | string[]
+  figuresRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usesProvisionalRates?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  snapshotAdFxKeys?: Prisma.ReportRunUpdatesnapshotAdFxKeysInput | string[]
+  periodStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periodEnd?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comparisonStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comparisonEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  summary?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryChannels?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
+  metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunCreateWithoutReportConfigInput = {
@@ -1198,6 +1363,7 @@ export type ReportRunCreateWithoutReportConfigInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutReportRunsInput
   campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateWithoutReportConfigInput = {
@@ -1228,6 +1394,7 @@ export type ReportRunUncheckedCreateWithoutReportConfigInput = {
   updatedAt?: Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
   metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunCreateOrConnectWithoutReportConfigInput = {
@@ -1284,6 +1451,7 @@ export type ReportRunCreateWithoutCampaignRowsInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutReportRunsInput
   reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
   metricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateWithoutCampaignRowsInput = {
@@ -1314,6 +1482,7 @@ export type ReportRunUncheckedCreateWithoutCampaignRowsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   metricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunCreateOrConnectWithoutCampaignRowsInput = {
@@ -1360,6 +1529,7 @@ export type ReportRunUpdateWithoutCampaignRowsInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutReportRunsNestedInput
   reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
   metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateWithoutCampaignRowsInput = {
@@ -1390,6 +1560,7 @@ export type ReportRunUncheckedUpdateWithoutCampaignRowsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunCreateWithoutMetricRowsInput = {
@@ -1420,6 +1591,7 @@ export type ReportRunCreateWithoutMetricRowsInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutReportRunsInput
   reportConfig?: Prisma.ReportConfigCreateNestedOneWithoutReportRunsInput
   campaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunUncheckedCreateWithoutMetricRowsInput = {
@@ -1450,6 +1622,7 @@ export type ReportRunUncheckedCreateWithoutMetricRowsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutReportRunInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutReportRunInput
 }
 
 export type ReportRunCreateOrConnectWithoutMetricRowsInput = {
@@ -1496,6 +1669,7 @@ export type ReportRunUpdateWithoutMetricRowsInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutReportRunsNestedInput
   reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
   campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateWithoutMetricRowsInput = {
@@ -1526,6 +1700,7 @@ export type ReportRunUncheckedUpdateWithoutMetricRowsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunCreateManyUserInput = {
@@ -1584,6 +1759,7 @@ export type ReportRunUpdateWithoutUserInput = {
   reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
   campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateWithoutUserInput = {
@@ -1614,6 +1790,7 @@ export type ReportRunUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateManyWithoutUserInput = {
@@ -1700,6 +1877,7 @@ export type ReportRunUpdateWithoutWorkspaceInput = {
   reportConfig?: Prisma.ReportConfigUpdateOneWithoutReportRunsNestedInput
   campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateWithoutWorkspaceInput = {
@@ -1730,6 +1908,7 @@ export type ReportRunUncheckedUpdateWithoutWorkspaceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateManyWithoutWorkspaceInput = {
@@ -1816,6 +1995,7 @@ export type ReportRunUpdateWithoutReportConfigInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutReportRunsNestedInput
   campaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateWithoutReportConfigInput = {
@@ -1846,6 +2026,7 @@ export type ReportRunUncheckedUpdateWithoutReportConfigInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutReportRunNestedInput
   metricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutReportRunNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutReportRunNestedInput
 }
 
 export type ReportRunUncheckedUpdateManyWithoutReportConfigInput = {
@@ -1884,11 +2065,13 @@ export type ReportRunUncheckedUpdateManyWithoutReportConfigInput = {
 export type ReportRunCountOutputType = {
   campaignRows: number
   metricRows: number
+  clientReports: number
 }
 
 export type ReportRunCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaignRows?: boolean | ReportRunCountOutputTypeCountCampaignRowsArgs
   metricRows?: boolean | ReportRunCountOutputTypeCountMetricRowsArgs
+  clientReports?: boolean | ReportRunCountOutputTypeCountClientReportsArgs
 }
 
 /**
@@ -1913,6 +2096,13 @@ export type ReportRunCountOutputTypeCountCampaignRowsArgs<ExtArgs extends runtim
  */
 export type ReportRunCountOutputTypeCountMetricRowsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReportMetricRowWhereInput
+}
+
+/**
+ * ReportRunCountOutputType without action
+ */
+export type ReportRunCountOutputTypeCountClientReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientReportWhereInput
 }
 
 
@@ -1948,6 +2138,7 @@ export type ReportRunSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   reportConfig?: boolean | Prisma.ReportRun$reportConfigArgs<ExtArgs>
   campaignRows?: boolean | Prisma.ReportRun$campaignRowsArgs<ExtArgs>
   metricRows?: boolean | Prisma.ReportRun$metricRowsArgs<ExtArgs>
+  clientReports?: boolean | Prisma.ReportRun$clientReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportRunCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportRun"]>
 
@@ -2051,6 +2242,7 @@ export type ReportRunInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   reportConfig?: boolean | Prisma.ReportRun$reportConfigArgs<ExtArgs>
   campaignRows?: boolean | Prisma.ReportRun$campaignRowsArgs<ExtArgs>
   metricRows?: boolean | Prisma.ReportRun$metricRowsArgs<ExtArgs>
+  clientReports?: boolean | Prisma.ReportRun$clientReportsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportRunCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReportRunIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2072,6 +2264,7 @@ export type $ReportRunPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     reportConfig: Prisma.$ReportConfigPayload<ExtArgs> | null
     campaignRows: Prisma.$ReportCampaignRowPayload<ExtArgs>[]
     metricRows: Prisma.$ReportMetricRowPayload<ExtArgs>[]
+    clientReports: Prisma.$ClientReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2518,6 +2711,7 @@ export interface Prisma__ReportRunClient<T, Null = never, ExtArgs extends runtim
   reportConfig<T extends Prisma.ReportRun$reportConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportRun$reportConfigArgs<ExtArgs>>): Prisma.Prisma__ReportConfigClient<runtime.Types.Result.GetResult<Prisma.$ReportConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   campaignRows<T extends Prisma.ReportRun$campaignRowsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportRun$campaignRowsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportCampaignRowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   metricRows<T extends Prisma.ReportRun$metricRowsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportRun$metricRowsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportMetricRowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clientReports<T extends Prisma.ReportRun$clientReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportRun$clientReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3038,6 +3232,30 @@ export type ReportRun$metricRowsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ReportMetricRowScalarFieldEnum | Prisma.ReportMetricRowScalarFieldEnum[]
+}
+
+/**
+ * ReportRun.clientReports
+ */
+export type ReportRun$clientReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientReport
+   */
+  select?: Prisma.ClientReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientReport
+   */
+  omit?: Prisma.ClientReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientReportInclude<ExtArgs> | null
+  where?: Prisma.ClientReportWhereInput
+  orderBy?: Prisma.ClientReportOrderByWithRelationInput | Prisma.ClientReportOrderByWithRelationInput[]
+  cursor?: Prisma.ClientReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientReportScalarFieldEnum | Prisma.ClientReportScalarFieldEnum[]
 }
 
 /**

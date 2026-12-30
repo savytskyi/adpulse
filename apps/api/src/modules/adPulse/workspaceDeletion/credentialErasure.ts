@@ -29,6 +29,7 @@ export const otherSecretLikeColumns: Record<string, string> = {
   'User.passwordHash': 'Removed with the account',
   'User.tokenVersion': 'A counter',
   'RefreshTokenSession.tokenHash': 'Removed with the account',
+  'ClientReportShare.tokenHash': 'The hash of a link to one report. Removed with the workspace',
   'EmailVerification.token': 'Removed with the account',
   'PlatformConnection.tokenExpiresAt': 'A date',
   'PaymentIntegration.tokenExpiresAt': 'A date',

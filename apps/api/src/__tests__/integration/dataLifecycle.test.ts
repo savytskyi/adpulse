@@ -150,6 +150,7 @@ describe('deleting a workspace', () => {
     const owner = await createOwner('a', ['one', 'two']);
     await connectEverything('one', owner.id);
     await connectEverything('two', owner.id);
+    await prisma.reportBrand.create({ data: { ownerUserId: owner.id, name: 'Example agency', color: '#123456', contactEmail: 'a@example.com' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     expect(await countSecrets('one')).toBeGreaterThanOrEqual(12);
 
@@ -219,6 +220,7 @@ describe('deleting an account', () => {
     await prisma.refreshTokenSession.create({ data: { id: 'session', userId: owner.id, tokenHash: 'session', expiresAt: new Date(Date.now() + day) } });
     await prisma.supportRequest.create({ data: { userId: owner.id, title: 'Help', email: 'a@example.com', description: 'Text' } });
     await prisma.memberDigest.create({ data: { userId: owner.id, isEnabled: true, timezone: 'Europe/Kyiv', deliveryTime: '08:00' } });
+    await prisma.reportBrand.create({ data: { ownerUserId: owner.id, name: 'Example agency', color: '#123456', contactEmail: 'a@example.com' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
 
@@ -231,6 +233,7 @@ describe('deleting an account', () => {
     expect(await prisma.refreshTokenSession.count({ where: { userId: owner.id } })).toBe(0);
     expect(await prisma.supportRequest.count()).toBe(0);
     expect(await prisma.memberDigest.count()).toBe(0);
+    expect(await prisma.reportBrand.count()).toBe(0);
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 
     await run();

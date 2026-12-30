@@ -80,6 +80,28 @@ export type OwnerTrial = Prisma.OwnerTrialModel
  */
 export type MemberDigest = Prisma.MemberDigestModel
 /**
+ * Model ReportBrand
+ * How an owner signs the reports for their clients. One for all their workspaces. The community edition never writes the
+ * next four tables.
+ */
+export type ReportBrand = Prisma.ReportBrandModel
+/**
+ * Model ClientReportProfile
+ * What the client of one workspace gets, and when. Dates follow the reporting timezone of the workspace.
+ */
+export type ClientReportProfile = Prisma.ClientReportProfileModel
+/**
+ * Model ClientReport
+ * One version of a report as the client gets it. It is never changed, a correction is a new version. It holds figures of
+ * its run, so it goes when the run goes: with the workspace, or when the data of a provider is deleted.
+ */
+export type ClientReport = Prisma.ClientReportModel
+/**
+ * Model ClientReportShare
+ * A read-only link to one version. With a recipient it is also the record of that delivery.
+ */
+export type ClientReportShare = Prisma.ClientReportShareModel
+/**
  * Model BillingAccountWorkspace
  * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
  */

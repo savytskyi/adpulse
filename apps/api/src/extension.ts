@@ -23,7 +23,7 @@ export type {
 export type { RequestWorkspaceContext } from './types';
 export { authenticate, requireStaffAccess } from './middleware/auth';
 export { requireWorkspaceHeader, requireWorkspaceOwner, resolveWorkspace } from './middleware/workspace';
-export { requireActiveSubscription } from './modules/adPulse/workspace/subscriptionAccess';
+export { requireAccessTo, requireActiveSubscription } from './modules/adPulse/workspace/subscriptionAccess';
 export { getWorkspaceTenantScope } from './modules/adPulse/workspace/workspaceScope';
 export type { AdPulseTenantScope } from './modules/adPulse/workspace/workspaceTenant';
 export { asyncHandler, BadRequestError, ConflictError, ForbiddenError, NotFoundError } from './middleware/errorHandler';
@@ -68,7 +68,7 @@ export { readOptionalReportRange } from './modules/adPulse/reportContract/report
 export { formatPeriodLabelFromRange, listDateRangeDays, resolveReportRanges, toUtcDate } from './modules/adPulse/reportContract/reportRanges';
 export { isCompleteDailySnapshot, isUsableHistoryRun } from './modules/adPulse/reportData/reportRunEligibility';
 export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope } from './modules/adPulse/reportData/reportScope';
-export { percentDelta } from './modules/adPulse/reportData/reportSummaries';
+export { formatMoney, percentDelta } from './modules/adPulse/reportData/reportSummaries';
 export { extractStoredReportSummary } from './modules/adPulse/reportData/storedRuns';
 export { accumulateMetricValues, createMetricAccumulator, finalizeMoneyMetrics } from './modules/adPulse/reportMetricPolicy';
 export type { MetricInputs } from './modules/adPulse/reportMetricPolicy';
@@ -78,3 +78,6 @@ export type { DateRange } from './modules/adPulse/types';
 // Personal scheduled emails, with the due rules of the scheduled reports.
 export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';
 export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerService';
+
+// Reports for clients. The figures and their formats stay those of the core.
+export type { CampaignReportRow, GeneratedReport, ReportDataWarning, ReportSummary } from './modules/adPulse/types';

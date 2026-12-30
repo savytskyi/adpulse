@@ -11,7 +11,7 @@ export { StatusBadge } from './components/StatusBadge';
 export { DateRangePicker } from './components/filters/DateRangePicker';
 
 /** Sends JSON and empty-response requests with the app session, workspace, and token refresh. */
-export { request, requestEmpty, storedReportsApi } from './lib/api';
+export { downloadFile, request, requestEmpty, storedReportsApi } from './lib/api';
 export { getStoredAttributionContext } from './lib/attribution';
 export { browserRoute } from './lib/browserRoutes';
 export { getQuickDateRange } from './lib/dateRanges';

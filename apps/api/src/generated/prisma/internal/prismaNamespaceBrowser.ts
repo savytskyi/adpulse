@@ -63,6 +63,10 @@ export const ModelName = {
   ProviderSyncCompletion: 'ProviderSyncCompletion',
   OwnerTrial: 'OwnerTrial',
   MemberDigest: 'MemberDigest',
+  ReportBrand: 'ReportBrand',
+  ClientReportProfile: 'ClientReportProfile',
+  ClientReport: 'ClientReport',
+  ClientReportShare: 'ClientReportShare',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -362,6 +366,74 @@ export const MemberDigestScalarFieldEnum = {
 } as const
 
 export type MemberDigestScalarFieldEnum = (typeof MemberDigestScalarFieldEnum)[keyof typeof MemberDigestScalarFieldEnum]
+
+
+export const ReportBrandScalarFieldEnum = {
+  ownerUserId: 'ownerUserId',
+  name: 'name',
+  color: 'color',
+  contactEmail: 'contactEmail',
+  contactDetails: 'contactDetails',
+  logo: 'logo',
+  logoType: 'logoType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReportBrandScalarFieldEnum = (typeof ReportBrandScalarFieldEnum)[keyof typeof ReportBrandScalarFieldEnum]
+
+
+export const ClientReportProfileScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  layout: 'layout',
+  recipients: 'recipients',
+  linkDays: 'linkDays',
+  isEnabled: 'isEnabled',
+  cadence: 'cadence',
+  weekday: 'weekday',
+  monthDay: 'monthDay',
+  deliveryTime: 'deliveryTime',
+  lastSlot: 'lastSlot',
+  lastError: 'lastError',
+  retryAt: 'retryAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientReportProfileScalarFieldEnum = (typeof ClientReportProfileScalarFieldEnum)[keyof typeof ClientReportProfileScalarFieldEnum]
+
+
+export const ClientReportScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  reportRunId: 'reportRunId',
+  version: 'version',
+  slot: 'slot',
+  document: 'document',
+  pdf: 'pdf',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientReportScalarFieldEnum = (typeof ClientReportScalarFieldEnum)[keyof typeof ClientReportScalarFieldEnum]
+
+
+export const ClientReportShareScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  clientReportId: 'clientReportId',
+  recipient: 'recipient',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  status: 'status',
+  attempts: 'attempts',
+  attemptedAt: 'attemptedAt',
+  retryAt: 'retryAt',
+  deliveredAt: 'deliveredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientReportShareScalarFieldEnum = (typeof ClientReportShareScalarFieldEnum)[keyof typeof ClientReportShareScalarFieldEnum]
 
 
 export const BillingAccountWorkspaceScalarFieldEnum = {
