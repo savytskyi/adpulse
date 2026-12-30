@@ -75,6 +75,9 @@ async function eraseUser(tx: Tx, userId: string) {
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true, deletedAt: true } });
   await tx.workspaceMember.deleteMany({ where: { userId } });
   if (user.email) await tx.workspaceInvitation.deleteMany({ where: { email: sameEmail(user.email) } });
+  await tx.connectionInvitation.deleteMany({
+    where: { OR: [{ acceptedByUserId: userId }, ...(user.email ? [{ recipientEmail: sameEmail(user.email) }] : [])] },
+  });
   await tx.refreshTokenSession.deleteMany({ where: { userId } });
   await tx.emailVerification.deleteMany({ where: { userId } });
   await tx.paymentMethod.deleteMany({ where: { userId } });

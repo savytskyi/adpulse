@@ -208,7 +208,7 @@ export async function startPlatformConnection(
     const now = new Date();
     const candidate = {
       ...tenantCreate(resolvedScope), id: randomUUID(), platform: platformSlugToDb[platform],
-      credentialRevision: 0, accountSyncRevision: 0, createdAt: now, updatedAt: now, lastSyncedAt: null,
+      credentialRevision: 0, accountSyncRevision: 0, importsSelectedOnly: false, createdAt: now, updatedAt: now, lastSyncedAt: null,
       ...previous, ...data,
     };
     const accounts = await listProviderAccounts(candidate);
@@ -285,6 +285,8 @@ export async function completePlatformConnection(
   code: string,
   redirectUri: string,
   state?: string,
+  /** `importsSelectedOnly` selects no account by itself and collects nothing from an account that nobody chose. */
+  { importsSelectedOnly = false }: { importsSelectedOnly?: boolean } = {},
 ) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
   await assertMayConnect(resolvedScope, platformValue);
@@ -335,6 +337,7 @@ export async function completePlatformConnection(
         metadata: toNullableJson(result.metadata),
         credentialRevision: { increment: 1 },
         lastSyncedAt: new Date(),
+        importsSelectedOnly,
       },
     });
     await applyAccountListing(tx, saved, accounts);

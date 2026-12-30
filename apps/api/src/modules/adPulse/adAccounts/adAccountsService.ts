@@ -34,8 +34,9 @@ export class AdAccountsService {
     code: string,
     redirectUri: string,
     state?: string,
+    options?: { importsSelectedOnly?: boolean },
   ) {
-    return completePlatformConnectionForUser(this.reportingService, scope, platformValue, code, redirectUri, state);
+    return completePlatformConnectionForUser(this.reportingService, scope, platformValue, code, redirectUri, state, options);
   }
 
   async selectAccounts(scope: AdPulseTenantScope, platformValue: string, accountIds: string[]) {

@@ -70,6 +70,17 @@ export type WorkspaceMember = Prisma.WorkspaceMemberModel
  */
 export type WorkspaceInvitation = Prisma.WorkspaceInvitationModel
 /**
+ * Model ConnectionInvitation
+ * A request to a person outside the workspace to connect accounts of their own. It gives no access to the workspace, so it
+ * is not a WorkspaceInvitation. The community edition never writes it.
+ */
+export type ConnectionInvitation = Prisma.ConnectionInvitationModel
+/**
+ * Model ConnectionInvitationStep
+ * One requested connector. The credentials are stored with the connection of the workspace and never here.
+ */
+export type ConnectionInvitationStep = Prisma.ConnectionInvitationStepModel
+/**
  * Model SubscriptionPlan
  * 
  */

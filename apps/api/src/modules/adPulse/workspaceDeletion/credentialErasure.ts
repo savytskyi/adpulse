@@ -22,6 +22,7 @@ export const credentialColumns: Record<string, readonly string[]> = {
   AudienceWebhookSecret: ['encryptedSecret', 'secretHash', 'secretPreview'],
   NotificationChannel: ['verificationToken'],
   WorkspaceInvitation: ['tokenHash'],
+  ConnectionInvitation: ['tokenHash'],
 };
 
 /** Looks like a secret by name, but is not one of a workspace. */
@@ -93,6 +94,7 @@ export async function eraseWorkspaceCredentials(tx: Client, workspaceId: string)
     await tx.trackingProviderConfig.deleteMany({ where }),
     await tx.notificationChannel.deleteMany({ where }),
     await tx.workspaceInvitation.deleteMany({ where }),
+    await tx.connectionInvitation.deleteMany({ where }),
   ];
   return erased.reduce((total, { count }) => total + count, 0);
 }

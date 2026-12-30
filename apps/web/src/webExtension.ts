@@ -29,6 +29,11 @@ export interface WebExtension {
   readonly accountMenuItems: ReadonlyArray<{ label: string; to: string; requiresWrite?: boolean; minWorkspaces?: number }>;
   readonly accessPrompt: AccessPrompt;
   /**
+   * Providers send every sign-in back to /app/integrations. An edition that started one for its own page returns the
+   * address of that page. With null the integrations page completes the sign-in for the selected workspace.
+   */
+  readonly resolveIntegrationCallback?: (params: URLSearchParams) => string | null;
+  /**
    * Reads the selected workspace's entitlement before mounting pages that require it. `canConnect` opens the
    * connection controls of a workspace that is not active yet. The API decides about every request again.
    */

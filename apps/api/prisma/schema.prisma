@@ -365,6 +365,8 @@ model User {
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
   acceptedWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationAccepter")
+  issuedConnectionInvitations ConnectionInvitation[] @relation("ConnectionInvitationIssuer")
+  receivedConnectionInvitations ConnectionInvitation[] @relation("ConnectionInvitationRecipient")
 
   // Add relations
   supportRequests SupportRequest[]
@@ -466,6 +468,7 @@ model Workspace {
   owner       User                  @relation("WorkspaceOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
   members     WorkspaceMember[]
   invitations WorkspaceInvitation[]
+  connectionInvitations ConnectionInvitation[]
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
   providerSyncCompletions ProviderSyncCompletion[]
@@ -600,6 +603,68 @@ model WorkspaceInvitation {
   @@index([workspaceId, email])
   @@index([email, status])
   // Raw SQL migration also enforces one pending invite per workspace/lower(email).
+}
+
+/// A request to a person outside the workspace to connect accounts of their own. It gives no access to the workspace, so it
+/// is not a WorkspaceInvitation. The community edition never writes it.
+model ConnectionInvitation {
+  id               String    @id @default(uuid())
+  workspaceId      String
+  issuedByUserId   String
+  /// Who asks, in the words of the issuer. Shown next to the verified name and address of the issuer.
+  requesterName    String    @db.VarChar(120)
+  /// In lower case. Only a person with this verified address can accept.
+  recipientEmail   String
+  tokenHash        String    @unique
+  acceptedByUserId String?
+  acceptedAt       DateTime?
+  expiresAt        DateTime
+  /// Ended by the workspace.
+  revokedAt        DateTime?
+  /// Ended by the recipient.
+  declinedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  workspace      Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  issuedByUser   User                       @relation("ConnectionInvitationIssuer", fields: [issuedByUserId], references: [id], onDelete: Cascade)
+  acceptedByUser User?                      @relation("ConnectionInvitationRecipient", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+  steps          ConnectionInvitationStep[]
+
+  @@index([workspaceId, createdAt])
+  @@index([recipientEmail])
+  @@index([issuedByUserId])
+  @@index([acceptedByUserId])
+}
+
+enum ConnectionInvitationStepStatus {
+  PENDING
+  CHOOSING_ACCOUNTS
+  COMPLETED
+}
+
+/// One requested connector. The credentials are stored with the connection of the workspace and never here.
+model ConnectionInvitationStep {
+  id             String                         @id @default(uuid())
+  invitationId   String
+  connector      String
+  status         ConnectionInvitationStepStatus @default(PENDING)
+  /// The digest of the last OAuth state that was handed out for this step. It ties a callback to this invitation.
+  stateHash      String?                        @unique
+  stateExpiresAt DateTime?
+  /// Set when the callback of that state arrives, so that it counts once.
+  stateUsedAt    DateTime?
+  /// Tells whether the connection is still the one that this step made.
+  connectionKey  String?
+  /// Why the last attempt did not finish, such as "denied".
+  problem        String?
+  completedAt    DateTime?
+  createdAt      DateTime                       @default(now())
+  updatedAt      DateTime                       @updatedAt
+
+  invitation ConnectionInvitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@unique([invitationId, connector])
 }
 
 model SubscriptionPlan {
@@ -848,6 +913,9 @@ model PlatformConnection {
   tokenExpiresAt        DateTime?
   credentialRevision    Int                      @default(0)
   accountSyncRevision   Int                      @default(0)
+  /// The daily import normally collects every listed account, so that a later choice has history. With this, it collects only
+  /// the chosen ones. For a sign-in of somebody who agreed to nothing more.
+  importsSelectedOnly   Boolean                  @default(false)
   status                PlatformConnectionStatus @default(DISCONNECTED)
   lastSyncedAt          DateTime?
   reconnectRequiredAt   DateTime?

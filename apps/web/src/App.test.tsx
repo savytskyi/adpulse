@@ -335,6 +335,27 @@ describe('App routing', () => {
     expect(await screen.findByText('Edition page')).toBeInTheDocument();
     vi.restoreAllMocks();
   });
+
+  it('hands a provider callback to the edition that started it, and all others to the integrations page', async () => {
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension,
+      appRoutes: [{ path: 'connect', element: <p>Edition page</p> }],
+      resolveIntegrationCallback: (params) => (params.get('state') === 'own' ? '/app/connect?state=own' : null),
+    });
+    mockUseAuth.mockReturnValue({ token: 'token', user: { id: 'user-1' }, loading: false });
+    window.history.replaceState({}, '', '/app/integrations?platform=meta&code=a&state=other');
+    const { unmount } = render(<App />);
+    expect(await screen.findByText('Integrations screen')).toBeInTheDocument();
+    unmount();
+
+    window.history.replaceState({}, '', '/app/integrations?platform=meta&code=a&state=own');
+    render(<App />);
+    expect(await screen.findByText('Edition page')).toBeInTheDocument();
+    expect(screen.queryByText('Integrations screen')).not.toBeInTheDocument();
+    expect(window.location.search).toBe('?state=own');
+    vi.restoreAllMocks();
+  });
+
   it.each([
     ['/register', 'Registration unavailable', 'Register screen'],
     ['/forgot-password', 'Password reset unavailable', 'Forgot password screen'],
