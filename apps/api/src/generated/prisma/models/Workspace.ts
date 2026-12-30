@@ -222,6 +222,7 @@ export type WorkspaceWhereInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionListRelationFilter
   costs?: Prisma.WorkspaceCostListRelationFilter
   costSettings?: Prisma.XOR<Prisma.WorkspaceCostSettingsNullableScalarRelationFilter, Prisma.WorkspaceCostSettingsWhereInput> | null
+  derivedResults?: Prisma.DerivedResultListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingListRelationFilter
   platformConnections?: Prisma.PlatformConnectionListRelationFilter
@@ -317,6 +318,7 @@ export type WorkspaceOrderByWithRelationInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionOrderByRelationAggregateInput
   costs?: Prisma.WorkspaceCostOrderByRelationAggregateInput
   costSettings?: Prisma.WorkspaceCostSettingsOrderByWithRelationInput
+  derivedResults?: Prisma.DerivedResultOrderByRelationAggregateInput
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingOrderByRelationAggregateInput
   platformConnections?: Prisma.PlatformConnectionOrderByRelationAggregateInput
@@ -416,6 +418,7 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   providerSyncCompletions?: Prisma.ProviderSyncCompletionListRelationFilter
   costs?: Prisma.WorkspaceCostListRelationFilter
   costSettings?: Prisma.XOR<Prisma.WorkspaceCostSettingsNullableScalarRelationFilter, Prisma.WorkspaceCostSettingsWhereInput> | null
+  derivedResults?: Prisma.DerivedResultListRelationFilter
   transactions?: Prisma.TransactionListRelationFilter
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingListRelationFilter
   platformConnections?: Prisma.PlatformConnectionListRelationFilter
@@ -540,6 +543,7 @@ export type WorkspaceCreateInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -634,6 +638,7 @@ export type WorkspaceUncheckedCreateInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -728,6 +733,7 @@ export type WorkspaceUpdateInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -822,6 +828,7 @@ export type WorkspaceUncheckedUpdateInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1177,6 +1184,20 @@ export type WorkspaceUpdateOneRequiredWithoutCostSettingsNestedInput = {
   upsert?: Prisma.WorkspaceUpsertWithoutCostSettingsInput
   connect?: Prisma.WorkspaceWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutCostSettingsInput, Prisma.WorkspaceUpdateWithoutCostSettingsInput>, Prisma.WorkspaceUncheckedUpdateWithoutCostSettingsInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutDerivedResultsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedCreateWithoutDerivedResultsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutDerivedResultsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutDerivedResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedCreateWithoutDerivedResultsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutDerivedResultsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutDerivedResultsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutDerivedResultsInput, Prisma.WorkspaceUpdateWithoutDerivedResultsInput>, Prisma.WorkspaceUncheckedUpdateWithoutDerivedResultsInput>
 }
 
 export type WorkspaceCreateNestedOneWithoutBillingAccountInput = {
@@ -2205,6 +2226,7 @@ export type WorkspaceCreateWithoutOwnerInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -2298,6 +2320,7 @@ export type WorkspaceUncheckedCreateWithoutOwnerInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2433,6 +2456,7 @@ export type WorkspaceCreateWithoutAhrefsDomainRatingsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
@@ -2526,6 +2550,7 @@ export type WorkspaceUncheckedCreateWithoutAhrefsDomainRatingsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2635,6 +2660,7 @@ export type WorkspaceUpdateWithoutAhrefsDomainRatingsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
@@ -2728,6 +2754,7 @@ export type WorkspaceUncheckedUpdateWithoutAhrefsDomainRatingsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -2820,6 +2847,7 @@ export type WorkspaceCreateWithoutMembersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -2913,6 +2941,7 @@ export type WorkspaceUncheckedCreateWithoutMembersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3022,6 +3051,7 @@ export type WorkspaceUpdateWithoutMembersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -3115,6 +3145,7 @@ export type WorkspaceUncheckedUpdateWithoutMembersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3208,6 +3239,7 @@ export type WorkspaceCreateWithoutInvitationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -3301,6 +3333,7 @@ export type WorkspaceUncheckedCreateWithoutInvitationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3410,6 +3443,7 @@ export type WorkspaceUpdateWithoutInvitationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -3503,6 +3537,7 @@ export type WorkspaceUncheckedUpdateWithoutInvitationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3596,6 +3631,7 @@ export type WorkspaceCreateWithoutSubscriptionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -3689,6 +3725,7 @@ export type WorkspaceUncheckedCreateWithoutSubscriptionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3798,6 +3835,7 @@ export type WorkspaceUpdateWithoutSubscriptionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -3891,6 +3929,7 @@ export type WorkspaceUncheckedUpdateWithoutSubscriptionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3984,6 +4023,7 @@ export type WorkspaceCreateWithoutProviderSyncCompletionsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -4077,6 +4117,7 @@ export type WorkspaceUncheckedCreateWithoutProviderSyncCompletionsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4186,6 +4227,7 @@ export type WorkspaceUpdateWithoutProviderSyncCompletionsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -4279,6 +4321,7 @@ export type WorkspaceUncheckedUpdateWithoutProviderSyncCompletionsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4373,6 +4416,7 @@ export type WorkspaceCreateWithoutClientReportProfileInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -4466,6 +4510,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportProfileInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4575,6 +4620,7 @@ export type WorkspaceUpdateWithoutClientReportProfileInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -4668,6 +4714,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportProfileInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4761,6 +4808,7 @@ export type WorkspaceCreateWithoutClientReportsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -4854,6 +4902,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4963,6 +5012,7 @@ export type WorkspaceUpdateWithoutClientReportsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -5056,6 +5106,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5149,6 +5200,7 @@ export type WorkspaceCreateWithoutClientReportSharesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -5242,6 +5294,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportSharesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5351,6 +5404,7 @@ export type WorkspaceUpdateWithoutClientReportSharesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -5444,6 +5498,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportSharesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5536,6 +5591,7 @@ export type WorkspaceCreateWithoutCostsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -5629,6 +5685,7 @@ export type WorkspaceUncheckedCreateWithoutCostsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5738,6 +5795,7 @@ export type WorkspaceUpdateWithoutCostsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -5831,6 +5889,7 @@ export type WorkspaceUncheckedUpdateWithoutCostsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5924,6 +5983,7 @@ export type WorkspaceCreateWithoutCostSettingsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -6017,6 +6077,7 @@ export type WorkspaceUncheckedCreateWithoutCostSettingsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6126,6 +6187,7 @@ export type WorkspaceUpdateWithoutCostSettingsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -6219,6 +6281,399 @@ export type WorkspaceUncheckedUpdateWithoutCostSettingsInput = {
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientReportProfile?: Prisma.ClientReportProfileUncheckedUpdateOneWithoutWorkspaceNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientReportShares?: Prisma.ClientReportShareUncheckedUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutDerivedResultsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
+  costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
+  costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunCreateNestedManyWithoutWorkspaceInput
+  clientReportProfile?: Prisma.ClientReportProfileCreateNestedOneWithoutWorkspaceInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutWorkspaceInput
+  clientReportShares?: Prisma.ClientReportShareCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutDerivedResultsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  ownerUserId: string
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
+  costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
+  costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientReportProfile?: Prisma.ClientReportProfileUncheckedCreateNestedOneWithoutWorkspaceInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientReportShares?: Prisma.ClientReportShareUncheckedCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionUncheckedCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutDerivedResultsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedCreateWithoutDerivedResultsInput>
+}
+
+export type WorkspaceUpsertWithoutDerivedResultsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedUpdateWithoutDerivedResultsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedCreateWithoutDerivedResultsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutDerivedResultsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutDerivedResultsInput, Prisma.WorkspaceUncheckedUpdateWithoutDerivedResultsInput>
+}
+
+export type WorkspaceUpdateWithoutDerivedResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
+  costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
+  costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUpdateManyWithoutWorkspaceNestedInput
+  clientReportProfile?: Prisma.ClientReportProfileUpdateOneWithoutWorkspaceNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutWorkspaceNestedInput
+  clientReportShares?: Prisma.ClientReportShareUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutDerivedResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
+  costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6312,6 +6767,7 @@ export type WorkspaceCreateWithoutBillingAccountInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -6405,6 +6861,7 @@ export type WorkspaceUncheckedCreateWithoutBillingAccountInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6514,6 +6971,7 @@ export type WorkspaceUpdateWithoutBillingAccountInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -6607,6 +7065,7 @@ export type WorkspaceUncheckedUpdateWithoutBillingAccountInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6701,6 +7160,7 @@ export type WorkspaceCreateWithoutTransactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
@@ -6794,6 +7254,7 @@ export type WorkspaceUncheckedCreateWithoutTransactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6903,6 +7364,7 @@ export type WorkspaceUpdateWithoutTransactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
@@ -6996,6 +7458,7 @@ export type WorkspaceUncheckedUpdateWithoutTransactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7089,6 +7552,7 @@ export type WorkspaceCreateWithoutPlatformConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
@@ -7182,6 +7646,7 @@ export type WorkspaceUncheckedCreateWithoutPlatformConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7291,6 +7756,7 @@ export type WorkspaceUpdateWithoutPlatformConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
@@ -7384,6 +7850,7 @@ export type WorkspaceUncheckedUpdateWithoutPlatformConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7477,6 +7944,7 @@ export type WorkspaceCreateWithoutPaymentIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -7570,6 +8038,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7679,6 +8148,7 @@ export type WorkspaceUpdateWithoutPaymentIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -7772,6 +8242,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7865,6 +8336,7 @@ export type WorkspaceCreateWithoutPaymentWebhookEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -7958,6 +8430,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentWebhookEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8067,6 +8540,7 @@ export type WorkspaceUpdateWithoutPaymentWebhookEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -8160,6 +8634,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentWebhookEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8253,6 +8728,7 @@ export type WorkspaceCreateWithoutPaymentRecordsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -8346,6 +8822,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRecordsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8455,6 +8932,7 @@ export type WorkspaceUpdateWithoutPaymentRecordsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -8548,6 +9026,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRecordsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8641,6 +9120,7 @@ export type WorkspaceCreateWithoutShopifyRedactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -8734,6 +9214,7 @@ export type WorkspaceUncheckedCreateWithoutShopifyRedactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8843,6 +9324,7 @@ export type WorkspaceUpdateWithoutShopifyRedactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -8936,6 +9418,7 @@ export type WorkspaceUncheckedUpdateWithoutShopifyRedactionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9029,6 +9512,7 @@ export type WorkspaceCreateWithoutPaymentRefundsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -9122,6 +9606,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRefundsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9231,6 +9716,7 @@ export type WorkspaceUpdateWithoutPaymentRefundsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -9324,6 +9810,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRefundsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9417,6 +9904,7 @@ export type WorkspaceCreateWithoutAttributionProviderAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -9510,6 +9998,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionProviderAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9619,6 +10108,7 @@ export type WorkspaceUpdateWithoutAttributionProviderAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -9712,6 +10202,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionProviderAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9805,6 +10296,7 @@ export type WorkspaceCreateWithoutAttributionAppsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -9898,6 +10390,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionAppsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10007,6 +10500,7 @@ export type WorkspaceUpdateWithoutAttributionAppsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -10100,6 +10594,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionAppsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10193,6 +10688,7 @@ export type WorkspaceCreateWithoutAttributionTouchpointsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -10286,6 +10782,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionTouchpointsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10395,6 +10892,7 @@ export type WorkspaceUpdateWithoutAttributionTouchpointsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -10488,6 +10986,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionTouchpointsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10581,6 +11080,7 @@ export type WorkspaceCreateWithoutAttributionEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -10674,6 +11174,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10783,6 +11284,7 @@ export type WorkspaceUpdateWithoutAttributionEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -10876,6 +11378,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10969,6 +11472,7 @@ export type WorkspaceCreateWithoutAttributionCohortsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -11062,6 +11566,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionCohortsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11171,6 +11676,7 @@ export type WorkspaceUpdateWithoutAttributionCohortsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -11264,6 +11770,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionCohortsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11357,6 +11864,7 @@ export type WorkspaceCreateWithoutAttributionLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -11450,6 +11958,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11559,6 +12068,7 @@ export type WorkspaceUpdateWithoutAttributionLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -11652,6 +12162,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11745,6 +12256,7 @@ export type WorkspaceCreateWithoutSocialAudienceAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -11838,6 +12350,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceAuthConnectionsInput = 
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11947,6 +12460,7 @@ export type WorkspaceUpdateWithoutSocialAudienceAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -12040,6 +12554,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceAuthConnectionsInput = 
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12133,6 +12648,7 @@ export type WorkspaceCreateWithoutSocialAudienceConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -12226,6 +12742,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12335,6 +12852,7 @@ export type WorkspaceUpdateWithoutSocialAudienceConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -12428,6 +12946,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12521,6 +13040,7 @@ export type WorkspaceCreateWithoutMessagingConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -12614,6 +13134,7 @@ export type WorkspaceUncheckedCreateWithoutMessagingConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12723,6 +13244,7 @@ export type WorkspaceUpdateWithoutMessagingConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -12816,6 +13338,7 @@ export type WorkspaceUncheckedUpdateWithoutMessagingConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12909,6 +13432,7 @@ export type WorkspaceCreateWithoutSocialAudienceDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -13002,6 +13526,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13111,6 +13636,7 @@ export type WorkspaceUpdateWithoutSocialAudienceDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -13204,6 +13730,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13297,6 +13824,7 @@ export type WorkspaceCreateWithoutOrganicSocialAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -13390,6 +13918,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13499,6 +14028,7 @@ export type WorkspaceUpdateWithoutOrganicSocialAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -13592,6 +14122,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialAuthConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13685,6 +14216,7 @@ export type WorkspaceCreateWithoutOrganicSocialConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -13778,6 +14310,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13887,6 +14420,7 @@ export type WorkspaceUpdateWithoutOrganicSocialConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -13980,6 +14514,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14073,6 +14608,7 @@ export type WorkspaceCreateWithoutOrganicSocialDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -14166,6 +14702,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14275,6 +14812,7 @@ export type WorkspaceUpdateWithoutOrganicSocialDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -14368,6 +14906,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialDailyMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14461,6 +15000,7 @@ export type WorkspaceCreateWithoutAdAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -14554,6 +15094,7 @@ export type WorkspaceUncheckedCreateWithoutAdAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14663,6 +15204,7 @@ export type WorkspaceUpdateWithoutAdAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -14756,6 +15298,7 @@ export type WorkspaceUncheckedUpdateWithoutAdAccountsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14849,6 +15392,7 @@ export type WorkspaceCreateWithoutNotificationChannelsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -14942,6 +15486,7 @@ export type WorkspaceUncheckedCreateWithoutNotificationChannelsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15051,6 +15596,7 @@ export type WorkspaceUpdateWithoutNotificationChannelsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -15144,6 +15690,7 @@ export type WorkspaceUncheckedUpdateWithoutNotificationChannelsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15237,6 +15784,7 @@ export type WorkspaceCreateWithoutTelegramIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -15330,6 +15878,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15439,6 +15988,7 @@ export type WorkspaceUpdateWithoutTelegramIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -15532,6 +16082,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramIntegrationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15625,6 +16176,7 @@ export type WorkspaceCreateWithoutTelegramCustomerBotSendersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -15718,6 +16270,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramCustomerBotSendersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15827,6 +16380,7 @@ export type WorkspaceUpdateWithoutTelegramCustomerBotSendersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -15920,6 +16474,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramCustomerBotSendersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16013,6 +16568,7 @@ export type WorkspaceCreateWithoutTelegramChatConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -16106,6 +16662,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramChatConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16215,6 +16772,7 @@ export type WorkspaceUpdateWithoutTelegramChatConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -16308,6 +16866,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramChatConnectionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16401,6 +16960,7 @@ export type WorkspaceCreateWithoutTelegramTrackedLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -16494,6 +17054,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramTrackedLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16603,6 +17164,7 @@ export type WorkspaceUpdateWithoutTelegramTrackedLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -16696,6 +17258,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramTrackedLinksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16789,6 +17352,7 @@ export type WorkspaceCreateWithoutTelegramInboundEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -16882,6 +17446,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramInboundEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16991,6 +17556,7 @@ export type WorkspaceUpdateWithoutTelegramInboundEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -17084,6 +17650,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramInboundEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17177,6 +17744,7 @@ export type WorkspaceCreateWithoutTelegramDailyAggregatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -17270,6 +17838,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramDailyAggregatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17379,6 +17948,7 @@ export type WorkspaceUpdateWithoutTelegramDailyAggregatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -17472,6 +18042,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramDailyAggregatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17565,6 +18136,7 @@ export type WorkspaceCreateWithoutTelegramRedirectClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -17658,6 +18230,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramRedirectClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17767,6 +18340,7 @@ export type WorkspaceUpdateWithoutTelegramRedirectClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -17860,6 +18434,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramRedirectClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17953,6 +18528,7 @@ export type WorkspaceCreateWithoutSmartLinkPagesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -18046,6 +18622,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPagesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18155,6 +18732,7 @@ export type WorkspaceUpdateWithoutSmartLinkPagesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -18248,6 +18826,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPagesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18341,6 +18920,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVariantsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -18434,6 +19014,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVariantsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18543,6 +19124,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVariantsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -18636,6 +19218,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVariantsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18729,6 +19312,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtasInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -18822,6 +19406,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtasInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18931,6 +19516,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtasInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -19024,6 +19610,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtasInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19117,6 +19704,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVisitsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -19210,6 +19798,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVisitsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19319,6 +19908,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVisitsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -19412,6 +20002,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVisitsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19505,6 +20096,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtaClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -19598,6 +20190,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtaClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19707,6 +20300,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtaClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -19800,6 +20394,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtaClicksInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19893,6 +20488,7 @@ export type WorkspaceCreateWithoutSmartLinkTrackingTokensInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -19986,6 +20582,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkTrackingTokensInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20095,6 +20692,7 @@ export type WorkspaceUpdateWithoutSmartLinkTrackingTokensInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -20188,6 +20786,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkTrackingTokensInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20281,6 +20880,7 @@ export type WorkspaceCreateWithoutTrackingProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -20374,6 +20974,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20483,6 +21084,7 @@ export type WorkspaceUpdateWithoutTrackingProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -20576,6 +21178,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20669,6 +21272,7 @@ export type WorkspaceCreateWithoutTrackingProviderConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -20762,6 +21366,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProviderConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20871,6 +21476,7 @@ export type WorkspaceUpdateWithoutTrackingProviderConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -20964,6 +21570,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProviderConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21057,6 +21664,7 @@ export type WorkspaceCreateWithoutSmartLinkPageEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -21150,6 +21758,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21259,6 +21868,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -21352,6 +21962,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21445,6 +22056,7 @@ export type WorkspaceCreateWithoutSmartLinkPageExperimentsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -21538,6 +22150,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageExperimentsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21647,6 +22260,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageExperimentsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -21740,6 +22354,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageExperimentsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21833,6 +22448,7 @@ export type WorkspaceCreateWithoutSmartLinkPageRoutingRulesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -21926,6 +22542,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageRoutingRulesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22035,6 +22652,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageRoutingRulesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -22128,6 +22746,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageRoutingRulesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22221,6 +22840,7 @@ export type WorkspaceCreateWithoutSmartLinkPageInsightsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -22314,6 +22934,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageInsightsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22423,6 +23044,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageInsightsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -22516,6 +23138,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageInsightsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22609,6 +23232,7 @@ export type WorkspaceCreateWithoutAttributedConversionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -22702,6 +23326,7 @@ export type WorkspaceUncheckedCreateWithoutAttributedConversionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22811,6 +23436,7 @@ export type WorkspaceUpdateWithoutAttributedConversionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -22904,6 +23530,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributedConversionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22997,6 +23624,7 @@ export type WorkspaceCreateWithoutAudiencePeopleInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -23090,6 +23718,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePeopleInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23199,6 +23828,7 @@ export type WorkspaceUpdateWithoutAudiencePeopleInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -23292,6 +23922,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePeopleInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23385,6 +24016,7 @@ export type WorkspaceCreateWithoutAudiencePersonIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -23478,6 +24110,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePersonIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23587,6 +24220,7 @@ export type WorkspaceUpdateWithoutAudiencePersonIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -23680,6 +24314,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePersonIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23773,6 +24408,7 @@ export type WorkspaceCreateWithoutAudienceSourcesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -23866,6 +24502,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceSourcesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23975,6 +24612,7 @@ export type WorkspaceUpdateWithoutAudienceSourcesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -24068,6 +24706,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceSourcesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24161,6 +24800,7 @@ export type WorkspaceCreateWithoutAudienceMembershipsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -24254,6 +24894,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceMembershipsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24363,6 +25004,7 @@ export type WorkspaceUpdateWithoutAudienceMembershipsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -24456,6 +25098,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceMembershipsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24549,6 +25192,7 @@ export type WorkspaceCreateWithoutPersonEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -24642,6 +25286,7 @@ export type WorkspaceUncheckedCreateWithoutPersonEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24751,6 +25396,7 @@ export type WorkspaceUpdateWithoutPersonEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -24844,6 +25490,7 @@ export type WorkspaceUncheckedUpdateWithoutPersonEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24937,6 +25584,7 @@ export type WorkspaceCreateWithoutAudienceWebhookSecretsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -25030,6 +25678,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceWebhookSecretsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25139,6 +25788,7 @@ export type WorkspaceUpdateWithoutAudienceWebhookSecretsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -25232,6 +25882,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceWebhookSecretsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25325,6 +25976,7 @@ export type WorkspaceCreateWithoutAudienceAuditLogsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -25418,6 +26070,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceAuditLogsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25527,6 +26180,7 @@ export type WorkspaceUpdateWithoutAudienceAuditLogsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -25620,6 +26274,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceAuditLogsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25713,6 +26368,7 @@ export type WorkspaceCreateWithoutAudiencePossibleDuplicatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -25806,6 +26462,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePossibleDuplicatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25915,6 +26572,7 @@ export type WorkspaceUpdateWithoutAudiencePossibleDuplicatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -26008,6 +26666,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePossibleDuplicatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26101,6 +26760,7 @@ export type WorkspaceCreateWithoutReportConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -26194,6 +26854,7 @@ export type WorkspaceUncheckedCreateWithoutReportConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26303,6 +26964,7 @@ export type WorkspaceUpdateWithoutReportConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -26396,6 +27058,7 @@ export type WorkspaceUncheckedUpdateWithoutReportConfigsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26489,6 +27152,7 @@ export type WorkspaceCreateWithoutScheduledReportDeliveriesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -26582,6 +27246,7 @@ export type WorkspaceUncheckedCreateWithoutScheduledReportDeliveriesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26691,6 +27356,7 @@ export type WorkspaceUpdateWithoutScheduledReportDeliveriesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -26784,6 +27450,7 @@ export type WorkspaceUncheckedUpdateWithoutScheduledReportDeliveriesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26877,6 +27544,7 @@ export type WorkspaceCreateWithoutOperatorAlertStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -26970,6 +27638,7 @@ export type WorkspaceUncheckedCreateWithoutOperatorAlertStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27079,6 +27748,7 @@ export type WorkspaceUpdateWithoutOperatorAlertStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -27172,6 +27842,7 @@ export type WorkspaceUncheckedUpdateWithoutOperatorAlertStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27265,6 +27936,7 @@ export type WorkspaceCreateWithoutReportRunsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -27358,6 +28030,7 @@ export type WorkspaceUncheckedCreateWithoutReportRunsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27467,6 +28140,7 @@ export type WorkspaceUpdateWithoutReportRunsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -27560,6 +28234,7 @@ export type WorkspaceUncheckedUpdateWithoutReportRunsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27653,6 +28328,7 @@ export type WorkspaceCreateWithoutChangeMarkersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -27746,6 +28422,7 @@ export type WorkspaceUncheckedCreateWithoutChangeMarkersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27855,6 +28532,7 @@ export type WorkspaceUpdateWithoutChangeMarkersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -27948,6 +28626,7 @@ export type WorkspaceUncheckedUpdateWithoutChangeMarkersInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28041,6 +28720,7 @@ export type WorkspaceCreateWithoutDailyInsightSnapshotsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -28134,6 +28814,7 @@ export type WorkspaceUncheckedCreateWithoutDailyInsightSnapshotsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28243,6 +28924,7 @@ export type WorkspaceUpdateWithoutDailyInsightSnapshotsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -28336,6 +29018,7 @@ export type WorkspaceUncheckedUpdateWithoutDailyInsightSnapshotsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28429,6 +29112,7 @@ export type WorkspaceCreateWithoutReportCampaignRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -28522,6 +29206,7 @@ export type WorkspaceUncheckedCreateWithoutReportCampaignRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28631,6 +29316,7 @@ export type WorkspaceUpdateWithoutReportCampaignRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -28724,6 +29410,7 @@ export type WorkspaceUncheckedUpdateWithoutReportCampaignRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28817,6 +29504,7 @@ export type WorkspaceCreateWithoutReportMetricRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -28910,6 +29598,7 @@ export type WorkspaceUncheckedCreateWithoutReportMetricRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29019,6 +29708,7 @@ export type WorkspaceUpdateWithoutReportMetricRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -29112,6 +29802,7 @@ export type WorkspaceUncheckedUpdateWithoutReportMetricRowsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29205,6 +29896,7 @@ export type WorkspaceCreateWithoutAdPulseDailyAdMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -29298,6 +29990,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyAdMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29407,6 +30100,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyAdMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -29500,6 +30194,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyAdMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29593,6 +30288,7 @@ export type WorkspaceCreateWithoutAdPulseDailyConversionMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -29686,6 +30382,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyConversionMetricsInput = 
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29795,6 +30492,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyConversionMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -29888,6 +30586,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyConversionMetricsInput = 
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29981,6 +30680,7 @@ export type WorkspaceCreateWithoutAdPulseDailyPaymentMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -30074,6 +30774,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyPaymentMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30183,6 +30884,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -30276,6 +30978,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30369,6 +31072,7 @@ export type WorkspaceCreateWithoutAdPulseDailySyncStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -30462,6 +31166,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailySyncStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30571,6 +31276,7 @@ export type WorkspaceUpdateWithoutAdPulseDailySyncStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -30664,6 +31370,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailySyncStatesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30757,6 +31464,7 @@ export type WorkspaceCreateWithoutUserAttributionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -30850,6 +31558,7 @@ export type WorkspaceUncheckedCreateWithoutUserAttributionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30959,6 +31668,7 @@ export type WorkspaceUpdateWithoutUserAttributionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -31052,6 +31762,7 @@ export type WorkspaceUncheckedUpdateWithoutUserAttributionsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31145,6 +31856,7 @@ export type WorkspaceCreateWithoutAdPulseIdentityProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -31238,6 +31950,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseIdentityProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31347,6 +32060,7 @@ export type WorkspaceUpdateWithoutAdPulseIdentityProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -31440,6 +32154,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseIdentityProfilesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31533,6 +32248,7 @@ export type WorkspaceCreateWithoutAdPulseExternalIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -31626,6 +32342,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseExternalIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31735,6 +32452,7 @@ export type WorkspaceUpdateWithoutAdPulseExternalIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -31828,6 +32546,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseExternalIdentitiesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31921,6 +32640,7 @@ export type WorkspaceCreateWithoutAdPulseAttributionTouchesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -32014,6 +32734,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseAttributionTouchesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -32123,6 +32844,7 @@ export type WorkspaceUpdateWithoutAdPulseAttributionTouchesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -32216,6 +32938,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseAttributionTouchesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32309,6 +33032,7 @@ export type WorkspaceCreateWithoutConversationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -32402,6 +33126,7 @@ export type WorkspaceUncheckedCreateWithoutConversationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -32511,6 +33236,7 @@ export type WorkspaceUpdateWithoutConversationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -32604,6 +33330,7 @@ export type WorkspaceUncheckedUpdateWithoutConversationsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32697,6 +33424,7 @@ export type WorkspaceCreateWithoutAdPulsePurchasesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -32790,6 +33518,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchasesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -32899,6 +33628,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchasesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -32992,6 +33722,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchasesInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -33085,6 +33816,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseAttributionCreditsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -33178,6 +33910,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseAttributionCreditsInpu
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -33287,6 +34020,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseAttributionCreditsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -33380,6 +34114,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseAttributionCreditsInpu
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -33473,6 +34208,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -33566,6 +34302,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -33675,6 +34412,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -33768,6 +34506,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -33861,6 +34600,7 @@ export type WorkspaceCreateWithoutAdPulseEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
@@ -33954,6 +34694,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   costs?: Prisma.WorkspaceCostUncheckedCreateNestedManyWithoutWorkspaceInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedCreateNestedOneWithoutWorkspaceInput
+  derivedResults?: Prisma.DerivedResultUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
   platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -34063,6 +34804,7 @@ export type WorkspaceUpdateWithoutAdPulseEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -34156,6 +34898,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseEventsInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -34259,6 +35002,7 @@ export type WorkspaceUpdateWithoutOwnerInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
@@ -34352,6 +35096,7 @@ export type WorkspaceUncheckedUpdateWithoutOwnerInput = {
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   costs?: Prisma.WorkspaceCostUncheckedUpdateManyWithoutWorkspaceNestedInput
   costSettings?: Prisma.WorkspaceCostSettingsUncheckedUpdateOneWithoutWorkspaceNestedInput
+  derivedResults?: Prisma.DerivedResultUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
   platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -34451,6 +35196,7 @@ export type WorkspaceCountOutputType = {
   subscriptions: number
   providerSyncCompletions: number
   costs: number
+  derivedResults: number
   transactions: number
   ahrefsDomainRatings: number
   platformConnections: number
@@ -34533,6 +35279,7 @@ export type WorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   subscriptions?: boolean | WorkspaceCountOutputTypeCountSubscriptionsArgs
   providerSyncCompletions?: boolean | WorkspaceCountOutputTypeCountProviderSyncCompletionsArgs
   costs?: boolean | WorkspaceCountOutputTypeCountCostsArgs
+  derivedResults?: boolean | WorkspaceCountOutputTypeCountDerivedResultsArgs
   transactions?: boolean | WorkspaceCountOutputTypeCountTransactionsArgs
   ahrefsDomainRatings?: boolean | WorkspaceCountOutputTypeCountAhrefsDomainRatingsArgs
   platformConnections?: boolean | WorkspaceCountOutputTypeCountPlatformConnectionsArgs
@@ -34652,6 +35399,13 @@ export type WorkspaceCountOutputTypeCountProviderSyncCompletionsArgs<ExtArgs ext
  */
 export type WorkspaceCountOutputTypeCountCostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WorkspaceCostWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountDerivedResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DerivedResultWhereInput
 }
 
 /**
@@ -35191,6 +35945,7 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   providerSyncCompletions?: boolean | Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>
   costs?: boolean | Prisma.Workspace$costsArgs<ExtArgs>
   costSettings?: boolean | Prisma.Workspace$costSettingsArgs<ExtArgs>
+  derivedResults?: boolean | Prisma.Workspace$derivedResultsArgs<ExtArgs>
   transactions?: boolean | Prisma.Workspace$transactionsArgs<ExtArgs>
   ahrefsDomainRatings?: boolean | Prisma.Workspace$ahrefsDomainRatingsArgs<ExtArgs>
   platformConnections?: boolean | Prisma.Workspace$platformConnectionsArgs<ExtArgs>
@@ -35317,6 +36072,7 @@ export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   providerSyncCompletions?: boolean | Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>
   costs?: boolean | Prisma.Workspace$costsArgs<ExtArgs>
   costSettings?: boolean | Prisma.Workspace$costSettingsArgs<ExtArgs>
+  derivedResults?: boolean | Prisma.Workspace$derivedResultsArgs<ExtArgs>
   transactions?: boolean | Prisma.Workspace$transactionsArgs<ExtArgs>
   ahrefsDomainRatings?: boolean | Prisma.Workspace$ahrefsDomainRatingsArgs<ExtArgs>
   platformConnections?: boolean | Prisma.Workspace$platformConnectionsArgs<ExtArgs>
@@ -35412,6 +36168,7 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     providerSyncCompletions: Prisma.$ProviderSyncCompletionPayload<ExtArgs>[]
     costs: Prisma.$WorkspaceCostPayload<ExtArgs>[]
     costSettings: Prisma.$WorkspaceCostSettingsPayload<ExtArgs> | null
+    derivedResults: Prisma.$DerivedResultPayload<ExtArgs>[]
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     ahrefsDomainRatings: Prisma.$AhrefsDomainRatingPayload<ExtArgs>[]
     platformConnections: Prisma.$PlatformConnectionPayload<ExtArgs>[]
@@ -35903,6 +36660,7 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
   providerSyncCompletions<T extends Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProviderSyncCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costs<T extends Prisma.Workspace$costsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$costsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceCostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costSettings<T extends Prisma.Workspace$costSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$costSettingsArgs<ExtArgs>>): Prisma.Prisma__WorkspaceCostSettingsClient<runtime.Types.Result.GetResult<Prisma.$WorkspaceCostSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  derivedResults<T extends Prisma.Workspace$derivedResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$derivedResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DerivedResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transactions<T extends Prisma.Workspace$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ahrefsDomainRatings<T extends Prisma.Workspace$ahrefsDomainRatingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$ahrefsDomainRatingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AhrefsDomainRatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   platformConnections<T extends Prisma.Workspace$platformConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$platformConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -36572,6 +37330,30 @@ export type Workspace$costSettingsArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.WorkspaceCostSettingsInclude<ExtArgs> | null
   where?: Prisma.WorkspaceCostSettingsWhereInput
+}
+
+/**
+ * Workspace.derivedResults
+ */
+export type Workspace$derivedResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DerivedResult
+   */
+  select?: Prisma.DerivedResultSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DerivedResult
+   */
+  omit?: Prisma.DerivedResultOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DerivedResultInclude<ExtArgs> | null
+  where?: Prisma.DerivedResultWhereInput
+  orderBy?: Prisma.DerivedResultOrderByWithRelationInput | Prisma.DerivedResultOrderByWithRelationInput[]
+  cursor?: Prisma.DerivedResultWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DerivedResultScalarFieldEnum | Prisma.DerivedResultScalarFieldEnum[]
 }
 
 /**

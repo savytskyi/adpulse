@@ -69,6 +69,7 @@ export const ModelName = {
   ClientReportShare: 'ClientReportShare',
   WorkspaceCost: 'WorkspaceCost',
   WorkspaceCostSettings: 'WorkspaceCostSettings',
+  DerivedResult: 'DerivedResult',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -464,6 +465,18 @@ export const WorkspaceCostSettingsScalarFieldEnum = {
 } as const
 
 export type WorkspaceCostSettingsScalarFieldEnum = (typeof WorkspaceCostSettingsScalarFieldEnum)[keyof typeof WorkspaceCostSettingsScalarFieldEnum]
+
+
+export const DerivedResultScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  kind: 'kind',
+  variant: 'variant',
+  revision: 'revision',
+  result: 'result',
+  computedAt: 'computedAt'
+} as const
+
+export type DerivedResultScalarFieldEnum = (typeof DerivedResultScalarFieldEnum)[keyof typeof DerivedResultScalarFieldEnum]
 
 
 export const BillingAccountWorkspaceScalarFieldEnum = {

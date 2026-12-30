@@ -97,3 +97,11 @@ export type { PaymentCoverage, PaymentProviderSlug } from './modules/adPulse/pay
 export { reportingTimestampFilter } from './modules/adPulse/reportContract/reportCalendar';
 export { hasMissingAdMetrics } from './modules/adPulse/reportContract/reportProvenance';
 export { loadAttributedRevenueCredits } from './modules/adPulse/reportData/attributedRevenue';
+
+// Customers over time. Who a customer is, how much is covered and which touch gets the credit stay decisions of the core.
+export { CANONICAL_ATTRIBUTION_MODEL, CANONICAL_ATTRIBUTION_MODEL_VERSION, SUPPORTED_ATTRIBUTION_MODELS } from './modules/adPulse/attribution/attributionModels';
+export type { AttributionModel } from './modules/adPulse/attribution/attributionModels';
+export { joinCsvRow } from './lib/csv';
+export { paymentPayerKey, paymentPayerPersonSelect } from './modules/adPulse/money/paymentMoney';
+export { evaluatePaymentCoverage, readPaymentCoverageSources } from './modules/adPulse/payments/paymentCoverage';
+export { readRecurrenceEvidence } from './modules/adPulse/payments/paymentDailyAggregationService';

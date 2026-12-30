@@ -415,6 +415,7 @@ export const ModelName = {
   ClientReportShare: 'ClientReportShare',
   WorkspaceCost: 'WorkspaceCost',
   WorkspaceCostSettings: 'WorkspaceCostSettings',
+  DerivedResult: 'DerivedResult',
   BillingAccountWorkspace: 'BillingAccountWorkspace',
   PaymentMethod: 'PaymentMethod',
   Transaction: 'Transaction',
@@ -519,7 +520,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "workspaceCost" | "workspaceCostSettings" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "workspaceCost" | "workspaceCostSettings" | "derivedResult" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1852,6 +1853,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WorkspaceCostSettingsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WorkspaceCostSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    DerivedResult: {
+      payload: Prisma.$DerivedResultPayload<ExtArgs>
+      fields: Prisma.DerivedResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DerivedResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DerivedResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        findFirst: {
+          args: Prisma.DerivedResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DerivedResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        findMany: {
+          args: Prisma.DerivedResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>[]
+        }
+        create: {
+          args: Prisma.DerivedResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        createMany: {
+          args: Prisma.DerivedResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DerivedResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>[]
+        }
+        delete: {
+          args: Prisma.DerivedResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        update: {
+          args: Prisma.DerivedResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.DerivedResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DerivedResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DerivedResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.DerivedResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DerivedResultPayload>
+        }
+        aggregate: {
+          args: Prisma.DerivedResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDerivedResult>
+        }
+        groupBy: {
+          args: Prisma.DerivedResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DerivedResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DerivedResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DerivedResultCountAggregateOutputType> | number
         }
       }
     }
@@ -8770,6 +8845,18 @@ export const WorkspaceCostSettingsScalarFieldEnum = {
 export type WorkspaceCostSettingsScalarFieldEnum = (typeof WorkspaceCostSettingsScalarFieldEnum)[keyof typeof WorkspaceCostSettingsScalarFieldEnum]
 
 
+export const DerivedResultScalarFieldEnum = {
+  workspaceId: 'workspaceId',
+  kind: 'kind',
+  variant: 'variant',
+  revision: 'revision',
+  result: 'result',
+  computedAt: 'computedAt'
+} as const
+
+export type DerivedResultScalarFieldEnum = (typeof DerivedResultScalarFieldEnum)[keyof typeof DerivedResultScalarFieldEnum]
+
+
 export const BillingAccountWorkspaceScalarFieldEnum = {
   workspaceId: 'workspaceId',
   billingAccountId: 'billingAccountId',
@@ -11755,6 +11842,7 @@ export type GlobalOmitConfig = {
   clientReportShare?: Prisma.ClientReportShareOmit
   workspaceCost?: Prisma.WorkspaceCostOmit
   workspaceCostSettings?: Prisma.WorkspaceCostSettingsOmit
+  derivedResult?: Prisma.DerivedResultOmit
   billingAccountWorkspace?: Prisma.BillingAccountWorkspaceOmit
   paymentMethod?: Prisma.PaymentMethodOmit
   transaction?: Prisma.TransactionOmit

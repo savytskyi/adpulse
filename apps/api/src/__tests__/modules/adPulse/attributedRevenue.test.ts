@@ -359,8 +359,26 @@ describe('attributed revenue reporting helpers', () => {
     const { where } = mockedPrisma.paymentRecord.findMany.mock.calls.at(-1)[0];
     expect(where).toEqual({ userId: 'user-1', workspaceId: 'workspace-1', id: { in: ['payment-1'] }, occurredAt: undefined });
     expect(result.credits).toEqual([expect.objectContaining({
-      date: '2026-01-10', campaignId: null, unassignedReason: 'notAttributed', sale: { paymentId: 'payment-1', weight: '1' },
+      date: '2026-01-10', campaignId: null, unassignedReason: 'notAttributed', sale: { paymentId: 'payment-1', weight: '1', source: null, touchedAt: null },
     })]);
+  });
+
+  it('names the source and the time of each credited touch', async () => {
+    const touchTime = new Date('2026-03-28T09:00:00.000Z');
+    mockedPrisma.paymentRecord.findMany.mockResolvedValue([{
+      id: 'row-1', provider: 'stripe', shopifyPurchaseId: null, shopifyRedactedAt: null, externalPaymentId: 'payment-1',
+      amount: 100, currency: 'USD', occurredAt: new Date('2026-04-10T12:00:00.000Z'),
+    }]);
+    mockedPrisma.attributedConversion.findMany.mockResolvedValue([conversion({ credits: [
+      storedCredit({ share: '0.5', touchTime }), storedCredit({ source: 'telegram', adPlatform: null, campaignId: null, share: '0.5' }),
+    ] })]);
+
+    const { credits } = await load({ withSales: true });
+
+    expect(credits.map(({ platform, sale }) => [platform, sale])).toEqual([
+      ['google', { paymentId: 'row-1', weight: '0.5', source: 'google', touchedAt: touchTime }],
+      [null, { paymentId: 'row-1', weight: '0.5', source: 'telegram', touchedAt: null }],
+    ]);
   });
 
   it('retains the campaign identity of an unconverted credit and reports the missing rate', async () => {

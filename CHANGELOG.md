@@ -7,6 +7,7 @@
 - [Provider status file](docs/provider-status.json) with defaults, evidence, limits, live checks and demo scenarios per connector
 - Startup warning when the configured Meta Marketing API version ends. v25.0, the current default, ends on February 23, 2027.
 - Tables in which an edition can keep the costs of a workspace. This repository does not use them.
+- A table in which an edition can save results that it calculated from stored payments and ads. This repository writes nothing in it, and deletes the results together with the provider data.
 
 ### Changed
 

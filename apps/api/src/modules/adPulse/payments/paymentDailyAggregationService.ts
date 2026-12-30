@@ -240,17 +240,24 @@ function readCustomerCountry(payment: PaymentRecordForAggregation) {
   );
 }
 
-function classifyPurchaseRecurrence(payment: PaymentRecordForAggregation) {
+/** What the source itself said about a payment. Null when it said nothing, which does not prove a first payment. */
+export function readRecurrenceEvidence(payment: Pick<PaymentRecordForAggregation, 'metadata' | 'rawPayload'>): 'recurring' | 'new' | null {
   const metadata = readRecord(payment.metadata);
   const raw = readRecord(payment.rawPayload);
   const invoice = readNestedRecord(payment.rawPayload, 'invoice');
   const eventType = firstText(metadata?.eventType, raw?.eventType, raw?.type);
   const billingReason = firstText(metadata?.billingReason, metadata?.billing_reason, invoice?.billing_reason);
-  const paymentKind = String(payment.paymentKind || '').toLowerCase();
 
   if (billingReason && /cycle|renew|recurring/.test(billingReason)) return 'recurring';
   if (eventType && /renew|did_renew|subscription_renew/.test(eventType)) return 'recurring';
   if (billingReason && /create|start/.test(billingReason)) return 'new';
+  return null;
+}
+
+function classifyPurchaseRecurrence(payment: PaymentRecordForAggregation) {
+  const evidence = readRecurrenceEvidence(payment);
+  if (evidence) return evidence;
+  const paymentKind = String(payment.paymentKind || '').toLowerCase();
   if (!payment.subscriptionId || /one[_-]?time|purchase/.test(paymentKind)) return 'new';
   if (/subscription/.test(paymentKind)) return 'recurring';
   return 'unknown';

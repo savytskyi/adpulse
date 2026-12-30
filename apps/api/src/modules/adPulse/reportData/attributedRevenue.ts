@@ -49,8 +49,8 @@ export type AttributionCreditRecord = {
   /** Null when the campaign credit is known but the amount could not be converted. */
   revenue: Prisma.Decimal | number | null;
   unassignedReason?: 'notAttributed';
-  /** Only with `withSales`: the payment behind the credit, and its weight among the credits of that payment. */
-  sale?: { paymentId: string; weight: string };
+  /** Only with `withSales`: the payment behind the credit, its weight among the credits of that payment, and the credited touch. */
+  sale?: { paymentId: string; weight: string; source: string | null; touchedAt: Date | null };
 };
 
 type StoredCredit = {
@@ -60,6 +60,7 @@ type StoredCredit = {
   campaignId: string | null;
   adId: string | null;
   share: unknown;
+  touchTime?: Date | null;
 };
 
 type AttributedConversionRow = Omit<StoredCredit, 'share' | 'adAccountId' | 'adPlatform'> & {
@@ -676,7 +677,7 @@ export async function loadAttributedRevenueCredits(input: {
         adId: true,
         conversionEvent: { select: { purchase: { select: { id: true, provider: true, externalId: true } } } },
         credits: {
-          select: { source: true, adPlatform: true, adAccountId: true, campaignId: true, adId: true, share: true },
+          select: { source: true, adPlatform: true, adAccountId: true, campaignId: true, adId: true, share: true, touchTime: true },
           orderBy: { position: 'asc' },
         },
       },
@@ -765,7 +766,8 @@ export async function loadAttributedRevenueCredits(input: {
         date: input.aggregation === 'entity' ? '' : zonedDateString(payment.occurredAt, timezone),
         ...(!input.aggregation || input.aggregation === 'hour' ? { hour: Number(localHour.format(payment.occurredAt)) } : {}),
       };
-      const sale = (weight: string) => (input.withSales ? { sale: { paymentId: payment.id, weight } } : {});
+      const sale = (weight: string, credit?: StoredCredit) => (input.withSales
+        ? { sale: { paymentId: payment.id, weight, source: credit?.source ?? null, touchedAt: credit?.touchTime ?? null } } : {});
       if (!credits) {
         addCredit({ ...slot, platform: null, accountId: null, campaignId: null, adId: null, revenue: total, unassignedReason: 'notAttributed', ...sale('1') });
         continue;
@@ -783,7 +785,7 @@ export async function loadAttributedRevenueCredits(input: {
           accountId: resolveAccount?.(platform, credit.adAccountId) ?? null,
           adId: !input.aggregation || input.aggregation === 'entity' ? credit.adId?.trim() || null : null,
           revenue: amounts[index] ?? null,
-          ...sale(weights[index] ?? '0'),
+          ...sale(weights[index] ?? '0', credit),
         });
       });
     }

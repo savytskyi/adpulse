@@ -134,6 +134,12 @@ export type WorkspaceCost = Prisma.WorkspaceCostModel
  */
 export type WorkspaceCostSettings = Prisma.WorkspaceCostSettingsModel
 /**
+ * Model DerivedResult
+ * A result that an edition calculated from the stored payments and ads of a workspace, so that it need not do so for
+ * every request. It can be deleted at any time, and goes together with the provider data it was made from.
+ */
+export type DerivedResult = Prisma.DerivedResultModel
+/**
  * Model BillingAccountWorkspace
  * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
  */

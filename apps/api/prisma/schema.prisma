@@ -472,6 +472,7 @@ model Workspace {
   providerSyncCompletions ProviderSyncCompletion[]
   costs WorkspaceCost[]
   costSettings WorkspaceCostSettings?
+  derivedResults DerivedResult[]
   transactions Transaction[]
   ahrefsDomainRatings AhrefsDomainRating[]
   platformConnections PlatformConnection[]
@@ -856,6 +857,24 @@ model WorkspaceCostSettings {
   updatedAt           DateTime @updatedAt
 
   workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+/// A result that an edition calculated from the stored payments and ads of a workspace, so that it need not do so for
+/// every request. It can be deleted at any time, and goes together with the provider data it was made from.
+model DerivedResult {
+  workspaceId String
+  /// The calculation, such as "customer_cohorts".
+  kind        String
+  /// Its parameters, such as the attribution model.
+  variant     String
+  /// The state of the data that it was made from.
+  revision    String
+  result      Json
+  computedAt  DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, kind, variant])
 }
 
 /// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
