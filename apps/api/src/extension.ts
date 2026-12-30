@@ -55,6 +55,7 @@ export { adDailySyncService } from './modules/adPulse/adAccounts/adDailySyncServ
 export { ReportingService } from './modules/adPulse/reporting/reportingService';
 export { getPlatformDisplayName } from './modules/adPulse/adMetrics/platformCatalog';
 export { EmailService } from './services/emailService';
+export { rememberSignIn } from './services/signInThrottle';
 export { workspaceService } from './services/workspaceService';
 
 // Reading the stored daily reports of several workspaces at once, by the rules of the core.
