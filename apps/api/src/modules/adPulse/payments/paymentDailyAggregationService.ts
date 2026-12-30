@@ -177,7 +177,8 @@ function addAmount(map: Record<string, number>, key: string | null | undefined, 
   map[normalized] = addMoney(map[normalized] || 0, amount).toNumber();
 }
 
-function readPaymentFee(payment: PaymentRecordForAggregation) {
+/** The processing fee that the source reported with the payment, in the currency of the payment. Null when it named none. */
+export function readPaymentFee(payment: Pick<PaymentRecordForAggregation, 'provider' | 'currency' | 'metadata' | 'rawPayload'>) {
   const metadata = readRecord(payment.metadata);
   const balanceTransaction = readNestedRecord(payment.rawPayload, 'balance_transaction');
   const explicit = firstNumber(metadata?.fee, metadata?.fees);

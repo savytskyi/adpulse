@@ -81,3 +81,19 @@ export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerServic
 
 // Reports for clients. The figures and their formats stay those of the core.
 export type { CampaignReportRow, GeneratedReport, ReportDataWarning, ReportSummary } from './modules/adPulse/types';
+
+// Costs against the payments of a workspace. Cash, exchange rates, coverage and attribution stay those of the core.
+export { splitConvertedAmount } from './modules/adPulse/attribution/attributionCredits';
+export { isMissingAdAccountError } from './modules/adPulse/funnel/coreFunnelLiveMetricDataSource';
+export { FxRateService, buildFxRateLookupKey } from './modules/adPulse/money/fxRateService';
+export type { FxRateLookup, FxRateResolution } from './modules/adPulse/money/fxRateService';
+export { convertPaymentAmount, MoneyDecimal, readMoney } from './modules/adPulse/money/paymentMoney';
+export { isSupportedCurrency } from './modules/adPulse/money/reportCurrency';
+export { isCompletePaymentCoverage } from './modules/adPulse/payments/paymentCoverage';
+export { readPaymentFee } from './modules/adPulse/payments/paymentDailyAggregationService';
+export { paymentReportingService } from './modules/adPulse/payments/paymentReportingService';
+export { getPaymentProviderLabel, paymentProviderSlugs } from './modules/adPulse/payments/paymentTypes';
+export type { PaymentCoverage, PaymentProviderSlug } from './modules/adPulse/payments/paymentTypes';
+export { reportingTimestampFilter } from './modules/adPulse/reportContract/reportCalendar';
+export { hasMissingAdMetrics } from './modules/adPulse/reportContract/reportProvenance';
+export { loadAttributedRevenueCredits } from './modules/adPulse/reportData/attributedRevenue';

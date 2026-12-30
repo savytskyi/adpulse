@@ -39,7 +39,7 @@ function getErrorMessage(error: unknown) {
 }
 
 /** The scope has no readable account. Cash and audience can still be shown, and ad figures become unavailable. */
-function isMissingAdAccountError(error: unknown) {
+export function isMissingAdAccountError(error: unknown) {
   const message = getErrorMessage(error);
 
   return message.startsWith('Select at least one connected live ad account')

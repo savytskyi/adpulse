@@ -124,6 +124,16 @@ export type ClientReport = Prisma.ClientReportModel
  */
 export type ClientReportShare = Prisma.ClientReportShareModel
 /**
+ * Model WorkspaceCost
+ * A cost that an edition deducts from the payments of a workspace. This repository only stores it.
+ */
+export type WorkspaceCost = Prisma.WorkspaceCostModel
+/**
+ * Model WorkspaceCostSettings
+ * Who may see the results of the costs. Without a row nobody but the owner does.
+ */
+export type WorkspaceCostSettings = Prisma.WorkspaceCostSettingsModel
+/**
  * Model BillingAccountWorkspace
  * A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
  */

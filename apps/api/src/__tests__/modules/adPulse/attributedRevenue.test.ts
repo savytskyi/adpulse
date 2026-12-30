@@ -241,7 +241,7 @@ describe('attributed revenue reporting helpers', () => {
   it('reports revenue as unavailable without a payment source and as zero with one', async () => {
     mockedPrisma.paymentRecord.findMany.mockResolvedValue([]);
     const load = () => loadAttributedRevenueCredits({
-      scope, range: { start: '2026-04-10', end: '2026-04-10' }, targetCurrency: 'EUR', fxRateService: { getRates: jest.fn() },
+      scope, range: { start: '2026-04-10', end: '2026-04-10' }, targetCurrency: 'EUR', fxRateService: { getRates: jest.fn().mockResolvedValue(new Map()) },
     });
 
     const unavailable = await load();
@@ -342,6 +342,25 @@ describe('attributed revenue reporting helpers', () => {
       warnings: [],
       unverifiedAccounts: [],
     });
+  });
+
+  it('reads named payments of any date, and names the sale behind each credit', async () => {
+    mockedPrisma.paymentRecord.findMany.mockResolvedValue([{
+      id: 'payment-1', provider: 'stripe', shopifyPurchaseId: null, shopifyRedactedAt: null, externalPaymentId: 'purchase-1',
+      amount: 90, currency: 'EUR', occurredAt: new Date('2026-01-10T12:00:00.000Z'),
+    }]);
+    mockedPrisma.attributedConversion.findMany.mockResolvedValue([]);
+
+    const result = await loadAttributedRevenueCredits({
+      scope, range: { start: '2026-04-10', end: '2026-04-10' }, targetCurrency: 'EUR', fxRateService: { getRates: jest.fn().mockResolvedValue(new Map()) },
+      paymentIds: ['payment-1'], withSales: true,
+    });
+
+    const { where } = mockedPrisma.paymentRecord.findMany.mock.calls.at(-1)[0];
+    expect(where).toEqual({ userId: 'user-1', workspaceId: 'workspace-1', id: { in: ['payment-1'] }, occurredAt: undefined });
+    expect(result.credits).toEqual([expect.objectContaining({
+      date: '2026-01-10', campaignId: null, unassignedReason: 'notAttributed', sale: { paymentId: 'payment-1', weight: '1' },
+    })]);
   });
 
   it('retains the campaign identity of an unconverted credit and reports the missing rate', async () => {
