@@ -115,7 +115,13 @@ sh scripts/self-hosted.sh install exec -T app node dist/scripts/manageLocalAccou
 
 Open <http://localhost:8787> and sign in with the generated password. The default binds to loopback. For access outside the host, follow the [HTTPS setup](docs/self-hosting.md#https). Keep the generated environment file with your [backup and recovery plan](docs/self-hosting.md#backup-and-restore).
 
-AdPulse Cloud adds subscription billing, hosted administration, support, and product analytics. It is available as a [hosted service](https://getadpulse.app/).
+## Editions
+
+**AdPulse Community** is this repository. It remains the self-hosted edition: you run it on your own infrastructure with your own provider credentials, under [AGPL-3.0-only](LICENSE). Every Community feature in release 0.1.0 is available without a subscription or usage limit.
+
+**AdPulse Cloud** is the [hosted service](https://getadpulse.app/), built on Community. Cloud can add managed services and proprietary functionality that are not part of this repository. Today it adds subscription billing, hosted administration, support, and product analytics.
+
+The two editions can differ. The [changelog](CHANGELOG.md) states what each Community release contains, and [Editions](docs/architecture.md#editions) describes how a commercial edition builds on this source.
 
 ## 📜 Project History
 

@@ -7,7 +7,7 @@ First public Community release for self-hosted evaluation. Integration tests use
 ### Added
 
 - AGPL-3.0-only license, with a link to the source in the app
-- Self-hosted by default, with every feature, without subscriptions or usage limits, and with telemetry off
+- Self-hosted by default, with telemetry off. Every Community feature in this release is available without a subscription or usage limit.
 - Two small interfaces through which a commercial edition can be built on this source. See [editions](docs/architecture.md#editions).
 - Compose installation, synthetic demo, local account commands and an optional HTTPS proxy
 - Separate gross, refund and net payment figures, with refunds counted on their own date
