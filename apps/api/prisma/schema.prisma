@@ -483,6 +483,7 @@ model Workspace {
   operatorAlertStates OperatorAlertState[]
   alertPolicy AlertPolicy?
   incidents Incident[]
+  spendBudgets SpendBudget[]
   notificationChannels NotificationChannel[]
   shopifyRedactions ShopifyRedaction[]
   paymentIntegrations PaymentIntegration[]
@@ -2623,6 +2624,42 @@ model IncidentNotice {
 
   @@unique([incidentId, episode, kind, channel, recipientKey])
   @@index([status, retryAt])
+}
+
+/// A spending target that a person sets for a workspace, a platform, an ad account or a campaign. It is not the budget that
+/// an ad platform holds for a campaign. The community edition never writes this table.
+model SpendBudget {
+  id           String      @id @default(uuid())
+  workspaceId  String
+  name         String
+  /// "WORKSPACE", "PLATFORM", "ACCOUNT" or "CAMPAIGN". The next three fields name the scope and stay valid after a reconnect.
+  scope        String
+  platform     AdPlatform?
+  /// The normalized ID of the provider, as in `AdPulseDailyAdMetric.adAccountId`.
+  adAccountId  String?
+  campaignId   String?
+  currency     String
+  amount       Decimal     @db.Decimal(18, 6)
+  /// Amounts of earlier periods, as [{ "before": "2027-03-01", "amount": "9000" }]. An edit never changes a finished period.
+  pastAmounts  Json        @default("[]")
+  /// The calendar that decides which day is over.
+  timezone     String
+  /// "MONTHLY" or "ONCE".
+  recurrence   String
+  /// Both dates belong to the budget. A monthly budget without an end goes on.
+  startDate    DateTime    @db.Date
+  endDate      DateTime?   @db.Date
+  /// Percentages of the budget that are worth a warning.
+  usedPercents Int[]
+  /// How far the forecast may end above or below the budget, in percent. Null means no warning.
+  overPercent  Int?
+  underPercent Int?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
 }
 
 model ReportRun {

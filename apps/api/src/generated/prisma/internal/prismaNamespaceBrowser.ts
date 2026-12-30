@@ -132,6 +132,7 @@ export const ModelName = {
   Incident: 'Incident',
   IncidentEvent: 'IncidentEvent',
   IncidentNotice: 'IncidentNotice',
+  SpendBudget: 'SpendBudget',
   ReportRun: 'ReportRun',
   FxRate: 'FxRate',
   FxNonPublicationDate: 'FxNonPublicationDate',
@@ -1786,6 +1787,31 @@ export const IncidentNoticeScalarFieldEnum = {
 } as const
 
 export type IncidentNoticeScalarFieldEnum = (typeof IncidentNoticeScalarFieldEnum)[keyof typeof IncidentNoticeScalarFieldEnum]
+
+
+export const SpendBudgetScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  name: 'name',
+  scope: 'scope',
+  platform: 'platform',
+  adAccountId: 'adAccountId',
+  campaignId: 'campaignId',
+  currency: 'currency',
+  amount: 'amount',
+  pastAmounts: 'pastAmounts',
+  timezone: 'timezone',
+  recurrence: 'recurrence',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  usedPercents: 'usedPercents',
+  overPercent: 'overPercent',
+  underPercent: 'underPercent',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SpendBudgetScalarFieldEnum = (typeof SpendBudgetScalarFieldEnum)[keyof typeof SpendBudgetScalarFieldEnum]
 
 
 export const ReportRunScalarFieldEnum = {

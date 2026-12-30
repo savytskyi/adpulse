@@ -23,7 +23,7 @@ export type {
 export type { RequestWorkspaceContext } from './types';
 export { authenticate, requireStaffAccess } from './middleware/auth';
 export { requireWorkspaceHeader, requireWorkspaceOwner, resolveWorkspace } from './middleware/workspace';
-export { requireActiveSubscription } from './modules/adPulse/workspace/subscriptionAccess';
+export { requireAccessTo, requireActiveSubscription } from './modules/adPulse/workspace/subscriptionAccess';
 export { getWorkspaceTenantScope } from './modules/adPulse/workspace/workspaceScope';
 export type { AdPulseTenantScope } from './modules/adPulse/workspace/workspaceTenant';
 export { asyncHandler, BadRequestError, ConflictError, ForbiddenError, NotFoundError } from './middleware/errorHandler';
@@ -49,7 +49,7 @@ export { runWithSchedulerLock } from './lib/schedulerLock';
 export { attributionParams, attributionReferrer, attributionText, campaignLandingPath } from './lib/attributionPrivacy';
 export { adPulseEventStoreService } from './modules/adPulse/events/eventStoreService';
 export { identityResolutionService } from './modules/adPulse/events/identityResolutionService';
-export { normalizeCurrency } from './modules/adPulse/money/reportCurrency';
+export { isSupportedCurrency, normalizeCurrency, resolveMoneyCurrency } from './modules/adPulse/money/reportCurrency';
 export { fetchMetaProfile } from './modules/adPulse/conversations/metaProfile';
 export { adDailySyncService } from './modules/adPulse/adAccounts/adDailySyncService';
 export { ReportingService } from './modules/adPulse/reporting/reportingService';
@@ -87,6 +87,10 @@ export type { SavedPaymentReport } from './modules/adPulse/payments/paymentTypes
 export { buildPlainTextEmailHtml } from './modules/adPulse/reportMessages/deliveryFormatting';
 export { isWithinQuietHours } from './modules/adPulse/reportMessages/operatorAlertService';
 export { isSyntheticConnection } from './modules/adPulse/syntheticData/syntheticData';
+
+// Stored daily spend with the exchange rates of the reports. Reading them never asks the rate source.
+export { buildFxRateLookupKey, FxRateService } from './modules/adPulse/money/fxRateService';
+export type { FxRateLookup } from './modules/adPulse/money/fxRateService';
 
 // Personal scheduled emails, with the due rules of the scheduled reports.
 export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';

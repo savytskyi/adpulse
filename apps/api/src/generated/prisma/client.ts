@@ -450,6 +450,12 @@ export type IncidentEvent = Prisma.IncidentEventModel
  */
 export type IncidentNotice = Prisma.IncidentNoticeModel
 /**
+ * Model SpendBudget
+ * A spending target that a person sets for a workspace, a platform, an ad account or a campaign. It is not the budget that
+ * an ad platform holds for a campaign. The community edition never writes this table.
+ */
+export type SpendBudget = Prisma.SpendBudgetModel
+/**
  * Model ReportRun
  * 
  */

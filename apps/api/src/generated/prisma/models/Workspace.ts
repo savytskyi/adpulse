@@ -232,6 +232,7 @@ export type WorkspaceWhereInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateListRelationFilter
   alertPolicy?: Prisma.XOR<Prisma.AlertPolicyNullableScalarRelationFilter, Prisma.AlertPolicyWhereInput> | null
   incidents?: Prisma.IncidentListRelationFilter
+  spendBudgets?: Prisma.SpendBudgetListRelationFilter
   notificationChannels?: Prisma.NotificationChannelListRelationFilter
   shopifyRedactions?: Prisma.ShopifyRedactionListRelationFilter
   paymentIntegrations?: Prisma.PaymentIntegrationListRelationFilter
@@ -324,6 +325,7 @@ export type WorkspaceOrderByWithRelationInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateOrderByRelationAggregateInput
   alertPolicy?: Prisma.AlertPolicyOrderByWithRelationInput
   incidents?: Prisma.IncidentOrderByRelationAggregateInput
+  spendBudgets?: Prisma.SpendBudgetOrderByRelationAggregateInput
   notificationChannels?: Prisma.NotificationChannelOrderByRelationAggregateInput
   shopifyRedactions?: Prisma.ShopifyRedactionOrderByRelationAggregateInput
   paymentIntegrations?: Prisma.PaymentIntegrationOrderByRelationAggregateInput
@@ -420,6 +422,7 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   operatorAlertStates?: Prisma.OperatorAlertStateListRelationFilter
   alertPolicy?: Prisma.XOR<Prisma.AlertPolicyNullableScalarRelationFilter, Prisma.AlertPolicyWhereInput> | null
   incidents?: Prisma.IncidentListRelationFilter
+  spendBudgets?: Prisma.SpendBudgetListRelationFilter
   notificationChannels?: Prisma.NotificationChannelListRelationFilter
   shopifyRedactions?: Prisma.ShopifyRedactionListRelationFilter
   paymentIntegrations?: Prisma.PaymentIntegrationListRelationFilter
@@ -541,6 +544,7 @@ export type WorkspaceCreateInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -632,6 +636,7 @@ export type WorkspaceUncheckedCreateInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -723,6 +728,7 @@ export type WorkspaceUpdateInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -814,6 +820,7 @@ export type WorkspaceUncheckedUpdateInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1874,6 +1881,20 @@ export type WorkspaceUpdateOneRequiredWithoutIncidentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutIncidentsInput, Prisma.WorkspaceUpdateWithoutIncidentsInput>, Prisma.WorkspaceUncheckedUpdateWithoutIncidentsInput>
 }
 
+export type WorkspaceCreateNestedOneWithoutSpendBudgetsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedCreateWithoutSpendBudgetsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutSpendBudgetsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutSpendBudgetsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedCreateWithoutSpendBudgetsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutSpendBudgetsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutSpendBudgetsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutSpendBudgetsInput, Prisma.WorkspaceUpdateWithoutSpendBudgetsInput>, Prisma.WorkspaceUncheckedUpdateWithoutSpendBudgetsInput>
+}
+
 export type WorkspaceCreateNestedOneWithoutReportRunsInput = {
   create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutReportRunsInput, Prisma.WorkspaceUncheckedCreateWithoutReportRunsInput>
   connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutReportRunsInput
@@ -2152,6 +2173,7 @@ export type WorkspaceCreateWithoutOwnerInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -2242,6 +2264,7 @@ export type WorkspaceUncheckedCreateWithoutOwnerInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2373,6 +2396,7 @@ export type WorkspaceCreateWithoutAhrefsDomainRatingsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -2463,6 +2487,7 @@ export type WorkspaceUncheckedCreateWithoutAhrefsDomainRatingsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2569,6 +2594,7 @@ export type WorkspaceUpdateWithoutAhrefsDomainRatingsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -2659,6 +2685,7 @@ export type WorkspaceUncheckedUpdateWithoutAhrefsDomainRatingsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -2749,6 +2776,7 @@ export type WorkspaceCreateWithoutMembersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -2839,6 +2867,7 @@ export type WorkspaceUncheckedCreateWithoutMembersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2945,6 +2974,7 @@ export type WorkspaceUpdateWithoutMembersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -3035,6 +3065,7 @@ export type WorkspaceUncheckedUpdateWithoutMembersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3125,6 +3156,7 @@ export type WorkspaceCreateWithoutInvitationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -3215,6 +3247,7 @@ export type WorkspaceUncheckedCreateWithoutInvitationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3321,6 +3354,7 @@ export type WorkspaceUpdateWithoutInvitationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -3411,6 +3445,7 @@ export type WorkspaceUncheckedUpdateWithoutInvitationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3501,6 +3536,7 @@ export type WorkspaceCreateWithoutSubscriptionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -3591,6 +3627,7 @@ export type WorkspaceUncheckedCreateWithoutSubscriptionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3697,6 +3734,7 @@ export type WorkspaceUpdateWithoutSubscriptionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -3787,6 +3825,7 @@ export type WorkspaceUncheckedUpdateWithoutSubscriptionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3877,6 +3916,7 @@ export type WorkspaceCreateWithoutProviderSyncCompletionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -3967,6 +4007,7 @@ export type WorkspaceUncheckedCreateWithoutProviderSyncCompletionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4073,6 +4114,7 @@ export type WorkspaceUpdateWithoutProviderSyncCompletionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -4163,6 +4205,7 @@ export type WorkspaceUncheckedUpdateWithoutProviderSyncCompletionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4253,6 +4296,7 @@ export type WorkspaceCreateWithoutBillingAccountInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -4343,6 +4387,7 @@ export type WorkspaceUncheckedCreateWithoutBillingAccountInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4449,6 +4494,7 @@ export type WorkspaceUpdateWithoutBillingAccountInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -4539,6 +4585,7 @@ export type WorkspaceUncheckedUpdateWithoutBillingAccountInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4629,6 +4676,7 @@ export type WorkspaceCreateWithoutTransactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -4719,6 +4767,7 @@ export type WorkspaceUncheckedCreateWithoutTransactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4825,6 +4874,7 @@ export type WorkspaceUpdateWithoutTransactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -4915,6 +4965,7 @@ export type WorkspaceUncheckedUpdateWithoutTransactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5005,6 +5056,7 @@ export type WorkspaceCreateWithoutPlatformConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -5095,6 +5147,7 @@ export type WorkspaceUncheckedCreateWithoutPlatformConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5201,6 +5254,7 @@ export type WorkspaceUpdateWithoutPlatformConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -5291,6 +5345,7 @@ export type WorkspaceUncheckedUpdateWithoutPlatformConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5382,6 +5437,7 @@ export type WorkspaceCreateWithoutPaymentIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
@@ -5472,6 +5528,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5578,6 +5635,7 @@ export type WorkspaceUpdateWithoutPaymentIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
@@ -5668,6 +5726,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5758,6 +5817,7 @@ export type WorkspaceCreateWithoutPaymentWebhookEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -5848,6 +5908,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentWebhookEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5954,6 +6015,7 @@ export type WorkspaceUpdateWithoutPaymentWebhookEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -6044,6 +6106,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentWebhookEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6134,6 +6197,7 @@ export type WorkspaceCreateWithoutPaymentRecordsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -6224,6 +6288,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRecordsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6330,6 +6395,7 @@ export type WorkspaceUpdateWithoutPaymentRecordsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -6420,6 +6486,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRecordsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6510,6 +6577,7 @@ export type WorkspaceCreateWithoutShopifyRedactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
@@ -6600,6 +6668,7 @@ export type WorkspaceUncheckedCreateWithoutShopifyRedactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6706,6 +6775,7 @@ export type WorkspaceUpdateWithoutShopifyRedactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
@@ -6796,6 +6866,7 @@ export type WorkspaceUncheckedUpdateWithoutShopifyRedactionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6886,6 +6957,7 @@ export type WorkspaceCreateWithoutPaymentRefundsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -6976,6 +7048,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRefundsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7082,6 +7155,7 @@ export type WorkspaceUpdateWithoutPaymentRefundsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -7172,6 +7246,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRefundsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7262,6 +7337,7 @@ export type WorkspaceCreateWithoutAttributionProviderAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -7352,6 +7428,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionProviderAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7458,6 +7535,7 @@ export type WorkspaceUpdateWithoutAttributionProviderAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -7548,6 +7626,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionProviderAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7638,6 +7717,7 @@ export type WorkspaceCreateWithoutAttributionAppsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -7728,6 +7808,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionAppsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7834,6 +7915,7 @@ export type WorkspaceUpdateWithoutAttributionAppsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -7924,6 +8006,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionAppsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8014,6 +8097,7 @@ export type WorkspaceCreateWithoutAttributionTouchpointsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -8104,6 +8188,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionTouchpointsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8210,6 +8295,7 @@ export type WorkspaceUpdateWithoutAttributionTouchpointsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -8300,6 +8386,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionTouchpointsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8390,6 +8477,7 @@ export type WorkspaceCreateWithoutAttributionEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -8480,6 +8568,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8586,6 +8675,7 @@ export type WorkspaceUpdateWithoutAttributionEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -8676,6 +8766,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8766,6 +8857,7 @@ export type WorkspaceCreateWithoutAttributionCohortsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -8856,6 +8948,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionCohortsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8962,6 +9055,7 @@ export type WorkspaceUpdateWithoutAttributionCohortsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -9052,6 +9146,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionCohortsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9142,6 +9237,7 @@ export type WorkspaceCreateWithoutAttributionLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -9232,6 +9328,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9338,6 +9435,7 @@ export type WorkspaceUpdateWithoutAttributionLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -9428,6 +9526,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9518,6 +9617,7 @@ export type WorkspaceCreateWithoutSocialAudienceAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -9608,6 +9708,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceAuthConnectionsInput = 
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9714,6 +9815,7 @@ export type WorkspaceUpdateWithoutSocialAudienceAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -9804,6 +9906,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceAuthConnectionsInput = 
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9894,6 +9997,7 @@ export type WorkspaceCreateWithoutSocialAudienceConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -9984,6 +10088,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10090,6 +10195,7 @@ export type WorkspaceUpdateWithoutSocialAudienceConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -10180,6 +10286,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10270,6 +10377,7 @@ export type WorkspaceCreateWithoutMessagingConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -10360,6 +10468,7 @@ export type WorkspaceUncheckedCreateWithoutMessagingConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10466,6 +10575,7 @@ export type WorkspaceUpdateWithoutMessagingConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -10556,6 +10666,7 @@ export type WorkspaceUncheckedUpdateWithoutMessagingConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10646,6 +10757,7 @@ export type WorkspaceCreateWithoutSocialAudienceDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -10736,6 +10848,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10842,6 +10955,7 @@ export type WorkspaceUpdateWithoutSocialAudienceDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -10932,6 +11046,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11022,6 +11137,7 @@ export type WorkspaceCreateWithoutOrganicSocialAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -11112,6 +11228,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11218,6 +11335,7 @@ export type WorkspaceUpdateWithoutOrganicSocialAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -11308,6 +11426,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialAuthConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11398,6 +11517,7 @@ export type WorkspaceCreateWithoutOrganicSocialConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -11488,6 +11608,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11594,6 +11715,7 @@ export type WorkspaceUpdateWithoutOrganicSocialConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -11684,6 +11806,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11774,6 +11897,7 @@ export type WorkspaceCreateWithoutOrganicSocialDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -11864,6 +11988,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11970,6 +12095,7 @@ export type WorkspaceUpdateWithoutOrganicSocialDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -12060,6 +12186,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialDailyMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12149,6 +12276,7 @@ export type WorkspaceCreateWithoutAdAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -12239,6 +12367,7 @@ export type WorkspaceUncheckedCreateWithoutAdAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12345,6 +12474,7 @@ export type WorkspaceUpdateWithoutAdAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -12435,6 +12565,7 @@ export type WorkspaceUncheckedUpdateWithoutAdAccountsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12526,6 +12657,7 @@ export type WorkspaceCreateWithoutNotificationChannelsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
@@ -12616,6 +12748,7 @@ export type WorkspaceUncheckedCreateWithoutNotificationChannelsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12722,6 +12855,7 @@ export type WorkspaceUpdateWithoutNotificationChannelsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
@@ -12812,6 +12946,7 @@ export type WorkspaceUncheckedUpdateWithoutNotificationChannelsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12902,6 +13037,7 @@ export type WorkspaceCreateWithoutTelegramIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -12992,6 +13128,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13098,6 +13235,7 @@ export type WorkspaceUpdateWithoutTelegramIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -13188,6 +13326,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramIntegrationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13278,6 +13417,7 @@ export type WorkspaceCreateWithoutTelegramCustomerBotSendersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -13368,6 +13508,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramCustomerBotSendersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13474,6 +13615,7 @@ export type WorkspaceUpdateWithoutTelegramCustomerBotSendersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -13564,6 +13706,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramCustomerBotSendersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13654,6 +13797,7 @@ export type WorkspaceCreateWithoutTelegramChatConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -13744,6 +13888,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramChatConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13850,6 +13995,7 @@ export type WorkspaceUpdateWithoutTelegramChatConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -13940,6 +14086,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramChatConnectionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14030,6 +14177,7 @@ export type WorkspaceCreateWithoutTelegramTrackedLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -14120,6 +14268,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramTrackedLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14226,6 +14375,7 @@ export type WorkspaceUpdateWithoutTelegramTrackedLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -14316,6 +14466,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramTrackedLinksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14406,6 +14557,7 @@ export type WorkspaceCreateWithoutTelegramInboundEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -14496,6 +14648,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramInboundEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14602,6 +14755,7 @@ export type WorkspaceUpdateWithoutTelegramInboundEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -14692,6 +14846,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramInboundEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14782,6 +14937,7 @@ export type WorkspaceCreateWithoutTelegramDailyAggregatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -14872,6 +15028,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramDailyAggregatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14978,6 +15135,7 @@ export type WorkspaceUpdateWithoutTelegramDailyAggregatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -15068,6 +15226,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramDailyAggregatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15158,6 +15317,7 @@ export type WorkspaceCreateWithoutTelegramRedirectClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -15248,6 +15408,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramRedirectClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15354,6 +15515,7 @@ export type WorkspaceUpdateWithoutTelegramRedirectClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -15444,6 +15606,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramRedirectClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15534,6 +15697,7 @@ export type WorkspaceCreateWithoutSmartLinkPagesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -15624,6 +15788,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPagesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15730,6 +15895,7 @@ export type WorkspaceUpdateWithoutSmartLinkPagesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -15820,6 +15986,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPagesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15910,6 +16077,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVariantsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -16000,6 +16168,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVariantsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16106,6 +16275,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVariantsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -16196,6 +16366,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVariantsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16286,6 +16457,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtasInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -16376,6 +16548,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtasInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16482,6 +16655,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtasInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -16572,6 +16746,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtasInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16662,6 +16837,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVisitsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -16752,6 +16928,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVisitsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16858,6 +17035,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVisitsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -16948,6 +17126,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVisitsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17038,6 +17217,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtaClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -17128,6 +17308,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtaClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17234,6 +17415,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtaClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -17324,6 +17506,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtaClicksInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17414,6 +17597,7 @@ export type WorkspaceCreateWithoutSmartLinkTrackingTokensInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -17504,6 +17688,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkTrackingTokensInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17610,6 +17795,7 @@ export type WorkspaceUpdateWithoutSmartLinkTrackingTokensInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -17700,6 +17886,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkTrackingTokensInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17790,6 +17977,7 @@ export type WorkspaceCreateWithoutTrackingProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -17880,6 +18068,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17986,6 +18175,7 @@ export type WorkspaceUpdateWithoutTrackingProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -18076,6 +18266,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18166,6 +18357,7 @@ export type WorkspaceCreateWithoutTrackingProviderConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -18256,6 +18448,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProviderConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18362,6 +18555,7 @@ export type WorkspaceUpdateWithoutTrackingProviderConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -18452,6 +18646,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProviderConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18542,6 +18737,7 @@ export type WorkspaceCreateWithoutSmartLinkPageEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -18632,6 +18828,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18738,6 +18935,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -18828,6 +19026,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18918,6 +19117,7 @@ export type WorkspaceCreateWithoutSmartLinkPageExperimentsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -19008,6 +19208,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageExperimentsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19114,6 +19315,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageExperimentsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -19204,6 +19406,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageExperimentsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19294,6 +19497,7 @@ export type WorkspaceCreateWithoutSmartLinkPageRoutingRulesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -19384,6 +19588,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageRoutingRulesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19490,6 +19695,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageRoutingRulesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -19580,6 +19786,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageRoutingRulesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19670,6 +19877,7 @@ export type WorkspaceCreateWithoutSmartLinkPageInsightsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -19760,6 +19968,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageInsightsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19866,6 +20075,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageInsightsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -19956,6 +20166,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageInsightsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20046,6 +20257,7 @@ export type WorkspaceCreateWithoutAttributedConversionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -20136,6 +20348,7 @@ export type WorkspaceUncheckedCreateWithoutAttributedConversionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20242,6 +20455,7 @@ export type WorkspaceUpdateWithoutAttributedConversionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -20332,6 +20546,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributedConversionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20422,6 +20637,7 @@ export type WorkspaceCreateWithoutAudiencePeopleInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -20512,6 +20728,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePeopleInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20618,6 +20835,7 @@ export type WorkspaceUpdateWithoutAudiencePeopleInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -20708,6 +20926,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePeopleInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20798,6 +21017,7 @@ export type WorkspaceCreateWithoutAudiencePersonIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -20888,6 +21108,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePersonIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20994,6 +21215,7 @@ export type WorkspaceUpdateWithoutAudiencePersonIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -21084,6 +21306,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePersonIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21174,6 +21397,7 @@ export type WorkspaceCreateWithoutAudienceSourcesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -21264,6 +21488,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceSourcesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21370,6 +21595,7 @@ export type WorkspaceUpdateWithoutAudienceSourcesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -21460,6 +21686,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceSourcesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21550,6 +21777,7 @@ export type WorkspaceCreateWithoutAudienceMembershipsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -21640,6 +21868,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceMembershipsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21746,6 +21975,7 @@ export type WorkspaceUpdateWithoutAudienceMembershipsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -21836,6 +22066,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceMembershipsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21926,6 +22157,7 @@ export type WorkspaceCreateWithoutPersonEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -22016,6 +22248,7 @@ export type WorkspaceUncheckedCreateWithoutPersonEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22122,6 +22355,7 @@ export type WorkspaceUpdateWithoutPersonEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -22212,6 +22446,7 @@ export type WorkspaceUncheckedUpdateWithoutPersonEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22302,6 +22537,7 @@ export type WorkspaceCreateWithoutAudienceWebhookSecretsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -22392,6 +22628,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceWebhookSecretsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22498,6 +22735,7 @@ export type WorkspaceUpdateWithoutAudienceWebhookSecretsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -22588,6 +22826,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceWebhookSecretsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22678,6 +22917,7 @@ export type WorkspaceCreateWithoutAudienceAuditLogsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -22768,6 +23008,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceAuditLogsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22874,6 +23115,7 @@ export type WorkspaceUpdateWithoutAudienceAuditLogsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -22964,6 +23206,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceAuditLogsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23054,6 +23297,7 @@ export type WorkspaceCreateWithoutAudiencePossibleDuplicatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -23144,6 +23388,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePossibleDuplicatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23250,6 +23495,7 @@ export type WorkspaceUpdateWithoutAudiencePossibleDuplicatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -23340,6 +23586,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePossibleDuplicatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23429,6 +23676,7 @@ export type WorkspaceCreateWithoutReportConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -23519,6 +23767,7 @@ export type WorkspaceUncheckedCreateWithoutReportConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23625,6 +23874,7 @@ export type WorkspaceUpdateWithoutReportConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -23715,6 +23965,7 @@ export type WorkspaceUncheckedUpdateWithoutReportConfigsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23805,6 +24056,7 @@ export type WorkspaceCreateWithoutScheduledReportDeliveriesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -23895,6 +24147,7 @@ export type WorkspaceUncheckedCreateWithoutScheduledReportDeliveriesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24001,6 +24254,7 @@ export type WorkspaceUpdateWithoutScheduledReportDeliveriesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -24091,6 +24345,7 @@ export type WorkspaceUncheckedUpdateWithoutScheduledReportDeliveriesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24181,6 +24436,7 @@ export type WorkspaceCreateWithoutOperatorAlertStatesInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -24271,6 +24527,7 @@ export type WorkspaceUncheckedCreateWithoutOperatorAlertStatesInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24377,6 +24634,7 @@ export type WorkspaceUpdateWithoutOperatorAlertStatesInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -24467,6 +24725,7 @@ export type WorkspaceUncheckedUpdateWithoutOperatorAlertStatesInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24557,6 +24816,7 @@ export type WorkspaceCreateWithoutAlertPolicyInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -24647,6 +24907,7 @@ export type WorkspaceUncheckedCreateWithoutAlertPolicyInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24753,6 +25014,7 @@ export type WorkspaceUpdateWithoutAlertPolicyInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -24843,6 +25105,7 @@ export type WorkspaceUncheckedUpdateWithoutAlertPolicyInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24933,6 +25196,7 @@ export type WorkspaceCreateWithoutIncidentsInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -25023,6 +25287,7 @@ export type WorkspaceUncheckedCreateWithoutIncidentsInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25129,6 +25394,7 @@ export type WorkspaceUpdateWithoutIncidentsInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -25219,6 +25485,387 @@ export type WorkspaceUncheckedUpdateWithoutIncidentsInput = {
   dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutSpendBudgetsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
+  alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutSpendBudgetsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  ownerUserId: string
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunUncheckedCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionUncheckedCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutSpendBudgetsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedCreateWithoutSpendBudgetsInput>
+}
+
+export type WorkspaceUpsertWithoutSpendBudgetsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedUpdateWithoutSpendBudgetsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedCreateWithoutSpendBudgetsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutSpendBudgetsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutSpendBudgetsInput, Prisma.WorkspaceUncheckedUpdateWithoutSpendBudgetsInput>
+}
+
+export type WorkspaceUpdateWithoutSpendBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
+  alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutSpendBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUncheckedUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25309,6 +25956,7 @@ export type WorkspaceCreateWithoutReportRunsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -25399,6 +26047,7 @@ export type WorkspaceUncheckedCreateWithoutReportRunsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25505,6 +26154,7 @@ export type WorkspaceUpdateWithoutReportRunsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -25595,6 +26245,7 @@ export type WorkspaceUncheckedUpdateWithoutReportRunsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25685,6 +26336,7 @@ export type WorkspaceCreateWithoutChangeMarkersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -25775,6 +26427,7 @@ export type WorkspaceUncheckedCreateWithoutChangeMarkersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25881,6 +26534,7 @@ export type WorkspaceUpdateWithoutChangeMarkersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -25971,6 +26625,7 @@ export type WorkspaceUncheckedUpdateWithoutChangeMarkersInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26061,6 +26716,7 @@ export type WorkspaceCreateWithoutDailyInsightSnapshotsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -26151,6 +26807,7 @@ export type WorkspaceUncheckedCreateWithoutDailyInsightSnapshotsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26257,6 +26914,7 @@ export type WorkspaceUpdateWithoutDailyInsightSnapshotsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -26347,6 +27005,7 @@ export type WorkspaceUncheckedUpdateWithoutDailyInsightSnapshotsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26438,6 +27097,7 @@ export type WorkspaceCreateWithoutReportCampaignRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -26528,6 +27188,7 @@ export type WorkspaceUncheckedCreateWithoutReportCampaignRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26634,6 +27295,7 @@ export type WorkspaceUpdateWithoutReportCampaignRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -26724,6 +27386,7 @@ export type WorkspaceUncheckedUpdateWithoutReportCampaignRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26814,6 +27477,7 @@ export type WorkspaceCreateWithoutReportMetricRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -26904,6 +27568,7 @@ export type WorkspaceUncheckedCreateWithoutReportMetricRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27010,6 +27675,7 @@ export type WorkspaceUpdateWithoutReportMetricRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -27100,6 +27766,7 @@ export type WorkspaceUncheckedUpdateWithoutReportMetricRowsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27190,6 +27857,7 @@ export type WorkspaceCreateWithoutAdPulseDailyAdMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -27280,6 +27948,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyAdMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27386,6 +28055,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyAdMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -27476,6 +28146,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyAdMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27566,6 +28237,7 @@ export type WorkspaceCreateWithoutAdPulseDailyConversionMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -27656,6 +28328,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyConversionMetricsInput = 
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27762,6 +28435,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyConversionMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -27852,6 +28526,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyConversionMetricsInput = 
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27942,6 +28617,7 @@ export type WorkspaceCreateWithoutAdPulseDailyPaymentMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -28032,6 +28708,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyPaymentMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28138,6 +28815,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -28228,6 +28906,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28318,6 +28997,7 @@ export type WorkspaceCreateWithoutAdPulseDailySyncStatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -28408,6 +29088,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailySyncStatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28514,6 +29195,7 @@ export type WorkspaceUpdateWithoutAdPulseDailySyncStatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -28604,6 +29286,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailySyncStatesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28694,6 +29377,7 @@ export type WorkspaceCreateWithoutUserAttributionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -28784,6 +29468,7 @@ export type WorkspaceUncheckedCreateWithoutUserAttributionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28890,6 +29575,7 @@ export type WorkspaceUpdateWithoutUserAttributionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -28980,6 +29666,7 @@ export type WorkspaceUncheckedUpdateWithoutUserAttributionsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29070,6 +29757,7 @@ export type WorkspaceCreateWithoutAdPulseIdentityProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -29160,6 +29848,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseIdentityProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29266,6 +29955,7 @@ export type WorkspaceUpdateWithoutAdPulseIdentityProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -29356,6 +30046,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseIdentityProfilesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29446,6 +30137,7 @@ export type WorkspaceCreateWithoutAdPulseExternalIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -29536,6 +30228,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseExternalIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29642,6 +30335,7 @@ export type WorkspaceUpdateWithoutAdPulseExternalIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -29732,6 +30426,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseExternalIdentitiesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29822,6 +30517,7 @@ export type WorkspaceCreateWithoutAdPulseAttributionTouchesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -29912,6 +30608,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseAttributionTouchesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30018,6 +30715,7 @@ export type WorkspaceUpdateWithoutAdPulseAttributionTouchesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -30108,6 +30806,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseAttributionTouchesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30198,6 +30897,7 @@ export type WorkspaceCreateWithoutConversationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -30288,6 +30988,7 @@ export type WorkspaceUncheckedCreateWithoutConversationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30394,6 +31095,7 @@ export type WorkspaceUpdateWithoutConversationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -30484,6 +31186,7 @@ export type WorkspaceUncheckedUpdateWithoutConversationsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30574,6 +31277,7 @@ export type WorkspaceCreateWithoutAdPulsePurchasesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -30664,6 +31368,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchasesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30770,6 +31475,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchasesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -30860,6 +31566,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchasesInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30950,6 +31657,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseAttributionCreditsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -31040,6 +31748,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseAttributionCreditsInpu
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31146,6 +31855,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseAttributionCreditsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -31236,6 +31946,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseAttributionCreditsInpu
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31326,6 +32037,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -31416,6 +32128,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31522,6 +32235,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -31612,6 +32326,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31702,6 +32417,7 @@ export type WorkspaceCreateWithoutAdPulseEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
@@ -31792,6 +32508,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
   alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
   incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
   notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31898,6 +32615,7 @@ export type WorkspaceUpdateWithoutAdPulseEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -31988,6 +32706,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseEventsInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32088,6 +32807,7 @@ export type WorkspaceUpdateWithoutOwnerInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
@@ -32178,6 +32898,7 @@ export type WorkspaceUncheckedUpdateWithoutOwnerInput = {
   operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
   alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
   incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
   notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
   shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
   paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32274,6 +32995,7 @@ export type WorkspaceCountOutputType = {
   dailyInsightSnapshots: number
   operatorAlertStates: number
   incidents: number
+  spendBudgets: number
   notificationChannels: number
   shopifyRedactions: number
   paymentIntegrations: number
@@ -32354,6 +33076,7 @@ export type WorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   dailyInsightSnapshots?: boolean | WorkspaceCountOutputTypeCountDailyInsightSnapshotsArgs
   operatorAlertStates?: boolean | WorkspaceCountOutputTypeCountOperatorAlertStatesArgs
   incidents?: boolean | WorkspaceCountOutputTypeCountIncidentsArgs
+  spendBudgets?: boolean | WorkspaceCountOutputTypeCountSpendBudgetsArgs
   notificationChannels?: boolean | WorkspaceCountOutputTypeCountNotificationChannelsArgs
   shopifyRedactions?: boolean | WorkspaceCountOutputTypeCountShopifyRedactionsArgs
   paymentIntegrations?: boolean | WorkspaceCountOutputTypeCountPaymentIntegrationsArgs
@@ -32531,6 +33254,13 @@ export type WorkspaceCountOutputTypeCountOperatorAlertStatesArgs<ExtArgs extends
  */
 export type WorkspaceCountOutputTypeCountIncidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.IncidentWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountSpendBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpendBudgetWhereInput
 }
 
 /**
@@ -32996,6 +33726,7 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   operatorAlertStates?: boolean | Prisma.Workspace$operatorAlertStatesArgs<ExtArgs>
   alertPolicy?: boolean | Prisma.Workspace$alertPolicyArgs<ExtArgs>
   incidents?: boolean | Prisma.Workspace$incidentsArgs<ExtArgs>
+  spendBudgets?: boolean | Prisma.Workspace$spendBudgetsArgs<ExtArgs>
   notificationChannels?: boolean | Prisma.Workspace$notificationChannelsArgs<ExtArgs>
   shopifyRedactions?: boolean | Prisma.Workspace$shopifyRedactionsArgs<ExtArgs>
   paymentIntegrations?: boolean | Prisma.Workspace$paymentIntegrationsArgs<ExtArgs>
@@ -33119,6 +33850,7 @@ export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   operatorAlertStates?: boolean | Prisma.Workspace$operatorAlertStatesArgs<ExtArgs>
   alertPolicy?: boolean | Prisma.Workspace$alertPolicyArgs<ExtArgs>
   incidents?: boolean | Prisma.Workspace$incidentsArgs<ExtArgs>
+  spendBudgets?: boolean | Prisma.Workspace$spendBudgetsArgs<ExtArgs>
   notificationChannels?: boolean | Prisma.Workspace$notificationChannelsArgs<ExtArgs>
   shopifyRedactions?: boolean | Prisma.Workspace$shopifyRedactionsArgs<ExtArgs>
   paymentIntegrations?: boolean | Prisma.Workspace$paymentIntegrationsArgs<ExtArgs>
@@ -33211,6 +33943,7 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     operatorAlertStates: Prisma.$OperatorAlertStatePayload<ExtArgs>[]
     alertPolicy: Prisma.$AlertPolicyPayload<ExtArgs> | null
     incidents: Prisma.$IncidentPayload<ExtArgs>[]
+    spendBudgets: Prisma.$SpendBudgetPayload<ExtArgs>[]
     notificationChannels: Prisma.$NotificationChannelPayload<ExtArgs>[]
     shopifyRedactions: Prisma.$ShopifyRedactionPayload<ExtArgs>[]
     paymentIntegrations: Prisma.$PaymentIntegrationPayload<ExtArgs>[]
@@ -33699,6 +34432,7 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
   operatorAlertStates<T extends Prisma.Workspace$operatorAlertStatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$operatorAlertStatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperatorAlertStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   alertPolicy<T extends Prisma.Workspace$alertPolicyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$alertPolicyArgs<ExtArgs>>): Prisma.Prisma__AlertPolicyClient<runtime.Types.Result.GetResult<Prisma.$AlertPolicyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   incidents<T extends Prisma.Workspace$incidentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  spendBudgets<T extends Prisma.Workspace$spendBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$spendBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpendBudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationChannels<T extends Prisma.Workspace$notificationChannelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$notificationChannelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shopifyRedactions<T extends Prisma.Workspace$shopifyRedactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$shopifyRedactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopifyRedactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentIntegrations<T extends Prisma.Workspace$paymentIntegrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$paymentIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -34595,6 +35329,30 @@ export type Workspace$incidentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
+}
+
+/**
+ * Workspace.spendBudgets
+ */
+export type Workspace$spendBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpendBudget
+   */
+  select?: Prisma.SpendBudgetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpendBudget
+   */
+  omit?: Prisma.SpendBudgetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpendBudgetInclude<ExtArgs> | null
+  where?: Prisma.SpendBudgetWhereInput
+  orderBy?: Prisma.SpendBudgetOrderByWithRelationInput | Prisma.SpendBudgetOrderByWithRelationInput[]
+  cursor?: Prisma.SpendBudgetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpendBudgetScalarFieldEnum | Prisma.SpendBudgetScalarFieldEnum[]
 }
 
 /**
