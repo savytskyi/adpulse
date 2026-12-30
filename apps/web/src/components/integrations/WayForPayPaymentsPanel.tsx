@@ -3,6 +3,7 @@ import { LuWallet } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { PaymentConnectionStatus, WayForPayConnectionInput } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function WayForPayPaymentsPanel({
   focusSignal,
@@ -68,45 +69,47 @@ export function WayForPayPaymentsPanel({
       {status?.appIdentifier && status?.appIdentifierLabel ? <p className="muted-text">{status.appIdentifierLabel}: {status.appIdentifier}</p> : null}
       {isConnected || needsReconnect ? <p className="muted-text">Last sync: {formatRelativeDate(status?.lastSyncedAt ?? null)}.</p> : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            WayForPay merchant account
-            <input
-              autoComplete="off"
-              onChange={(event) => setForm({ ...form, merchantAccount: event.target.value })}
-              placeholder="your_store_account"
-              type="text"
-              value={form.merchantAccount}
-            />
-          </label>
-          <label>
-            WayForPay secret key
-            <input
-              autoComplete="off"
-              onChange={(event) => setForm({ ...form, secretKey: event.target.value })}
-              placeholder="Paste the store secret key"
-              type="password"
-              value={form.secretKey}
-            />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !form.merchantAccount.trim() || !form.secretKey.trim()}
-              onClick={async () => {
-                await onConnect({
-                  merchantAccount: form.merchantAccount.trim(),
-                  secretKey: form.secretKey.trim(),
-                });
-                setForm({ merchantAccount: '', secretKey: '' });
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect WayForPay' : 'Connect WayForPay'}
-            </button>
+        <ProtectedForm form="wayforpay">
+          <div className="settings-form-stack">
+            <label>
+              WayForPay merchant account
+              <input
+                autoComplete="off"
+                onChange={(event) => setForm({ ...form, merchantAccount: event.target.value })}
+                placeholder="your_store_account"
+                type="text"
+                value={form.merchantAccount}
+              />
+            </label>
+            <label>
+              WayForPay secret key
+              <input
+                autoComplete="off"
+                onChange={(event) => setForm({ ...form, secretKey: event.target.value })}
+                placeholder="Paste the store secret key"
+                type="password"
+                value={form.secretKey}
+              />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !form.merchantAccount.trim() || !form.secretKey.trim()}
+                onClick={async () => {
+                  await onConnect({
+                    merchantAccount: form.merchantAccount.trim(),
+                    secretKey: form.secretKey.trim(),
+                  });
+                  setForm({ merchantAccount: '', secretKey: '' });
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect WayForPay' : 'Connect WayForPay'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

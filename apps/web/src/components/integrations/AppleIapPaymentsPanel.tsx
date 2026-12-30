@@ -3,6 +3,7 @@ import { LuApple } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { AppleIapConnectionInput, PaymentConnectionStatus } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function AppleIapPaymentsPanel({
   focusSignal,
@@ -82,69 +83,71 @@ export function AppleIapPaymentsPanel({
         <p className="muted-text">Webhook auth header name: <code>{status.webhookHeaderName}</code>. Use the webhook secret you entered when connecting.</p>
       ) : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Apple app name
-            <input onChange={(event) => setForm({ ...form, appName: event.target.value })} type="text" value={form.appName} />
-          </label>
-          <label>
-            Apple bundle ID
-            <input onChange={(event) => setForm({ ...form, bundleId: event.target.value })} type="text" value={form.bundleId} />
-          </label>
-          <label>
-            Apple app ID
-            <input onChange={(event) => setForm({ ...form, appAppleId: event.target.value })} type="text" value={form.appAppleId || ''} />
-          </label>
-          <label>
-            Apple issuer ID
-            <input onChange={(event) => setForm({ ...form, issuerId: event.target.value })} type="text" value={form.issuerId} />
-          </label>
-          <label>
-            Apple key ID
-            <input onChange={(event) => setForm({ ...form, keyId: event.target.value })} type="text" value={form.keyId} />
-          </label>
-          <label>
-            App Store environment
-            <select onChange={(event) => setForm({ ...form, environment: event.target.value as 'sandbox' | 'production' })} value={form.environment}>
-              <option value="production">Production</option>
-              <option value="sandbox">Sandbox</option>
-            </select>
-          </label>
-          <label>
-            Apple private key (.p8 contents)
-            <textarea onChange={(event) => setForm({ ...form, privateKey: event.target.value })} rows={6} value={form.privateKey} />
-          </label>
-          <label>
-            Apple webhook secret
-            <input autoComplete="off" onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })} type="password" value={form.webhookSecret} />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !status?.isConfigured || !form.appName.trim() || !form.bundleId.trim() || !form.issuerId.trim() || !form.keyId.trim() || !form.privateKey.trim() || !form.webhookSecret.trim()}
-              onClick={async () => {
-                await onConnect({
-                  ...form,
-                  appAppleId: form.appAppleId?.trim() || null,
-                });
-                setForm({
-                  appName: '',
-                  bundleId: '',
-                  appAppleId: '',
-                  issuerId: '',
-                  keyId: '',
-                  privateKey: '',
-                  webhookSecret: '',
-                  environment: form.environment,
-                });
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Apple App Store' : 'Connect Apple App Store'}
-            </button>
+        <ProtectedForm form="apple_iap">
+          <div className="settings-form-stack">
+            <label>
+              Apple app name
+              <input onChange={(event) => setForm({ ...form, appName: event.target.value })} type="text" value={form.appName} />
+            </label>
+            <label>
+              Apple bundle ID
+              <input onChange={(event) => setForm({ ...form, bundleId: event.target.value })} type="text" value={form.bundleId} />
+            </label>
+            <label>
+              Apple app ID
+              <input onChange={(event) => setForm({ ...form, appAppleId: event.target.value })} type="text" value={form.appAppleId || ''} />
+            </label>
+            <label>
+              Apple issuer ID
+              <input onChange={(event) => setForm({ ...form, issuerId: event.target.value })} type="text" value={form.issuerId} />
+            </label>
+            <label>
+              Apple key ID
+              <input onChange={(event) => setForm({ ...form, keyId: event.target.value })} type="text" value={form.keyId} />
+            </label>
+            <label>
+              App Store environment
+              <select onChange={(event) => setForm({ ...form, environment: event.target.value as 'sandbox' | 'production' })} value={form.environment}>
+                <option value="production">Production</option>
+                <option value="sandbox">Sandbox</option>
+              </select>
+            </label>
+            <label>
+              Apple private key (.p8 contents)
+              <textarea onChange={(event) => setForm({ ...form, privateKey: event.target.value })} rows={6} value={form.privateKey} />
+            </label>
+            <label>
+              Apple webhook secret
+              <input autoComplete="off" onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })} type="password" value={form.webhookSecret} />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !status?.isConfigured || !form.appName.trim() || !form.bundleId.trim() || !form.issuerId.trim() || !form.keyId.trim() || !form.privateKey.trim() || !form.webhookSecret.trim()}
+                onClick={async () => {
+                  await onConnect({
+                    ...form,
+                    appAppleId: form.appAppleId?.trim() || null,
+                  });
+                  setForm({
+                    appName: '',
+                    bundleId: '',
+                    appAppleId: '',
+                    issuerId: '',
+                    keyId: '',
+                    privateKey: '',
+                    webhookSecret: '',
+                    environment: form.environment,
+                  });
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Apple App Store' : 'Connect Apple App Store'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

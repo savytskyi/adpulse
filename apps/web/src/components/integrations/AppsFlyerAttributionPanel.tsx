@@ -8,6 +8,7 @@ import type {
   AttributionConnectionInput,
   AttributionConnectionStatus,
 } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 type AppDraft = {
   externalAppId: string;
@@ -148,146 +149,148 @@ export function AppsFlyerAttributionPanel({
       ) : null}
 
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Workspace name
-            <input onChange={(event) => setAccountName(event.target.value)} placeholder="AppsFlyer workspace" type="text" value={accountName} />
-          </label>
-          <label>
-            External account ID
-            <input onChange={(event) => setExternalAccountId(event.target.value)} placeholder="Optional workspace identifier" type="text" value={externalAccountId} />
-          </label>
-          <label>
-            API token
-            <input autoComplete="off" onChange={(event) => setApiToken(event.target.value)} placeholder="AppsFlyer API token" type="password" value={apiToken} />
-          </label>
-          <label>
-            Webhook secret
-            <input autoComplete="off" onChange={(event) => setWebhookSecret(event.target.value)} placeholder="Used to protect the AppsFlyer webhook" type="password" value={webhookSecret} />
-          </label>
+        <ProtectedForm form="appsflyer">
           <div className="settings-form-stack">
-            {appDrafts.map((app, index) => (
-              <div className="panel-card" key={`app-draft-${index}`}>
-                <div className="section-header">
-                  <div>
-                    <h4>App {index + 1}</h4>
-                    <p>Enter the AppsFlyer app identifier AdPulse should sync.</p>
+            <label>
+              Workspace name
+              <input onChange={(event) => setAccountName(event.target.value)} placeholder="AppsFlyer workspace" type="text" value={accountName} />
+            </label>
+            <label>
+              External account ID
+              <input onChange={(event) => setExternalAccountId(event.target.value)} placeholder="Optional workspace identifier" type="text" value={externalAccountId} />
+            </label>
+            <label>
+              API token
+              <input autoComplete="off" onChange={(event) => setApiToken(event.target.value)} placeholder="AppsFlyer API token" type="password" value={apiToken} />
+            </label>
+            <label>
+              Webhook secret
+              <input autoComplete="off" onChange={(event) => setWebhookSecret(event.target.value)} placeholder="Used to protect the AppsFlyer webhook" type="password" value={webhookSecret} />
+            </label>
+            <div className="settings-form-stack">
+              {appDrafts.map((app, index) => (
+                <div className="panel-card" key={`app-draft-${index}`}>
+                  <div className="section-header">
+                    <div>
+                      <h4>App {index + 1}</h4>
+                      <p>Enter the AppsFlyer app identifier AdPulse should sync.</p>
+                    </div>
+                    {appDrafts.length > 1 ? (
+                      <button
+                        className="secondary-button"
+                        disabled={readOnly}
+                        onClick={() => setAppDrafts((current) => current.filter((_, currentIndex) => currentIndex !== index))}
+                        title={readOnly ? readOnlyMessage : undefined}
+                        type="button"
+                      >
+                        Remove
+                      </button>
+                    ) : null}
                   </div>
-                  {appDrafts.length > 1 ? (
-                    <button
-                      className="secondary-button"
-                      disabled={readOnly}
-                      onClick={() => setAppDrafts((current) => current.filter((_, currentIndex) => currentIndex !== index))}
-                      title={readOnly ? readOnlyMessage : undefined}
-                      type="button"
-                    >
-                      Remove
-                    </button>
-                  ) : null}
+                  <div className="settings-form-stack">
+                    <label>
+                      App name
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, name: event.target.value } : item))}
+                        placeholder="Pulse iOS"
+                        type="text"
+                        value={app.name}
+                      />
+                    </label>
+                    <label>
+                      External app ID
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, externalAppId: event.target.value } : item))}
+                        placeholder="id123456789 or com.adpulse.ios"
+                        type="text"
+                        value={app.externalAppId}
+                      />
+                    </label>
+                    <label>
+                      Platform
+                      <select
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, appPlatform: event.target.value as AttributionAppPlatform } : item))}
+                        value={app.appPlatform}
+                      >
+                        <option value="ios">iOS</option>
+                        <option value="android">Android</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </label>
+                    <label>
+                      Bundle ID / package name
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, bundleId: event.target.value } : item))}
+                        placeholder="com.adpulse.ios"
+                        type="text"
+                        value={app.bundleId}
+                      />
+                    </label>
+                    <label>
+                      App Store ID
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, appStoreId: event.target.value } : item))}
+                        placeholder="123456789"
+                        type="text"
+                        value={app.appStoreId}
+                      />
+                    </label>
+                    <label>
+                      Timezone
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, timezone: event.target.value } : item))}
+                        placeholder="UTC"
+                        type="text"
+                        value={app.timezone}
+                      />
+                    </label>
+                    <label>
+                      Currency
+                      <input
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, currency: event.target.value.toUpperCase() } : item))}
+                        placeholder="USD"
+                        type="text"
+                        value={app.currency}
+                      />
+                    </label>
+                    <label className="report-inline-toggle">
+                      <input
+                        checked={app.isSelected}
+                        onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, isSelected: event.target.checked } : item))}
+                        type="checkbox"
+                      />
+                      <span>Include this app in attribution reporting</span>
+                    </label>
+                  </div>
                 </div>
-                <div className="settings-form-stack">
-                  <label>
-                    App name
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, name: event.target.value } : item))}
-                      placeholder="Pulse iOS"
-                      type="text"
-                      value={app.name}
-                    />
-                  </label>
-                  <label>
-                    External app ID
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, externalAppId: event.target.value } : item))}
-                      placeholder="id123456789 or com.adpulse.ios"
-                      type="text"
-                      value={app.externalAppId}
-                    />
-                  </label>
-                  <label>
-                    Platform
-                    <select
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, appPlatform: event.target.value as AttributionAppPlatform } : item))}
-                      value={app.appPlatform}
-                    >
-                      <option value="ios">iOS</option>
-                      <option value="android">Android</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </label>
-                  <label>
-                    Bundle ID / package name
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, bundleId: event.target.value } : item))}
-                      placeholder="com.adpulse.ios"
-                      type="text"
-                      value={app.bundleId}
-                    />
-                  </label>
-                  <label>
-                    App Store ID
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, appStoreId: event.target.value } : item))}
-                      placeholder="123456789"
-                      type="text"
-                      value={app.appStoreId}
-                    />
-                  </label>
-                  <label>
-                    Timezone
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, timezone: event.target.value } : item))}
-                      placeholder="UTC"
-                      type="text"
-                      value={app.timezone}
-                    />
-                  </label>
-                  <label>
-                    Currency
-                    <input
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, currency: event.target.value.toUpperCase() } : item))}
-                      placeholder="USD"
-                      type="text"
-                      value={app.currency}
-                    />
-                  </label>
-                  <label className="report-inline-toggle">
-                    <input
-                      checked={app.isSelected}
-                      onChange={(event) => setAppDrafts((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, isSelected: event.target.checked } : item))}
-                      type="checkbox"
-                    />
-                    <span>Include this app in attribution reporting</span>
-                  </label>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <div className="button-row">
+              <button className="secondary-button" disabled={readOnly} onClick={() => setAppDrafts((current) => [...current, createEmptyAppDraft()])} title={readOnly ? readOnlyMessage : undefined} type="button">
+                Add another app
+              </button>
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !canSubmit}
+                onClick={async () => {
+                  await onConnect({
+                    accountName: accountName.trim() || null,
+                    externalAccountId: externalAccountId.trim() || null,
+                    apiToken: apiToken.trim(),
+                    webhookSecret: webhookSecret.trim() || null,
+                    apps: normalizeAppDrafts(appDrafts),
+                  });
+                  setApiToken('');
+                  setWebhookSecret('');
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect AppsFlyer' : 'Connect AppsFlyer'}
+              </button>
+            </div>
           </div>
-          <div className="button-row">
-            <button className="secondary-button" disabled={readOnly} onClick={() => setAppDrafts((current) => [...current, createEmptyAppDraft()])} title={readOnly ? readOnlyMessage : undefined} type="button">
-              Add another app
-            </button>
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !canSubmit}
-              onClick={async () => {
-                await onConnect({
-                  accountName: accountName.trim() || null,
-                  externalAccountId: externalAccountId.trim() || null,
-                  apiToken: apiToken.trim(),
-                  webhookSecret: webhookSecret.trim() || null,
-                  apps: normalizeAppDrafts(appDrafts),
-                });
-                setApiToken('');
-                setWebhookSecret('');
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect AppsFlyer' : 'Connect AppsFlyer'}
-            </button>
-          </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

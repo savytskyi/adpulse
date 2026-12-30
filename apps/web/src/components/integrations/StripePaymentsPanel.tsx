@@ -3,6 +3,7 @@ import { LuCreditCard } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { PaymentConnectionStatus } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function StripePaymentsPanel({
   focusSignal,
@@ -73,33 +74,35 @@ export function StripePaymentsPanel({
         <p className="muted-text">BACKEND_URL must be configured on the backend before AdPulse can register a Stripe webhook endpoint.</p>
       ) : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Restricted API key
-            <input
-              autoComplete="off"
-              disabled={readOnly}
-              onChange={(event) => setApiKey(event.target.value)}
-              placeholder="rk_live_... or rk_test_..."
-              type="password"
-              value={apiKey}
-            />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !status?.isConfigured || !apiKey.trim()}
-              onClick={async () => {
-                await onConnect(apiKey.trim());
-                setApiKey('');
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Stripe' : 'Connect Stripe'}
-            </button>
+        <ProtectedForm form="stripe">
+          <div className="settings-form-stack">
+            <label>
+              Restricted API key
+              <input
+                autoComplete="off"
+                disabled={readOnly}
+                onChange={(event) => setApiKey(event.target.value)}
+                placeholder="rk_live_... or rk_test_..."
+                type="password"
+                value={apiKey}
+              />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !status?.isConfigured || !apiKey.trim()}
+                onClick={async () => {
+                  await onConnect(apiKey.trim());
+                  setApiKey('');
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Stripe' : 'Connect Stripe'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

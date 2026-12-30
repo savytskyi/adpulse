@@ -3,6 +3,7 @@ import { LuStore } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { PaymentConnectionStatus } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function ShopifyPaymentsPanel({
   focusSignal,
@@ -74,32 +75,34 @@ export function ShopifyPaymentsPanel({
         </label>
       ) : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Shopify store domain
-            <input
-              autoComplete="off"
-              disabled={readOnly}
-              onChange={(event) => setShop(event.target.value)}
-              placeholder="mystore.myshopify.com"
-              type="text"
-              value={shop}
-            />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !status?.isConfigured || !shop.trim()}
-              onClick={async () => {
-                await onConnect(shop.trim());
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Shopify' : 'Connect Shopify'}
-            </button>
+        <ProtectedForm form="shopify">
+          <div className="settings-form-stack">
+            <label>
+              Shopify store domain
+              <input
+                autoComplete="off"
+                disabled={readOnly}
+                onChange={(event) => setShop(event.target.value)}
+                placeholder="mystore.myshopify.com"
+                type="text"
+                value={shop}
+              />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !status?.isConfigured || !shop.trim()}
+                onClick={async () => {
+                  await onConnect(shop.trim());
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Shopify' : 'Connect Shopify'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

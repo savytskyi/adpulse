@@ -8,7 +8,8 @@ import { commitWithLease, getSchedulerLeaseOwnerId, schedulerLockKeys, Scheduler
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
 import { deliverScheduledReport, scheduledReportSlot } from '../delivery/scheduledReportDelivery';
 import { withProviderSignal } from '../../../lib/providerRequests';
-import { Prisma } from '../../../generated/prisma/client';
+import { randomUUID } from 'node:crypto';
+import { Prisma, type ReportConfig } from '../../../generated/prisma/client';
 import prisma from '../../../lib/database';
 import { BadRequestError } from '../../../middleware/errorHandler';
 import { logger } from '../../../lib/logger';
@@ -103,6 +104,15 @@ type ReportRunInput = {
   startDate?: string;
   endDate?: string;
   scheduledAt?: Date;
+};
+
+/**
+ * A report that is only shown. Nothing is stored or sent, and `settings` take the place of the saved ones for this one
+ * report. Its id belongs to no saved run.
+ */
+export type UnsavedReport = {
+  settings?: Partial<Pick<ReportConfig,
+    'timezone' | 'reportPeriod' | 'comparisonMode' | 'funnelType' | 'primaryKpi' | 'includedPlatforms' | 'includedAccountIds' | 'reportContentMode' | 'customReportTemplate'>>;
 };
 
 /** The kind comes from how the server started the run. Request bodies cannot set it. */
@@ -208,6 +218,7 @@ export class ReportGenerationService {
       accountId?: string;
       accountIds?: string[];
       accountScopeKeys?: string[];
+      unsaved?: UnsavedReport;
     },
     onAdFxResolution?: (key: string, rate: FxRateResolution | null) => void,
   ) {
@@ -225,14 +236,16 @@ export class ReportGenerationService {
     const preferredCurrency = (user as typeof user & { preferredCurrency?: string | null }).preferredCurrency;
 
     const { config, accounts } = await workspaceTransaction(resolvedScope.workspaceId, (tx) => commitWithLease(tx, async () => {
-      const config = await tx.reportConfig.upsert({
-        where: { workspaceId: resolvedScope.workspaceId },
-        update: {},
-        create: {
-          ...buildDefaultReportConfigCreateInput({ userId, email: user.email }),
-          ...tenantCreate(resolvedScope),
-        },
-      });
+      const config = input?.unsaved
+        ? { ...await tx.reportConfig.findUniqueOrThrow({ where: { workspaceId: resolvedScope.workspaceId } }), ...input.unsaved.settings }
+        : await tx.reportConfig.upsert({
+          where: { workspaceId: resolvedScope.workspaceId },
+          update: {},
+          create: {
+            ...buildDefaultReportConfigCreateInput({ userId, email: user.email }),
+            ...tenantCreate(resolvedScope),
+          },
+        });
       const accounts = await tx.adAccount.findMany({
         where: {
           ...tenantWhere(resolvedScope),
@@ -493,6 +506,7 @@ export class ReportGenerationService {
       accountIds?: string[];
       accountScopeKeys?: string[];
       telegramForce?: boolean;
+      unsaved?: UnsavedReport;
     },
     signal?: AbortSignal,
   ): Promise<GeneratedReport & {
@@ -505,6 +519,7 @@ export class ReportGenerationService {
     comparisonEnd: string | null;
   }> {
     signal?.throwIfAborted();
+    if (input?.unsaved && (deliver || input.purpose)) throw new Error('An unsaved report is neither delivered nor a snapshot');
     const resolvedScope = await resolveTenantWorkspaceScope(scope);
     const userId = getTenantUserId(resolvedScope);
 
@@ -658,7 +673,9 @@ export class ReportGenerationService {
         },
       },
     } satisfies Prisma.ReportRunCreateArgs;
-    const reportRun = await commitReportWrite(signal, (tx) => tx.reportRun.create(createRun), snapshotBase);
+    const reportRun = input?.unsaved
+      ? { id: randomUUID(), createdAt: new Date() }
+      : await commitReportWrite(signal, (tx) => tx.reportRun.create(createRun), snapshotBase);
 
     let delivery: InsightDeliveryContent;
     let publishedContent: { message: string; summary: Prisma.InputJsonValue };
@@ -683,7 +700,7 @@ export class ReportGenerationService {
         attribution: report.attribution,
         useLatestInsightsView: !input || Boolean(input.scheduledAt),
         // The demo is already generating and persisting this history.
-        allowReadMaintenance: kind === 'daily_snapshot' && report.provenance.source === 'synthetic' ? false : undefined,
+        allowReadMaintenance: input?.unsaved ? false : kind === 'daily_snapshot' && report.provenance.source === 'synthetic' ? false : undefined,
         warnings: report.warnings || [],
       }, (nextScope) => this.bootstrapReportHistoryIfNeeded(nextScope));
 
@@ -703,7 +720,7 @@ export class ReportGenerationService {
           attributionModel: input?.attributionModel || null,
         })),
       };
-      if (!snapshotBase) {
+      if (!snapshotBase && !input?.unsaved) {
         // Store what will be sent before starting external delivery.
         await commitReportWrite(signal, (tx) => tx.reportRun.update({
           where: { id: reportRun.id }, data: publishedContent,
@@ -711,7 +728,7 @@ export class ReportGenerationService {
       }
       signal?.throwIfAborted();
     } catch (error) {
-      if (error instanceof SchedulerLockLostError) throw error;
+      if (error instanceof SchedulerLockLostError || input?.unsaved) throw error;
       await commitReportWrite(undefined, async (tx) => {
         await tx.reportRun.update({
           where: { id: reportRun.id },
@@ -778,7 +795,7 @@ export class ReportGenerationService {
       }
 
       signal?.throwIfAborted();
-    } else {
+    } else if (!input?.unsaved) {
       await commitReportWrite(signal, (tx) => tx.reportRun.update({
         where: { id: reportRun.id },
         data: { ...(snapshotBase ? publishedContent : {}), status: 'SUCCESS', completedAt: new Date() },

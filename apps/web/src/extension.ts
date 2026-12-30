@@ -3,6 +3,7 @@
 
 export { renderAdPulse } from './renderAdPulse';
 export type { WebExtension, WebTelemetry } from './webExtension';
+export type { ProtectedFormId } from './components/ProtectedForm';
 export { lazyPage } from './lib/lazyPage';
 
 export { useAuth } from './context/AuthContext';

@@ -1,4 +1,5 @@
 import type { ComponentType, ReactElement } from 'react';
+import type { ProtectedFormId } from './components/ProtectedForm';
 import type { FrontendUser } from './lib/types';
 
 /** Receives the product events of the app. The community edition sends them nowhere. */
@@ -37,6 +38,8 @@ export interface WebExtension {
   readonly WorkspaceNotice?: ComponentType;
   /** Panels at the end of the settings page. */
   readonly settingsSections: ReadonlyArray<ComponentType<{ isStaff: boolean }>>;
+  /** Takes the place of every form that asks for a secret or deletes data for good. Without it the forms are shown. */
+  readonly ProtectedForm?: ComponentType<{ form: ProtectedFormId }>;
   readonly telemetry?: WebTelemetry;
   /** Remembers in the browser which campaign led to a signup, and sends it with the registration. */
   readonly capturesSignupAttribution?: boolean;

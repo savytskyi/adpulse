@@ -4,6 +4,7 @@ import { LuSend } from 'react-icons/lu';
 import { CollapsibleCard, CollapsibleSection } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate, humanizeStatus } from '../../lib/formatters';
 import type { MetaMessagingAccountsResponse, MetaMessagingManualConnectInput, MetaMessagingProvider, MessagingIntegrationsOverview, MessagingIntegrationProviderStatus, WhatsAppMessagingAccountsResponse, WhatsAppMessagingManualConnectInput } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 function getMessagingSectionStatus(overview: MessagingIntegrationsOverview | null, error: string | null) {
   if (error) {
@@ -550,7 +551,9 @@ function MessagingProviderCard({
             readOnlyMessage={readOnlyMessage}
           />
           <p className="muted-text">Manual setup remains available for development, test workspaces, or Meta reviewer troubleshooting. If you provide a WABA ID and access token, AdPulse will subscribe that WhatsApp Business Account to the AdPulse webhook so Meta can send conversation events.</p>
-          <WhatsAppManualConnectForm isWorking={isWhatsAppWorking} onConnect={onWhatsAppManualConnect} readOnly={readOnly} readOnlyMessage={readOnlyMessage} />
+          <ProtectedForm form="whatsapp_business_messaging">
+            <WhatsAppManualConnectForm isWorking={isWhatsAppWorking} onConnect={onWhatsAppManualConnect} readOnly={readOnly} readOnlyMessage={readOnlyMessage} />
+          </ProtectedForm>
         </>
       ) : null}
       {isMetaMessagingCard ? (
@@ -578,14 +581,16 @@ function MessagingProviderCard({
             readOnlyMessage={readOnlyMessage}
           />
           <p className="muted-text">Manual setup is still available if you already have the Page or Instagram account ID and a token.</p>
-          <MetaMessagingManualConnectForm
-            isWorking={isMetaWorking}
-            onConnect={onMetaManualConnect}
-            provider={metaMessagingProvider!}
-            providerLabel={provider.label}
-            readOnly={readOnly}
-            readOnlyMessage={readOnlyMessage}
-          />
+          <ProtectedForm form={metaMessagingProvider!}>
+            <MetaMessagingManualConnectForm
+              isWorking={isMetaWorking}
+              onConnect={onMetaManualConnect}
+              provider={metaMessagingProvider!}
+              providerLabel={provider.label}
+              readOnly={readOnly}
+              readOnlyMessage={readOnlyMessage}
+            />
+          </ProtectedForm>
         </>
       ) : null}
       <div className="button-row integration-audience-actions">

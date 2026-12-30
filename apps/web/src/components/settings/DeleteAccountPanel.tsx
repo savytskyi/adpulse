@@ -4,6 +4,7 @@ import { settingsApi } from '../../lib/api';
 import { trackEvent } from '../../lib/telemetry';
 import type { AccessRevocation } from '../../lib/types';
 import { AccessRevocationNotice, findOpenAccess } from './AccessRevocationNotice';
+import { ProtectedForm } from '../ProtectedForm';
 
 const DELETE_ACCOUNT_CONFIRMATION = 'DELETE';
 
@@ -51,23 +52,25 @@ export function DeleteAccountPanel({ feedback: { run, showError }, logout, onDel
           <button className="secondary-button" onClick={() => void logout()} type="button">Finish</button>
         </>
       ) : (
-      <form className="settings-form" onSubmit={handleSubmit}>
-        <p className="muted-text">
-          Delete your account, every workspace that you own and all their data, for all members. Workspaces of other people stay.
-          This cannot be undone.
-        </p>
-        <label>
-          Type DELETE to confirm
-          <input value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
-        </label>
-        <label>
-          Confirm with password if required
-          <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        </label>
-        <button className="secondary-button" disabled={isDeleting || !isConfirmed} type="submit">
-          {isDeleting ? 'Deleting...' : 'Delete account'}
-        </button>
-      </form>
+      <ProtectedForm form="delete_account">
+        <form className="settings-form" onSubmit={handleSubmit}>
+          <p className="muted-text">
+            Delete your account, every workspace that you own and all their data, for all members. Workspaces of other people stay.
+            This cannot be undone.
+          </p>
+          <label>
+            Type DELETE to confirm
+            <input value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
+          </label>
+          <label>
+            Confirm with password if required
+            <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+          </label>
+          <button className="secondary-button" disabled={isDeleting || !isConfirmed} type="submit">
+            {isDeleting ? 'Deleting...' : 'Delete account'}
+          </button>
+        </form>
+      </ProtectedForm>
       )}
     </section>
   );

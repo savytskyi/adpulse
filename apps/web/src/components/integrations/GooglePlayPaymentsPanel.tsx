@@ -3,6 +3,7 @@ import { LuPlay } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { GooglePlayConnectionInput, PaymentConnectionStatus } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function GooglePlayPaymentsPanel({
   focusSignal,
@@ -79,53 +80,55 @@ export function GooglePlayPaymentsPanel({
         <p className="muted-text">Webhook auth header name: <code>{status.webhookHeaderName}</code>. Use the webhook secret you entered when connecting.</p>
       ) : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Google Play app name
-            <input onChange={(event) => setForm({ ...form, appName: event.target.value })} type="text" value={form.appName} />
-          </label>
-          <label>
-            Google Play package name
-            <input onChange={(event) => setForm({ ...form, packageName: event.target.value })} type="text" value={form.packageName} />
-          </label>
-          <label>
-            Google Play service account JSON
-            <textarea onChange={(event) => setForm({ ...form, serviceAccountJson: event.target.value })} rows={8} value={form.serviceAccountJson} />
-          </label>
-          <label>
-            Google Play webhook secret
-            <input autoComplete="off" onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })} type="password" value={form.webhookSecret} />
-          </label>
-          <label>
-            Google Play product price catalog JSON (optional)
-            <textarea
-              onChange={(event) => setForm({ ...form, productCatalogJson: event.target.value })}
-              placeholder={'{"coins_100":{"amount":4.99,"currency":"USD","label":"100 Coins"}}'}
-              rows={5}
-              value={form.productCatalogJson || ''}
-            />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !status?.isConfigured || !form.appName.trim() || !form.packageName.trim() || !form.serviceAccountJson.trim() || !form.webhookSecret.trim()}
-              onClick={async () => {
-                await onConnect(form);
-                setForm({
-                  appName: '',
-                  packageName: '',
-                  serviceAccountJson: '',
-                  webhookSecret: '',
-                  productCatalogJson: '',
-                });
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Google Play' : 'Connect Google Play'}
-            </button>
+        <ProtectedForm form="google_play">
+          <div className="settings-form-stack">
+            <label>
+              Google Play app name
+              <input onChange={(event) => setForm({ ...form, appName: event.target.value })} type="text" value={form.appName} />
+            </label>
+            <label>
+              Google Play package name
+              <input onChange={(event) => setForm({ ...form, packageName: event.target.value })} type="text" value={form.packageName} />
+            </label>
+            <label>
+              Google Play service account JSON
+              <textarea onChange={(event) => setForm({ ...form, serviceAccountJson: event.target.value })} rows={8} value={form.serviceAccountJson} />
+            </label>
+            <label>
+              Google Play webhook secret
+              <input autoComplete="off" onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })} type="password" value={form.webhookSecret} />
+            </label>
+            <label>
+              Google Play product price catalog JSON (optional)
+              <textarea
+                onChange={(event) => setForm({ ...form, productCatalogJson: event.target.value })}
+                placeholder={'{"coins_100":{"amount":4.99,"currency":"USD","label":"100 Coins"}}'}
+                rows={5}
+                value={form.productCatalogJson || ''}
+              />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !status?.isConfigured || !form.appName.trim() || !form.packageName.trim() || !form.serviceAccountJson.trim() || !form.webhookSecret.trim()}
+                onClick={async () => {
+                  await onConnect(form);
+                  setForm({
+                    appName: '',
+                    packageName: '',
+                    serviceAccountJson: '',
+                    webhookSecret: '',
+                    productCatalogJson: '',
+                  });
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Google Play' : 'Connect Google Play'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

@@ -3,6 +3,7 @@ import { workspaceApi } from '../../lib/api';
 import { captureFrontendException, trackEvent } from '../../lib/telemetry';
 import type { AccessRevocation, ProviderDataSummary, WorkspaceSummary } from '../../lib/types';
 import { AccessRevocationNotice, findOpenAccess } from './AccessRevocationNotice';
+import { ProtectedForm } from '../ProtectedForm';
 
 const formatDate = (value: string) => new Date(value).toLocaleDateString('en-IE', { dateStyle: 'medium' });
 
@@ -123,21 +124,23 @@ export function WorkspaceDataPanel({ onDeleted, token, workspace }: {
       </div>
 
       <h4>Delete this workspace</h4>
-      <form className="settings-form" onSubmit={deleteWorkspace}>
-        <p className="muted-text">
-          This removes every connection, report and record of {workspace.name}, for all members. It cannot be undone. Your account and your
-          other workspaces stay.
-        </p>
-        <label>
-          Type the workspace name to confirm
-          <input autoComplete="off" value={name} onChange={(event) => setName(event.target.value)} />
-        </label>
-        <label>
-          Password for workspace deletion, if you have one
-          <input autoComplete="current-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        </label>
-        <button className="secondary-button" disabled={saving || name.trim() !== workspace.name.trim()} type="submit">Delete workspace</button>
-      </form>
+      <ProtectedForm form="delete_workspace">
+        <form className="settings-form" onSubmit={deleteWorkspace}>
+          <p className="muted-text">
+            This removes every connection, report and record of {workspace.name}, for all members. It cannot be undone. Your account and your
+            other workspaces stay.
+          </p>
+          <label>
+            Type the workspace name to confirm
+            <input autoComplete="off" value={name} onChange={(event) => setName(event.target.value)} />
+          </label>
+          <label>
+            Password for workspace deletion, if you have one
+            <input autoComplete="current-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+          </label>
+          <button className="secondary-button" disabled={saving || name.trim() !== workspace.name.trim()} type="submit">Delete workspace</button>
+        </form>
+      </ProtectedForm>
     </section>
   );
 }

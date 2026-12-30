@@ -3,6 +3,7 @@ import { LuCreditCard } from 'react-icons/lu';
 import { CollapsibleCard } from './CollapsibleIntegrationPanel';
 import { formatRelativeDate } from '../../lib/formatters';
 import type { PaddleConnectionInput, PaymentConnectionStatus } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 export function PaddlePaymentsPanel({
   focusSignal,
@@ -78,59 +79,61 @@ export function PaddlePaymentsPanel({
         </label>
       ) : null}
       {!isConnected ? (
-        <div className="settings-form-stack">
-          <label>
-            Paddle environment
-            <select
-              disabled={readOnly}
-              onChange={(event) => setForm({ ...form, environment: event.target.value === 'sandbox' ? 'sandbox' : 'production' })}
-              value={form.environment}
-            >
-              <option value="production">Production</option>
-              <option value="sandbox">Sandbox</option>
-            </select>
-          </label>
-          <label>
-            Paddle API key
-            <input
-              autoComplete="off"
-              disabled={readOnly}
-              onChange={(event) => setForm({ ...form, apiKey: event.target.value })}
-              placeholder="pdl_live_... or pdl_sandbox_..."
-              type="password"
-              value={form.apiKey}
-            />
-          </label>
-          <label>
-            Paddle webhook secret
-            <input
-              autoComplete="off"
-              disabled={readOnly}
-              onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })}
-              placeholder="Paste the notification destination secret"
-              type="password"
-              value={form.webhookSecret}
-            />
-          </label>
-          <div className="button-row">
-            <button
-              className="primary-button"
-              disabled={readOnly || isWorking || !status?.isConfigured || !form.apiKey.trim() || !form.webhookSecret.trim()}
-              onClick={async () => {
-                await onConnect({
-                  apiKey: form.apiKey.trim(),
-                  webhookSecret: form.webhookSecret.trim(),
-                  environment: form.environment,
-                });
-                setForm({ apiKey: '', webhookSecret: '', environment: form.environment });
-              }}
-              title={readOnly ? readOnlyMessage : undefined}
-              type="button"
-            >
-              {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Paddle' : 'Connect Paddle'}
-            </button>
+        <ProtectedForm form="paddle">
+          <div className="settings-form-stack">
+            <label>
+              Paddle environment
+              <select
+                disabled={readOnly}
+                onChange={(event) => setForm({ ...form, environment: event.target.value === 'sandbox' ? 'sandbox' : 'production' })}
+                value={form.environment}
+              >
+                <option value="production">Production</option>
+                <option value="sandbox">Sandbox</option>
+              </select>
+            </label>
+            <label>
+              Paddle API key
+              <input
+                autoComplete="off"
+                disabled={readOnly}
+                onChange={(event) => setForm({ ...form, apiKey: event.target.value })}
+                placeholder="pdl_live_... or pdl_sandbox_..."
+                type="password"
+                value={form.apiKey}
+              />
+            </label>
+            <label>
+              Paddle webhook secret
+              <input
+                autoComplete="off"
+                disabled={readOnly}
+                onChange={(event) => setForm({ ...form, webhookSecret: event.target.value })}
+                placeholder="Paste the notification destination secret"
+                type="password"
+                value={form.webhookSecret}
+              />
+            </label>
+            <div className="button-row">
+              <button
+                className="primary-button"
+                disabled={readOnly || isWorking || !status?.isConfigured || !form.apiKey.trim() || !form.webhookSecret.trim()}
+                onClick={async () => {
+                  await onConnect({
+                    apiKey: form.apiKey.trim(),
+                    webhookSecret: form.webhookSecret.trim(),
+                    environment: form.environment,
+                  });
+                  setForm({ apiKey: '', webhookSecret: '', environment: form.environment });
+                }}
+                title={readOnly ? readOnlyMessage : undefined}
+                type="button"
+              >
+                {isWorking ? 'Working...' : needsReconnect ? 'Reconnect Paddle' : 'Connect Paddle'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </CollapsibleCard>
   );

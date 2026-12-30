@@ -3,6 +3,7 @@ import { LuPlus } from 'react-icons/lu';
 import { adPulseApi } from '../../lib/api';
 import { captureFrontendException } from '../../lib/telemetry';
 import type { TrackingProfile, TrackingProvider } from '../../lib/types';
+import { ProtectedForm } from '../ProtectedForm';
 
 const trackingProviderOptions: Array<{ value: TrackingProvider; label: string; requiredFields: string[]; placeholder: string }> = [
   { value: 'META_PIXEL', label: 'Meta Pixel', requiredFields: ['pixelId'], placeholder: '{ "pixelId": "123456789" }' },
@@ -188,31 +189,33 @@ export function SmartLinkTrackingProfiles({
         {trackingProfiles.length === 0 && !loading && !error ? <p className="muted-text">Create a profile before attaching pixels to a Smart Page.</p> : null}
       </div>
       {trackingProfiles.length > 0 ? (
-        <div className="smart-link-pages__settings-grid">
-          <label>
-            Profile
-            <select disabled={isWorkspaceReadOnly} onChange={(event) => setProviderProfileId(event.target.value)} value={providerProfileId}>
-              {trackingProfiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
-            </select>
-          </label>
-          <label>
-            Provider
-            <select disabled={isWorkspaceReadOnly} onChange={(event) => {
-              const nextProvider = event.target.value as TrackingProvider;
-              setProviderType(nextProvider);
-              setProviderConfigJson(JSON.stringify(defaultProviderConfig(nextProvider), null, 2));
-            }} value={providerType}>
-              {trackingProviderOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select>
-          </label>
-          <label>
-            Config JSON
-            <textarea className="smart-link-pages__textarea" disabled={isWorkspaceReadOnly} onChange={(event) => setProviderConfigJson(event.target.value)} placeholder={trackingProviderOptions.find((option) => option.value === providerType)?.placeholder} value={providerConfigJson} />
-          </label>
-          <div className="button-row smart-link-pages__align-end">
-            <button className="primary-button" disabled={isWorkspaceReadOnly} onClick={handleAddTrackingProvider} type="button"><LuPlus /> Add provider</button>
+        <ProtectedForm form="tracking_provider">
+          <div className="smart-link-pages__settings-grid">
+            <label>
+              Profile
+              <select disabled={isWorkspaceReadOnly} onChange={(event) => setProviderProfileId(event.target.value)} value={providerProfileId}>
+                {trackingProfiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+              </select>
+            </label>
+            <label>
+              Provider
+              <select disabled={isWorkspaceReadOnly} onChange={(event) => {
+                const nextProvider = event.target.value as TrackingProvider;
+                setProviderType(nextProvider);
+                setProviderConfigJson(JSON.stringify(defaultProviderConfig(nextProvider), null, 2));
+              }} value={providerType}>
+                {trackingProviderOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
+            <label>
+              Config JSON
+              <textarea className="smart-link-pages__textarea" disabled={isWorkspaceReadOnly} onChange={(event) => setProviderConfigJson(event.target.value)} placeholder={trackingProviderOptions.find((option) => option.value === providerType)?.placeholder} value={providerConfigJson} />
+            </label>
+            <div className="button-row smart-link-pages__align-end">
+              <button className="primary-button" disabled={isWorkspaceReadOnly} onClick={handleAddTrackingProvider} type="button"><LuPlus /> Add provider</button>
+            </div>
           </div>
-        </div>
+        </ProtectedForm>
       ) : null}
     </section>
   );

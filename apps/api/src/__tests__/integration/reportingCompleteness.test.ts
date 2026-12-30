@@ -578,6 +578,24 @@ describe('scheduled report commits across PostgreSQL workers', () => {
     },
   );
 
+  it('computes an unsaved report with other settings and leaves the database as it was', async () => {
+    const { reporting, sent } = createReporting();
+    const range = { startDate: snapshot.startDate, endDate: snapshot.endDate };
+    const saved = await reporting.generateReport(scope, false, range);
+    const readAll = async () => ({
+      runs: await runs(), config: await prisma.reportConfig.findUniqueOrThrow({ where: { workspaceId: scope.workspaceId } }), insights: await prisma.dailyInsightSnapshot.count(),
+    });
+    const before = await readAll();
+    const unsaved = await reporting.generateReport(scope, false, { ...range, unsaved: { settings: { reportContentMode: 'custom', customReportTemplate: 'Spend {summary.spend}' } } });
+    expect(unsaved.summary).toEqual(saved.summary);
+    expect(unsaved.message).toMatch(/^Spend /);
+    expect(saved.message).not.toMatch(/^Spend /);
+    expect(await readAll()).toEqual(before);
+    await expect(reporting.getRun(scope, unsaved.runId)).rejects.toThrow('Report run not found');
+    await expect(reporting.generateReport(scope, true, { ...range, unsaved: {} })).rejects.toThrow('An unsaved report is neither delivered nor a snapshot');
+    expect(sent).toEqual([]);
+  });
+
   it('cannot publish a run created before the lease changed hands', async () => {
     const { reporting, scheduler } = createReporting();
     const gate = pauseWork();
