@@ -484,6 +484,8 @@ type DiscoveredSourcesInput = {
   encryptedAuthToken: string | null;
   /** A refresh keeps connected providers up to date. Only a sign-in may connect one. */
   refresh?: boolean;
+  /** For these providers an account is selected only by a person. Neither a sign-in nor a refresh selects one. */
+  importsSelectedOnly?: ManagedAudienceDiscoveryProvider[];
   candidates: ManagedAudienceCandidate[];
   providers?: ManagedAudienceDiscoveryProvider[];
   tokenEncryptionService: Pick<TokenEncryptionService, 'encrypt'>;
@@ -514,6 +516,17 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
   const pageCandidates = candidates.filter((candidate): candidate is ManagedFacebookPageCandidate => candidate.provider === 'facebook_page');
   const instagramCandidates = candidates.filter((candidate): candidate is ManagedInstagramCandidate => candidate.provider === 'instagram');
 
+  const known = await tx.socialAudienceConnection.findMany({
+    where: { workspaceId, provider: { in: providersToRefresh.map((provider) => socialAudienceProviderSlugToDb[provider]) } },
+    select: { provider: true, externalAccountId: true, isSelected: true, status: true },
+  });
+  const isSelected = ({ provider, externalAccountId }: ManagedAudienceCandidate) => {
+    const row = known.find((entry) => entry.provider === socialAudienceProviderSlugToDb[provider] && entry.externalAccountId === externalAccountId);
+    if (input.importsSelectedOnly?.includes(provider)) return row?.isSelected ?? false;
+    // A refresh runs without anybody there, so it must not select again what somebody has deselected.
+    return input.refresh && row && row.status !== 'DISCONNECTED' ? row.isSelected : true;
+  };
+
   for (const candidate of pageCandidates) {
     touchedKeys.add(`${candidate.provider}:${candidate.externalAccountId}`);
     const upserted = await tx.socialAudienceConnection.upsert({
@@ -530,7 +543,7 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
         encryptedAccessToken: input.tokenEncryptionService.encrypt(candidate.accessToken),
         encryptedRefreshToken: null,
         tokenExpiresAt: input.tokenExpiresAt,
-        isSelected: true,
+        isSelected: isSelected(candidate),
         status: 'CONNECTED',
         reconnectRequiredAt: null,
         metadata: toNullableJson(candidate.metadata),
@@ -545,7 +558,7 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
         encryptedAccessToken: input.tokenEncryptionService.encrypt(candidate.accessToken),
         encryptedRefreshToken: null,
         tokenExpiresAt: input.tokenExpiresAt,
-        isSelected: true,
+        isSelected: isSelected(candidate),
         status: 'CONNECTED',
         metadata: toNullableJson(candidate.metadata),
       },
@@ -571,7 +584,7 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
         encryptedAccessToken: input.tokenEncryptionService.encrypt(candidate.accessToken),
         encryptedRefreshToken: null,
         tokenExpiresAt: input.tokenExpiresAt,
-        isSelected: true,
+        isSelected: isSelected(candidate),
         status: 'CONNECTED',
         reconnectRequiredAt: null,
         metadata: toNullableJson(candidate.metadata),
@@ -587,7 +600,7 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
         encryptedAccessToken: input.tokenEncryptionService.encrypt(candidate.accessToken),
         encryptedRefreshToken: null,
         tokenExpiresAt: input.tokenExpiresAt,
-        isSelected: true,
+        isSelected: isSelected(candidate),
         status: 'CONNECTED',
         metadata: toNullableJson(candidate.metadata),
       },

@@ -10,6 +10,9 @@
 - Startup warning when the configured Meta Marketing API version ends. v25.0, the current default, ends on February 23, 2027.
 - Tables in which an edition can keep the costs of a workspace. This repository does not use them.
 - A table in which an edition can save results that it calculated from stored payments and ads. This repository writes nothing in it, and deletes the results together with the provider data.
+- A commercial edition can give people outside a workspace access to it, checked on every request, and can add pages for people without a workspace
+- A commercial edition can run a program that serves only a synthetic demo in production mode, after it has checked that the database holds nothing else. `ADPULSE_SYNTHETIC_DEMO` still changes nothing for any other production server.
+- Meta Ads, Instagram and Facebook Pages can be connected in a way that imports only the accounts that somebody has chosen
 
 ### Changed
 
@@ -19,6 +22,7 @@
 
 ### Fixed
 
+- A renewal of the Meta sign-in selected Instagram accounts and Facebook Pages again that somebody had deselected. It now keeps the selection.
 - TikTok Ads reports used a request that TikTok refuses. They now follow the published v1.3 rules for method, dimensions, metrics and date ranges. Currency and time zone come from the ad account details, and rate limits and outages are recognized. Revenue from TikTok is missing instead of wrong, because TikTok reports no total conversion value.
 - The Meta Ads version warning was logged without the version and its end date
 - A failed read of Threads post results no longer replaces stored engagement with zero

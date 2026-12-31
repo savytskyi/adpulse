@@ -39,6 +39,10 @@ const metaAudienceCallbackPaths = {
   facebook_page: '/api/ad-pulse/integrations/facebook-pages/callback',
 } as const;
 
+/** Providers whose accounts are imported only after a person has chosen them. Stored with the sign-in that both share. */
+const readSelectedOnly = ({ importsSelectedOnly }: ReturnType<typeof readMetadata>): MetaAudienceProvider[] => (
+  Array.isArray(importsSelectedOnly) ? (['instagram', 'facebook_page'] as const).filter((provider) => importsSelectedOnly.includes(provider)) : []);
+
 type SocialAudienceAuthConnectionRecord = Awaited<ReturnType<typeof prisma.socialAudienceAuthConnection.findUnique>>;
 
 /** Meta sign-in, token refresh, and discovery of the Instagram accounts and Facebook Pages behind a sign-in. */
@@ -260,6 +264,7 @@ export class MetaAudienceAuthService {
       authConnectionId: usableAuthConnection.id,
       encryptedAuthToken: usableAuthConnection.encryptedAccessToken,
       refresh: true,
+      importsSelectedOnly: readSelectedOnly(metadata),
       candidates,
       providers: provider ? [provider] : undefined,
       tokenExpiresAt: usableAuthConnection.tokenExpiresAt,
@@ -315,7 +320,11 @@ export class MetaAudienceAuthService {
     };
   }
 
-  async completeConnection(scope: AdPulseTenantScope, provider: MetaAudienceProvider, code: string, state: string) {
+  async completeConnection(
+    scope: AdPulseTenantScope, provider: MetaAudienceProvider, code: string, state: string,
+    /** `importsSelectedOnly` selects no account by itself, now and in every later refresh, until somebody signs in without it. */
+    options: { importsSelectedOnly?: boolean } = {},
+  ) {
     const { userId, workspaceId } = scope;
     const authConnection = await prisma.socialAudienceAuthConnection.findUnique({
       where: {
@@ -358,6 +367,8 @@ export class MetaAudienceAuthService {
         profileName: profile.name,
       });
 
+      const importsSelectedOnly = [...readSelectedOnly(metadata).filter((entry) => entry !== provider), ...(options.importsSelectedOnly ? [provider] : [])];
+      const { importsSelectedOnly: _previousChoice, ...metadataWithoutChoice } = metadata;
       const upsertedAuthConnection = await prisma.socialAudienceAuthConnection.upsert({
         where: {
           workspaceId_provider: {
@@ -373,9 +384,10 @@ export class MetaAudienceAuthService {
           status: 'CONNECTED',
           reconnectRequiredAt: null,
           metadata: {
-            ...readMetadata(authConnection?.metadata),
+            ...metadataWithoutChoice,
             source: 'facebook_login_for_business',
             profileName: profile.name,
+            ...(importsSelectedOnly.length > 0 ? { importsSelectedOnly } : {}),
           } as Prisma.InputJsonValue,
         },
         create: {
@@ -390,6 +402,7 @@ export class MetaAudienceAuthService {
           metadata: {
             source: 'facebook_login_for_business',
             profileName: profile.name,
+            ...(importsSelectedOnly.length > 0 ? { importsSelectedOnly } : {}),
           },
         },
       });
@@ -401,6 +414,7 @@ export class MetaAudienceAuthService {
         authConnectionId: upsertedAuthConnection.id,
         encryptedAuthToken: upsertedAuthConnection.encryptedAccessToken,
         candidates,
+        importsSelectedOnly,
         providers: [provider],
         tokenExpiresAt: upsertedAuthConnection.tokenExpiresAt,
         tokenEncryptionService: this.tokenEncryptionService,

@@ -4,6 +4,7 @@ const mockPrisma: any = {
   $transaction: jest.fn((operation: (tx: unknown) => unknown) => operation(mockPrisma)),
   socialAudienceAuthConnection: { count: jest.fn() },
   socialAudienceConnection: {
+    count: jest.fn(),
     upsert: jest.fn(),
     findMany: jest.fn(),
     updateMany: jest.fn(),
@@ -540,6 +541,27 @@ describe('Meta audience discovery', () => {
     expect(mockPrisma.socialAudienceConnection.updateMany).toHaveBeenCalledWith(expect.objectContaining({
       where: { id: { in: ['old-ig-connection'] } },
     }));
+  });
+
+  it.each([
+    ['a sign-in selects every account', {}, { chosen: true, declined: true, returned: true, added: true }],
+    ['a refresh keeps what somebody deselected', { refresh: true }, { chosen: true, declined: false, returned: true, added: true }],
+    ['a sign-in that imports only chosen accounts selects none', { importsSelectedOnly: ['instagram' as const] }, { chosen: true, declined: false, returned: false, added: false }],
+    ['neither does a later refresh', { refresh: true, importsSelectedOnly: ['instagram' as const] }, { chosen: true, declined: false, returned: false, added: false }],
+    ['the choice for Pages says nothing about Instagram', { refresh: true, importsSelectedOnly: ['facebook_page' as const] }, { chosen: true, declined: false, returned: true, added: true }],
+  ])('%s', async (_name, options, expected) => {
+    mockPrisma.socialAudienceConnection.count.mockResolvedValue(3);
+    mockPrisma.socialAudienceConnection.findMany.mockResolvedValue([
+      { id: '1', provider: 'INSTAGRAM', externalAccountId: 'chosen', isSelected: true, status: 'CONNECTED' }, { id: '2', provider: 'INSTAGRAM', externalAccountId: 'declined', isSelected: false, status: 'CONNECTED' },
+      { id: '3', provider: 'INSTAGRAM', externalAccountId: 'returned', isSelected: false, status: 'DISCONNECTED' },
+    ]);
+    await upsertDiscoveredSources({
+      authConnectionId: 'auth-1', encryptedAuthToken: 'stored-token', userId: 'user-1', workspaceId: 'workspace-1', tokenExpiresAt: null, tokenEncryptionService: { encrypt: (value: string | null) => value },
+      candidates: Object.keys(expected).map((id) => ({ provider: 'instagram' as const, externalAccountId: id, externalAccountName: id, accessToken: 'token', parentExternalAccountId: null, metadata: {} })),
+      ...options,
+    } as never);
+    const stored = mockPrisma.socialAudienceConnection.upsert.mock.calls.map(([{ create, update }]: any) => [create.externalAccountId, create.isSelected, update.isSelected]);
+    expect(stored).toEqual(Object.entries(expected).map(([id, isSelected]) => [id, isSelected, isSelected]));
   });
 
   it('disconnects stale Meta sources when fresh discovery returns no candidates', async () => {
