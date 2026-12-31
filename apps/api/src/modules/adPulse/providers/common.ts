@@ -1,4 +1,4 @@
-import { isSyntheticConnection, SEEDED_CONNECTION_SOURCE } from '../syntheticData/syntheticData';
+import { isSyntheticConnection, isSyntheticReportingEnabled, SEEDED_CONNECTION_SOURCE } from '../syntheticData/syntheticData';
 import { buildSyntheticCampaignRow, isSyntheticCampaignActive, splitSyntheticCampaignDay, sumSyntheticCampaignDays, type SyntheticChangeEffect } from '../syntheticData/syntheticAdData';
 import { IncompleteProviderResponseError, nextProviderUrl } from '../../../lib/providerPagination';
 import axios from 'axios';
@@ -541,7 +541,7 @@ function isMockConnectionContext(connection: ProviderConnectionContext): boolean
     return false;
   }
 
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && !isSyntheticReportingEnabled()) {
     throw new ProviderReconnectRequiredError('Reconnect this ad platform account before using it in production');
   }
 

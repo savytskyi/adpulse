@@ -16,15 +16,17 @@ async function start(extension: Partial<ServerExtension>) {
   // The policy decides the edition, so this stays the community one.
   const source = { ...communityExtension, ...extension };
   installServerExtension(source);
-  const [{ issueDemoSession }, { isSyntheticReportingEnabled }, { createApp }, { default: database }] = await Promise.all([
-    import('../../services/demoSessionService'), import('../../modules/adPulse/syntheticData/syntheticData'), import('../../app'), import('../../lib/database'),
+  const [{ issueDemoSession }, { isSyntheticReportingEnabled }, { createApp }, { default: database }, { getAdsProvider }] = await Promise.all([
+    import('../../services/demoSessionService'), import('../../modules/adPulse/syntheticData/syntheticData'), import('../../app'), import('../../lib/database'), import('../../modules/adPulse/providers'),
   ]);
-  return { issueDemoSession, isSyntheticReportingEnabled, app: createApp({ extension: source }), close: () => database.$disconnect() };
+  const listSampleAccounts = () => getAdsProvider('meta').listAdAccounts({ metadata: { source: 'mock' } } as never);
+  return { issueDemoSession, listSampleAccounts, isSyntheticReportingEnabled, app: createApp({ extension: source }), close: () => database.$disconnect() };
 }
 
 it('gives a session without a sign-in, a cookie or a way to renew it, only to a program that serves a demo', async () => {
   const demo = await start({ syntheticDemo: { assertOnlySyntheticData: () => Promise.resolve() } });
   expect(demo.isSyntheticReportingEnabled()).toBe(true);
+  await expect(demo.listSampleAccounts()).resolves.toHaveLength(1);
   const { access, ...rest } = await demo.issueDemoSession('visitor');
   expect(rest).toEqual({});
   const me = await request(demo.app).get('/api/users/me').set('authorization', `Bearer ${access}`);
@@ -40,6 +42,7 @@ it('gives a session without a sign-in, a cookie or a way to renew it, only to a 
 it('changes nothing for another production server, whatever the setting says', async () => {
   const usual = await start({});
   expect(usual.isSyntheticReportingEnabled()).toBe(false);
+  await expect(usual.listSampleAccounts()).rejects.toThrow('before using it in production');
   await expect(usual.issueDemoSession('visitor')).rejects.toThrow('Only a demo');
   expect(await prisma.refreshTokenSession.count()).toBe(0);
   await usual.close();
