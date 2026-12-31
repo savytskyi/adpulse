@@ -131,6 +131,12 @@ export interface ServerExtension {
   takeOperatorAlerts?(review: OperatorAlertReview): Promise<boolean>;
   /** Started and stopped with the jobs of the core. */
   readonly workers?: readonly ExtensionWorker[];
+  /**
+   * Only for a program whose single purpose is to serve a demo with invented data. It lets synthetic accounts report in
+   * production mode, together with ADPULSE_SYNTHETIC_DEMO=true. No setting can do that for another program. The server
+   * does not start unless `assertOnlySyntheticData` has looked at the database and found nothing else.
+   */
+  readonly syntheticDemo?: { assertOnlySyntheticData(): Promise<void> };
   /** Runs after the database connection opens and before the server accepts requests. */
   onStartup?(): Promise<void>;
 }
@@ -171,6 +177,9 @@ export function installServerExtension(extension: ServerExtension = communityExt
   };
   return installed.active;
 }
+
+/** Whether this process was started as a demo. Before an extension is installed the answer is no. */
+export const isSyntheticDemoServer = (): boolean => installed?.active.syntheticDemo !== undefined;
 
 /** The first use fixes the community extension if the server did not install another one before. */
 export function serverExtension(): Readonly<ServerExtension> {

@@ -113,8 +113,8 @@ export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerServic
 export type { CampaignReportRow, GeneratedReport, ReportDataWarning, ReportSummary } from './modules/adPulse/types';
 
 // A synthetic demo of an edition, built with the formulas, the attribution and the pages of the core. The data reports only
-// while ADPULSE_SYNTHETIC_DEMO is on, and never in production.
-export { default as bcrypt } from 'bcryptjs';
+// while ADPULSE_SYNTHETIC_DEMO is on. In production it also takes an extension with `syntheticDemo`.
+export { issueDemoSession } from './services/demoSessionService';
 export type { UnsavedReport } from './modules/adPulse/reporting/reportGenerationService';
 export { validateCustomReportTemplate } from './modules/adPulse/reportData/customReportTemplate';
 export { comparisonModeSlugToDb, platformSlugToDb, reportPeriodSlugToDb } from './modules/adPulse/types';

@@ -1,3 +1,5 @@
+import { isSyntheticDemoServer } from '../../../serverExtension';
+
 export const SEEDED_CONNECTION_SOURCE = 'mock_seed';
 const syntheticSources = new Set(['mock', SEEDED_CONNECTION_SOURCE, 'local_mock_data']);
 
@@ -12,9 +14,9 @@ export function isSyntheticConnection(connection: { metadata: unknown } | null |
   return hasSyntheticSource(connection?.metadata);
 }
 
-/** Synthetic accounts report only in the demo. Production never reads them, whatever the flag says. */
+/** Synthetic accounts report only in the demo. In production that takes a program that serves nothing else. The flag alone changes nothing there. */
 export function isSyntheticReportingEnabled(env: NodeJS.ProcessEnv = process.env) {
-  return env.NODE_ENV !== 'production' && env.ADPULSE_SYNTHETIC_DEMO === 'true';
+  return env.ADPULSE_SYNTHETIC_DEMO === 'true' && (env.NODE_ENV !== 'production' || isSyntheticDemoServer());
 }
 
 /** Synthetic accounts are used only when the demo is on and the workspace has no real account. The two never mix. */

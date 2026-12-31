@@ -53,6 +53,10 @@ async function serve(source: ServerExtension) {
   const host = process.env.HOST || '0.0.0.0';
 
   await prisma.$connect();
+  if (extension.syntheticDemo) {
+    if (!isSyntheticReportingEnabled()) throw new Error('A demo needs ADPULSE_SYNTHETIC_DEMO=true');
+    await extension.syntheticDemo.assertOnlySyntheticData();
+  }
   await extension.onStartup?.();
 
   const server = app.listen(port, host, () => {
