@@ -57,7 +57,7 @@ The browser test runs in Chromium, WebKit and Firefox. It signs in, compares a 3
 
 `test-release.sh` uses the idle demo and its recovery dump for a populated synthetic upgrade, with negative controls for SQL failure, invalid fingerprints and inconsistent migration history. It also runs the bundled HTTPS check with conflicting environment variables and proves a separate sentinel installation and its volumes survive cleanup. A passing run cleans up the verification projects.
 
-The payment and reporting upgrade check takes a custom-format dump whose last applied migration is `20261228090000_configuration_mutation_safety`. It applies five forward migrations covering payment lifecycle, archived Shopify store lookup, financial coverage and precision, interrupted report runs, and billing accounts.
+The payment and reporting upgrade check takes a custom-format dump whose last applied migration is `20261228090000_configuration_mutation_safety`. It applies the 15 later migrations: four for payment lifecycle, archived Shopify store lookup, financial coverage and precision, and interrupted report runs, and 11 that only add tables and columns for editions.
 
 ```sh
 sh scripts/verify-release.sh upgrade path/to/older.dump
