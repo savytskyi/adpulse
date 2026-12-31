@@ -41,6 +41,14 @@ Rules that reviewers will hold you to:
 - Credentials never go in code, fixtures or logs. If a test needs a key, generate it in the test.
 - A new dependency needs a license that is compatible with AGPL-3.0-only. `scripts/check-licenses.mjs` checks this.
 
-Your contribution is licensed under [AGPL-3.0-only](LICENSE), like the rest of the project. Only submit work that you have the right to license that way.
-
 Report vulnerabilities [privately](SECURITY.md).
+
+## Contribution licensing
+
+AdPulse Community is licensed under [AGPL-3.0-only](LICENSE) and stays that way. You keep the ownership of your contribution. In addition, you license your own original contribution under Apache-2.0. This lets MOVA.IO d.o.o. and everybody else reuse it, also in commercial and proprietary products. The full text is in the [MOVA.IO Contribution Terms v1.0](CONTRIBUTION_TERMS.md).
+
+- Before a merge, everybody who wrote a part of the pull request [accepts the terms](CONTRIBUTION_TERMS.md#accept-the-terms) in a comment that names the final commit SHA. Later changes need a new acceptance.
+- A ticked checkbox or a `Signed-off-by` line (DCO) is not enough.
+- Name all third-party material with its source, license and required notices. It is evaluated separately.
+
+There is no other agreement to sign, and no copyright is transferred.

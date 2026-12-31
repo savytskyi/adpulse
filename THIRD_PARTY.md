@@ -16,6 +16,8 @@ The development lockfiles include two source-available Sentry command-line tools
 
 The optional HTTPS proxy (Caddy, Apache-2.0) and the database (PostgreSQL License) run as separate, unmodified images.
 
+One test fixture, [`google-ads-v26.json`](apps/api/src/__tests__/fixtures/providerContracts/README.md), lists field names from Google's published API definitions (Copyright 2026 Google LLC, [Apache-2.0](LICENSES/Apache-2.0.txt)). It is part of the source only. The images and the web bundle do not contain it.
+
 ## Scripts loaded from other services
 
 These are not part of AdPulse, and their providers' terms apply. The browser loads them only if you switch the feature on: Google and Apple sign-in, and the tracking pixels that you add to a Smart Link page.

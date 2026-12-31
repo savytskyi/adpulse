@@ -1,6 +1,9 @@
 AdPulse
 Copyright (C) 2026 Kyrylo Savytskyi
 
+Original author: Kyrylo Savytskyi
+Maintained by MOVA.IO d.o.o., https://mova.io
+
 This program is free software: you can redistribute it and/or modify it under the terms of version 3 of the
 GNU Affero General Public License as published by the Free Software Foundation. No later version applies.
 
@@ -15,3 +18,7 @@ not cover:
 - Data that an installation reads from a provider. The provider's terms and the data owner's rights apply to it.
 - Access to a provider. AdPulse ships no API keys, app registrations or approvals, and this license grants none.
 - Credentials, customer data and configuration of any installation, including the hosted AdPulse service.
+
+The software license does not imply endorsement by, or affiliation with, MOVA.IO d.o.o. Please distinguish modified
+editions clearly from official MOVA.IO products. Rights to applicable trademarks and logos are reserved. Truthful
+references, such as "based on AdPulse", remain possible.

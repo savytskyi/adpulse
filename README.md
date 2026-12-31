@@ -181,3 +181,5 @@ Additional documentation: [Provider data lifecycle](docs/data-lifecycle.md) · [
 ## License
 
 AdPulse is licensed under the [GNU Affero General Public License, version 3 only](LICENSE). For a modified version offered over a network, see the [source link configuration](docs/self-hosting.md#running-a-modified-version). [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) describe third-party software and marks.
+
+Self-hosting and commercial use are permitted under the AGPL. [Commercial use](COMMERCIAL.md) also describes alternative arrangements with MOVA.IO d.o.o. Contributors keep their ownership and additionally license their own work under Apache-2.0, see the [contribution terms](CONTRIBUTION_TERMS.md).
