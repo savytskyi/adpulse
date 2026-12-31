@@ -8,6 +8,8 @@
 - A commercial edition can refuse requests before the routes, for example in a read-only installation, and can build a synthetic demo of its own. Synthetic campaigns can have dates, a goal and a daily budget. The included demo is unchanged.
 - A commercial edition can replace the forms that ask for a secret or delete data for good, and can compute a report with other settings without saving or sending it. The Community app shows every form as before.
 - Startup warning when the configured Meta Marketing API version ends. v25.0, the current default, ends on February 23, 2027.
+- Tables in which an edition can keep the costs of a workspace. This repository does not use them.
+- A table in which an edition can save results that it calculated from stored payments and ads. This repository writes nothing in it, and deletes the results together with the provider data.
 
 ### Changed
 

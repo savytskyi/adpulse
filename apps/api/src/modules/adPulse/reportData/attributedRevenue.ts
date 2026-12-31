@@ -49,6 +49,8 @@ export type AttributionCreditRecord = {
   /** Null when the campaign credit is known but the amount could not be converted. */
   revenue: Prisma.Decimal | number | null;
   unassignedReason?: 'notAttributed';
+  /** Only with `withSales`: the payment behind the credit, its weight among the credits of that payment, and the credited touch. */
+  sale?: { paymentId: string; weight: string; source: string | null; touchedAt: Date | null };
 };
 
 type StoredCredit = {
@@ -58,6 +60,7 @@ type StoredCredit = {
   campaignId: string | null;
   adId: string | null;
   share: unknown;
+  touchTime?: Date | null;
 };
 
 type AttributedConversionRow = Omit<StoredCredit, 'share' | 'adAccountId' | 'adPlatform'> & {
@@ -579,6 +582,10 @@ function buildIncompleteAttributionWarnings(count: number): ReportDataWarning[] 
 export async function loadAttributedRevenueCredits(input: {
   scope: AdPulseTenantScope;
   range: DateRange;
+  /** Reads these payments instead of those in `range`, for example the older sales behind the refunds of a period. */
+  paymentIds?: string[];
+  /** Names the payment behind each credit, for amounts that follow the split of their sale. Not with `aggregation`. */
+  withSales?: boolean;
   timezone?: string;
   targetCurrency: string;
   fxRateService: FxRateReader;
@@ -627,7 +634,8 @@ export async function loadAttributedRevenueCredits(input: {
     const payments = await prisma.paymentRecord.findMany({
       where: {
         userId, workspaceId,
-        occurredAt: last ? { ...interval, gte: last.occurredAt } : interval,
+        ...(input.paymentIds ? { id: { in: input.paymentIds } } : {}),
+        occurredAt: input.paymentIds ? (last && { gte: last.occurredAt }) : last ? { ...interval, gte: last.occurredAt } : interval,
         ...(last ? { OR: [{ occurredAt: { gt: last.occurredAt } }, { id: { gt: last.id } }] } : {}),
       },
       orderBy: [{ occurredAt: 'asc' }, { id: 'asc' }],
@@ -669,7 +677,7 @@ export async function loadAttributedRevenueCredits(input: {
         adId: true,
         conversionEvent: { select: { purchase: { select: { id: true, provider: true, externalId: true } } } },
         credits: {
-          select: { source: true, adPlatform: true, adAccountId: true, campaignId: true, adId: true, share: true },
+          select: { source: true, adPlatform: true, adAccountId: true, campaignId: true, adId: true, share: true, touchTime: true },
           orderBy: { position: 'asc' },
         },
       },
@@ -758,13 +766,16 @@ export async function loadAttributedRevenueCredits(input: {
         date: input.aggregation === 'entity' ? '' : zonedDateString(payment.occurredAt, timezone),
         ...(!input.aggregation || input.aggregation === 'hour' ? { hour: Number(localHour.format(payment.occurredAt)) } : {}),
       };
+      const sale = (weight: string, credit?: StoredCredit) => (input.withSales
+        ? { sale: { paymentId: payment.id, weight, source: credit?.source ?? null, touchedAt: credit?.touchTime ?? null } } : {});
       if (!credits) {
-        addCredit({ ...slot, platform: null, accountId: null, campaignId: null, adId: null, revenue: total, unassignedReason: 'notAttributed' });
+        addCredit({ ...slot, platform: null, accountId: null, campaignId: null, adId: null, revenue: total, unassignedReason: 'notAttributed', ...sale('1') });
         continue;
       }
 
       // Convert once, then allocate precise credits before campaign aggregation.
-      const amounts = total === null ? [] : splitConvertedAmount(total, credits.map(({ share }) => input.attributionModel === 'linear' ? 1 : String(share)));
+      const weights = credits.map(({ share }) => input.attributionModel === 'linear' ? '1' : String(share));
+      const amounts = total === null ? [] : splitConvertedAmount(total, weights);
       credits.forEach((credit, index) => {
         const platform = normalizePlatform(credit.adPlatform || credit.source);
         const campaignId = credit.campaignId?.trim() || null;
@@ -774,6 +785,7 @@ export async function loadAttributedRevenueCredits(input: {
           accountId: resolveAccount?.(platform, credit.adAccountId) ?? null,
           adId: !input.aggregation || input.aggregation === 'entity' ? credit.adId?.trim() || null : null,
           revenue: amounts[index] ?? null,
+          ...sale(weights[index] ?? '0', credit),
         });
       });
     }

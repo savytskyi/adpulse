@@ -8,6 +8,7 @@ export { lazyPage } from './lib/lazyPage';
 
 export { useAuth } from './context/AuthContext';
 export { useWorkspace } from './context/WorkspaceContext';
+export { MetricCard } from './components/MetricCard';
 export { StatusBadge } from './components/StatusBadge';
 export { DateRangePicker } from './components/filters/DateRangePicker';
 

@@ -106,6 +106,7 @@ function providerSelections(workspaceId: string, { sources }: ProviderPolicy): S
     selections.push(
       and('ReportRun', reportsWithPlatform(sources.ads)),
       { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here }, { table: 'Incident', where: here },
+      { table: 'DerivedResult', where: here },
       and('AdPulseDailyAdMetric', platform), and('AdPulseDailyConversionMetric', platform),
       and('AdPulseDailySyncState', Prisma.sql`t."sourceType" = 'ADS' AND lower(t."source") = ${slug}`),
       // Accounts, their coverage rows and the connection itself.
@@ -148,6 +149,7 @@ function providerSelections(workspaceId: string, { sources }: ProviderPolicy): S
       // Attributed revenue is part of every report and snapshot, without a provider name.
       { table: 'ReportRun', where: here },
       { table: 'DailyInsightSnapshot', where: here }, { table: 'OperatorAlertState', where: here }, { table: 'Incident', where: here },
+      { table: 'DerivedResult', where: here },
       and('AdPulseDailyPaymentMetric', Prisma.sql`t."source" = ${source}`),
       and('AdPulseEvent', Prisma.sql`EXISTS (SELECT 1 FROM "AdPulsePurchase" p
         WHERE p."id" = t."purchaseId" AND lower(p."provider") = ${source})`),
@@ -354,6 +356,9 @@ function expiredSelections(policy: ProviderPolicy, now: Date): Selection[] {
     const platform = text('platform', [sources.ads]);
     selections.push(
       { table: 'ReportRun', where: Prisma.sql`${old} AND ${reportsWithPlatform(sources.ads)}` },
+      // Before the rows below, which show that a result was made from expired data.
+      { table: 'DerivedResult', where: Prisma.sql`EXISTS (SELECT 1 FROM "AdPulseDailyAdMetric" m
+        WHERE m."workspaceId" = t."workspaceId" AND m."platform"::text = ${sources.ads} AND m."createdAt" < ${daysAfter(now, -maxAgeDays)})` },
       { table: 'DailyInsightSnapshot', where: Prisma.sql`${old} AND EXISTS (SELECT 1 FROM "PlatformConnection" c
         WHERE c."workspaceId" = t."workspaceId" AND c."platform"::text = ${sources.ads})` },
       // The evidence of an incident can quote these figures. An open one gets new evidence with every evaluation.

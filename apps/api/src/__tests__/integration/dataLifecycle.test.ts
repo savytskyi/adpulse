@@ -101,6 +101,10 @@ async function connectEverything(workspaceId: string, userId: string, marker = w
   await prisma.trackingProfile.create({ data: { ...project, name: 'Default', providers: { create: { ...project, provider: 'META_PIXEL', name: 'Pixel', config: { accessToken: 'plain-text-token' } } } } });
 }
 
+const saveResult = (workspaceId: string) => prisma.derivedResult.create({
+  data: { workspaceId, kind: 'customer_cohorts', variant: 'last_click', revision: '1', result: {}, computedAt: new Date() },
+});
+
 async function connectShop(workspaceId: string, userId: string, customer = 'ada') {
   const own = { userId, workspaceId };
   const integration = await prisma.paymentIntegration.create({
@@ -387,6 +391,9 @@ describe('disconnecting a provider', () => {
     await prisma.reportRun.create({ data: { userId: owner.id, workspaceId: 'a', periodStart: daysAgo(4), periodEnd: daysAgo(3), summary: { revenue: 20 } } });
     const known = await prisma.person.create({ data: { projectId: owner.id, workspaceId: 'a', displayName: 'Known', firstSeenAt: new Date(), lastSeenAt: new Date() } });
     await prisma.personIdentity.create({ data: { personId: known.id, projectId: owner.id, workspaceId: 'a', provider: 'telegram', providerUserId: 't1', displayName: 'Known', identityConfidence: 'strong', firstSeenAt: new Date(), lastSeenAt: new Date() } });
+    await createOwner('b');
+    await saveResult('a');
+    await saveResult('b');
     const url = '/api/workspaces/current/data/shopify';
     await request(app).delete(url).set(await auth(owner, 'a')).expect(409);
     await request(app).delete('/api/workspaces/current/data/unknown').set(await auth(owner, 'a')).expect(404);
@@ -400,6 +407,7 @@ describe('disconnecting a provider', () => {
     expect(await prisma.paymentRecord.count()).toBe(0);
     expect(await prisma.adPulsePurchase.count()).toBe(0);
     expect(await prisma.reportRun.count()).toBe(0);
+    expect((await prisma.derivedResult.findMany()).map(({ workspaceId }) => workspaceId)).toEqual(['b']);
     expect(await prisma.adPulseExternalIdentity.count()).toBe(0);
     expect(await prisma.person.findUnique({ where: { id: person.id } })).toBeNull();
     expect(await prisma.person.findUnique({ where: { id: known.id } })).toMatchObject({ displayName: 'Known' });
@@ -417,16 +425,21 @@ describe('data that became too old', () => {
     await report('mixed', ['google:1', 'linkedin:2']);
     await report('google-only', ['google:1']);
     await report('recent', ['linkedin:2'], daysAgo(10));
+    // The result of another workspace has no expired data in it.
+    await createOwner('b');
+    await saveResult('a');
+    await saveResult('b');
 
     await run();
     expect(await prisma.adPulseDailyAdMetric.count()).toBe(3);
-    expect(await processExpiredProviderData('count')).toEqual([{ provider: 'linkedin', rows: 2, tables: { ReportRun: 1, AdPulseDailyAdMetric: 1 } }]);
+    expect(await processExpiredProviderData('count')).toEqual([{ provider: 'linkedin', rows: 3, tables: { ReportRun: 1, DerivedResult: 1, AdPulseDailyAdMetric: 1 } }]);
 
     process.env.ADPULSE_PROVIDER_RETENTION = 'enforce';
     await run();
     expect(await prisma.adPulseDailyAdMetric.count({ where: { platform: 'LINKEDIN' } })).toBe(0);
     expect(await prisma.adPulseDailyAdMetric.count()).toBe(2);
     expect((await prisma.reportRun.findMany({ select: { id: true }, orderBy: { id: 'asc' } })).map(({ id }) => id)).toEqual(['google-only', 'recent']);
+    expect((await prisma.derivedResult.findMany()).map(({ workspaceId }) => workspaceId)).toEqual(['b']);
   });
 
   it('includes YouTube statistics whose authorization was not renewed for 30 days', async () => {

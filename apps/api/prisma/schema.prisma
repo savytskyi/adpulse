@@ -487,6 +487,9 @@ model Workspace {
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
   providerSyncCompletions ProviderSyncCompletion[]
+  costs WorkspaceCost[]
+  costSettings WorkspaceCostSettings?
+  derivedResults DerivedResult[]
   transactions Transaction[]
   ahrefsDomainRatings AhrefsDomainRating[]
   platformConnections PlatformConnection[]
@@ -1040,6 +1043,59 @@ model ClientReportShare {
   @@unique([clientReportId, recipient])
   @@index([workspaceId])
   @@index([status, retryAt])
+}
+
+/// A cost that an edition deducts from the payments of a workspace. This repository only stores it.
+model WorkspaceCost {
+  id          String   @id @default(uuid())
+  workspaceId String
+  /// "PRODUCT", "SHIPPING", "PROCESSING", "OTHER" or "FIXED".
+  kind        String
+  /// The payment provider it applies to, such as "stripe". Empty for all.
+  provider    String   @default("")
+  /// A product ID of that provider. Empty for all.
+  productId   String   @default("")
+  /// The first reporting day. It applies until a later row for the same kind, provider and product.
+  startsOn    DateTime @db.Date
+  /// Share of the payment, 0 to 100.
+  percent     Decimal? @db.Decimal(9, 6)
+  amount      Decimal? @db.Decimal(21, 9)
+  currency    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, kind, provider, productId, startsOn], map: "WorkspaceCost_scope_key")
+}
+
+/// Who may see the results of the costs. Without a row nobody but the owner does.
+model WorkspaceCostSettings {
+  workspaceId         String   @id
+  isSharedWithGuests  Boolean  @default(false)
+  isInClientReports   Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+/// A result that an edition calculated from the stored payments and ads of a workspace, so that it need not do so for
+/// every request. It can be deleted at any time, and goes together with the provider data it was made from.
+model DerivedResult {
+  workspaceId String
+  /// The calculation, such as "customer_cohorts".
+  kind        String
+  /// Its parameters, such as the attribution model.
+  variant     String
+  /// The state of the data that it was made from.
+  revision    String
+  result      Json
+  computedAt  DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, kind, variant])
 }
 
 /// A workspace that a billing account pays for. The workspace is the key, so it never has two of them.
