@@ -32,6 +32,7 @@ export { adPulseSchemas, attributionContextSchema, attributionSchema, validate }
 export { requestMethod, requestRoute } from './lib/requestDiagnostics';
 
 // Configuration and logs.
+export { isLinkedInAdsEnabled, isYouTubeEnabled } from './config/deployment';
 export { assertProductionConfig, isLikelyPlaceholder } from './config/productionConfig';
 export { logger } from './lib/logger';
 export { captureObservabilityEvent, identifyUserInObservability } from './lib/observability';
