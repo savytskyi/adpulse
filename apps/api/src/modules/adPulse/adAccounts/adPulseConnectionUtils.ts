@@ -183,7 +183,7 @@ export async function applyAccountListing(
     },
   });
 
-  if (existingCount === 0 && activeAccountIds.length) {
+  if (!connection.importsSelectedOnly && existingCount === 0 && activeAccountIds.length) {
     const firstAccount = await tx.adAccount.findFirst({
       where: { platformConnectionId: connection.id, externalAccountId: activeAccountIds[0] },
     });

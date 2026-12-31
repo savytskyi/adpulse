@@ -96,6 +96,15 @@ export { isSyntheticConnection } from './modules/adPulse/syntheticData/synthetic
 export { buildFxRateLookupKey, FxRateService } from './modules/adPulse/money/fxRateService';
 export type { FxRateLookup } from './modules/adPulse/money/fxRateService';
 
+// Connecting an account for a workspace on behalf of a person outside it. The edition decides who may do that.
+export { AdAccountsService } from './modules/adPulse/adAccounts/adAccountsService';
+export { getAdsProvider } from './modules/adPulse/providers';
+export { metaAudienceAuthScopes } from './modules/adPulse/socialAudience/authScopes';
+export { MetaAudienceAuthService } from './modules/adPulse/socialAudience/metaAudienceAuthService';
+export { isMetaAudienceConfigured, META_AUTH_PROVIDER } from './modules/adPulse/socialAudience/metaAudienceConfig';
+export { SocialAudienceService } from './modules/adPulse/socialAudience/socialAudienceService';
+export { storeOAuthState } from './utils/oauthState';
+
 // Personal scheduled emails, with the due rules of the scheduled reports.
 export { scheduledReportSlot } from './modules/adPulse/delivery/scheduledReportDelivery';
 export { resolveReportDueAt } from './modules/adPulse/scheduling/schedulerService';

@@ -47,6 +47,7 @@ export type PlatformConnectionMinAggregateOutputType = {
   tokenExpiresAt: Date | null
   credentialRevision: number | null
   accountSyncRevision: number | null
+  importsSelectedOnly: boolean | null
   status: $Enums.PlatformConnectionStatus | null
   lastSyncedAt: Date | null
   reconnectRequiredAt: Date | null
@@ -65,6 +66,7 @@ export type PlatformConnectionMaxAggregateOutputType = {
   tokenExpiresAt: Date | null
   credentialRevision: number | null
   accountSyncRevision: number | null
+  importsSelectedOnly: boolean | null
   status: $Enums.PlatformConnectionStatus | null
   lastSyncedAt: Date | null
   reconnectRequiredAt: Date | null
@@ -83,6 +85,7 @@ export type PlatformConnectionCountAggregateOutputType = {
   tokenExpiresAt: number
   credentialRevision: number
   accountSyncRevision: number
+  importsSelectedOnly: number
   status: number
   lastSyncedAt: number
   reconnectRequiredAt: number
@@ -114,6 +117,7 @@ export type PlatformConnectionMinAggregateInputType = {
   tokenExpiresAt?: true
   credentialRevision?: true
   accountSyncRevision?: true
+  importsSelectedOnly?: true
   status?: true
   lastSyncedAt?: true
   reconnectRequiredAt?: true
@@ -132,6 +136,7 @@ export type PlatformConnectionMaxAggregateInputType = {
   tokenExpiresAt?: true
   credentialRevision?: true
   accountSyncRevision?: true
+  importsSelectedOnly?: true
   status?: true
   lastSyncedAt?: true
   reconnectRequiredAt?: true
@@ -150,6 +155,7 @@ export type PlatformConnectionCountAggregateInputType = {
   tokenExpiresAt?: true
   credentialRevision?: true
   accountSyncRevision?: true
+  importsSelectedOnly?: true
   status?: true
   lastSyncedAt?: true
   reconnectRequiredAt?: true
@@ -256,6 +262,7 @@ export type PlatformConnectionGroupByOutputType = {
   tokenExpiresAt: Date | null
   credentialRevision: number
   accountSyncRevision: number
+  importsSelectedOnly: boolean
   status: $Enums.PlatformConnectionStatus
   lastSyncedAt: Date | null
   reconnectRequiredAt: Date | null
@@ -298,6 +305,7 @@ export type PlatformConnectionWhereInput = {
   tokenExpiresAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   credentialRevision?: Prisma.IntFilter<"PlatformConnection"> | number
   accountSyncRevision?: Prisma.IntFilter<"PlatformConnection"> | number
+  importsSelectedOnly?: Prisma.BoolFilter<"PlatformConnection"> | boolean
   status?: Prisma.EnumPlatformConnectionStatusFilter<"PlatformConnection"> | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   reconnectRequiredAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
@@ -320,6 +328,7 @@ export type PlatformConnectionOrderByWithRelationInput = {
   tokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   credentialRevision?: Prisma.SortOrder
   accountSyncRevision?: Prisma.SortOrder
+  importsSelectedOnly?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reconnectRequiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -346,6 +355,7 @@ export type PlatformConnectionWhereUniqueInput = Prisma.AtLeast<{
   tokenExpiresAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   credentialRevision?: Prisma.IntFilter<"PlatformConnection"> | number
   accountSyncRevision?: Prisma.IntFilter<"PlatformConnection"> | number
+  importsSelectedOnly?: Prisma.BoolFilter<"PlatformConnection"> | boolean
   status?: Prisma.EnumPlatformConnectionStatusFilter<"PlatformConnection"> | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   reconnectRequiredAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
@@ -368,6 +378,7 @@ export type PlatformConnectionOrderByWithAggregationInput = {
   tokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   credentialRevision?: Prisma.SortOrder
   accountSyncRevision?: Prisma.SortOrder
+  importsSelectedOnly?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reconnectRequiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,6 +406,7 @@ export type PlatformConnectionScalarWhereWithAggregatesInput = {
   tokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PlatformConnection"> | Date | string | null
   credentialRevision?: Prisma.IntWithAggregatesFilter<"PlatformConnection"> | number
   accountSyncRevision?: Prisma.IntWithAggregatesFilter<"PlatformConnection"> | number
+  importsSelectedOnly?: Prisma.BoolWithAggregatesFilter<"PlatformConnection"> | boolean
   status?: Prisma.EnumPlatformConnectionStatusWithAggregatesFilter<"PlatformConnection"> | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PlatformConnection"> | Date | string | null
   reconnectRequiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PlatformConnection"> | Date | string | null
@@ -412,6 +424,7 @@ export type PlatformConnectionCreateInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -434,6 +447,7 @@ export type PlatformConnectionUncheckedCreateInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -452,6 +466,7 @@ export type PlatformConnectionUpdateInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -474,6 +489,7 @@ export type PlatformConnectionUncheckedUpdateInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -494,6 +510,7 @@ export type PlatformConnectionCreateManyInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -511,6 +528,7 @@ export type PlatformConnectionUpdateManyMutationInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -530,6 +548,7 @@ export type PlatformConnectionUncheckedUpdateManyInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -564,6 +583,7 @@ export type PlatformConnectionCountOrderByAggregateInput = {
   tokenExpiresAt?: Prisma.SortOrder
   credentialRevision?: Prisma.SortOrder
   accountSyncRevision?: Prisma.SortOrder
+  importsSelectedOnly?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncedAt?: Prisma.SortOrder
   reconnectRequiredAt?: Prisma.SortOrder
@@ -588,6 +608,7 @@ export type PlatformConnectionMaxOrderByAggregateInput = {
   tokenExpiresAt?: Prisma.SortOrder
   credentialRevision?: Prisma.SortOrder
   accountSyncRevision?: Prisma.SortOrder
+  importsSelectedOnly?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncedAt?: Prisma.SortOrder
   reconnectRequiredAt?: Prisma.SortOrder
@@ -606,6 +627,7 @@ export type PlatformConnectionMinOrderByAggregateInput = {
   tokenExpiresAt?: Prisma.SortOrder
   credentialRevision?: Prisma.SortOrder
   accountSyncRevision?: Prisma.SortOrder
+  importsSelectedOnly?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncedAt?: Prisma.SortOrder
   reconnectRequiredAt?: Prisma.SortOrder
@@ -738,6 +760,7 @@ export type PlatformConnectionCreateWithoutUserInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -758,6 +781,7 @@ export type PlatformConnectionUncheckedCreateWithoutUserInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -807,6 +831,7 @@ export type PlatformConnectionScalarWhereInput = {
   tokenExpiresAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   credentialRevision?: Prisma.IntFilter<"PlatformConnection"> | number
   accountSyncRevision?: Prisma.IntFilter<"PlatformConnection"> | number
+  importsSelectedOnly?: Prisma.BoolFilter<"PlatformConnection"> | boolean
   status?: Prisma.EnumPlatformConnectionStatusFilter<"PlatformConnection"> | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
   reconnectRequiredAt?: Prisma.DateTimeNullableFilter<"PlatformConnection"> | Date | string | null
@@ -824,6 +849,7 @@ export type PlatformConnectionCreateWithoutWorkspaceInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -844,6 +870,7 @@ export type PlatformConnectionUncheckedCreateWithoutWorkspaceInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -888,6 +915,7 @@ export type PlatformConnectionCreateWithoutAdAccountsInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -909,6 +937,7 @@ export type PlatformConnectionUncheckedCreateWithoutAdAccountsInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -942,6 +971,7 @@ export type PlatformConnectionUpdateWithoutAdAccountsInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -963,6 +993,7 @@ export type PlatformConnectionUncheckedUpdateWithoutAdAccountsInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -981,6 +1012,7 @@ export type PlatformConnectionCreateManyUserInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -998,6 +1030,7 @@ export type PlatformConnectionUpdateWithoutUserInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1018,6 +1051,7 @@ export type PlatformConnectionUncheckedUpdateWithoutUserInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1037,6 +1071,7 @@ export type PlatformConnectionUncheckedUpdateManyWithoutUserInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1055,6 +1090,7 @@ export type PlatformConnectionCreateManyWorkspaceInput = {
   tokenExpiresAt?: Date | string | null
   credentialRevision?: number
   accountSyncRevision?: number
+  importsSelectedOnly?: boolean
   status?: $Enums.PlatformConnectionStatus
   lastSyncedAt?: Date | string | null
   reconnectRequiredAt?: Date | string | null
@@ -1072,6 +1108,7 @@ export type PlatformConnectionUpdateWithoutWorkspaceInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1092,6 +1129,7 @@ export type PlatformConnectionUncheckedUpdateWithoutWorkspaceInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1111,6 +1149,7 @@ export type PlatformConnectionUncheckedUpdateManyWithoutWorkspaceInput = {
   tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   credentialRevision?: Prisma.IntFieldUpdateOperationsInput | number
   accountSyncRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  importsSelectedOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumPlatformConnectionStatusFieldUpdateOperationsInput | $Enums.PlatformConnectionStatus
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reconnectRequiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1161,6 +1200,7 @@ export type PlatformConnectionSelect<ExtArgs extends runtime.Types.Extensions.In
   tokenExpiresAt?: boolean
   credentialRevision?: boolean
   accountSyncRevision?: boolean
+  importsSelectedOnly?: boolean
   status?: boolean
   lastSyncedAt?: boolean
   reconnectRequiredAt?: boolean
@@ -1184,6 +1224,7 @@ export type PlatformConnectionSelectCreateManyAndReturn<ExtArgs extends runtime.
   tokenExpiresAt?: boolean
   credentialRevision?: boolean
   accountSyncRevision?: boolean
+  importsSelectedOnly?: boolean
   status?: boolean
   lastSyncedAt?: boolean
   reconnectRequiredAt?: boolean
@@ -1205,6 +1246,7 @@ export type PlatformConnectionSelectUpdateManyAndReturn<ExtArgs extends runtime.
   tokenExpiresAt?: boolean
   credentialRevision?: boolean
   accountSyncRevision?: boolean
+  importsSelectedOnly?: boolean
   status?: boolean
   lastSyncedAt?: boolean
   reconnectRequiredAt?: boolean
@@ -1226,6 +1268,7 @@ export type PlatformConnectionSelectScalar = {
   tokenExpiresAt?: boolean
   credentialRevision?: boolean
   accountSyncRevision?: boolean
+  importsSelectedOnly?: boolean
   status?: boolean
   lastSyncedAt?: boolean
   reconnectRequiredAt?: boolean
@@ -1234,7 +1277,7 @@ export type PlatformConnectionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PlatformConnectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "workspaceId" | "platform" | "externalUserId" | "encryptedAccessToken" | "encryptedRefreshToken" | "tokenExpiresAt" | "credentialRevision" | "accountSyncRevision" | "status" | "lastSyncedAt" | "reconnectRequiredAt" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["platformConnection"]>
+export type PlatformConnectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "workspaceId" | "platform" | "externalUserId" | "encryptedAccessToken" | "encryptedRefreshToken" | "tokenExpiresAt" | "credentialRevision" | "accountSyncRevision" | "importsSelectedOnly" | "status" | "lastSyncedAt" | "reconnectRequiredAt" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["platformConnection"]>
 export type PlatformConnectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
@@ -1268,6 +1311,11 @@ export type $PlatformConnectionPayload<ExtArgs extends runtime.Types.Extensions.
     tokenExpiresAt: Date | null
     credentialRevision: number
     accountSyncRevision: number
+    /**
+     * The daily import normally collects every listed account, so that a later choice has history. With this, it collects only
+     * the chosen ones. For a sign-in of somebody who agreed to nothing more.
+     */
+    importsSelectedOnly: boolean
     status: $Enums.PlatformConnectionStatus
     lastSyncedAt: Date | null
     reconnectRequiredAt: Date | null
@@ -1710,6 +1758,7 @@ export interface PlatformConnectionFieldRefs {
   readonly tokenExpiresAt: Prisma.FieldRef<"PlatformConnection", 'DateTime'>
   readonly credentialRevision: Prisma.FieldRef<"PlatformConnection", 'Int'>
   readonly accountSyncRevision: Prisma.FieldRef<"PlatformConnection", 'Int'>
+  readonly importsSelectedOnly: Prisma.FieldRef<"PlatformConnection", 'Boolean'>
   readonly status: Prisma.FieldRef<"PlatformConnection", 'PlatformConnectionStatus'>
   readonly lastSyncedAt: Prisma.FieldRef<"PlatformConnection", 'DateTime'>
   readonly reconnectRequiredAt: Prisma.FieldRef<"PlatformConnection", 'DateTime'>

@@ -131,6 +131,9 @@ An API extension can set the entitlement policy, give people access to workspace
 - `WorkspaceGrant`, `WorkspaceGrantInvitation` and `WorkspaceGrantEvent` belong to editions too. This repository only deletes them with the workspace or the account.
 - `ClientPortal`, `ClientPortalNote`, `ClientPortalDomain` and `ClientPortalSession` belong to editions as well. Closing a workspace deletes the page, its hostname and its sign-ins at once, and the notes with the rest of the rows.
 - `memberRoutes` of a web extension are for signed-in people who may have no workspace. They stand outside `/app`, and the core loads no workspace for them.
+- `ConnectionInvitation` and its steps belong to an edition too. Such an invitation asks a person outside a workspace to connect accounts of their own, and never makes them a member. The rows are deleted with the workspace and with the account of the recipient. They hold digests of the link and of the OAuth state, and no credentials.
+- The daily import collects every account that an advertising sign-in lists, so that a later choice has history. A connection made with `importsSelectedOnly` collects only the chosen accounts and selects none by itself. An ordinary sign-in by the owner sets it back.
+- Providers send every sign-in back to `/app/integrations`. A web extension can claim a callback that it started with `resolveIntegrationCallback`. The integrations page completes all others.
 - An account menu link of a web extension can name `minWorkspaces`, for pages that make no sense with one workspace, and `isVisible`, for pages that depend on the access to the selected workspace.
 - The API answers missing access with the code `ENTITLEMENT_REQUIRED`. The web app reads the code and never the message.
 - The database schema and all migrations are here, including the tables that only a commercial edition fills. Both editions therefore run the same migrations on the same database.

@@ -259,6 +259,10 @@ describe('deleting an account', () => {
     await prisma.clientPortalSession.create({
       data: { workspaceId: 'other', userId: owner.id, hostname: 'other.example.com', tokenVersion: 0, tokenHash: 'portal', expiresAt: new Date(Date.now() + day) },
     });
+    const connectionRequest = { requesterName: 'Example agency', expiresAt: new Date(Date.now() + day), steps: { create: { connector: 'meta' } } };
+    await prisma.connectionInvitation.create({ data: { ...connectionRequest, workspaceId: 'one', issuedByUserId: owner.id, recipientEmail: 'client@example.com', tokenHash: 'sent' } });
+    await prisma.connectionInvitation.create({ data: { ...connectionRequest, workspaceId: 'other', issuedByUserId: other.id, recipientEmail: 'a@example.com', tokenHash: 'received' } });
+    await prisma.connectionInvitation.create({ data: { ...connectionRequest, workspaceId: 'other', issuedByUserId: other.id, recipientEmail: 'client@example.com', tokenHash: 'unrelated' } });
     await prisma.transaction.create({ data: { id: 'charge', userId: owner.id, workspaceId: 'one', amountCents: 900, status: 'SUCCEEDED', provider: 'STRIPE' } });
     const headers = await auth(owner);
 
@@ -279,6 +283,8 @@ describe('deleting an account', () => {
     expect(await prisma.alertPolicy.findUniqueOrThrow({ where: { workspaceId: 'other' } })).toMatchObject({ recipientUserIds: [other.id], escalationUserId: null });
     expect(await prisma.clientPortalSession.count()).toBe(0);
     expect([await prisma.workspaceGrant.count(), await prisma.workspaceGrantInvitation.count(), await prisma.workspaceGrantEvent.count()]).toEqual([0, 0, 0]);
+    expect(await prisma.connectionInvitation.findMany({ select: { tokenHash: true } })).toEqual([{ tokenHash: 'unrelated' }]);
+    expect(await prisma.connectionInvitationStep.count()).toBe(1);
     expect(await prisma.workspaceMember.count({ where: { userId: owner.id } })).toBe(0);
 
     await run();

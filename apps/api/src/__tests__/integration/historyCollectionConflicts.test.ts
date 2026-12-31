@@ -115,6 +115,20 @@ it('skips LinkedIn while it is off, without a retry and without touching what is
   } finally { process.env.ADPULSE_LINKEDIN_ADS_ENABLED = linkedInSwitch; }
 });
 
+it('collects only the chosen accounts of a connection that asks for it', async () => {
+  await connectAccounts(10);
+  await prisma.platformConnection.updateMany({ where: { platform: 'META' }, data: { importsSelectedOnly: true } });
+  const [chosen, other] = await prisma.adAccount.findMany({ where: { platformConnection: { platform: 'META' } } });
+  await prisma.adAccount.update({ where: { id: chosen!.id }, data: { isSelected: true } });
+
+  const { service, reads } = collector();
+  // Nobody chose an account of the other connections, and they are still collected completely.
+  expect((await service.syncRecentForAll()).processedAccountIds).toHaveLength(9);
+  await service.syncRecentForConnection('connection-META');
+  expect(reads.some((read) => read.startsWith(`${chosen!.externalAccountId}/`))).toBe(true);
+  expect(reads.some((read) => read.startsWith(`${other!.externalAccountId}/`))).toBe(false);
+});
+
 // Four is the default. Seventeen starts every account at once.
 it.each([4, 17])('collects 17 accounts completely with %i at a time', async (concurrency) => {
   process.env.ADPULSE_HISTORY_SYNC_CONCURRENCY = String(concurrency);

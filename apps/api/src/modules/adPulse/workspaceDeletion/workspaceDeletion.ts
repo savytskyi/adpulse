@@ -84,6 +84,9 @@ async function eraseUser(tx: Tx, userId: string) {
   });
   await tx.workspaceGrantEvent.deleteMany({ where: { ownerUserId: userId } });
   if (user.email) await tx.workspaceInvitation.deleteMany({ where: { email: sameEmail(user.email) } });
+  await tx.connectionInvitation.deleteMany({
+    where: { OR: [{ acceptedByUserId: userId }, ...(user.email ? [{ recipientEmail: sameEmail(user.email) }] : [])] },
+  });
   await tx.refreshTokenSession.deleteMany({ where: { userId } });
   await tx.clientPortalSession.deleteMany({ where: { userId } });
   await tx.emailVerification.deleteMany({ where: { userId } });

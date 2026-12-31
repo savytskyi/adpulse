@@ -476,6 +476,9 @@ function conversionBreakdownRowToDailyMetric(input: {
   };
 }
 
+/** A connection can limit the import to the chosen accounts, see `PlatformConnection.importsSelectedOnly`. */
+const importedAccounts = { OR: [{ isSelected: true }, { platformConnection: { importsSelectedOnly: false } }] };
+
 export class AdDailySyncService {
   constructor(
     private readonly prismaClient: typeof prisma = prisma,
@@ -501,6 +504,7 @@ export class AdDailySyncService {
       where: {
         ...(onlyIds ? { id: { in: [...onlyIds] } } : {}),
         status: 'ACTIVE',
+        ...importedAccounts,
         platformConnection: {
           platform: { in: supportedAdPlatformDbValues },
           status: 'CONNECTED',
@@ -516,6 +520,7 @@ export class AdDailySyncService {
       where: {
         platformConnectionId: connectionId,
         status: 'ACTIVE',
+        ...importedAccounts,
         platformConnection: {
           platform: { in: supportedAdPlatformDbValues },
           status: 'CONNECTED',

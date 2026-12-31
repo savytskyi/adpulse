@@ -100,6 +100,13 @@ function AuthenticatedRoutes() {
   return <AuthProvider><Outlet /></AuthProvider>;
 }
 
+/** Decided once, before the integrations page can use up the code of a sign-in that belongs to a page of an edition. */
+function IntegrationsRoute() {
+  const { search } = useLocation();
+  const target = webExtension().resolveIntegrationCallback?.(new URLSearchParams(search));
+  return target ? <Navigate replace to={target} /> : <IntegrationsPage />;
+}
+
 function createAppRouter() {
   return createBrowserRouter(createRoutesFromElements(
     <Route element={<RouteRoot />}>
@@ -124,7 +131,7 @@ function createAppRouter() {
           <Route element={<AudiencePage />} path="audience" />
           <Route element={<ConversationsPage />} path="conversations" />
           <Route element={<InsightsPage />} path="insights" />
-          <Route element={<IntegrationsPage />} path="integrations" />
+          <Route element={<IntegrationsRoute />} path="integrations" />
           <Route element={<Navigate to="/app/insights" replace />} path="overview" />
           <Route element={<PersonProfilePage />} path="people/:personId" />
           <Route element={<SmartLinkPagesPage />} path="pages" />

@@ -64,6 +64,8 @@ export const ModelName = {
   ClientPortalNote: 'ClientPortalNote',
   ClientPortalDomain: 'ClientPortalDomain',
   ClientPortalSession: 'ClientPortalSession',
+  ConnectionInvitation: 'ConnectionInvitation',
+  ConnectionInvitationStep: 'ConnectionInvitationStep',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -389,6 +391,43 @@ export const ClientPortalSessionScalarFieldEnum = {
 export type ClientPortalSessionScalarFieldEnum = (typeof ClientPortalSessionScalarFieldEnum)[keyof typeof ClientPortalSessionScalarFieldEnum]
 
 
+export const ConnectionInvitationScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  issuedByUserId: 'issuedByUserId',
+  requesterName: 'requesterName',
+  recipientEmail: 'recipientEmail',
+  tokenHash: 'tokenHash',
+  acceptedByUserId: 'acceptedByUserId',
+  acceptedAt: 'acceptedAt',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConnectionInvitationScalarFieldEnum = (typeof ConnectionInvitationScalarFieldEnum)[keyof typeof ConnectionInvitationScalarFieldEnum]
+
+
+export const ConnectionInvitationStepScalarFieldEnum = {
+  id: 'id',
+  invitationId: 'invitationId',
+  connector: 'connector',
+  status: 'status',
+  stateHash: 'stateHash',
+  stateExpiresAt: 'stateExpiresAt',
+  stateUsedAt: 'stateUsedAt',
+  connectionKey: 'connectionKey',
+  problem: 'problem',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConnectionInvitationStepScalarFieldEnum = (typeof ConnectionInvitationStepScalarFieldEnum)[keyof typeof ConnectionInvitationStepScalarFieldEnum]
+
+
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -650,6 +689,7 @@ export const PlatformConnectionScalarFieldEnum = {
   tokenExpiresAt: 'tokenExpiresAt',
   credentialRevision: 'credentialRevision',
   accountSyncRevision: 'accountSyncRevision',
+  importsSelectedOnly: 'importsSelectedOnly',
   status: 'status',
   lastSyncedAt: 'lastSyncedAt',
   reconnectRequiredAt: 'reconnectRequiredAt',

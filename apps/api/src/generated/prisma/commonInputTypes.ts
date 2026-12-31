@@ -355,6 +355,23 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
 }
 
+export type EnumConnectionInvitationStepStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConnectionInvitationStepStatus | Prisma.EnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel> | $Enums.ConnectionInvitationStepStatus
+}
+
+export type EnumConnectionInvitationStepStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConnectionInvitationStepStatus | Prisma.EnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConnectionInvitationStepStatusWithAggregatesFilter<$PrismaModel> | $Enums.ConnectionInvitationStepStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel>
+}
+
 export type EnumSubscriptionIntervalFilter<$PrismaModel = never> = {
   equals?: $Enums.SubscriptionInterval | Prisma.EnumSubscriptionIntervalFieldRefInput<$PrismaModel>
   in?: $Enums.SubscriptionInterval[] | Prisma.ListEnumSubscriptionIntervalFieldRefInput<$PrismaModel>
@@ -1742,6 +1759,23 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConnectionInvitationStepStatus | Prisma.EnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel> | $Enums.ConnectionInvitationStepStatus
+}
+
+export type NestedEnumConnectionInvitationStepStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConnectionInvitationStepStatus | Prisma.EnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConnectionInvitationStepStatus[] | Prisma.ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConnectionInvitationStepStatusWithAggregatesFilter<$PrismaModel> | $Enums.ConnectionInvitationStepStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumConnectionInvitationStepStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumSubscriptionIntervalFilter<$PrismaModel = never> = {

@@ -410,6 +410,8 @@ export const ModelName = {
   ClientPortalNote: 'ClientPortalNote',
   ClientPortalDomain: 'ClientPortalDomain',
   ClientPortalSession: 'ClientPortalSession',
+  ConnectionInvitation: 'ConnectionInvitation',
+  ConnectionInvitationStep: 'ConnectionInvitationStep',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
   BillingAccount: 'BillingAccount',
@@ -529,7 +531,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "workspaceGrant" | "workspaceGrantInvitation" | "workspaceGrantEvent" | "clientPortal" | "clientPortalNote" | "clientPortalDomain" | "clientPortalSession" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "alertPolicy" | "incident" | "incidentEvent" | "incidentNotice" | "spendBudget" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
+    modelProps: "user" | "refreshTokenSession" | "workspace" | "ahrefsDomainRating" | "workspaceMember" | "workspaceInvitation" | "workspaceGrant" | "workspaceGrantInvitation" | "workspaceGrantEvent" | "clientPortal" | "clientPortalNote" | "clientPortalDomain" | "clientPortalSession" | "connectionInvitation" | "connectionInvitationStep" | "subscriptionPlan" | "subscription" | "billingAccount" | "providerSyncCompletion" | "ownerTrial" | "memberDigest" | "reportBrand" | "clientReportProfile" | "clientReport" | "clientReportShare" | "billingAccountWorkspace" | "paymentMethod" | "transaction" | "supportRequest" | "fAQ" | "emailVerification" | "platformConnection" | "paymentIntegration" | "paymentCoverageWindow" | "paymentWebhookEvent" | "paymentRecord" | "shopifyRedaction" | "paymentRefund" | "attributionProviderAccount" | "attributionApp" | "attributionTouchpoint" | "attributionEvent" | "attributionCohort" | "attributionLink" | "socialAudienceAuthConnection" | "socialAudienceConnection" | "messagingConnection" | "socialAudienceDailyMetric" | "organicSocialAuthConnection" | "organicSocialConnection" | "organicSocialDailyMetric" | "adAccount" | "notificationChannel" | "telegramIntegration" | "telegramCustomerBotSender" | "telegramChatConnection" | "telegramTrackedLink" | "telegramInboundEvent" | "telegramDailyAggregate" | "telegramRedirectClick" | "smartLinkPage" | "smartLinkPageVariant" | "smartLinkPageCta" | "smartLinkPageVisit" | "smartLinkPageCtaClick" | "smartLinkTrackingToken" | "trackingProfile" | "trackingProviderConfig" | "smartLinkPageEvent" | "smartLinkPageExperiment" | "smartLinkPageRoutingRule" | "smartLinkPageInsight" | "rateLimitBucket" | "adPulseSchedulerLock" | "adPulseCollectionState" | "webhookReplayNonce" | "attributedConversion" | "attributedConversionCredit" | "person" | "personIdentity" | "audienceSource" | "audienceMembership" | "personEvent" | "audienceWebhookSecret" | "audienceAuditLog" | "audiencePossibleDuplicate" | "reportConfig" | "scheduledReportDelivery" | "releaseMaintenance" | "operatorAlertState" | "alertPolicy" | "incident" | "incidentEvent" | "incidentNotice" | "spendBudget" | "reportRun" | "fxRate" | "fxNonPublicationDate" | "changeMarker" | "dailyInsightSnapshot" | "reportCampaignRow" | "reportMetricRow" | "adPulseDailyAdMetric" | "adPulseDailyConversionMetric" | "adPulseDailyPaymentMetric" | "adPulseDailyAdCoverage" | "adPulseDailySyncState" | "userAttribution" | "adPulseIdentityProfile" | "adPulseExternalIdentity" | "adPulseAttributionTouch" | "conversation" | "adPulsePurchase" | "adPulsePurchaseAttributionCredit" | "adPulsePurchaseJourneyStep" | "adPulseEvent" | "adPulseDeletionRecord" | "adPulseProviderPermit" | "adPulseProviderCooldown"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1492,6 +1494,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ClientPortalSessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ClientPortalSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ConnectionInvitation: {
+      payload: Prisma.$ConnectionInvitationPayload<ExtArgs>
+      fields: Prisma.ConnectionInvitationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ConnectionInvitationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ConnectionInvitationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        findFirst: {
+          args: Prisma.ConnectionInvitationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ConnectionInvitationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        findMany: {
+          args: Prisma.ConnectionInvitationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>[]
+        }
+        create: {
+          args: Prisma.ConnectionInvitationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        createMany: {
+          args: Prisma.ConnectionInvitationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ConnectionInvitationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>[]
+        }
+        delete: {
+          args: Prisma.ConnectionInvitationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        update: {
+          args: Prisma.ConnectionInvitationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ConnectionInvitationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ConnectionInvitationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ConnectionInvitationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>[]
+        }
+        upsert: {
+          args: Prisma.ConnectionInvitationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationPayload>
+        }
+        aggregate: {
+          args: Prisma.ConnectionInvitationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConnectionInvitation>
+        }
+        groupBy: {
+          args: Prisma.ConnectionInvitationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConnectionInvitationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ConnectionInvitationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConnectionInvitationCountAggregateOutputType> | number
+        }
+      }
+    }
+    ConnectionInvitationStep: {
+      payload: Prisma.$ConnectionInvitationStepPayload<ExtArgs>
+      fields: Prisma.ConnectionInvitationStepFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ConnectionInvitationStepFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ConnectionInvitationStepFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        findFirst: {
+          args: Prisma.ConnectionInvitationStepFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ConnectionInvitationStepFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        findMany: {
+          args: Prisma.ConnectionInvitationStepFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>[]
+        }
+        create: {
+          args: Prisma.ConnectionInvitationStepCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        createMany: {
+          args: Prisma.ConnectionInvitationStepCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ConnectionInvitationStepCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>[]
+        }
+        delete: {
+          args: Prisma.ConnectionInvitationStepDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        update: {
+          args: Prisma.ConnectionInvitationStepUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        deleteMany: {
+          args: Prisma.ConnectionInvitationStepDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ConnectionInvitationStepUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ConnectionInvitationStepUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>[]
+        }
+        upsert: {
+          args: Prisma.ConnectionInvitationStepUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConnectionInvitationStepPayload>
+        }
+        aggregate: {
+          args: Prisma.ConnectionInvitationStepAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConnectionInvitationStep>
+        }
+        groupBy: {
+          args: Prisma.ConnectionInvitationStepGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConnectionInvitationStepGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ConnectionInvitationStepCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConnectionInvitationStepCountAggregateOutputType> | number
         }
       }
     }
@@ -9433,6 +9583,43 @@ export const ClientPortalSessionScalarFieldEnum = {
 export type ClientPortalSessionScalarFieldEnum = (typeof ClientPortalSessionScalarFieldEnum)[keyof typeof ClientPortalSessionScalarFieldEnum]
 
 
+export const ConnectionInvitationScalarFieldEnum = {
+  id: 'id',
+  workspaceId: 'workspaceId',
+  issuedByUserId: 'issuedByUserId',
+  requesterName: 'requesterName',
+  recipientEmail: 'recipientEmail',
+  tokenHash: 'tokenHash',
+  acceptedByUserId: 'acceptedByUserId',
+  acceptedAt: 'acceptedAt',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConnectionInvitationScalarFieldEnum = (typeof ConnectionInvitationScalarFieldEnum)[keyof typeof ConnectionInvitationScalarFieldEnum]
+
+
+export const ConnectionInvitationStepScalarFieldEnum = {
+  id: 'id',
+  invitationId: 'invitationId',
+  connector: 'connector',
+  status: 'status',
+  stateHash: 'stateHash',
+  stateExpiresAt: 'stateExpiresAt',
+  stateUsedAt: 'stateUsedAt',
+  connectionKey: 'connectionKey',
+  problem: 'problem',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConnectionInvitationStepScalarFieldEnum = (typeof ConnectionInvitationStepScalarFieldEnum)[keyof typeof ConnectionInvitationStepScalarFieldEnum]
+
+
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -9694,6 +9881,7 @@ export const PlatformConnectionScalarFieldEnum = {
   tokenExpiresAt: 'tokenExpiresAt',
   credentialRevision: 'credentialRevision',
   accountSyncRevision: 'accountSyncRevision',
+  importsSelectedOnly: 'importsSelectedOnly',
   status: 'status',
   lastSyncedAt: 'lastSyncedAt',
   reconnectRequiredAt: 'reconnectRequiredAt',
@@ -11797,6 +11985,20 @@ export type ListEnumWorkspaceInvitationStatusFieldRefInput<$PrismaModel> = Field
 
 
 /**
+ * Reference to a field of type 'ConnectionInvitationStepStatus'
+ */
+export type EnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConnectionInvitationStepStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ConnectionInvitationStepStatus[]'
+ */
+export type ListEnumConnectionInvitationStepStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConnectionInvitationStepStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'SubscriptionInterval'
  */
 export type EnumSubscriptionIntervalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionInterval'>
@@ -12701,6 +12903,8 @@ export type GlobalOmitConfig = {
   clientPortalNote?: Prisma.ClientPortalNoteOmit
   clientPortalDomain?: Prisma.ClientPortalDomainOmit
   clientPortalSession?: Prisma.ClientPortalSessionOmit
+  connectionInvitation?: Prisma.ConnectionInvitationOmit
+  connectionInvitationStep?: Prisma.ConnectionInvitationStepOmit
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   subscription?: Prisma.SubscriptionOmit
   billingAccount?: Prisma.BillingAccountOmit

@@ -453,6 +453,15 @@ export const AttributionAttributionType = {
 export type AttributionAttributionType = (typeof AttributionAttributionType)[keyof typeof AttributionAttributionType]
 
 
+export const ConnectionInvitationStepStatus = {
+  PENDING: 'PENDING',
+  CHOOSING_ACCOUNTS: 'CHOOSING_ACCOUNTS',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type ConnectionInvitationStepStatus = (typeof ConnectionInvitationStepStatus)[keyof typeof ConnectionInvitationStepStatus]
+
+
 export const AdPulseCollectionStatus = {
   RUNNING: 'RUNNING',
   INCOMPLETE: 'INCOMPLETE',

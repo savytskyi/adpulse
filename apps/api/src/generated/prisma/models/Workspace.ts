@@ -223,6 +223,7 @@ export type WorkspaceWhereInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteListRelationFilter
   clientPortalDomain?: Prisma.XOR<Prisma.ClientPortalDomainNullableScalarRelationFilter, Prisma.ClientPortalDomainWhereInput> | null
   clientPortalSessions?: Prisma.ClientPortalSessionListRelationFilter
+  connectionInvitations?: Prisma.ConnectionInvitationListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   billingAccount?: Prisma.XOR<Prisma.BillingAccountWorkspaceNullableScalarRelationFilter, Prisma.BillingAccountWorkspaceWhereInput> | null
   providerSyncCompletions?: Prisma.ProviderSyncCompletionListRelationFilter
@@ -325,6 +326,7 @@ export type WorkspaceOrderByWithRelationInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteOrderByRelationAggregateInput
   clientPortalDomain?: Prisma.ClientPortalDomainOrderByWithRelationInput
   clientPortalSessions?: Prisma.ClientPortalSessionOrderByRelationAggregateInput
+  connectionInvitations?: Prisma.ConnectionInvitationOrderByRelationAggregateInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
   billingAccount?: Prisma.BillingAccountWorkspaceOrderByWithRelationInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionOrderByRelationAggregateInput
@@ -431,6 +433,7 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   clientPortalNotes?: Prisma.ClientPortalNoteListRelationFilter
   clientPortalDomain?: Prisma.XOR<Prisma.ClientPortalDomainNullableScalarRelationFilter, Prisma.ClientPortalDomainWhereInput> | null
   clientPortalSessions?: Prisma.ClientPortalSessionListRelationFilter
+  connectionInvitations?: Prisma.ConnectionInvitationListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   billingAccount?: Prisma.XOR<Prisma.BillingAccountWorkspaceNullableScalarRelationFilter, Prisma.BillingAccountWorkspaceWhereInput> | null
   providerSyncCompletions?: Prisma.ProviderSyncCompletionListRelationFilter
@@ -562,6 +565,7 @@ export type WorkspaceCreateInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -663,6 +667,7 @@ export type WorkspaceUncheckedCreateInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -764,6 +769,7 @@ export type WorkspaceUpdateInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -865,6 +871,7 @@ export type WorkspaceUncheckedUpdateInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -1214,6 +1221,20 @@ export type WorkspaceUpdateOneRequiredWithoutClientPortalSessionsNestedInput = {
   upsert?: Prisma.WorkspaceUpsertWithoutClientPortalSessionsInput
   connect?: Prisma.WorkspaceWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutClientPortalSessionsInput, Prisma.WorkspaceUpdateWithoutClientPortalSessionsInput>, Prisma.WorkspaceUncheckedUpdateWithoutClientPortalSessionsInput>
+}
+
+export type WorkspaceCreateNestedOneWithoutConnectionInvitationsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedCreateWithoutConnectionInvitationsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutConnectionInvitationsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+}
+
+export type WorkspaceUpdateOneRequiredWithoutConnectionInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceCreateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedCreateWithoutConnectionInvitationsInput>
+  connectOrCreate?: Prisma.WorkspaceCreateOrConnectWithoutConnectionInvitationsInput
+  upsert?: Prisma.WorkspaceUpsertWithoutConnectionInvitationsInput
+  connect?: Prisma.WorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceUpdateToOneWithWhereWithoutConnectionInvitationsInput, Prisma.WorkspaceUpdateWithoutConnectionInvitationsInput>, Prisma.WorkspaceUncheckedUpdateWithoutConnectionInvitationsInput>
 }
 
 export type WorkspaceCreateNestedOneWithoutSubscriptionsInput = {
@@ -2357,6 +2378,7 @@ export type WorkspaceCreateWithoutOwnerInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -2457,6 +2479,7 @@ export type WorkspaceUncheckedCreateWithoutOwnerInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2599,6 +2622,7 @@ export type WorkspaceCreateWithoutAhrefsDomainRatingsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -2699,6 +2723,7 @@ export type WorkspaceUncheckedCreateWithoutAhrefsDomainRatingsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -2815,6 +2840,7 @@ export type WorkspaceUpdateWithoutAhrefsDomainRatingsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -2915,6 +2941,7 @@ export type WorkspaceUncheckedUpdateWithoutAhrefsDomainRatingsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3014,6 +3041,7 @@ export type WorkspaceCreateWithoutMembersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -3114,6 +3142,7 @@ export type WorkspaceUncheckedCreateWithoutMembersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3230,6 +3259,7 @@ export type WorkspaceUpdateWithoutMembersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -3330,6 +3360,7 @@ export type WorkspaceUncheckedUpdateWithoutMembersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3430,6 +3461,7 @@ export type WorkspaceCreateWithoutInvitationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -3530,6 +3562,7 @@ export type WorkspaceUncheckedCreateWithoutInvitationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -3646,6 +3679,7 @@ export type WorkspaceUpdateWithoutInvitationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -3746,6 +3780,7 @@ export type WorkspaceUncheckedUpdateWithoutInvitationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -3846,6 +3881,7 @@ export type WorkspaceCreateWithoutGrantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -3946,6 +3982,7 @@ export type WorkspaceUncheckedCreateWithoutGrantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4062,6 +4099,7 @@ export type WorkspaceUpdateWithoutGrantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -4162,6 +4200,7 @@ export type WorkspaceUncheckedUpdateWithoutGrantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4262,6 +4301,7 @@ export type WorkspaceCreateWithoutGrantEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -4362,6 +4402,7 @@ export type WorkspaceUncheckedCreateWithoutGrantEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4478,6 +4519,7 @@ export type WorkspaceUpdateWithoutGrantEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -4578,6 +4620,7 @@ export type WorkspaceUncheckedUpdateWithoutGrantEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -4678,6 +4721,7 @@ export type WorkspaceCreateWithoutClientPortalInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -4778,6 +4822,7 @@ export type WorkspaceUncheckedCreateWithoutClientPortalInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -4894,6 +4939,7 @@ export type WorkspaceUpdateWithoutClientPortalInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -4994,6 +5040,7 @@ export type WorkspaceUncheckedUpdateWithoutClientPortalInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5094,6 +5141,7 @@ export type WorkspaceCreateWithoutClientPortalNotesInput = {
   clientPortal?: Prisma.ClientPortalCreateNestedOneWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -5194,6 +5242,7 @@ export type WorkspaceUncheckedCreateWithoutClientPortalNotesInput = {
   clientPortal?: Prisma.ClientPortalUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5310,6 +5359,7 @@ export type WorkspaceUpdateWithoutClientPortalNotesInput = {
   clientPortal?: Prisma.ClientPortalUpdateOneWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -5410,6 +5460,7 @@ export type WorkspaceUncheckedUpdateWithoutClientPortalNotesInput = {
   clientPortal?: Prisma.ClientPortalUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5510,6 +5561,7 @@ export type WorkspaceCreateWithoutClientPortalDomainInput = {
   clientPortal?: Prisma.ClientPortalCreateNestedOneWithoutWorkspaceInput
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -5610,6 +5662,7 @@ export type WorkspaceUncheckedCreateWithoutClientPortalDomainInput = {
   clientPortal?: Prisma.ClientPortalUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -5726,6 +5779,7 @@ export type WorkspaceUpdateWithoutClientPortalDomainInput = {
   clientPortal?: Prisma.ClientPortalUpdateOneWithoutWorkspaceNestedInput
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -5826,6 +5880,7 @@ export type WorkspaceUncheckedUpdateWithoutClientPortalDomainInput = {
   clientPortal?: Prisma.ClientPortalUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -5926,6 +5981,7 @@ export type WorkspaceCreateWithoutClientPortalSessionsInput = {
   clientPortal?: Prisma.ClientPortalCreateNestedOneWithoutWorkspaceInput
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -6026,6 +6082,7 @@ export type WorkspaceUncheckedCreateWithoutClientPortalSessionsInput = {
   clientPortal?: Prisma.ClientPortalUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6142,6 +6199,7 @@ export type WorkspaceUpdateWithoutClientPortalSessionsInput = {
   clientPortal?: Prisma.ClientPortalUpdateOneWithoutWorkspaceNestedInput
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -6242,6 +6300,427 @@ export type WorkspaceUncheckedUpdateWithoutClientPortalSessionsInput = {
   clientPortal?: Prisma.ClientPortalUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientReportProfile?: Prisma.ClientReportProfileUncheckedUpdateOneWithoutWorkspaceNestedInput
+  clientReports?: Prisma.ClientReportUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientReportShares?: Prisma.ClientReportShareUncheckedUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  alertPolicy?: Prisma.AlertPolicyUncheckedUpdateOneWithoutWorkspaceNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceCreateWithoutConnectionInvitationsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedWorkspacesInput
+  members?: Prisma.WorkspaceMemberCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationCreateNestedManyWithoutWorkspaceInput
+  grants?: Prisma.WorkspaceGrantCreateNestedManyWithoutWorkspaceInput
+  grantEvents?: Prisma.WorkspaceGrantEventCreateNestedManyWithoutWorkspaceInput
+  clientPortal?: Prisma.ClientPortalCreateNestedOneWithoutWorkspaceInput
+  clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
+  clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
+  clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunCreateNestedManyWithoutWorkspaceInput
+  clientReportProfile?: Prisma.ClientReportProfileCreateNestedOneWithoutWorkspaceInput
+  clientReports?: Prisma.ClientReportCreateNestedManyWithoutWorkspaceInput
+  clientReportShares?: Prisma.ClientReportShareCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateCreateNestedManyWithoutWorkspaceInput
+  alertPolicy?: Prisma.AlertPolicyCreateNestedOneWithoutWorkspaceInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceUncheckedCreateWithoutConnectionInvitationsInput = {
+  id?: string
+  name: string
+  creationKey?: string | null
+  ownerUserId: string
+  complimentaryAccessUntil?: Date | string | null
+  domainRatingTarget?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutWorkspaceInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
+  grants?: Prisma.WorkspaceGrantUncheckedCreateNestedManyWithoutWorkspaceInput
+  grantEvents?: Prisma.WorkspaceGrantEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientPortal?: Prisma.ClientPortalUncheckedCreateNestedOneWithoutWorkspaceInput
+  clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUncheckedCreateNestedManyWithoutWorkspaceInput
+  platformConnections?: Prisma.PlatformConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  adAccounts?: Prisma.AdAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportConfigs?: Prisma.ReportConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportRuns?: Prisma.ReportRunUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientReportProfile?: Prisma.ClientReportProfileUncheckedCreateNestedOneWithoutWorkspaceInput
+  clientReports?: Prisma.ClientReportUncheckedCreateNestedManyWithoutWorkspaceInput
+  clientReportShares?: Prisma.ClientReportShareUncheckedCreateNestedManyWithoutWorkspaceInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUncheckedCreateNestedManyWithoutWorkspaceInput
+  changeMarkers?: Prisma.ChangeMarkerUncheckedCreateNestedManyWithoutWorkspaceInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUncheckedCreateNestedManyWithoutWorkspaceInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  alertPolicy?: Prisma.AlertPolicyUncheckedCreateNestedOneWithoutWorkspaceInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutWorkspaceInput
+  spendBudgets?: Prisma.SpendBudgetUncheckedCreateNestedManyWithoutWorkspaceInput
+  notificationChannels?: Prisma.NotificationChannelUncheckedCreateNestedManyWithoutWorkspaceInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRecords?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutWorkspaceInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionApps?: Prisma.AttributionAppUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionEvents?: Prisma.AttributionEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionCohorts?: Prisma.AttributionCohortUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributionLinks?: Prisma.AttributionLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  messagingConnections?: Prisma.MessagingConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUncheckedCreateNestedManyWithoutWorkspaceInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPages?: Prisma.SmartLinkPageUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProfiles?: Prisma.TrackingProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUncheckedCreateNestedManyWithoutWorkspaceInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUncheckedCreateNestedManyWithoutWorkspaceInput
+  attributedConversions?: Prisma.AttributedConversionUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePeople?: Prisma.PersonUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceSources?: Prisma.AudienceSourceUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceMemberships?: Prisma.AudienceMembershipUncheckedCreateNestedManyWithoutWorkspaceInput
+  personEvents?: Prisma.PersonEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUncheckedCreateNestedManyWithoutWorkspaceInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUncheckedCreateNestedManyWithoutWorkspaceInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUncheckedCreateNestedManyWithoutWorkspaceInput
+  userAttributions?: Prisma.UserAttributionUncheckedCreateNestedManyWithoutWorkspaceInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUncheckedCreateNestedManyWithoutWorkspaceInput
+  adPulseEvents?: Prisma.AdPulseEventUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUncheckedCreateNestedManyWithoutWorkspaceInput
+  reportMetricRows?: Prisma.ReportMetricRowUncheckedCreateNestedManyWithoutWorkspaceInput
+}
+
+export type WorkspaceCreateOrConnectWithoutConnectionInvitationsInput = {
+  where: Prisma.WorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedCreateWithoutConnectionInvitationsInput>
+}
+
+export type WorkspaceUpsertWithoutConnectionInvitationsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceUpdateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedUpdateWithoutConnectionInvitationsInput>
+  create: Prisma.XOR<Prisma.WorkspaceCreateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedCreateWithoutConnectionInvitationsInput>
+  where?: Prisma.WorkspaceWhereInput
+}
+
+export type WorkspaceUpdateToOneWithWhereWithoutConnectionInvitationsInput = {
+  where?: Prisma.WorkspaceWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceUpdateWithoutConnectionInvitationsInput, Prisma.WorkspaceUncheckedUpdateWithoutConnectionInvitationsInput>
+}
+
+export type WorkspaceUpdateWithoutConnectionInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedWorkspacesNestedInput
+  members?: Prisma.WorkspaceMemberUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUpdateManyWithoutWorkspaceNestedInput
+  grants?: Prisma.WorkspaceGrantUpdateManyWithoutWorkspaceNestedInput
+  grantEvents?: Prisma.WorkspaceGrantEventUpdateManyWithoutWorkspaceNestedInput
+  clientPortal?: Prisma.ClientPortalUpdateOneWithoutWorkspaceNestedInput
+  clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
+  clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
+  billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
+  providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
+  ahrefsDomainRatings?: Prisma.AhrefsDomainRatingUpdateManyWithoutWorkspaceNestedInput
+  platformConnections?: Prisma.PlatformConnectionUpdateManyWithoutWorkspaceNestedInput
+  adAccounts?: Prisma.AdAccountUpdateManyWithoutWorkspaceNestedInput
+  reportConfigs?: Prisma.ReportConfigUpdateManyWithoutWorkspaceNestedInput
+  reportRuns?: Prisma.ReportRunUpdateManyWithoutWorkspaceNestedInput
+  clientReportProfile?: Prisma.ClientReportProfileUpdateOneWithoutWorkspaceNestedInput
+  clientReports?: Prisma.ClientReportUpdateManyWithoutWorkspaceNestedInput
+  clientReportShares?: Prisma.ClientReportShareUpdateManyWithoutWorkspaceNestedInput
+  scheduledReportDeliveries?: Prisma.ScheduledReportDeliveryUpdateManyWithoutWorkspaceNestedInput
+  changeMarkers?: Prisma.ChangeMarkerUpdateManyWithoutWorkspaceNestedInput
+  dailyInsightSnapshots?: Prisma.DailyInsightSnapshotUpdateManyWithoutWorkspaceNestedInput
+  operatorAlertStates?: Prisma.OperatorAlertStateUpdateManyWithoutWorkspaceNestedInput
+  alertPolicy?: Prisma.AlertPolicyUpdateOneWithoutWorkspaceNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutWorkspaceNestedInput
+  spendBudgets?: Prisma.SpendBudgetUpdateManyWithoutWorkspaceNestedInput
+  notificationChannels?: Prisma.NotificationChannelUpdateManyWithoutWorkspaceNestedInput
+  shopifyRedactions?: Prisma.ShopifyRedactionUpdateManyWithoutWorkspaceNestedInput
+  paymentIntegrations?: Prisma.PaymentIntegrationUpdateManyWithoutWorkspaceNestedInput
+  paymentRecords?: Prisma.PaymentRecordUpdateManyWithoutWorkspaceNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutWorkspaceNestedInput
+  paymentWebhookEvents?: Prisma.PaymentWebhookEventUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyAdMetrics?: Prisma.AdPulseDailyAdMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyPaymentMetrics?: Prisma.AdPulseDailyPaymentMetricUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailySyncStates?: Prisma.AdPulseDailySyncStateUpdateManyWithoutWorkspaceNestedInput
+  adPulseDailyConversionMetrics?: Prisma.AdPulseDailyConversionMetricUpdateManyWithoutWorkspaceNestedInput
+  attributionProviderAccounts?: Prisma.AttributionProviderAccountUpdateManyWithoutWorkspaceNestedInput
+  attributionApps?: Prisma.AttributionAppUpdateManyWithoutWorkspaceNestedInput
+  attributionTouchpoints?: Prisma.AttributionTouchpointUpdateManyWithoutWorkspaceNestedInput
+  attributionEvents?: Prisma.AttributionEventUpdateManyWithoutWorkspaceNestedInput
+  attributionCohorts?: Prisma.AttributionCohortUpdateManyWithoutWorkspaceNestedInput
+  attributionLinks?: Prisma.AttributionLinkUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceAuthConnections?: Prisma.SocialAudienceAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceConnections?: Prisma.SocialAudienceConnectionUpdateManyWithoutWorkspaceNestedInput
+  messagingConnections?: Prisma.MessagingConnectionUpdateManyWithoutWorkspaceNestedInput
+  socialAudienceDailyMetrics?: Prisma.SocialAudienceDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  organicSocialAuthConnections?: Prisma.OrganicSocialAuthConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialConnections?: Prisma.OrganicSocialConnectionUpdateManyWithoutWorkspaceNestedInput
+  organicSocialDailyMetrics?: Prisma.OrganicSocialDailyMetricUpdateManyWithoutWorkspaceNestedInput
+  telegramIntegrations?: Prisma.TelegramIntegrationUpdateManyWithoutWorkspaceNestedInput
+  telegramCustomerBotSenders?: Prisma.TelegramCustomerBotSenderUpdateManyWithoutWorkspaceNestedInput
+  telegramChatConnections?: Prisma.TelegramChatConnectionUpdateManyWithoutWorkspaceNestedInput
+  telegramTrackedLinks?: Prisma.TelegramTrackedLinkUpdateManyWithoutWorkspaceNestedInput
+  telegramInboundEvents?: Prisma.TelegramInboundEventUpdateManyWithoutWorkspaceNestedInput
+  telegramDailyAggregates?: Prisma.TelegramDailyAggregateUpdateManyWithoutWorkspaceNestedInput
+  telegramRedirectClicks?: Prisma.TelegramRedirectClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPages?: Prisma.SmartLinkPageUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVariants?: Prisma.SmartLinkPageVariantUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtas?: Prisma.SmartLinkPageCtaUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageVisits?: Prisma.SmartLinkPageVisitUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageCtaClicks?: Prisma.SmartLinkPageCtaClickUpdateManyWithoutWorkspaceNestedInput
+  smartLinkTrackingTokens?: Prisma.SmartLinkTrackingTokenUpdateManyWithoutWorkspaceNestedInput
+  trackingProfiles?: Prisma.TrackingProfileUpdateManyWithoutWorkspaceNestedInput
+  trackingProviderConfigs?: Prisma.TrackingProviderConfigUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageEvents?: Prisma.SmartLinkPageEventUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageExperiments?: Prisma.SmartLinkPageExperimentUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageRoutingRules?: Prisma.SmartLinkPageRoutingRuleUpdateManyWithoutWorkspaceNestedInput
+  smartLinkPageInsights?: Prisma.SmartLinkPageInsightUpdateManyWithoutWorkspaceNestedInput
+  attributedConversions?: Prisma.AttributedConversionUpdateManyWithoutWorkspaceNestedInput
+  audiencePeople?: Prisma.PersonUpdateManyWithoutWorkspaceNestedInput
+  audiencePersonIdentities?: Prisma.PersonIdentityUpdateManyWithoutWorkspaceNestedInput
+  audienceSources?: Prisma.AudienceSourceUpdateManyWithoutWorkspaceNestedInput
+  audienceMemberships?: Prisma.AudienceMembershipUpdateManyWithoutWorkspaceNestedInput
+  personEvents?: Prisma.PersonEventUpdateManyWithoutWorkspaceNestedInput
+  audienceWebhookSecrets?: Prisma.AudienceWebhookSecretUpdateManyWithoutWorkspaceNestedInput
+  audienceAuditLogs?: Prisma.AudienceAuditLogUpdateManyWithoutWorkspaceNestedInput
+  audiencePossibleDuplicates?: Prisma.AudiencePossibleDuplicateUpdateManyWithoutWorkspaceNestedInput
+  adPulseIdentityProfiles?: Prisma.AdPulseIdentityProfileUpdateManyWithoutWorkspaceNestedInput
+  adPulseExternalIdentities?: Prisma.AdPulseExternalIdentityUpdateManyWithoutWorkspaceNestedInput
+  adPulseAttributionTouches?: Prisma.AdPulseAttributionTouchUpdateManyWithoutWorkspaceNestedInput
+  userAttributions?: Prisma.UserAttributionUpdateManyWithoutWorkspaceNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchases?: Prisma.AdPulsePurchaseUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseAttributionCredits?: Prisma.AdPulsePurchaseAttributionCreditUpdateManyWithoutWorkspaceNestedInput
+  adPulsePurchaseJourneySteps?: Prisma.AdPulsePurchaseJourneyStepUpdateManyWithoutWorkspaceNestedInput
+  adPulseEvents?: Prisma.AdPulseEventUpdateManyWithoutWorkspaceNestedInput
+  reportCampaignRows?: Prisma.ReportCampaignRowUpdateManyWithoutWorkspaceNestedInput
+  reportMetricRows?: Prisma.ReportMetricRowUpdateManyWithoutWorkspaceNestedInput
+}
+
+export type WorkspaceUncheckedUpdateWithoutConnectionInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  creationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  complimentaryAccessUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  domainRatingTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutWorkspaceNestedInput
+  invitations?: Prisma.WorkspaceInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
+  grants?: Prisma.WorkspaceGrantUncheckedUpdateManyWithoutWorkspaceNestedInput
+  grantEvents?: Prisma.WorkspaceGrantEventUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientPortal?: Prisma.ClientPortalUncheckedUpdateOneWithoutWorkspaceNestedInput
+  clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
+  clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
+  clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6343,6 +6822,7 @@ export type WorkspaceCreateWithoutSubscriptionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
@@ -6443,6 +6923,7 @@ export type WorkspaceUncheckedCreateWithoutSubscriptionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6559,6 +7040,7 @@ export type WorkspaceUpdateWithoutSubscriptionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
@@ -6659,6 +7141,7 @@ export type WorkspaceUncheckedUpdateWithoutSubscriptionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -6759,6 +7242,7 @@ export type WorkspaceCreateWithoutProviderSyncCompletionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
@@ -6859,6 +7343,7 @@ export type WorkspaceUncheckedCreateWithoutProviderSyncCompletionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -6975,6 +7460,7 @@ export type WorkspaceUpdateWithoutProviderSyncCompletionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
@@ -7075,6 +7561,7 @@ export type WorkspaceUncheckedUpdateWithoutProviderSyncCompletionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7175,6 +7662,7 @@ export type WorkspaceCreateWithoutClientReportProfileInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -7275,6 +7763,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportProfileInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7391,6 +7880,7 @@ export type WorkspaceUpdateWithoutClientReportProfileInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -7491,6 +7981,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportProfileInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -7591,6 +8082,7 @@ export type WorkspaceCreateWithoutClientReportsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -7691,6 +8183,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -7807,6 +8300,7 @@ export type WorkspaceUpdateWithoutClientReportsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -7907,6 +8401,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8007,6 +8502,7 @@ export type WorkspaceCreateWithoutClientReportSharesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -8107,6 +8603,7 @@ export type WorkspaceUncheckedCreateWithoutClientReportSharesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8223,6 +8720,7 @@ export type WorkspaceUpdateWithoutClientReportSharesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -8323,6 +8821,7 @@ export type WorkspaceUncheckedUpdateWithoutClientReportSharesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8423,6 +8922,7 @@ export type WorkspaceCreateWithoutBillingAccountInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutWorkspaceInput
@@ -8523,6 +9023,7 @@ export type WorkspaceUncheckedCreateWithoutBillingAccountInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -8639,6 +9140,7 @@ export type WorkspaceUpdateWithoutBillingAccountInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutWorkspaceNestedInput
@@ -8739,6 +9241,7 @@ export type WorkspaceUncheckedUpdateWithoutBillingAccountInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -8839,6 +9342,7 @@ export type WorkspaceCreateWithoutTransactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -8939,6 +9443,7 @@ export type WorkspaceUncheckedCreateWithoutTransactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9055,6 +9560,7 @@ export type WorkspaceUpdateWithoutTransactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -9155,6 +9661,7 @@ export type WorkspaceUncheckedUpdateWithoutTransactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9255,6 +9762,7 @@ export type WorkspaceCreateWithoutPlatformConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -9355,6 +9863,7 @@ export type WorkspaceUncheckedCreateWithoutPlatformConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9471,6 +9980,7 @@ export type WorkspaceUpdateWithoutPlatformConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -9571,6 +10081,7 @@ export type WorkspaceUncheckedUpdateWithoutPlatformConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -9671,6 +10182,7 @@ export type WorkspaceCreateWithoutPaymentIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -9771,6 +10283,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -9887,6 +10400,7 @@ export type WorkspaceUpdateWithoutPaymentIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -9987,6 +10501,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10087,6 +10602,7 @@ export type WorkspaceCreateWithoutPaymentWebhookEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -10187,6 +10703,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentWebhookEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10303,6 +10820,7 @@ export type WorkspaceUpdateWithoutPaymentWebhookEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -10403,6 +10921,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentWebhookEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10503,6 +11022,7 @@ export type WorkspaceCreateWithoutPaymentRecordsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -10603,6 +11123,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRecordsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -10719,6 +11240,7 @@ export type WorkspaceUpdateWithoutPaymentRecordsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -10819,6 +11341,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRecordsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -10919,6 +11442,7 @@ export type WorkspaceCreateWithoutShopifyRedactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -11019,6 +11543,7 @@ export type WorkspaceUncheckedCreateWithoutShopifyRedactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11135,6 +11660,7 @@ export type WorkspaceUpdateWithoutShopifyRedactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -11235,6 +11761,7 @@ export type WorkspaceUncheckedUpdateWithoutShopifyRedactionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11335,6 +11862,7 @@ export type WorkspaceCreateWithoutPaymentRefundsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -11435,6 +11963,7 @@ export type WorkspaceUncheckedCreateWithoutPaymentRefundsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11551,6 +12080,7 @@ export type WorkspaceUpdateWithoutPaymentRefundsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -11651,6 +12181,7 @@ export type WorkspaceUncheckedUpdateWithoutPaymentRefundsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -11751,6 +12282,7 @@ export type WorkspaceCreateWithoutAttributionProviderAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -11851,6 +12383,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionProviderAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -11967,6 +12500,7 @@ export type WorkspaceUpdateWithoutAttributionProviderAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -12067,6 +12601,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionProviderAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12167,6 +12702,7 @@ export type WorkspaceCreateWithoutAttributionAppsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -12267,6 +12803,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionAppsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12383,6 +12920,7 @@ export type WorkspaceUpdateWithoutAttributionAppsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -12483,6 +13021,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionAppsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12583,6 +13122,7 @@ export type WorkspaceCreateWithoutAttributionTouchpointsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -12683,6 +13223,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionTouchpointsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -12799,6 +13340,7 @@ export type WorkspaceUpdateWithoutAttributionTouchpointsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -12899,6 +13441,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionTouchpointsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -12999,6 +13542,7 @@ export type WorkspaceCreateWithoutAttributionEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -13099,6 +13643,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13215,6 +13760,7 @@ export type WorkspaceUpdateWithoutAttributionEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -13315,6 +13861,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13415,6 +13962,7 @@ export type WorkspaceCreateWithoutAttributionCohortsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -13515,6 +14063,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionCohortsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -13631,6 +14180,7 @@ export type WorkspaceUpdateWithoutAttributionCohortsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -13731,6 +14281,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionCohortsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -13831,6 +14382,7 @@ export type WorkspaceCreateWithoutAttributionLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -13931,6 +14483,7 @@ export type WorkspaceUncheckedCreateWithoutAttributionLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14047,6 +14600,7 @@ export type WorkspaceUpdateWithoutAttributionLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -14147,6 +14701,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributionLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14247,6 +14802,7 @@ export type WorkspaceCreateWithoutSocialAudienceAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -14347,6 +14903,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceAuthConnectionsInput = 
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14463,6 +15020,7 @@ export type WorkspaceUpdateWithoutSocialAudienceAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -14563,6 +15121,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceAuthConnectionsInput = 
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -14663,6 +15222,7 @@ export type WorkspaceCreateWithoutSocialAudienceConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -14763,6 +15323,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -14879,6 +15440,7 @@ export type WorkspaceUpdateWithoutSocialAudienceConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -14979,6 +15541,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15079,6 +15642,7 @@ export type WorkspaceCreateWithoutMessagingConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -15179,6 +15743,7 @@ export type WorkspaceUncheckedCreateWithoutMessagingConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15295,6 +15860,7 @@ export type WorkspaceUpdateWithoutMessagingConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -15395,6 +15961,7 @@ export type WorkspaceUncheckedUpdateWithoutMessagingConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15495,6 +16062,7 @@ export type WorkspaceCreateWithoutSocialAudienceDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -15595,6 +16163,7 @@ export type WorkspaceUncheckedCreateWithoutSocialAudienceDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -15711,6 +16280,7 @@ export type WorkspaceUpdateWithoutSocialAudienceDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -15811,6 +16381,7 @@ export type WorkspaceUncheckedUpdateWithoutSocialAudienceDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -15911,6 +16482,7 @@ export type WorkspaceCreateWithoutOrganicSocialAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -16011,6 +16583,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16127,6 +16700,7 @@ export type WorkspaceUpdateWithoutOrganicSocialAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -16227,6 +16801,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialAuthConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16327,6 +16902,7 @@ export type WorkspaceCreateWithoutOrganicSocialConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -16427,6 +17003,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16543,6 +17120,7 @@ export type WorkspaceUpdateWithoutOrganicSocialConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -16643,6 +17221,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -16743,6 +17322,7 @@ export type WorkspaceCreateWithoutOrganicSocialDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -16843,6 +17423,7 @@ export type WorkspaceUncheckedCreateWithoutOrganicSocialDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -16959,6 +17540,7 @@ export type WorkspaceUpdateWithoutOrganicSocialDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -17059,6 +17641,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganicSocialDailyMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17159,6 +17742,7 @@ export type WorkspaceCreateWithoutAdAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -17259,6 +17843,7 @@ export type WorkspaceUncheckedCreateWithoutAdAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17375,6 +17960,7 @@ export type WorkspaceUpdateWithoutAdAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -17475,6 +18061,7 @@ export type WorkspaceUncheckedUpdateWithoutAdAccountsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17575,6 +18162,7 @@ export type WorkspaceCreateWithoutNotificationChannelsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -17675,6 +18263,7 @@ export type WorkspaceUncheckedCreateWithoutNotificationChannelsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -17791,6 +18380,7 @@ export type WorkspaceUpdateWithoutNotificationChannelsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -17891,6 +18481,7 @@ export type WorkspaceUncheckedUpdateWithoutNotificationChannelsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -17991,6 +18582,7 @@ export type WorkspaceCreateWithoutTelegramIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -18091,6 +18683,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18207,6 +18800,7 @@ export type WorkspaceUpdateWithoutTelegramIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -18307,6 +18901,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramIntegrationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18407,6 +19002,7 @@ export type WorkspaceCreateWithoutTelegramCustomerBotSendersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -18507,6 +19103,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramCustomerBotSendersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -18623,6 +19220,7 @@ export type WorkspaceUpdateWithoutTelegramCustomerBotSendersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -18723,6 +19321,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramCustomerBotSendersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -18823,6 +19422,7 @@ export type WorkspaceCreateWithoutTelegramChatConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -18923,6 +19523,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramChatConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19039,6 +19640,7 @@ export type WorkspaceUpdateWithoutTelegramChatConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -19139,6 +19741,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramChatConnectionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19239,6 +19842,7 @@ export type WorkspaceCreateWithoutTelegramTrackedLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -19339,6 +19943,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramTrackedLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19455,6 +20060,7 @@ export type WorkspaceUpdateWithoutTelegramTrackedLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -19555,6 +20161,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramTrackedLinksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -19655,6 +20262,7 @@ export type WorkspaceCreateWithoutTelegramInboundEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -19755,6 +20363,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramInboundEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -19871,6 +20480,7 @@ export type WorkspaceUpdateWithoutTelegramInboundEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -19971,6 +20581,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramInboundEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20071,6 +20682,7 @@ export type WorkspaceCreateWithoutTelegramDailyAggregatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -20171,6 +20783,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramDailyAggregatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20287,6 +20900,7 @@ export type WorkspaceUpdateWithoutTelegramDailyAggregatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -20387,6 +21001,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramDailyAggregatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20487,6 +21102,7 @@ export type WorkspaceCreateWithoutTelegramRedirectClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -20587,6 +21203,7 @@ export type WorkspaceUncheckedCreateWithoutTelegramRedirectClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -20703,6 +21320,7 @@ export type WorkspaceUpdateWithoutTelegramRedirectClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -20803,6 +21421,7 @@ export type WorkspaceUncheckedUpdateWithoutTelegramRedirectClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -20903,6 +21522,7 @@ export type WorkspaceCreateWithoutSmartLinkPagesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -21003,6 +21623,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPagesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21119,6 +21740,7 @@ export type WorkspaceUpdateWithoutSmartLinkPagesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -21219,6 +21841,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPagesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21319,6 +21942,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVariantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -21419,6 +22043,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVariantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21535,6 +22160,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVariantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -21635,6 +22261,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVariantsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -21735,6 +22362,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtasInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -21835,6 +22463,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtasInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -21951,6 +22580,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtasInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -22051,6 +22681,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtasInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22151,6 +22782,7 @@ export type WorkspaceCreateWithoutSmartLinkPageVisitsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -22251,6 +22883,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageVisitsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22367,6 +23000,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageVisitsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -22467,6 +23101,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageVisitsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22567,6 +23202,7 @@ export type WorkspaceCreateWithoutSmartLinkPageCtaClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -22667,6 +23303,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageCtaClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -22783,6 +23420,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageCtaClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -22883,6 +23521,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageCtaClicksInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -22983,6 +23622,7 @@ export type WorkspaceCreateWithoutSmartLinkTrackingTokensInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -23083,6 +23723,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkTrackingTokensInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23199,6 +23840,7 @@ export type WorkspaceUpdateWithoutSmartLinkTrackingTokensInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -23299,6 +23941,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkTrackingTokensInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23399,6 +24042,7 @@ export type WorkspaceCreateWithoutTrackingProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -23499,6 +24143,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -23615,6 +24260,7 @@ export type WorkspaceUpdateWithoutTrackingProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -23715,6 +24361,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -23815,6 +24462,7 @@ export type WorkspaceCreateWithoutTrackingProviderConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -23915,6 +24563,7 @@ export type WorkspaceUncheckedCreateWithoutTrackingProviderConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24031,6 +24680,7 @@ export type WorkspaceUpdateWithoutTrackingProviderConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -24131,6 +24781,7 @@ export type WorkspaceUncheckedUpdateWithoutTrackingProviderConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24231,6 +24882,7 @@ export type WorkspaceCreateWithoutSmartLinkPageEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -24331,6 +24983,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24447,6 +25100,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -24547,6 +25201,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -24647,6 +25302,7 @@ export type WorkspaceCreateWithoutSmartLinkPageExperimentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -24747,6 +25403,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageExperimentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -24863,6 +25520,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageExperimentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -24963,6 +25621,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageExperimentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25063,6 +25722,7 @@ export type WorkspaceCreateWithoutSmartLinkPageRoutingRulesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -25163,6 +25823,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageRoutingRulesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25279,6 +25940,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageRoutingRulesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -25379,6 +26041,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageRoutingRulesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25479,6 +26142,7 @@ export type WorkspaceCreateWithoutSmartLinkPageInsightsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -25579,6 +26243,7 @@ export type WorkspaceUncheckedCreateWithoutSmartLinkPageInsightsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -25695,6 +26360,7 @@ export type WorkspaceUpdateWithoutSmartLinkPageInsightsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -25795,6 +26461,7 @@ export type WorkspaceUncheckedUpdateWithoutSmartLinkPageInsightsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -25895,6 +26562,7 @@ export type WorkspaceCreateWithoutAttributedConversionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -25995,6 +26663,7 @@ export type WorkspaceUncheckedCreateWithoutAttributedConversionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26111,6 +26780,7 @@ export type WorkspaceUpdateWithoutAttributedConversionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -26211,6 +26881,7 @@ export type WorkspaceUncheckedUpdateWithoutAttributedConversionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26311,6 +26982,7 @@ export type WorkspaceCreateWithoutAudiencePeopleInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -26411,6 +27083,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePeopleInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26527,6 +27200,7 @@ export type WorkspaceUpdateWithoutAudiencePeopleInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -26627,6 +27301,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePeopleInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -26727,6 +27402,7 @@ export type WorkspaceCreateWithoutAudiencePersonIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -26827,6 +27503,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePersonIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -26943,6 +27620,7 @@ export type WorkspaceUpdateWithoutAudiencePersonIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -27043,6 +27721,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePersonIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27143,6 +27822,7 @@ export type WorkspaceCreateWithoutAudienceSourcesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -27243,6 +27923,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceSourcesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27359,6 +28040,7 @@ export type WorkspaceUpdateWithoutAudienceSourcesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -27459,6 +28141,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceSourcesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27559,6 +28242,7 @@ export type WorkspaceCreateWithoutAudienceMembershipsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -27659,6 +28343,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceMembershipsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -27775,6 +28460,7 @@ export type WorkspaceUpdateWithoutAudienceMembershipsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -27875,6 +28561,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceMembershipsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -27975,6 +28662,7 @@ export type WorkspaceCreateWithoutPersonEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -28075,6 +28763,7 @@ export type WorkspaceUncheckedCreateWithoutPersonEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28191,6 +28880,7 @@ export type WorkspaceUpdateWithoutPersonEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -28291,6 +28981,7 @@ export type WorkspaceUncheckedUpdateWithoutPersonEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28391,6 +29082,7 @@ export type WorkspaceCreateWithoutAudienceWebhookSecretsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -28491,6 +29183,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceWebhookSecretsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -28607,6 +29300,7 @@ export type WorkspaceUpdateWithoutAudienceWebhookSecretsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -28707,6 +29401,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceWebhookSecretsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -28807,6 +29502,7 @@ export type WorkspaceCreateWithoutAudienceAuditLogsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -28907,6 +29603,7 @@ export type WorkspaceUncheckedCreateWithoutAudienceAuditLogsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29023,6 +29720,7 @@ export type WorkspaceUpdateWithoutAudienceAuditLogsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -29123,6 +29821,7 @@ export type WorkspaceUncheckedUpdateWithoutAudienceAuditLogsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29223,6 +29922,7 @@ export type WorkspaceCreateWithoutAudiencePossibleDuplicatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -29323,6 +30023,7 @@ export type WorkspaceUncheckedCreateWithoutAudiencePossibleDuplicatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29439,6 +30140,7 @@ export type WorkspaceUpdateWithoutAudiencePossibleDuplicatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -29539,6 +30241,7 @@ export type WorkspaceUncheckedUpdateWithoutAudiencePossibleDuplicatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -29639,6 +30342,7 @@ export type WorkspaceCreateWithoutReportConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -29739,6 +30443,7 @@ export type WorkspaceUncheckedCreateWithoutReportConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -29855,6 +30560,7 @@ export type WorkspaceUpdateWithoutReportConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -29955,6 +30661,7 @@ export type WorkspaceUncheckedUpdateWithoutReportConfigsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30055,6 +30762,7 @@ export type WorkspaceCreateWithoutScheduledReportDeliveriesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -30155,6 +30863,7 @@ export type WorkspaceUncheckedCreateWithoutScheduledReportDeliveriesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30271,6 +30980,7 @@ export type WorkspaceUpdateWithoutScheduledReportDeliveriesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -30371,6 +31081,7 @@ export type WorkspaceUncheckedUpdateWithoutScheduledReportDeliveriesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30471,6 +31182,7 @@ export type WorkspaceCreateWithoutOperatorAlertStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -30571,6 +31283,7 @@ export type WorkspaceUncheckedCreateWithoutOperatorAlertStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -30687,6 +31400,7 @@ export type WorkspaceUpdateWithoutOperatorAlertStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -30787,6 +31501,7 @@ export type WorkspaceUncheckedUpdateWithoutOperatorAlertStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -30887,6 +31602,7 @@ export type WorkspaceCreateWithoutAlertPolicyInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -30987,6 +31703,7 @@ export type WorkspaceUncheckedCreateWithoutAlertPolicyInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31103,6 +31820,7 @@ export type WorkspaceUpdateWithoutAlertPolicyInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -31203,6 +31921,7 @@ export type WorkspaceUncheckedUpdateWithoutAlertPolicyInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31303,6 +32022,7 @@ export type WorkspaceCreateWithoutIncidentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -31403,6 +32123,7 @@ export type WorkspaceUncheckedCreateWithoutIncidentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31519,6 +32240,7 @@ export type WorkspaceUpdateWithoutIncidentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -31619,6 +32341,7 @@ export type WorkspaceUncheckedUpdateWithoutIncidentsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -31719,6 +32442,7 @@ export type WorkspaceCreateWithoutSpendBudgetsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -31819,6 +32543,7 @@ export type WorkspaceUncheckedCreateWithoutSpendBudgetsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -31935,6 +32660,7 @@ export type WorkspaceUpdateWithoutSpendBudgetsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -32035,6 +32761,7 @@ export type WorkspaceUncheckedUpdateWithoutSpendBudgetsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32135,6 +32862,7 @@ export type WorkspaceCreateWithoutReportRunsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -32235,6 +32963,7 @@ export type WorkspaceUncheckedCreateWithoutReportRunsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -32351,6 +33080,7 @@ export type WorkspaceUpdateWithoutReportRunsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -32451,6 +33181,7 @@ export type WorkspaceUncheckedUpdateWithoutReportRunsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32551,6 +33282,7 @@ export type WorkspaceCreateWithoutChangeMarkersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -32651,6 +33383,7 @@ export type WorkspaceUncheckedCreateWithoutChangeMarkersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -32767,6 +33500,7 @@ export type WorkspaceUpdateWithoutChangeMarkersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -32867,6 +33601,7 @@ export type WorkspaceUncheckedUpdateWithoutChangeMarkersInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -32967,6 +33702,7 @@ export type WorkspaceCreateWithoutDailyInsightSnapshotsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -33067,6 +33803,7 @@ export type WorkspaceUncheckedCreateWithoutDailyInsightSnapshotsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -33183,6 +33920,7 @@ export type WorkspaceUpdateWithoutDailyInsightSnapshotsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -33283,6 +34021,7 @@ export type WorkspaceUncheckedUpdateWithoutDailyInsightSnapshotsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -33383,6 +34122,7 @@ export type WorkspaceCreateWithoutReportCampaignRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -33483,6 +34223,7 @@ export type WorkspaceUncheckedCreateWithoutReportCampaignRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -33599,6 +34340,7 @@ export type WorkspaceUpdateWithoutReportCampaignRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -33699,6 +34441,7 @@ export type WorkspaceUncheckedUpdateWithoutReportCampaignRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -33799,6 +34542,7 @@ export type WorkspaceCreateWithoutReportMetricRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -33899,6 +34643,7 @@ export type WorkspaceUncheckedCreateWithoutReportMetricRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -34015,6 +34760,7 @@ export type WorkspaceUpdateWithoutReportMetricRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -34115,6 +34861,7 @@ export type WorkspaceUncheckedUpdateWithoutReportMetricRowsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -34215,6 +34962,7 @@ export type WorkspaceCreateWithoutAdPulseDailyAdMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -34315,6 +35063,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyAdMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -34431,6 +35180,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyAdMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -34531,6 +35281,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyAdMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -34631,6 +35382,7 @@ export type WorkspaceCreateWithoutAdPulseDailyConversionMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -34731,6 +35483,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyConversionMetricsInput = 
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -34847,6 +35600,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyConversionMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -34947,6 +35701,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyConversionMetricsInput = 
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -35047,6 +35802,7 @@ export type WorkspaceCreateWithoutAdPulseDailyPaymentMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -35147,6 +35903,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailyPaymentMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -35263,6 +36020,7 @@ export type WorkspaceUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -35363,6 +36121,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailyPaymentMetricsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -35463,6 +36222,7 @@ export type WorkspaceCreateWithoutAdPulseDailySyncStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -35563,6 +36323,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseDailySyncStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -35679,6 +36440,7 @@ export type WorkspaceUpdateWithoutAdPulseDailySyncStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -35779,6 +36541,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseDailySyncStatesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -35879,6 +36642,7 @@ export type WorkspaceCreateWithoutUserAttributionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -35979,6 +36743,7 @@ export type WorkspaceUncheckedCreateWithoutUserAttributionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -36095,6 +36860,7 @@ export type WorkspaceUpdateWithoutUserAttributionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -36195,6 +36961,7 @@ export type WorkspaceUncheckedUpdateWithoutUserAttributionsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -36295,6 +37062,7 @@ export type WorkspaceCreateWithoutAdPulseIdentityProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -36395,6 +37163,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseIdentityProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -36511,6 +37280,7 @@ export type WorkspaceUpdateWithoutAdPulseIdentityProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -36611,6 +37381,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseIdentityProfilesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -36711,6 +37482,7 @@ export type WorkspaceCreateWithoutAdPulseExternalIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -36811,6 +37583,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseExternalIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -36927,6 +37700,7 @@ export type WorkspaceUpdateWithoutAdPulseExternalIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -37027,6 +37801,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseExternalIdentitiesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -37127,6 +37902,7 @@ export type WorkspaceCreateWithoutAdPulseAttributionTouchesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -37227,6 +38003,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseAttributionTouchesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -37343,6 +38120,7 @@ export type WorkspaceUpdateWithoutAdPulseAttributionTouchesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -37443,6 +38221,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseAttributionTouchesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -37543,6 +38322,7 @@ export type WorkspaceCreateWithoutConversationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -37643,6 +38423,7 @@ export type WorkspaceUncheckedCreateWithoutConversationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -37759,6 +38540,7 @@ export type WorkspaceUpdateWithoutConversationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -37859,6 +38641,7 @@ export type WorkspaceUncheckedUpdateWithoutConversationsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -37959,6 +38742,7 @@ export type WorkspaceCreateWithoutAdPulsePurchasesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -38059,6 +38843,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchasesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -38175,6 +38960,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchasesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -38275,6 +39061,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchasesInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -38375,6 +39162,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseAttributionCreditsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -38475,6 +39263,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseAttributionCreditsInpu
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -38591,6 +39380,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseAttributionCreditsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -38691,6 +39481,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseAttributionCreditsInpu
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -38791,6 +39582,7 @@ export type WorkspaceCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -38891,6 +39683,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulsePurchaseJourneyStepsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -39007,6 +39800,7 @@ export type WorkspaceUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -39107,6 +39901,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulsePurchaseJourneyStepsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -39207,6 +40002,7 @@ export type WorkspaceCreateWithoutAdPulseEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionCreateNestedManyWithoutWorkspaceInput
@@ -39307,6 +40103,7 @@ export type WorkspaceUncheckedCreateWithoutAdPulseEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedCreateNestedManyWithoutWorkspaceInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedCreateNestedOneWithoutWorkspaceInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedCreateNestedManyWithoutWorkspaceInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedCreateNestedManyWithoutWorkspaceInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutWorkspaceInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedCreateNestedOneWithoutWorkspaceInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedCreateNestedManyWithoutWorkspaceInput
@@ -39423,6 +40220,7 @@ export type WorkspaceUpdateWithoutAdPulseEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -39523,6 +40321,7 @@ export type WorkspaceUncheckedUpdateWithoutAdPulseEventsInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -39633,6 +40432,7 @@ export type WorkspaceUpdateWithoutOwnerInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUpdateManyWithoutWorkspaceNestedInput
@@ -39733,6 +40533,7 @@ export type WorkspaceUncheckedUpdateWithoutOwnerInput = {
   clientPortalNotes?: Prisma.ClientPortalNoteUncheckedUpdateManyWithoutWorkspaceNestedInput
   clientPortalDomain?: Prisma.ClientPortalDomainUncheckedUpdateOneWithoutWorkspaceNestedInput
   clientPortalSessions?: Prisma.ClientPortalSessionUncheckedUpdateManyWithoutWorkspaceNestedInput
+  connectionInvitations?: Prisma.ConnectionInvitationUncheckedUpdateManyWithoutWorkspaceNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutWorkspaceNestedInput
   billingAccount?: Prisma.BillingAccountWorkspaceUncheckedUpdateOneWithoutWorkspaceNestedInput
   providerSyncCompletions?: Prisma.ProviderSyncCompletionUncheckedUpdateManyWithoutWorkspaceNestedInput
@@ -39839,6 +40640,7 @@ export type WorkspaceCountOutputType = {
   grantEvents: number
   clientPortalNotes: number
   clientPortalSessions: number
+  connectionInvitations: number
   subscriptions: number
   providerSyncCompletions: number
   transactions: number
@@ -39926,6 +40728,7 @@ export type WorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   grantEvents?: boolean | WorkspaceCountOutputTypeCountGrantEventsArgs
   clientPortalNotes?: boolean | WorkspaceCountOutputTypeCountClientPortalNotesArgs
   clientPortalSessions?: boolean | WorkspaceCountOutputTypeCountClientPortalSessionsArgs
+  connectionInvitations?: boolean | WorkspaceCountOutputTypeCountConnectionInvitationsArgs
   subscriptions?: boolean | WorkspaceCountOutputTypeCountSubscriptionsArgs
   providerSyncCompletions?: boolean | WorkspaceCountOutputTypeCountProviderSyncCompletionsArgs
   transactions?: boolean | WorkspaceCountOutputTypeCountTransactionsArgs
@@ -40056,6 +40859,13 @@ export type WorkspaceCountOutputTypeCountClientPortalNotesArgs<ExtArgs extends r
  */
 export type WorkspaceCountOutputTypeCountClientPortalSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClientPortalSessionWhereInput
+}
+
+/**
+ * WorkspaceCountOutputType without action
+ */
+export type WorkspaceCountOutputTypeCountConnectionInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConnectionInvitationWhereInput
 }
 
 /**
@@ -40624,6 +41434,7 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   clientPortalNotes?: boolean | Prisma.Workspace$clientPortalNotesArgs<ExtArgs>
   clientPortalDomain?: boolean | Prisma.Workspace$clientPortalDomainArgs<ExtArgs>
   clientPortalSessions?: boolean | Prisma.Workspace$clientPortalSessionsArgs<ExtArgs>
+  connectionInvitations?: boolean | Prisma.Workspace$connectionInvitationsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Workspace$subscriptionsArgs<ExtArgs>
   billingAccount?: boolean | Prisma.Workspace$billingAccountArgs<ExtArgs>
   providerSyncCompletions?: boolean | Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>
@@ -40757,6 +41568,7 @@ export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   clientPortalNotes?: boolean | Prisma.Workspace$clientPortalNotesArgs<ExtArgs>
   clientPortalDomain?: boolean | Prisma.Workspace$clientPortalDomainArgs<ExtArgs>
   clientPortalSessions?: boolean | Prisma.Workspace$clientPortalSessionsArgs<ExtArgs>
+  connectionInvitations?: boolean | Prisma.Workspace$connectionInvitationsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Workspace$subscriptionsArgs<ExtArgs>
   billingAccount?: boolean | Prisma.Workspace$billingAccountArgs<ExtArgs>
   providerSyncCompletions?: boolean | Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>
@@ -40859,6 +41671,7 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     clientPortalNotes: Prisma.$ClientPortalNotePayload<ExtArgs>[]
     clientPortalDomain: Prisma.$ClientPortalDomainPayload<ExtArgs> | null
     clientPortalSessions: Prisma.$ClientPortalSessionPayload<ExtArgs>[]
+    connectionInvitations: Prisma.$ConnectionInvitationPayload<ExtArgs>[]
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     billingAccount: Prisma.$BillingAccountWorkspacePayload<ExtArgs> | null
     providerSyncCompletions: Prisma.$ProviderSyncCompletionPayload<ExtArgs>[]
@@ -41357,6 +42170,7 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
   clientPortalNotes<T extends Prisma.Workspace$clientPortalNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$clientPortalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPortalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientPortalDomain<T extends Prisma.Workspace$clientPortalDomainArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$clientPortalDomainArgs<ExtArgs>>): Prisma.Prisma__ClientPortalDomainClient<runtime.Types.Result.GetResult<Prisma.$ClientPortalDomainPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   clientPortalSessions<T extends Prisma.Workspace$clientPortalSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$clientPortalSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPortalSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  connectionInvitations<T extends Prisma.Workspace$connectionInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$connectionInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConnectionInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.Workspace$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingAccount<T extends Prisma.Workspace$billingAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$billingAccountArgs<ExtArgs>>): Prisma.Prisma__BillingAccountWorkspaceClient<runtime.Types.Result.GetResult<Prisma.$BillingAccountWorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   providerSyncCompletions<T extends Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Workspace$providerSyncCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProviderSyncCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -42056,6 +42870,30 @@ export type Workspace$clientPortalSessionsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ClientPortalSessionScalarFieldEnum | Prisma.ClientPortalSessionScalarFieldEnum[]
+}
+
+/**
+ * Workspace.connectionInvitations
+ */
+export type Workspace$connectionInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConnectionInvitation
+   */
+  select?: Prisma.ConnectionInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConnectionInvitation
+   */
+  omit?: Prisma.ConnectionInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConnectionInvitationInclude<ExtArgs> | null
+  where?: Prisma.ConnectionInvitationWhereInput
+  orderBy?: Prisma.ConnectionInvitationOrderByWithRelationInput | Prisma.ConnectionInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.ConnectionInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConnectionInvitationScalarFieldEnum | Prisma.ConnectionInvitationScalarFieldEnum[]
 }
 
 /**
