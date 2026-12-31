@@ -48,6 +48,42 @@ export type WorkspaceMember = Prisma.WorkspaceMemberModel
  */
 export type WorkspaceInvitation = Prisma.WorkspaceInvitationModel
 /**
+ * Model WorkspaceGrant
+ * Access of a person who is neither the owner nor a guest. Only an edition writes these rows and gives the roles a
+ * meaning. They are not in WorkspaceMember, so that a release that does not know them gives no access at all.
+ */
+export type WorkspaceGrant = Prisma.WorkspaceGrantModel
+/**
+ * Model WorkspaceGrantInvitation
+ * An invitation to such access. The rights of the inviter are checked again when it is accepted.
+ */
+export type WorkspaceGrantInvitation = Prisma.WorkspaceGrantInvitationModel
+/**
+ * Model WorkspaceGrantEvent
+ * Who changed the access of whom, and when. It holds ids and roles, and no name, address or token.
+ */
+export type WorkspaceGrantEvent = Prisma.WorkspaceGrantEventModel
+/**
+ * Model ClientPortal
+ * The lasting page of one workspace for the people of its client. Only an edition writes these four tables.
+ */
+export type ClientPortal = Prisma.ClientPortalModel
+/**
+ * Model ClientPortalNote
+ * A text for the client. `internalComment` stays with the people who work in the workspace.
+ */
+export type ClientPortalNote = Prisma.ClientPortalNoteModel
+/**
+ * Model ClientPortalDomain
+ * A hostname that the owner of a workspace wants to use. It means nothing before `verifiedAt` is set.
+ */
+export type ClientPortalDomain = Prisma.ClientPortalDomainModel
+/**
+ * Model ClientPortalSession
+ * A sign-in on such a hostname. It opens the page of one workspace and nothing else.
+ */
+export type ClientPortalSession = Prisma.ClientPortalSessionModel
+/**
  * Model SubscriptionPlan
  * 
  */

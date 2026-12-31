@@ -1,6 +1,6 @@
 import type { ComponentType, ReactElement } from 'react';
 import type { ProtectedFormId } from './components/ProtectedForm';
-import type { FrontendUser } from './lib/types';
+import type { FrontendUser, WorkspaceSummary } from './lib/types';
 
 /** Receives the product events of the app. The community edition sends them nowhere. */
 export interface WebTelemetry {
@@ -26,8 +26,18 @@ export interface AccessPrompt {
 export interface WebExtension {
   /** Pages under /app, for signed-in people. `path` is relative, such as "billing". */
   readonly appRoutes: ReadonlyArray<{ path: string; element: ReactElement }>;
-  /** Links in the account menu, before Settings. `minWorkspaces` hides one from people with fewer workspaces. */
-  readonly accountMenuItems: ReadonlyArray<{ label: string; to: string; requiresWrite?: boolean; minWorkspaces?: number }>;
+  /**
+   * Pages for signed-in people who may have no workspace, such as "portal/:id". They stand outside /app, without its
+   * navigation, and nothing about a workspace is loaded for them.
+   */
+  readonly memberRoutes?: ReadonlyArray<{ path: string; element: ReactElement }>;
+  /**
+   * Links in the account menu, before Settings. `minWorkspaces` hides one from people with fewer workspaces, and
+   * `isVisible` from people whose access to the selected workspace does not reach the page.
+   */
+  readonly accountMenuItems: ReadonlyArray<{
+    label: string; to: string; requiresWrite?: boolean; minWorkspaces?: number; isVisible?: (workspace: WorkspaceSummary) => boolean;
+  }>;
   readonly accessPrompt: AccessPrompt;
   /**
    * Reads the selected workspace's entitlement before mounting pages that require it. `canConnect` opens the

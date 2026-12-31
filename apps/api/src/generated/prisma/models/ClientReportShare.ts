@@ -47,6 +47,7 @@ export type ClientReportShareMinAggregateOutputType = {
   attemptedAt: Date | null
   retryAt: Date | null
   deliveredAt: Date | null
+  requestedByUserId: string | null
   createdAt: Date | null
 }
 
@@ -63,6 +64,7 @@ export type ClientReportShareMaxAggregateOutputType = {
   attemptedAt: Date | null
   retryAt: Date | null
   deliveredAt: Date | null
+  requestedByUserId: string | null
   createdAt: Date | null
 }
 
@@ -79,6 +81,7 @@ export type ClientReportShareCountAggregateOutputType = {
   attemptedAt: number
   retryAt: number
   deliveredAt: number
+  requestedByUserId: number
   createdAt: number
   _all: number
 }
@@ -105,6 +108,7 @@ export type ClientReportShareMinAggregateInputType = {
   attemptedAt?: true
   retryAt?: true
   deliveredAt?: true
+  requestedByUserId?: true
   createdAt?: true
 }
 
@@ -121,6 +125,7 @@ export type ClientReportShareMaxAggregateInputType = {
   attemptedAt?: true
   retryAt?: true
   deliveredAt?: true
+  requestedByUserId?: true
   createdAt?: true
 }
 
@@ -137,6 +142,7 @@ export type ClientReportShareCountAggregateInputType = {
   attemptedAt?: true
   retryAt?: true
   deliveredAt?: true
+  requestedByUserId?: true
   createdAt?: true
   _all?: true
 }
@@ -240,6 +246,7 @@ export type ClientReportShareGroupByOutputType = {
   attemptedAt: Date | null
   retryAt: Date | null
   deliveredAt: Date | null
+  requestedByUserId: string | null
   createdAt: Date
   _count: ClientReportShareCountAggregateOutputType | null
   _avg: ClientReportShareAvgAggregateOutputType | null
@@ -279,6 +286,7 @@ export type ClientReportShareWhereInput = {
   attemptedAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   retryAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
+  requestedByUserId?: Prisma.StringNullableFilter<"ClientReportShare"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReportShare"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   clientReport?: Prisma.XOR<Prisma.ClientReportScalarRelationFilter, Prisma.ClientReportWhereInput>
@@ -297,6 +305,7 @@ export type ClientReportShareOrderByWithRelationInput = {
   attemptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   retryAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   workspace?: Prisma.WorkspaceOrderByWithRelationInput
   clientReport?: Prisma.ClientReportOrderByWithRelationInput
@@ -319,6 +328,7 @@ export type ClientReportShareWhereUniqueInput = Prisma.AtLeast<{
   attemptedAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   retryAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
+  requestedByUserId?: Prisma.StringNullableFilter<"ClientReportShare"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReportShare"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   clientReport?: Prisma.XOR<Prisma.ClientReportScalarRelationFilter, Prisma.ClientReportWhereInput>
@@ -337,6 +347,7 @@ export type ClientReportShareOrderByWithAggregationInput = {
   attemptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   retryAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ClientReportShareCountOrderByAggregateInput
   _avg?: Prisma.ClientReportShareAvgOrderByAggregateInput
@@ -361,6 +372,7 @@ export type ClientReportShareScalarWhereWithAggregatesInput = {
   attemptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClientReportShare"> | Date | string | null
   retryAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClientReportShare"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClientReportShare"> | Date | string | null
+  requestedByUserId?: Prisma.StringNullableWithAggregatesFilter<"ClientReportShare"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClientReportShare"> | Date | string
 }
 
@@ -375,6 +387,7 @@ export type ClientReportShareCreateInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutClientReportSharesInput
   clientReport: Prisma.ClientReportCreateNestedOneWithoutSharesInput
@@ -393,6 +406,7 @@ export type ClientReportShareUncheckedCreateInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -407,6 +421,7 @@ export type ClientReportShareUpdateInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutClientReportSharesNestedInput
   clientReport?: Prisma.ClientReportUpdateOneRequiredWithoutSharesNestedInput
@@ -425,6 +440,7 @@ export type ClientReportShareUncheckedUpdateInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -441,6 +457,7 @@ export type ClientReportShareCreateManyInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -455,6 +472,7 @@ export type ClientReportShareUpdateManyMutationInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -471,6 +489,7 @@ export type ClientReportShareUncheckedUpdateManyInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -502,6 +521,7 @@ export type ClientReportShareCountOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   retryAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
+  requestedByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -522,6 +542,7 @@ export type ClientReportShareMaxOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   retryAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
+  requestedByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -538,6 +559,7 @@ export type ClientReportShareMinOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   retryAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
+  requestedByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -640,6 +662,7 @@ export type ClientReportShareCreateWithoutWorkspaceInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
   clientReport: Prisma.ClientReportCreateNestedOneWithoutSharesInput
 }
@@ -656,6 +679,7 @@ export type ClientReportShareUncheckedCreateWithoutWorkspaceInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -701,6 +725,7 @@ export type ClientReportShareScalarWhereInput = {
   attemptedAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   retryAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"ClientReportShare"> | Date | string | null
+  requestedByUserId?: Prisma.StringNullableFilter<"ClientReportShare"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ClientReportShare"> | Date | string
 }
 
@@ -715,6 +740,7 @@ export type ClientReportShareCreateWithoutClientReportInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutClientReportSharesInput
 }
@@ -731,6 +757,7 @@ export type ClientReportShareUncheckedCreateWithoutClientReportInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -772,6 +799,7 @@ export type ClientReportShareCreateManyWorkspaceInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -786,6 +814,7 @@ export type ClientReportShareUpdateWithoutWorkspaceInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientReport?: Prisma.ClientReportUpdateOneRequiredWithoutSharesNestedInput
 }
@@ -802,6 +831,7 @@ export type ClientReportShareUncheckedUpdateWithoutWorkspaceInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -817,6 +847,7 @@ export type ClientReportShareUncheckedUpdateManyWithoutWorkspaceInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -832,6 +863,7 @@ export type ClientReportShareCreateManyClientReportInput = {
   attemptedAt?: Date | string | null
   retryAt?: Date | string | null
   deliveredAt?: Date | string | null
+  requestedByUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -846,6 +878,7 @@ export type ClientReportShareUpdateWithoutClientReportInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutClientReportSharesNestedInput
 }
@@ -862,6 +895,7 @@ export type ClientReportShareUncheckedUpdateWithoutClientReportInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -877,6 +911,7 @@ export type ClientReportShareUncheckedUpdateManyWithoutClientReportInput = {
   attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   retryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -895,6 +930,7 @@ export type ClientReportShareSelect<ExtArgs extends runtime.Types.Extensions.Int
   attemptedAt?: boolean
   retryAt?: boolean
   deliveredAt?: boolean
+  requestedByUserId?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   clientReport?: boolean | Prisma.ClientReportDefaultArgs<ExtArgs>
@@ -913,6 +949,7 @@ export type ClientReportShareSelectCreateManyAndReturn<ExtArgs extends runtime.T
   attemptedAt?: boolean
   retryAt?: boolean
   deliveredAt?: boolean
+  requestedByUserId?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   clientReport?: boolean | Prisma.ClientReportDefaultArgs<ExtArgs>
@@ -931,6 +968,7 @@ export type ClientReportShareSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   attemptedAt?: boolean
   retryAt?: boolean
   deliveredAt?: boolean
+  requestedByUserId?: boolean
   createdAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   clientReport?: boolean | Prisma.ClientReportDefaultArgs<ExtArgs>
@@ -949,10 +987,11 @@ export type ClientReportShareSelectScalar = {
   attemptedAt?: boolean
   retryAt?: boolean
   deliveredAt?: boolean
+  requestedByUserId?: boolean
   createdAt?: boolean
 }
 
-export type ClientReportShareOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "clientReportId" | "recipient" | "tokenHash" | "expiresAt" | "revokedAt" | "status" | "attempts" | "attemptedAt" | "retryAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["clientReportShare"]>
+export type ClientReportShareOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "clientReportId" | "recipient" | "tokenHash" | "expiresAt" | "revokedAt" | "status" | "attempts" | "attemptedAt" | "retryAt" | "deliveredAt" | "requestedByUserId" | "createdAt", ExtArgs["result"]["clientReportShare"]>
 export type ClientReportShareInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   clientReport?: boolean | Prisma.ClientReportDefaultArgs<ExtArgs>
@@ -988,6 +1027,10 @@ export type $ClientReportSharePayload<ExtArgs extends runtime.Types.Extensions.I
     attemptedAt: Date | null
     retryAt: Date | null
     deliveredAt: Date | null
+    /**
+     * Who asked for it. Null for a scheduled report. An id without a relation, so the record outlives the person.
+     */
+    requestedByUserId: string | null
     createdAt: Date
   }, ExtArgs["result"]["clientReportShare"]>
   composites: {}
@@ -1426,6 +1469,7 @@ export interface ClientReportShareFieldRefs {
   readonly attemptedAt: Prisma.FieldRef<"ClientReportShare", 'DateTime'>
   readonly retryAt: Prisma.FieldRef<"ClientReportShare", 'DateTime'>
   readonly deliveredAt: Prisma.FieldRef<"ClientReportShare", 'DateTime'>
+  readonly requestedByUserId: Prisma.FieldRef<"ClientReportShare", 'String'>
   readonly createdAt: Prisma.FieldRef<"ClientReportShare", 'DateTime'>
 }
     

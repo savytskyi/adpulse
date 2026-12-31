@@ -4,7 +4,8 @@
 export { startServer } from './server';
 export { deployWithMigrations } from './scripts/deployWithMigrations';
 export type {
-  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, OperatorAlertReview, ProductTelemetry, ProviderSync, ServerExtension,
+  AccessCheckOptions, AccessPurpose, ConfigurationProblems, EntitlementPolicy, ExtensionWorker, GrantedAccess, OperatorAlertReview, ProductTelemetry,
+  ProviderSync, ServerExtension,
   SignupTracking, WorkspaceRef,
 } from './serverExtension';
 export { installServerExtension } from './serverExtension';
@@ -68,6 +69,8 @@ export { canonicalReportingTimezone, shiftDateString, zonedDateString } from './
 export { readOptionalReportRange } from './modules/adPulse/reportContract/reportDateRange';
 export { formatPeriodLabelFromRange, listDateRangeDays, resolveReportRanges, toUtcDate } from './modules/adPulse/reportContract/reportRanges';
 export { isCompleteDailySnapshot, isUsableHistoryRun } from './modules/adPulse/reportData/reportRunEligibility';
+/** The only model of the runs that `isUsableHistoryRun` accepts. */
+export { CANONICAL_ATTRIBUTION_MODEL } from './modules/adPulse/attribution/attributionModels';
 export { buildScopeAccountKeys, reportScopeAccountSelect, resolveReportScope, toReportScopeStatus } from './modules/adPulse/reportData/reportScope';
 export { formatMoney, percentDelta } from './modules/adPulse/reportData/reportSummaries';
 export { extractStoredReportSummary } from './modules/adPulse/reportData/storedRuns';

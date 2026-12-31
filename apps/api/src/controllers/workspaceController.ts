@@ -22,7 +22,7 @@ export async function getWorkspaceMembers(req: Request, res: Response): Promise<
 }
 
 export async function updateWorkspaceSettings(req: Request, res: Response): Promise<void> {
-  if (!req.workspace!.canWrite) {
+  if (req.workspace!.role !== 'OWNER') {
     throw new ForbiddenError('Workspace owner access is required');
   }
 

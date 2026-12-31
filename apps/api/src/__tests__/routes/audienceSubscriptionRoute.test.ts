@@ -41,7 +41,7 @@ jest.mock('../../modules/adPulse/audience/audienceController', () => ({
 }));
 
 import audienceRoutes from '../../routes/audience';
-import { requireWorkspaceHeader, requireWorkspaceWrite } from '../../middleware/workspace';
+import { requireWorkspaceHeader, requireWorkspaceOwner, requireWorkspaceWrite } from '../../middleware/workspace';
 import { requireActiveSubscription } from '../../modules/adPulse/workspace/subscriptionAccess';
 
 describe('Audience API subscription gate', () => {
@@ -75,8 +75,10 @@ describe('Audience API subscription gate', () => {
     expect(handles(method, path)).toEqual(expect.arrayContaining([requireActiveSubscription, requireWorkspaceWrite]));
   });
 
-  it.each(['/people/:id', '/people/:id/identity/:identityId'])('lets the owner delete %s without access', (path) => {
-    expect(handles('delete', path)).toContain(requireWorkspaceWrite);
+  it.each([
+    ['/people/:id', requireWorkspaceOwner], ['/people/:id/identity/:identityId', requireWorkspaceWrite],
+  ])('lets the owner delete %s without access', (path, guard) => {
+    expect(handles('delete', path)).toContain(guard);
     expect(handles('delete', path)).not.toContain(requireActiveSubscription);
     expect(handles('delete', path).some((handle: any) => handle.purpose)).toBe(false);
   });

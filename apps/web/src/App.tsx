@@ -5,7 +5,7 @@ import { useEmailAuth } from './lib/useEmailAuth';
 import { getPageTitle } from './lib/pageTitle';
 import { trackPageView } from './lib/telemetry';
 import { lazyPage } from './lib/lazyPage';
-import { AppLayout } from './pages/AppLayout';
+import { AppLayout, PageFrame } from './pages/AppLayout';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -35,7 +35,7 @@ function ReportsDefaultRedirect() {
   return <Navigate to={{ hash: location.hash, pathname: `/app/reports/${reportTab}`, search }} replace />;
 }
 
-function ProtectedApp() {
+function SignedIn({ children }: { children: ReactNode }) {
   const { token, loading, loadingMessage } = useAuth();
   const location = useLocation();
 
@@ -47,7 +47,7 @@ function ProtectedApp() {
     return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}${location.hash}` }} />;
   }
 
-  return <AppLayout />;
+  return children;
 }
 
 function RootRedirect() {
@@ -116,7 +116,10 @@ function createAppRouter() {
         <Route element={<EmailAuthRoute><ForgotPasswordPage /></EmailAuthRoute>} path="/forgot-password" />
         <Route element={<EmailAuthRoute><ResetPasswordPage /></EmailAuthRoute>} path="/auth/reset-password/:uidb64/:token" />
         <Route element={<EmailAuthRoute><ResetPasswordPage /></EmailAuthRoute>} path="/reset-password/:uidb64/:token" />
-        <Route element={<ProtectedApp />} path="/app">
+        {(webExtension().memberRoutes ?? []).map(({ element, path }) => (
+          <Route element={<SignedIn><PageFrame>{element}</PageFrame></SignedIn>} key={path} path={`/${path}`} />
+        ))}
+        <Route element={<SignedIn><AppLayout /></SignedIn>} path="/app">
           <Route element={<Navigate to="insights" replace />} index />
           <Route element={<AudiencePage />} path="audience" />
           <Route element={<ConversationsPage />} path="conversations" />

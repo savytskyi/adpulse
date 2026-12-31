@@ -81,7 +81,7 @@ describe('workspaceController.updateWorkspaceSettings', () => {
   });
 
   it('rejects read-only workspace settings updates before syncing Ahrefs', async () => {
-    await expect(updateWorkspaceSettings({ workspace: { ...workspace, canWrite: false }, body: { domainRatingTarget: 'example.com' } } as any, { json: jest.fn() } as any))
+    await expect(updateWorkspaceSettings({ workspace: { ...workspace, role: 'GUEST', canWrite: false }, body: { domainRatingTarget: 'example.com' } } as any, { json: jest.fn() } as any))
       .rejects.toBeInstanceOf(ForbiddenError);
 
     expect(mockSyncWorkspaceDomainRating).not.toHaveBeenCalled();

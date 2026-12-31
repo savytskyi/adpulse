@@ -19,5 +19,7 @@ export { getQuickDateRange } from './lib/dateRanges';
 export type { DateRangeValue } from './lib/dateRanges';
 export { formatMoney, formatNumber, formatRelativeDate } from './lib/formatters';
 export { formatReportDateRange, validateReportDateRange } from './lib/reportDateRange';
+/** For a page that an edition renders without the app. */
+export { initializeThemePreference } from './lib/theme';
 export { captureFrontendException, clearLegacyAnalyticsStorage, privatePostHogOptions, trackEvent } from './lib/telemetry';
-export type { AttributionContext, AttributionData } from './lib/types';
+export type { AttributionContext, AttributionData, WorkspaceSummary } from './lib/types';

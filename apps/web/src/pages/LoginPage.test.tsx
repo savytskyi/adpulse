@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { authApi } from '../lib/api';
+import * as webExtensionModule from '../webExtension';
 import { LoginPage, resolvePostLoginPath } from './LoginPage';
 
 const { authContextMocks, telemetryMocks } = vi.hoisted(() => ({
@@ -73,6 +74,15 @@ describe('LoginPage', () => {
     expect(resolvePostLoginPath('//evil.example/app/reports')).toBe('/app/insights');
     expect(resolvePostLoginPath('/login')).toBe('/app/insights');
     expect(resolvePostLoginPath('/application')).toBe('/app/insights');
+  });
+
+  it('also returns to a member page of the edition', () => {
+    vi.spyOn(webExtensionModule, 'webExtension').mockReturnValue({
+      ...webExtensionModule.communityExtension, memberRoutes: [{ path: 'shared/:id', element: <div /> }],
+    });
+    expect(resolvePostLoginPath('/shared/join#code')).toBe('/shared/join#code');
+    for (const path of ['//shared/one', '/\\shared/one', 'https://evil.example/shared/one', '/shared', '/shared/one/two']) expect(resolvePostLoginPath(path)).toBe('/app/insights');
+    vi.restoreAllMocks();
   });
 
   it('submits credentials, shows the pending state, and navigates on success', async () => {

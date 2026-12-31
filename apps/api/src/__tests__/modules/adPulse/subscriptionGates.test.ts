@@ -200,7 +200,7 @@ jest.mock('../../../modules/adPulse/mobileAttribution/controller', () => ({
 }));
 
 import adPulseRoutes from '../../../modules/adPulse/routes';
-import { requireWorkspaceHeader, requireWorkspaceWrite } from '../../../middleware/workspace';
+import { requireWorkspaceHeader, requireWorkspaceOwner, requireWorkspaceWrite } from '../../../middleware/workspace';
 import { requireActiveSubscription } from '../../../modules/adPulse/workspace/subscriptionAccess';
 
 type RouteCase = [method: string, path: string];
@@ -275,7 +275,8 @@ function routeAccess(method: string, path: string): string | null {
 
 function routeHasWorkspaceWriteGate(method: string, path: string) {
   const layer = routeLayer(method, path);
-  return Boolean(layer?.route?.stack?.some((entry: any) => entry.handle === requireWorkspaceWrite));
+  // The owner check is the stricter one.
+  return Boolean(layer?.route?.stack?.some((entry: any) => [requireWorkspaceWrite, requireWorkspaceOwner].includes(entry.handle)));
 }
 
 function routerHasWorkspaceHeaderGate() {
@@ -414,6 +415,12 @@ describe('AdPulse access gates', () => {
     const disconnects = authenticatedMutatingRoutes().filter(([, path]) => path.endsWith('/disconnect'));
     expect(disconnects.length).toBeGreaterThan(10);
     expect(disconnects.filter(([method, path]) => routeAccess(method, path) !== null)).toEqual([]);
+  });
+
+  it('leaves disconnecting to the owner, also when an edition lets others write', () => {
+    const open = authenticatedMutatingRoutes().filter(([method, path]) => path.endsWith('/disconnect')
+      && !routeLayer(method, path).route.stack.some((entry: any) => entry.handle === requireWorkspaceOwner));
+    expect(open).toEqual([]);
   });
 
   it.each([

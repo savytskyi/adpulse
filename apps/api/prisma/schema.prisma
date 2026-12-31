@@ -368,6 +368,12 @@ model User {
   workspaceMemberships    WorkspaceMember[]
   sentWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationInviter")
   acceptedWorkspaceInvitations WorkspaceInvitation[] @relation("WorkspaceInvitationAccepter")
+  workspaceGrants         WorkspaceGrant[]      @relation("WorkspaceGrantUser")
+  givenWorkspaceGrants    WorkspaceGrant[]      @relation("WorkspaceGrantOwner")
+  workspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationOwner")
+  sentWorkspaceGrantInvitations WorkspaceGrantInvitation[] @relation("WorkspaceGrantInvitationInviter")
+  workspaceGrantEvents    WorkspaceGrantEvent[]
+  clientPortalSessions    ClientPortalSession[]
 
   // Add relations
   supportRequests SupportRequest[]
@@ -469,6 +475,12 @@ model Workspace {
   owner       User                  @relation("WorkspaceOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
   members     WorkspaceMember[]
   invitations WorkspaceInvitation[]
+  grants      WorkspaceGrant[]
+  grantEvents WorkspaceGrantEvent[]
+  clientPortal ClientPortal?
+  clientPortalNotes ClientPortalNote[]
+  clientPortalDomain ClientPortalDomain?
+  clientPortalSessions ClientPortalSession[]
   subscriptions Subscription[]
   billingAccount BillingAccountWorkspace?
   providerSyncCompletions ProviderSyncCompletion[]
@@ -609,6 +621,141 @@ model WorkspaceInvitation {
   @@index([workspaceId, email])
   @@index([email, status])
   // Raw SQL migration also enforces one pending invite per workspace/lower(email).
+}
+
+/// Access of a person who is neither the owner nor a guest. Only an edition writes these rows and gives the roles a
+/// meaning. They are not in WorkspaceMember, so that a release that does not know them gives no access at all.
+model WorkspaceGrant {
+  id          String   @id @default(uuid())
+  /// Who owned the workspace when the access was given. Under another owner the grant means nothing.
+  ownerUserId String
+  /// Null covers every workspace of the owner, also later ones.
+  workspaceId String?
+  userId      String
+  role        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner     User       @relation("WorkspaceGrantOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  user      User       @relation("WorkspaceGrantUser", fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@index([ownerUserId])
+  // Raw SQL migration also enforces one grant without a workspace per owner and person.
+}
+
+/// An invitation to such access. The rights of the inviter are checked again when it is accepted.
+model WorkspaceGrantInvitation {
+  id              String    @id @default(uuid())
+  ownerUserId     String
+  email           String
+  role            String
+  /// Empty covers every workspace of the owner.
+  workspaceIds    String[]
+  /// SHA-256 of the token. The token itself is never stored.
+  tokenHash       String    @unique
+  invitedByUserId String
+  expiresAt       DateTime
+  acceptedAt      DateTime?
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  owner         User @relation("WorkspaceGrantInvitationOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  invitedByUser User @relation("WorkspaceGrantInvitationInviter", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId])
+  @@index([invitedByUserId])
+}
+
+/// Who changed the access of whom, and when. It holds ids and roles, and no name, address or token.
+model WorkspaceGrantEvent {
+  id            String   @id @default(uuid())
+  ownerUserId   String
+  workspaceId   String?
+  actorUserId   String
+  /// Null while an invitation is open, because nobody has accepted it.
+  subjectUserId String?
+  action        String
+  fromRole      String?
+  toRole        String?
+  createdAt     DateTime @default(now())
+
+  owner     User       @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, createdAt])
+  @@index([workspaceId])
+}
+
+/// The lasting page of one workspace for the people of its client. Only an edition writes these four tables.
+model ClientPortal {
+  /// Stands in the address, so that it names no workspace.
+  id          String   @id @default(uuid())
+  workspaceId String   @unique
+  isEnabled   Boolean  @default(false)
+  /// What the client may see, the period and the goals.
+  settings    Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+/// A text for the client. `internalComment` stays with the people who work in the workspace.
+model ClientPortalNote {
+  id              String    @id @default(uuid())
+  workspaceId     String
+  title           String
+  body            String    @db.Text
+  internalComment String    @db.Text
+  /// Null for a draft.
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, publishedAt])
+}
+
+/// A hostname that the owner of a workspace wants to use. It means nothing before `verifiedAt` is set.
+model ClientPortalDomain {
+  id                String    @id @default(uuid())
+  workspaceId       String    @unique
+  hostname          String
+  /// The public value of the DNS record that proves the ownership.
+  verificationValue String
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([hostname])
+  // Raw SQL migration also allows each verified hostname once.
+}
+
+/// A sign-in on such a hostname. It opens the page of one workspace and nothing else.
+model ClientPortalSession {
+  id          String   @id @default(uuid())
+  workspaceId String
+  userId      String
+  hostname    String
+  /// The value of `User.tokenVersion` at the start. Another one ends the session.
+  tokenVersion Int
+  /// SHA-256 of the one-time code first, and of the cookie after the exchange.
+  tokenHash   String   @unique
+  isExchanged Boolean  @default(false)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model SubscriptionPlan {
@@ -790,6 +937,8 @@ model ClientReport {
   document    Json
   /// The rendered file, once somebody needed it.
   pdf         Bytes?
+  /// Set while the client may open this version after a sign-in. Nothing sets it by itself.
+  clientVisibleAt DateTime?
   createdAt   DateTime @default(now())
 
   workspace Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
@@ -816,6 +965,8 @@ model ClientReportShare {
   attemptedAt    DateTime?
   retryAt        DateTime?
   deliveredAt    DateTime?
+  /// Who asked for it. Null for a scheduled report. An id without a relation, so the record outlives the person.
+  requestedByUserId String?
   createdAt      DateTime                       @default(now())
 
   workspace    Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)

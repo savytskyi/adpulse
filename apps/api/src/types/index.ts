@@ -5,7 +5,10 @@ export interface RequestWorkspaceContext {
   name: string;
   ownerUserId: string;
   role: WorkspaceRole;
+  /** To work in the workspace. It says nothing about ownership, see `role`. */
   canWrite: boolean;
+  /** The role that an edition gave this person, see `GrantedAccess`. */
+  grantedRole?: string;
   isDefaultOwnerWorkspace?: boolean;
 }
 
