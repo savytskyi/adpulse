@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, type Page, type Response } from '@playwright/test';
+import { expect, test, type Page, type Response } from './isolated';
 
 const work = join(__dirname, '../.release-verify');
 const expected = JSON.parse(readFileSync(join(work, 'expected.json'), 'utf8')) as {

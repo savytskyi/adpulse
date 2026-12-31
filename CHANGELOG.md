@@ -14,6 +14,8 @@
 - A commercial edition can run a program that serves only a synthetic demo in production mode, after it has checked that the database holds nothing else. `ADPULSE_SYNTHETIC_DEMO` still changes nothing for any other production server.
 - Meta Ads, Instagram and Facebook Pages can be connected in a way that imports only the accounts that somebody has chosen
 
+- The verification of a release runs the app, the demo seed, the browsers and the PostgreSQL tests without a way to real services, and fails when one of them tries. Exchange rates come from a local test service. See [Verification](docs/verification.md#no-request-to-a-real-service).
+
 ### Changed
 
 - In hosted mode LinkedIn Ads and YouTube are now off by default too. Each needs its own switch and `ADPULSE_PROVIDER_RETENTION=enforce`, and the server refuses a switch without it. Self-hosted installations keep their rule: the switch alone decides.

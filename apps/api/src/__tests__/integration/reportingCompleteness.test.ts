@@ -204,7 +204,10 @@ describe('live reporting with missing provider data', () => {
   });
 
   it('does not count the first page when a later page fails', async () => {
+    const revoke = jest.spyOn(axios, 'post').mockResolvedValue({ data: {} });
     await disconnectPlatform(scope, 'google');
+    expect(revoke).toHaveBeenCalledTimes(1);
+    revoke.mockRestore();
     const previousEnv = process.env;
     process.env = { ...previousEnv, AD_PULSE_META_APP_ID: 'fixture', AD_PULSE_META_APP_SECRET: 'fixture', AD_PULSE_META_API_VERSION: 'v25.0' };
     try {

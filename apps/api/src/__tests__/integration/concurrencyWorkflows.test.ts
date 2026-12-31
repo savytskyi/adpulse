@@ -35,6 +35,9 @@ async function connect() {
 describe('concurrency workflows on PostgreSQL', () => {
   beforeEach(async () => {
     jest.restoreAllMocks();
+    // A disconnect ends the authorization at the provider, and this answers in its place.
+    jest.spyOn(axios, 'delete').mockResolvedValue({ data: { success: true } });
+    jest.spyOn(axios, 'post').mockResolvedValue({ data: { ok: true } });
     await prisma.user.create({ data: { id: scope.userId, name: 'Owner', email: 'owner@example.test' } });
     await prisma.workspace.create({ data: {
       id: scope.workspaceId, ownerUserId: scope.userId, name: 'Disposable',

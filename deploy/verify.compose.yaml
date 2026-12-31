@@ -1,6 +1,25 @@
-# Used only by scripts/verify-release.sh.
+# Used only by scripts/verify-release.sh. The stack has no way out: its network has no route to the outside, exchange
+# rates come from a local service, and every Node process records what it would have asked for elsewhere.
 x-labels: &labels
   org.adpulse.verification: ${VERIFY_PROJECT:?}
+x-guard: &guard
+  NODE_OPTIONS: --require=/verification/no-egress.cjs
+  ADPULSE_EGRESS_LOG: /egress/log.jsonl
+  ADPULSE_EGRESS_ALLOW: db,fx,app
+  AD_PULSE_FX_BASE_URL: http://fx:3000/v2
+  # Prisma asks its maker for a newer version of the tool. That is no part of the app.
+  CHECKPOINT_DISABLE: "1"
+x-volumes: &volumes
+  - ./scripts/verification:/verification:ro
+  - ${VERIFY_EGRESS:?}:/egress
+x-tool: &tool
+  image: ${VERIFY_PROJECT:?}-app:local
+  pull_policy: never
+  labels: *labels
+  environment: *guard
+  volumes: *volumes
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
 services:
   db:
     labels: *labels
@@ -9,14 +28,43 @@ services:
     build:
       labels: *labels
     labels: *labels
+    environment: *guard
+    volumes: *volumes
   app:
     image: ${VERIFY_PROJECT:?}-app:local
     build:
       labels: *labels
     labels: *labels
+    environment: *guard
+    volumes: *volumes
+    ports: !reset []
+    depends_on:
+      fx:
+        condition: service_healthy
+  fx:
+    <<: *tool
+    command: ["node", "/verification/exchange-rates.mjs"]
+    healthcheck: &healthcheck
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  # Docker publishes no port from a network without a way out, so this process passes the connections on.
+  gateway:
+    <<: *tool
+    command: ["node", "/verification/gateway.mjs", "app", "3000"]
+    healthcheck: *healthcheck
+    networks: [default, published]
+    ports:
+      - "127.0.0.1:${ADPULSE_HTTP_PORT:-8787}:3000"
+    depends_on:
+      app:
+        condition: service_healthy
 networks:
   default:
-    internal: ${VERIFY_INTERNAL:-false}
+    internal: true
+    labels: *labels
+  published:
     labels: *labels
 volumes:
   pgdata:

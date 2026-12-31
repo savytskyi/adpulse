@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './isolated';
 
 const accountFile = process.env.ADPULSE_FUNNEL_FIXTURE_ACCOUNT_FILE;
 const anchor = process.env.ADPULSE_FUNNEL_FIXTURE_DATE;

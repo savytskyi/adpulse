@@ -2,7 +2,9 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, mkdtempSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { Client } from 'pg';
+import { assertNoEgress } from '../../../scripts/verification/egress-log.mjs';
 
 // The verification cluster has a private Unix socket and no TCP listeners.
 const env = { PATH: process.env.PATH, NODE_ENV: 'test', TZ: 'UTC', LC_ALL: 'C' };
@@ -14,8 +16,13 @@ const data = join(root, 'data');
 const socket = join(root, 'socket');
 const marker = randomUUID();
 const databaseUrl = `postgresql://adpulse@localhost/adpulse_test?host=${encodeURIComponent(socket)}`;
+// A test that reaches for a real service fails the run, also when the code under test catches the error.
+const egress = join(root, 'egress.jsonl');
 const testEnv = {
   ...env,
+  NODE_OPTIONS: `--require=${JSON.stringify(fileURLToPath(new URL('../../../scripts/verification/no-egress.cjs', import.meta.url)))}`,
+  ADPULSE_EGRESS_LOG: egress,
+  CHECKPOINT_DISABLE: '1',
   DATABASE_URL: databaseUrl,
   SHADOW_DATABASE_URL: '',
   ADPULSE_TEST_SOCKET: socket,
@@ -76,6 +83,8 @@ try {
     // A commercial edition runs its own tests on the same disposable server.
     ...process.argv.slice(2), '--config', process.env.ADPULSE_JEST_CONFIG || 'jest.integration.config.js', '--runInBand',
   ]);
+  assertNoEgress(egress, ['jest/bin/jest.js', 'prisma/build/index.js']);
+  console.log('No test tried to reach a service outside this computer.');
 } catch (error) {
   console.error(error.message);
   const log = join(root, 'postgres.log');

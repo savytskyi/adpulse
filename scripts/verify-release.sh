@@ -7,6 +7,7 @@
 #   sh scripts/verify-release.sh https             Start a production installation behind the bundled HTTPS proxy.
 #   sh scripts/verify-release.sh readiness         Hold PostgreSQL in initialization, then recreate the stack.
 #   sh scripts/verify-release.sh upgrade FILE      Restore a custom-format dump of an older version and upgrade it.
+#   sh scripts/verify-release.sh egress [STEP]     Fail if a step, or the demo during its browser test, tried to reach the outside.
 #   sh scripts/verify-release.sh clean             Remove the containers, volumes and files of every step.
 set -eu
 
@@ -45,8 +46,7 @@ compose() {
     https) set -- -f "$PWD/compose.https.yaml" -f "$PWD/deploy/verify-https.compose.yaml" "$@" ;;
     readiness) set -- -f "$PWD/scripts/fixtures/slow-postgres.compose.yaml" "$@" ;;
   esac
-  case "$name" in upgrade|predecessor) internal=true ;; *) internal=false ;; esac
-  env -i HOME="$HOME" PATH="$PATH" VERIFY_PROJECT="$project" VERIFY_INTERNAL="$internal" \
+  env -i HOME="$HOME" PATH="$PATH" VERIFY_PROJECT="$project" VERIFY_EGRESS="$PWD/$work/egress/$name" \
     ADPULSE_ENV_FILE="$PWD/$work/$name.env" ADPULSE_REVISION="$ADPULSE_REVISION" \
     BUILDX_CONFIG="$PWD/$work/docker/buildx" DOCKER_CONFIG="$PWD/$work/docker" \
     docker --config "$PWD/$work/docker" --host "$endpoint" compose \
@@ -83,9 +83,11 @@ check_ownership() {
       [ "$owner" = "$project" ] || fail "Refusing to use unowned Docker volume $ref"
     fi
   done
-  if owner=$(engine network inspect --format '{{index .Labels "org.adpulse.verification"}}' "${project}_default" 2>/dev/null); then
-    [ "$owner" = "$project" ] || fail "Refusing to use unowned Docker network ${project}_default"
-  fi
+  for ref in "$project"_default "$project"_published; do
+    if owner=$(engine network inspect --format '{{index .Labels "org.adpulse.verification"}}' "$ref" 2>/dev/null); then
+      [ "$owner" = "$project" ] || fail "Refusing to use unowned Docker network $ref"
+    fi
+  done
 }
 
 select_environment() {
@@ -109,8 +111,36 @@ create_environment() {
   for image in "$project-app:local" "$project-migrate:local"; do
     if engine image inspect "$image" > /dev/null 2>&1; then fail "Image tag already exists: $image"; fi
   done
+  # The containers write here as another user than the one of this computer.
+  mkdir -p "$work/egress/$1"
+  rm -f "$work/egress/$1/"*.jsonl
+  chmod 777 "$work/egress/$1"
   env -i HOME="$HOME" PATH="$PATH" \
     ADPULSE_HTTP_PORT="$3" ADPULSE_PUBLIC_URL="${4:-http://localhost:$3}" sh scripts/init-self-hosted.sh "$2" "$work/$name.env" "$project"
+}
+
+# Nothing that this step ran may have tried to leave the stack, also if it caught the error. The other arguments are
+# programs that have to be in the record, because nothing is known about one that did not load the guard.
+check_egress() {
+  engine network inspect --format '{{.Internal}}' "${project}_default" | grep -Fqx true || fail "The network of $name has a way out"
+  node scripts/verification/egress-log.mjs "$work/egress/$name/log.jsonl" "$@"
+}
+
+# Proves both layers without a request to anybody. The guard stops and records the attempts of a program that hides
+# its errors, in a record of its own. Without the guard, the container still has no route to leave by.
+prove_isolation() {
+  rm -f "$work/egress/$name/self-test.jsonl"
+  compose exec -T -e ADPULSE_EGRESS_LOG=/egress/self-test.jsonl app node /verification/self-test.cjs
+  if node scripts/verification/egress-log.mjs "$work/egress/$name/self-test.jsonl" > "$work/self-test.log" 2>&1; then
+    fail "The guard missed the attempts of its own test"
+  fi
+  for host in fetch https socket resolver lookup datagram; do
+    grep -q " $host.invalid" "$work/self-test.log" || fail "The guard did not record the attempt by $host"
+  done
+  echo "ok  a hidden attempt to leave fails the check, in each of six ways"
+  routes=$(compose exec -T app node -e 'console.log(require("node:fs").readFileSync("/proc/net/route", "utf8").split("\n").slice(1).filter((line) => line.split("\t")[1] === "00000000").length)')
+  [ "$routes" = 0 ] || fail "The app container has a route to the outside"
+  echo "ok  the app container has no route to the outside"
 }
 
 sql() {
@@ -188,6 +218,8 @@ case "${1:-}" in
     grep -E '^(Account|Password): ' "$work/seed.log" > "$work/demo-accounts.txt"
     # Expected figures come straight from the stored rows, not from the reporting code.
     sql adpulse_demo < scripts/demo-expectations.sql > "$work/expected.json"
+    prove_isolation
+    check_egress dist/index.js dist/scripts/seedDemo.js deployWithMigrations.js exchange-rates.mjs gateway.mjs
     echo "Demo ready at http://localhost:$port"
     ;;
 
@@ -256,6 +288,7 @@ runWithSchedulerLock(key, () => db.user.count({ where: { email: 'owner@example.c
   .catch(error => { console.error(error); process.exitCode = 1; });
 JS
     echo "ok  runtime acquires and releases a worker lease and reads account data"
+    check_egress dist/index.js deployWithMigrations.js manageLocalAccount.js
     ;;
 
   readiness)
@@ -292,6 +325,7 @@ JS
     expect_status 200 /health
     check_runtime
     echo "ok  database and app were recreated with the same persistent data"
+    check_egress dist/index.js deployWithMigrations.js
     ;;
 
   https)
@@ -306,6 +340,7 @@ JS
     compose exec -T proxy cat /data/caddy/pki/authorities/local/root.crt > "$work/https-ca.crt"
     compose exec -T app node dist/scripts/manageLocalAccount.js create owner@example.com "Workspace Owner" > "$work/https-account.txt"
     node scripts/check-https.mjs "$public_url" "http://localhost:$redirect_port" "$work/https-ca.crt" "$work/https-account.txt"
+    check_egress dist/index.js deployWithMigrations.js
     ;;
 
   # Construct a predecessor from restored synthetic demo data.
@@ -433,6 +468,12 @@ SQL
     compose up -d --no-deps --wait app
     expect_status 200 /health
     check_runtime
+    check_egress dist/index.js deployWithMigrations.js
+    ;;
+
+  egress)
+    select_environment "${2:-demo}"
+    check_egress dist/index.js
     ;;
 
   images)
@@ -468,7 +509,7 @@ SQL
     ;;
 
   *)
-    sed -n '2,9p' "$0" >&2
+    sed -n '2,12p' "$0" >&2
     exit 1
     ;;
 esac

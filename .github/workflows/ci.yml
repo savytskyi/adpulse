@@ -173,6 +173,8 @@ jobs:
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium webkit firefox
           npm test
+      - name: Check that the app reached for nothing outside during the browser test
+        run: sh scripts/verify-release.sh egress
       - name: Back up, restore and compare
         run: sh scripts/verify-release.sh recovery
       - name: Start an empty production installation

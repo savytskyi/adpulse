@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './isolated';
 
 // Use a disposable installation that allows example.com and offers.adpulse.test as CTA destinations.
 const accountFile = process.env.ADPULSE_SMART_PAGES_ACCOUNT_FILE;

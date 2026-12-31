@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test as base, type Page } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import { expect, test as base, type Page } from './isolated';
 
 // Run `sh scripts/verify-release.sh demo` first. It starts the demo and writes these files.
 const work = join(__dirname, '../.release-verify');
@@ -8,6 +9,7 @@ const expected = JSON.parse(readFileSync(join(work, 'expected.json'), 'utf8')) a
   workspaceId: string; workspaceName: string; startDate: string; endDate: string;
   gross: number; refunds: number; net: number; spend: number;
   paymentCount: number; refundCount: number; snapshotDays: number;
+  days: Array<{ date: string; gross: number; refunds: number; spend: number }>;
 };
 const accounts = new Map([...readFileSync(join(work, 'demo-accounts.txt'), 'utf8')
   .matchAll(/^Account: (\S+)\nPassword: (\S+)$/gm)].map(([, email, password]) => [email, password] as const));
@@ -41,6 +43,15 @@ async function signIn(page: Page, email: string) {
   await page.getByLabel('Password').fill(accounts.get(email)!);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/app\/insights/);
+}
+
+async function setCurrency(page: Page, currency: string) {
+  await page.goto('/app/settings');
+  const select = page.getByLabel('Preferred currency');
+  await expect(select).toBeEnabled();
+  await select.selectOption(currency);
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  await expect(page.getByText('Profile updated.')).toBeVisible();
 }
 
 async function selectLast30Days(page: Page) {
@@ -654,17 +665,8 @@ test('reopens and downloads the saved report in its original currency after a pr
   expect(original.summary.spend).toBeCloseTo(expected.spend, 5);
   const formatted = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'USD' }).format(expected.spend);
 
-  async function setCurrency(currency: string) {
-    await page.goto('/app/settings');
-    const select = page.getByLabel('Preferred currency');
-    await expect(select).toBeEnabled();
-    await select.selectOption(currency);
-    await page.getByRole('button', { name: 'Save profile' }).click();
-    await expect(page.getByText('Profile updated.')).toBeVisible();
-  }
-
   try {
-    await setCurrency('EUR');
+    await setCurrency(page, 'EUR');
     await page.goto(`/app/reports/reports?runId=${original.runId}`);
     const table = page.locator('.saved-runs-table');
     const runsControl = page.getByRole('button', { name: /(?:expand|collapse) recent runs/i });
@@ -693,6 +695,50 @@ test('reopens and downloads the saved report in its original currency after a pr
     expect(csv).toContain(',cash,');
     expect(csv).toContain(`,${expected.net},`);
   } finally {
-    await setCurrency('USD');
+    await setCurrency(page, 'USD');
+  }
+});
+
+// The rates come from scripts/verification/exchange-rates.mjs. Each weekday has its own, and a weekend has the one of the
+// Friday before, so a total that used one rate, no rate or the rate of the wrong day is far away from the expected one.
+test('converts with the rate of each day, and says what is missing instead of guessing', async ({ page }) => {
+  test.slow();
+  const { rateFor } = await import(pathToFileURL(join(__dirname, '../scripts/verification/exchange-rates.mjs')).href) as { rateFor: (day: string, base: string, quote: string) => number };
+  const weekends = expected.days.filter(({ date, gross, spend }) => [0, 6].includes(new Date(date).getUTCDay()) && gross > 0 && spend > 0);
+  expect(weekends.length).toBeGreaterThan(0);
+  const inEuro = (amount: (day: typeof expected.days[number]) => number) => expected.days.reduce((total, day) => total + amount(day) * rateFor(day.date, 'USD', 'EUR'), 0);
+
+  await signIn(page, owner);
+  const loadFunnel = async (currency: string) => {
+    await setCurrency(page, currency);
+    const answer = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return url.pathname.endsWith('/dashboard/core-funnel') && url.searchParams.get('startDate') === expected.startDate;
+    });
+    await page.goto(`/app/reports/general?startDate=${expected.startDate}&endDate=${expected.endDate}`);
+    const response = await answer;
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    expect(body.currency).toBe(currency);
+    return body;
+  };
+  try {
+    const { metrics } = (await loadFunnel('EUR')).paybackSignal;
+    expect(metrics.totalSpend).toBeCloseTo(inEuro(({ spend }) => spend), 2);
+    expect(metrics.netRevenue).toBeCloseTo(inEuro(({ gross, refunds }) => gross - refunds), 2);
+    expect(metrics.paymentsCount).toBe(expected.paymentCount);
+    await expect.poll(async () => readAmount(await metric(page, 'Net cash revenue').textContent())).toBeCloseTo(inEuro(({ gross, refunds }) => gross - refunds), 1);
+
+    // The source does not quote the first one, and is down for the second one.
+    for (const currency of ['ISK', 'CHF']) {
+      const missing = await loadFunnel(currency);
+      expect(missing.paybackSignal.metrics).toMatchObject({ totalSpend: null, netRevenue: null, paymentsCount: null, paybackRatio: null });
+      const warning = missing.warnings.find(({ code }: { code: string }) => code === 'missing_fx_rate');
+      expect(warning?.message).toContain(`USD/${currency}`);
+      await expect(page.getByText(`exchange rates were unavailable for USD/${currency}`, { exact: false }).first()).toBeVisible();
+      expect(await metric(page, 'Net cash revenue').textContent()).not.toMatch(/\d/);
+    }
+  } finally {
+    await setCurrency(page, 'USD');
   }
 });
