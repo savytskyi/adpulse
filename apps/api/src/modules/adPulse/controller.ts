@@ -17,6 +17,7 @@ import { paymentProviderSlugs, type PaymentProviderSlug } from './payments/payme
 import type { AdPlatformSlug } from './types';
 import { logger } from '../../lib/logger';
 import { getWorkspaceTenantScope } from './workspace/workspaceScope';
+import { isSyntheticDemoServer } from '../../serverExtension';
 
 const reportingService = new ReportingService();
 const crossFunnelAttributionService = new CrossFunnelAttributionService();
@@ -173,7 +174,8 @@ export async function getInsights(req: Request, res: Response): Promise<void> {
       debug,
       forceFresh: query.forceFresh === true,
       allowReadMaintenance: req.workspace?.canWrite !== false,
-      persistSnapshot: req.workspace?.canWrite !== false,
+      // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the others.
+      persistSnapshot: req.workspace?.canWrite !== false && !isSyntheticDemoServer(),
     }),
   );
 }

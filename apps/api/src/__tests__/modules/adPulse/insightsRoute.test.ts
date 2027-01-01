@@ -92,6 +92,7 @@ import { authenticate } from '../../../middleware/auth';
 import { InsightsService } from '../../../modules/adPulse/insights/service';
 import { requireActiveSubscription } from '../../../modules/adPulse/workspace/subscriptionAccess';
 import adPulseRoutes from '../../../modules/adPulse/routes';
+import * as serverExtension from '../../../serverExtension';
 
 const mockedPrisma = prisma as jest.Mocked<typeof prisma>;
 const mockedAuthenticate = authenticate as jest.MockedFunction<typeof authenticate>;
@@ -475,6 +476,28 @@ describe('GET /api/ad-pulse/insights', () => {
       }));
     } finally {
       getDailyInsightsSpy.mockRestore();
+    }
+  });
+
+  it('stores the calculation of an owner, and never that of a visitor of a demo', async () => {
+    const getDailyInsightsSpy = jest.spyOn(InsightsService.prototype, 'getDailyInsights').mockResolvedValue({ insights: [] } as any);
+    const isDemo = jest.spyOn(serverExtension, 'isSyntheticDemoServer');
+    const persists = async () => {
+      getDailyInsightsSpy.mockClear();
+      const response = await request(createApp()).get('/api/ad-pulse/insights?startDate=2026-04-08&endDate=2026-04-08').set('Authorization', 'Bearer test-token');
+      expect(response.status).toBe(200);
+      return getDailyInsightsSpy.mock.calls[0][1]?.persistSnapshot;
+    };
+
+    try {
+      isDemo.mockReturnValue(false);
+      expect(await persists()).toBe(true);
+      // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the others.
+      isDemo.mockReturnValue(true);
+      expect(await persists()).toBe(false);
+    } finally {
+      getDailyInsightsSpy.mockRestore();
+      isDemo.mockRestore();
     }
   });
 
