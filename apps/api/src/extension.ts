@@ -99,6 +99,8 @@ export type { FxRateLookup } from './modules/adPulse/money/fxRateService';
 
 // Connecting an account for a workspace on behalf of a person outside it. The edition decides who may do that.
 export { AdAccountsService } from './modules/adPulse/adAccounts/adAccountsService';
+export { authorizePlatform, listAuthorizedAccounts } from './modules/adPulse/adAccounts/platformAuthorization';
+export type { AuthorizedAccount, ConfirmChoice } from './modules/adPulse/adAccounts/platformAuthorization';
 export { getAdsProvider } from './modules/adPulse/providers';
 export { metaAudienceAuthScopes } from './modules/adPulse/socialAudience/authScopes';
 export { MetaAudienceAuthService } from './modules/adPulse/socialAudience/metaAudienceAuthService';

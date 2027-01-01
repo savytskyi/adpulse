@@ -7,6 +7,8 @@ import {
   startPlatformConnection as startPlatformConnectionForUser,
   syncPlatformAccounts as syncPlatformAccountsForUser,
 } from './adPulseIntegrationLifecycle';
+import { connectAuthorizedPlatform as connectAuthorizedPlatformForUser } from './connectAuthorizedPlatform';
+import type { ConfirmChoice } from './platformAuthorization';
 import type { RequestWorkspaceContext } from '../../../types';
 import { DashboardOverview } from '../types';
 import type { seedConnectedPlatformReports } from './adPulseReportSeeding';
@@ -34,9 +36,14 @@ export class AdAccountsService {
     code: string,
     redirectUri: string,
     state?: string,
-    options?: { importsSelectedOnly?: boolean },
   ) {
-    return completePlatformConnectionForUser(this.reportingService, scope, platformValue, code, redirectUri, state, options);
+    return completePlatformConnectionForUser(this.reportingService, scope, platformValue, code, redirectUri, state);
+  }
+
+  async connectAuthorizedPlatform(
+    scope: AdPulseTenantScope, platformValue: string, authorization: string, accountIds: string[], confirm: ConfirmChoice,
+  ) {
+    return connectAuthorizedPlatformForUser(this.reportingService, scope, platformValue, authorization, accountIds, confirm);
   }
 
   async selectAccounts(scope: AdPulseTenantScope, platformValue: string, accountIds: string[]) {

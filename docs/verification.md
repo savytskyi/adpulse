@@ -69,7 +69,7 @@ The `demo` step tries to leave in six ways with a program that hides its errors,
 
 `test-release.sh` uses the idle demo and its recovery dump for a populated synthetic upgrade, with negative controls for SQL failure, invalid fingerprints and inconsistent migration history. It also runs the bundled HTTPS check with conflicting environment variables and proves a separate sentinel installation and its volumes survive cleanup. A passing run cleans up the verification projects.
 
-The payment and reporting upgrade check takes a custom-format dump whose last applied migration is `20261228090000_configuration_mutation_safety`. It applies the 15 later migrations: four for payment lifecycle, archived Shopify store lookup, financial coverage and precision, and interrupted report runs, and 11 for editions, which add tables and columns and make `Subscription.workspaceId` optional.
+The payment and reporting upgrade check takes a custom-format dump whose last applied migration is `20261228090000_configuration_mutation_safety`. It applies the 16 later migrations: four for payment lifecycle, archived Shopify store lookup, financial coverage and precision, and interrupted report runs, and 12 for editions, which add tables and columns and make `Subscription.workspaceId` optional.
 
 ```sh
 sh scripts/verify-release.sh upgrade path/to/older.dump

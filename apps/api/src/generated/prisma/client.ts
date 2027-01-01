@@ -113,7 +113,7 @@ export type ClientPortalSession = Prisma.ClientPortalSessionModel
 export type ConnectionInvitation = Prisma.ConnectionInvitationModel
 /**
  * Model ConnectionInvitationStep
- * One requested connector. The credentials are stored with the connection of the workspace and never here.
+ * One requested connector. The credentials reach the workspace only together with the chosen accounts.
  */
 export type ConnectionInvitationStep = Prisma.ConnectionInvitationStepModel
 /**

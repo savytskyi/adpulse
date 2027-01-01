@@ -94,7 +94,7 @@ export function buildConnectionContext(connection: PlatformCredentialSnapshot): 
   };
 }
 
-export async function listProviderAccounts(connection: PlatformConnection) {
+export async function listProviderAccounts(connection: PlatformCredentialSnapshot) {
   const context = buildConnectionContext(connection);
   const provider = getAdsProvider(context.platform);
   const deadline = AbortSignal.timeout(60_000);
@@ -112,8 +112,12 @@ export async function listProviderAccounts(connection: PlatformConnection) {
 export async function applyAccountListing(
   tx: Prisma.TransactionClient,
   connection: PlatformConnection,
-  accounts: Awaited<ReturnType<typeof listProviderAccounts>>,
+  listing: Awaited<ReturnType<typeof listProviderAccounts>>,
 ) {
+  // The name of an account that the person did not choose is not stored either, so nobody here can see or select it.
+  const accounts = connection.importsSelectedOnly
+    ? new Map([...listing].filter(([accountId]) => connection.importedAccountIds.includes(accountId)))
+    : listing;
   const activeAccountIds = [...accounts.keys()];
   const existingCount = await tx.adAccount.count({ where: { platformConnectionId: connection.id } });
   const reportConfig = await tx.reportConfig.findUnique({

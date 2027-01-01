@@ -360,7 +360,7 @@ DROP TABLE public."DerivedResult", public."WorkspaceCostSettings", public."Works
 DROP TABLE public."ClientPortalSession", public."ClientPortalDomain", public."ClientPortalNote", public."ClientPortal", public."WorkspaceGrantEvent", public."WorkspaceGrantInvitation", public."WorkspaceGrant";
 DROP TABLE public."ConnectionInvitationStep", public."ConnectionInvitation";
 DROP TYPE public."ConnectionInvitationStepStatus";
-ALTER TABLE public."PlatformConnection" DROP COLUMN "importsSelectedOnly";
+ALTER TABLE public."PlatformConnection" DROP COLUMN "importsSelectedOnly", DROP COLUMN "importedAccountIds";
 DROP TABLE public."IncidentNotice", public."IncidentEvent", public."Incident", public."AlertPolicy";
 DROP TYPE public."IncidentStatus", public."IncidentCategory";
 DROP TABLE public."ClientReportShare", public."ClientReport", public."ClientReportProfile", public."ReportBrand";
@@ -383,7 +383,7 @@ ALTER TABLE public.attributed_conversions ALTER COLUMN revenue_amount TYPE DECIM
 ALTER TABLE public.attributed_conversion_credits ALTER COLUMN revenue_amount TYPE DECIMAL(18, 6);
 DELETE FROM public."_prisma_migrations" WHERE migration_name IN (
   '20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup',
-  '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports', '20270105090000_connection_invitations', '20270106090000_incidents', '20270107090000_spend_budgets', '20270107090000_workspace_costs', '20270107090000_workspace_grants', '20270108090000_client_portals', '20270109090000_derived_results'
+  '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports', '20270105090000_connection_invitations', '20270106090000_incidents', '20270107090000_spend_budgets', '20270107090000_workspace_costs', '20270107090000_workspace_grants', '20270108090000_client_portals', '20270109090000_derived_results', '20270111090000_provisional_client_connections'
 );
 UPDATE public."ReleaseMaintenance" SET "releaseKey" = :'previous'
 WHERE "releaseKey" = :'current' AND :'stale' = '';
@@ -433,8 +433,8 @@ SQL
     compose build migrate app
     compose run --rm --no-deps -T migrate
     check_migration_history adpulse after
-    applied=$(sql adpulse -c "SELECT count(*) FROM public._prisma_migrations WHERE migration_name IN ('20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup', '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports', '20270105090000_connection_invitations', '20270106090000_incidents', '20270107090000_spend_budgets', '20270107090000_workspace_costs', '20270107090000_workspace_grants', '20270108090000_client_portals', '20270109090000_derived_results') AND applied_steps_count > 0 AND finished_at IS NOT NULL AND rolled_back_at IS NULL")
-    [ "$applied" = 15 ] || fail "A target migration has no applied steps"
+    applied=$(sql adpulse -c "SELECT count(*) FROM public._prisma_migrations WHERE migration_name IN ('20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup', '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports', '20270105090000_connection_invitations', '20270106090000_incidents', '20270107090000_spend_budgets', '20270107090000_workspace_costs', '20270107090000_workspace_grants', '20270108090000_client_portals', '20270109090000_derived_results', '20270111090000_provisional_client_connections') AND applied_steps_count > 0 AND finished_at IS NOT NULL AND rolled_back_at IS NULL")
+    [ "$applied" = 16 ] || fail "A target migration has no applied steps"
     index=$(sql adpulse < scripts/upgrade-index.sql)
     [ "$index" = t ] || fail "Expected campaign-row index is absent or invalid"
     schema=$(sql adpulse <<'SQL'
@@ -445,14 +445,14 @@ WHERE table_schema = 'public' AND (
     ('ReportRun', 'snapshotAdFxKeys'), ('ReportRun', 'schedulerLeaseOwnerId'),
     ('PaymentCoverageWindow', 'coveredUntil'), ('ShopifyRedaction', 'digest'),
     ('Subscription', 'billingAccountId'), ('BillingAccountWorkspace', 'activatedAt'),
-    ('ProviderSyncCompletion', 'completedAt'), ('OwnerTrial', 'startedAt'), ('MemberDigest', 'lastSlot'), ('ClientReport', 'slot'), ('ConnectionInvitationStep', 'stateHash'), ('PlatformConnection', 'importsSelectedOnly'),
+    ('ProviderSyncCompletion', 'completedAt'), ('OwnerTrial', 'startedAt'), ('MemberDigest', 'lastSlot'), ('ClientReport', 'slot'), ('ConnectionInvitationStep', 'stateHash'), ('PlatformConnection', 'importsSelectedOnly'), ('PlatformConnection', 'importedAccountIds'), ('ConnectionInvitationStep', 'encryptedAuthorization'),
     ('IncidentNotice', 'recipientKey'), ('SpendBudget', 'pastAmounts'), ('WorkspaceGrant', 'role'), ('ClientReport', 'clientVisibleAt'), ('ClientPortalSession', 'tokenHash'), ('WorkspaceCost', 'startsOn'), ('DerivedResult', 'revision')
   ) OR (table_name IN ('attributed_conversions', 'attributed_conversion_credits')
     AND column_name = 'revenue_amount' AND numeric_precision = 21 AND numeric_scale = 9)
 );
 SQL
     )
-    [ "$schema" = 23 ] || fail "Expected payment, reporting and billing schema is absent"
+    [ "$schema" = 25 ] || fail "Expected payment, reporting and billing schema is absent"
     marker=$(sql adpulse -v release_key="$release_key" <<'SQL'
 SELECT count(*) FROM public."ReleaseMaintenance"
 WHERE "releaseKey" = :'release_key' AND "completedAt" IS NOT NULL AND "remainingPurchases" = 0;

@@ -34,6 +34,7 @@ export const otherSecretLikeColumns: Record<string, string> = {
   'WorkspaceGrantInvitation.tokenHash': 'The hash of an invitation to an edition. Removed with the account',
   'ClientPortalSession.tokenHash': 'The hash of a sign-in to one client page. Removed with the workspace and the account',
   'ClientPortalSession.tokenVersion': 'A counter',
+  'ConnectionInvitationStep.encryptedAuthorization': 'Removed with the invitation, which goes with the workspace',
   'EmailVerification.token': 'Removed with the account',
   'PlatformConnection.tokenExpiresAt': 'A date',
   'PaymentIntegration.tokenExpiresAt': 'A date',

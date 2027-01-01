@@ -8,6 +8,7 @@ import { getAudienceOverview, getAudienceProviderStatus, listAudienceProviderSou
 import { META_AUTH_PROVIDER, type MetaAudienceProvider } from './metaAudienceConfig';
 import { MetaAudienceAuthService } from './metaAudienceAuthService';
 import { socialAudienceProviderSlugToDb } from '../socialAudienceTypes';
+import type { ConfirmChoice } from '../adAccounts/platformAuthorization';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 
 type MetricsArguments<Method extends 'syncSelectedSources' | 'getSelectedSourceMetadata' | 'getDailyAudienceRows' | 'syncRecentMetricsForAll'> =
@@ -45,7 +46,16 @@ export class SocialAudienceService {
 
   async completeConnection(scope: AdPulseTenantScope, provider: MetaAudienceProvider, code: string, state: string) {
     await this.auth.completeConnection(scope, provider, code, state);
+    await this.startImport(scope, provider);
+    return this.getOverview(scope);
+  }
 
+  /** See `MetaAudienceAuthService.connectAuthorized`. */
+  async connectAuthorized(scope: AdPulseTenantScope, ...choice: [authorization: string, accountIds: string[], confirm: ConfirmChoice]) {
+    await this.startImport(scope, await this.auth.connectAuthorized(scope, ...choice));
+  }
+
+  private async startImport(scope: AdPulseTenantScope, provider: MetaAudienceProvider) {
     // The sign-in is already stored, so a failed first sync must not undo it. The scheduler tries again.
     try {
       const result = await this.syncSelectedSources(scope, provider, 30);
@@ -66,8 +76,6 @@ export class SocialAudienceService {
         error,
       });
     }
-
-    return this.getOverview(scope);
   }
 
   syncSelectedSources(...args: MetricsArguments<'syncSelectedSources'>) {

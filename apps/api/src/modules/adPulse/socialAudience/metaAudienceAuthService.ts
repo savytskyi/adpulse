@@ -4,17 +4,23 @@ import { legacyProviderAxios as axios } from '../../../lib/providerRequests';
 import { randomUUID } from 'crypto';
 import { Prisma } from '../../../generated/prisma/client';
 import prisma from '../../../lib/database';
-import { BadRequestError } from '../../../middleware/errorHandler';
+import { BadRequestError, ConflictError } from '../../../middleware/errorHandler';
 import { ProviderConfigurationError } from '../providers';
 import { TokenEncryptionService } from '../../../lib/tokenEncryption';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
+import type { AuthorizedAccount, ConfirmChoice } from '../adAccounts/platformAuthorization';
+import { revokeProviderGrants } from '../lifecycle/grantRevocation';
+import { socialAudienceProviderSlugToDb } from '../socialAudienceTypes';
 import { assertAllowedRedirectUri, getIntegrationsPageUrl, getPublicBaseUrl } from '../providers/oauthUrls';
 import { metaAudienceAuthScopes } from './authScopes';
-import { markAuthReconnectRequired, StaleAudienceConnectionError } from './connectionGuards';
+import { markAuthReconnectRequired, notDisconnected, StaleAudienceConnectionError } from './connectionGuards';
 import {
+  type ImportLimits,
+  type ManagedAudienceCandidate,
   type MetaAudienceDiscoveryLogContext,
   listManagedAudienceCandidates as listManagedAudienceCandidatesFromMeta,
+  storeDiscoveredSources,
   upsertDiscoveredSources,
 } from './metaAudienceDiscovery';
 import {
@@ -39,9 +45,25 @@ const metaAudienceCallbackPaths = {
   facebook_page: '/api/ad-pulse/integrations/facebook-pages/callback',
 } as const;
 
-/** Providers whose accounts are imported only after a person has chosen them. Stored with the sign-in that both share. */
-const readSelectedOnly = ({ importsSelectedOnly }: ReturnType<typeof readMetadata>): MetaAudienceProvider[] => (
-  Array.isArray(importsSelectedOnly) ? (['instagram', 'facebook_page'] as const).filter((provider) => importsSelectedOnly.includes(provider)) : []);
+/**
+ * The accounts that somebody outside the workspace agreed to, for each provider that has such a limit. It is stored with
+ * the sign-in that both providers share. A list that cannot be read allows nothing.
+ */
+function readImportLimits({ importsSelectedOnly: limits }: ReturnType<typeof readMetadata>): ImportLimits {
+  if (!limits || typeof limits !== 'object') return {};
+  const stored = Array.isArray(limits) ? Object.fromEntries(limits.map((provider) => [String(provider), []])) : limits as Record<string, unknown>;
+  return Object.fromEntries((['instagram', 'facebook_page'] as const).filter((provider) => provider in stored).map((provider) => {
+    const accountIds = stored[provider];
+    return [provider, Array.isArray(accountIds) ? accountIds.filter((id): id is string => typeof id === 'string') : []];
+  }));
+}
+
+const withImportLimits = (limits: ImportLimits) => (Object.keys(limits).length > 0 ? { importsSelectedOnly: limits } : {});
+
+/** A sign-in that is not connected yet. See `platformAuthorization.ts`, which has the same for ad accounts. */
+type AudienceAuthorization = {
+  provider: MetaAudienceProvider; externalUserId: string | null; profileName: string | null; accessToken: string; tokenExpiresAt: string | null; candidates: ManagedAudienceCandidate[];
+};
 
 type SocialAudienceAuthConnectionRecord = Awaited<ReturnType<typeof prisma.socialAudienceAuthConnection.findUnique>>;
 
@@ -264,7 +286,7 @@ export class MetaAudienceAuthService {
       authConnectionId: usableAuthConnection.id,
       encryptedAuthToken: usableAuthConnection.encryptedAccessToken,
       refresh: true,
-      importsSelectedOnly: readSelectedOnly(metadata),
+      importsSelectedOnly: readImportLimits(metadata),
       candidates,
       providers: provider ? [provider] : undefined,
       tokenExpiresAt: usableAuthConnection.tokenExpiresAt,
@@ -320,10 +342,86 @@ export class MetaAudienceAuthService {
     };
   }
 
+  /** The exchange with Meta. It writes nothing. */
+  private async signIn(provider: MetaAudienceProvider, code: string, logContext: MetaAudienceDiscoveryLogContext) {
+    const redirectUri = this.getRedirectUri(provider);
+    assertAllowedRedirectUri(redirectUri, metaAudienceCallbackPaths[provider], META_AUDIENCE_REDIRECT_ERROR);
+    const shortLivedToken = await this.exchangeCodeForAccessToken(code, redirectUri);
+    if (!shortLivedToken.accessToken) {
+      throw new BadRequestError('Meta did not return an access token');
+    }
+
+    const longLivedToken = await this.exchangeForLongLivedToken(shortLivedToken.accessToken);
+    const profile = await this.fetchMetaProfile(longLivedToken.accessToken);
+    const candidates = await this.listManagedAudienceCandidates(longLivedToken.accessToken, {
+      ...logContext, externalUserId: profile.externalUserId, profileName: profile.name,
+    });
+    return { longLivedToken, profile, candidates };
+  }
+
+  /** For somebody outside the workspace: only the address. The caller keeps the state. */
+  startAuthorization(provider: MetaAudienceProvider) {
+    const state = randomUUID();
+    return { authUrl: this.buildAuthorizationUrl(provider, state, this.getRedirectUri(provider)), state };
+  }
+
+  /** One encrypted value that the caller keeps until accounts are chosen. The workspace knows nothing of it. */
+  async authorize(scope: AdPulseTenantScope, provider: MetaAudienceProvider, code: string): Promise<string> {
+    const { longLivedToken, profile, candidates } = await this.signIn(provider, code, { userId: scope.userId });
+    const authorization: AudienceAuthorization = {
+      provider, externalUserId: profile.externalUserId, profileName: profile.name, accessToken: longLivedToken.accessToken,
+      tokenExpiresAt: longLivedToken.expiresAt?.toISOString() ?? null, candidates: candidates.filter((candidate) => candidate.provider === provider),
+    };
+    return this.tokenEncryptionService.encrypt(JSON.stringify(authorization))!;
+  }
+
+  private openAuthorization(authorization: string) {
+    return JSON.parse(this.tokenEncryptionService.decrypt(authorization)!) as AudienceAuthorization;
+  }
+
+  listAuthorizedAccounts(authorization: string): AuthorizedAccount[] {
+    return this.openAuthorization(authorization).candidates.map(({ externalAccountId, externalAccountName }) => ({ id: externalAccountId, name: externalAccountName || externalAccountId }));
+  }
+
+  /** Ends a sign-in at Meta that nobody connected. A live connection of the same person keeps the permission alive. */
+  async revokeAuthorization(scope: AdPulseTenantScope, authorization: string) {
+    const { externalUserId, accessToken } = this.openAuthorization(authorization);
+    return revokeProviderGrants([{
+      provider: 'meta_pages', appId: `meta:${getMetaAudienceClientId()}`, userId: scope.userId, externalUserId, accountIds: [],
+      encryptedAccessToken: this.tokenEncryptionService.encrypt(accessToken), encryptedRefreshToken: null,
+    }]);
+  }
+
+  /** Stores the sign-in together with the chosen accounts, and nothing about the others. It never replaces a working one. */
+  async connectAuthorized({ userId, workspaceId }: AdPulseTenantScope, authorization: string, accountIds: string[], confirm: ConfirmChoice) {
+    const { provider, candidates, ...signIn } = this.openAuthorization(authorization);
+    if (accountIds.length === 0 || accountIds.some((id) => !candidates.some(({ externalAccountId }) => externalAccountId === id))) throw new BadRequestError('Choose from the listed accounts');
+    const dbProvider = socialAudienceProviderSlugToDb[provider];
+    const where = { workspaceId_provider: { workspaceId, provider: META_AUTH_PROVIDER } };
+    await workspaceTransaction(workspaceId, async (tx) => {
+      const current = await tx.socialAudienceAuthConnection.findUnique({ where, include: { socialAudienceConnections: { where: notDisconnected, select: { provider: true, status: true } } } });
+      const sources = current && current.status !== 'DISCONNECTED' ? current.socialAudienceConnections : [];
+      if (sources.some((source) => source.provider !== dbProvider)) throw new ConflictError('This workspace already uses another Meta sign-in');
+      if (current?.status === 'CONNECTED' && sources.length > 0 && sources.every(({ status }) => status === 'CONNECTED')) throw new ConflictError('This provider is already connected');
+      await confirm(tx);
+      const importsSelectedOnly = { [provider]: [...new Set(accountIds)] };
+      const data = {
+        externalUserId: signIn.externalUserId, encryptedAccessToken: this.tokenEncryptionService.encrypt(signIn.accessToken), encryptedRefreshToken: null,
+        tokenExpiresAt: signIn.tokenExpiresAt ? new Date(signIn.tokenExpiresAt) : null, status: 'CONNECTED' as const, reconnectRequiredAt: null,
+        metadata: { source: 'facebook_login_for_business', profileName: signIn.profileName, ...withImportLimits(importsSelectedOnly) },
+      };
+      const auth = await tx.socialAudienceAuthConnection.upsert({ where, update: data, create: { userId, workspaceId, provider: META_AUTH_PROVIDER, ...data } });
+      await storeDiscoveredSources(tx, {
+        userId, workspaceId, authConnectionId: auth.id, encryptedAuthToken: auth.encryptedAccessToken, candidates, importsSelectedOnly, providers: [provider],
+        tokenExpiresAt: auth.tokenExpiresAt, tokenEncryptionService: this.tokenEncryptionService,
+      });
+      await tx.socialAudienceConnection.updateMany({ where: { workspaceId, provider: dbProvider, externalAccountId: { in: accountIds } }, data: { isSelected: true } });
+    });
+    return provider;
+  }
+
   async completeConnection(
     scope: AdPulseTenantScope, provider: MetaAudienceProvider, code: string, state: string,
-    /** `importsSelectedOnly` selects no account by itself, now and in every later refresh, until somebody signs in without it. */
-    options: { importsSelectedOnly?: boolean } = {},
   ) {
     const { userId, workspaceId } = scope;
     const authConnection = await prisma.socialAudienceAuthConnection.findUnique({
@@ -351,24 +449,11 @@ export class MetaAudienceAuthService {
     }
 
     try {
-      const redirectUri = this.getRedirectUri(provider);
-      assertAllowedRedirectUri(redirectUri, metaAudienceCallbackPaths[provider], META_AUDIENCE_REDIRECT_ERROR);
-      const shortLivedToken = await this.exchangeCodeForAccessToken(code, redirectUri);
-      if (!shortLivedToken.accessToken) {
-        throw new BadRequestError('Meta did not return an access token');
-      }
+      const { longLivedToken, profile, candidates } = await this.signIn(provider, code, { userId, authConnectionId: authConnection?.id || null });
 
-      const longLivedToken = await this.exchangeForLongLivedToken(shortLivedToken.accessToken);
-      const profile = await this.fetchMetaProfile(longLivedToken.accessToken);
-      const candidates = await this.listManagedAudienceCandidates(longLivedToken.accessToken, {
-        userId,
-        authConnectionId: authConnection?.id || null,
-        externalUserId: profile.externalUserId,
-        profileName: profile.name,
-      });
-
-      const importsSelectedOnly = [...readSelectedOnly(metadata).filter((entry) => entry !== provider), ...(options.importsSelectedOnly ? [provider] : [])];
-      const { importsSelectedOnly: _previousChoice, ...metadataWithoutChoice } = metadata;
+      // Whoever works in the workspace signed in, so the limit of this provider is over. The one of the other provider stays.
+      const { [provider]: _ended, ...importsSelectedOnly } = readImportLimits(metadata);
+      const { importsSelectedOnly: _previousLimits, ...metadataWithoutChoice } = metadata;
       const upsertedAuthConnection = await prisma.socialAudienceAuthConnection.upsert({
         where: {
           workspaceId_provider: {
@@ -387,7 +472,7 @@ export class MetaAudienceAuthService {
             ...metadataWithoutChoice,
             source: 'facebook_login_for_business',
             profileName: profile.name,
-            ...(importsSelectedOnly.length > 0 ? { importsSelectedOnly } : {}),
+            ...withImportLimits(importsSelectedOnly),
           } as Prisma.InputJsonValue,
         },
         create: {
@@ -402,7 +487,7 @@ export class MetaAudienceAuthService {
           metadata: {
             source: 'facebook_login_for_business',
             profileName: profile.name,
-            ...(importsSelectedOnly.length > 0 ? { importsSelectedOnly } : {}),
+            ...withImportLimits(importsSelectedOnly),
           },
         },
       });

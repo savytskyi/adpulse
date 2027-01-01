@@ -35,6 +35,8 @@ export type ManagedInstagramCandidate = {
 
 export type ManagedAudienceCandidate = ManagedFacebookPageCandidate | ManagedInstagramCandidate;
 type ManagedAudienceDiscoveryProvider = ManagedAudienceCandidate['provider'];
+/** The allowed accounts of each provider that has a limit. */
+export type ImportLimits = Partial<Record<ManagedAudienceDiscoveryProvider, string[]>>;
 
 type MetaGraphCollectionResponse = {
   data?: unknown;
@@ -484,8 +486,8 @@ type DiscoveredSourcesInput = {
   encryptedAuthToken: string | null;
   /** A refresh keeps connected providers up to date. Only a sign-in may connect one. */
   refresh?: boolean;
-  /** For these providers an account is selected only by a person. Neither a sign-in nor a refresh selects one. */
-  importsSelectedOnly?: ManagedAudienceDiscoveryProvider[];
+  /** Nothing about another account of these providers is stored, and only a person selects one of the allowed ones. */
+  importsSelectedOnly?: ImportLimits;
   candidates: ManagedAudienceCandidate[];
   providers?: ManagedAudienceDiscoveryProvider[];
   tokenEncryptionService: Pick<TokenEncryptionService, 'encrypt'>;
@@ -498,7 +500,8 @@ export function upsertDiscoveredSources(input: DiscoveredSourcesInput) {
   return workspaceTransaction(input.workspaceId, (tx) => storeDiscoveredSources(tx, input));
 }
 
-async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: DiscoveredSourcesInput) {
+/** Inside a `workspaceTransaction`. */
+export async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: DiscoveredSourcesInput) {
   const workspaceId = input.workspaceId;
   const touchedKeys = new Set<string>();
   const pageConnectionIdByExternalId = new Map<string, string>();
@@ -512,7 +515,8 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
     });
     if (!connected) throw new StaleAudienceConnectionError();
   }
-  const candidates = providerFilter ? input.candidates.filter((candidate) => providerFilter.has(candidate.provider)) : input.candidates;
+  const candidates = input.candidates.filter(({ provider, externalAccountId }) => (
+    (!providerFilter || providerFilter.has(provider)) && (input.importsSelectedOnly?.[provider]?.includes(externalAccountId) ?? true)));
   const pageCandidates = candidates.filter((candidate): candidate is ManagedFacebookPageCandidate => candidate.provider === 'facebook_page');
   const instagramCandidates = candidates.filter((candidate): candidate is ManagedInstagramCandidate => candidate.provider === 'instagram');
 
@@ -522,7 +526,7 @@ async function storeDiscoveredSources(tx: Prisma.TransactionClient, input: Disco
   });
   const isSelected = ({ provider, externalAccountId }: ManagedAudienceCandidate) => {
     const row = known.find((entry) => entry.provider === socialAudienceProviderSlugToDb[provider] && entry.externalAccountId === externalAccountId);
-    if (input.importsSelectedOnly?.includes(provider)) return row?.isSelected ?? false;
+    if (input.importsSelectedOnly?.[provider]) return row?.isSelected ?? false;
     // A refresh runs without anybody there, so it must not select again what somebody has deselected.
     return input.refresh && row && row.status !== 'DISCONNECTED' ? row.isSelected : true;
   };

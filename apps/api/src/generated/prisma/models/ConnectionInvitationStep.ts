@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ConnectionInvitationStep
- * One requested connector. The credentials are stored with the connection of the workspace and never here.
+ * One requested connector. The credentials reach the workspace only together with the chosen accounts.
  */
 export type ConnectionInvitationStepModel = runtime.Types.Result.DefaultSelection<Prisma.$ConnectionInvitationStepPayload>
 
@@ -33,6 +33,8 @@ export type ConnectionInvitationStepMinAggregateOutputType = {
   stateExpiresAt: Date | null
   stateUsedAt: Date | null
   connectionKey: string | null
+  encryptedAuthorization: string | null
+  authorizationExpiresAt: Date | null
   problem: string | null
   completedAt: Date | null
   createdAt: Date | null
@@ -48,6 +50,8 @@ export type ConnectionInvitationStepMaxAggregateOutputType = {
   stateExpiresAt: Date | null
   stateUsedAt: Date | null
   connectionKey: string | null
+  encryptedAuthorization: string | null
+  authorizationExpiresAt: Date | null
   problem: string | null
   completedAt: Date | null
   createdAt: Date | null
@@ -63,6 +67,8 @@ export type ConnectionInvitationStepCountAggregateOutputType = {
   stateExpiresAt: number
   stateUsedAt: number
   connectionKey: number
+  encryptedAuthorization: number
+  authorizationExpiresAt: number
   problem: number
   completedAt: number
   createdAt: number
@@ -80,6 +86,8 @@ export type ConnectionInvitationStepMinAggregateInputType = {
   stateExpiresAt?: true
   stateUsedAt?: true
   connectionKey?: true
+  encryptedAuthorization?: true
+  authorizationExpiresAt?: true
   problem?: true
   completedAt?: true
   createdAt?: true
@@ -95,6 +103,8 @@ export type ConnectionInvitationStepMaxAggregateInputType = {
   stateExpiresAt?: true
   stateUsedAt?: true
   connectionKey?: true
+  encryptedAuthorization?: true
+  authorizationExpiresAt?: true
   problem?: true
   completedAt?: true
   createdAt?: true
@@ -110,6 +120,8 @@ export type ConnectionInvitationStepCountAggregateInputType = {
   stateExpiresAt?: true
   stateUsedAt?: true
   connectionKey?: true
+  encryptedAuthorization?: true
+  authorizationExpiresAt?: true
   problem?: true
   completedAt?: true
   createdAt?: true
@@ -198,6 +210,8 @@ export type ConnectionInvitationStepGroupByOutputType = {
   stateExpiresAt: Date | null
   stateUsedAt: Date | null
   connectionKey: string | null
+  encryptedAuthorization: string | null
+  authorizationExpiresAt: Date | null
   problem: string | null
   completedAt: Date | null
   createdAt: Date
@@ -234,6 +248,8 @@ export type ConnectionInvitationStepWhereInput = {
   stateExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   stateUsedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   connectionKey?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  encryptedAuthorization?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  authorizationExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   problem?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ConnectionInvitationStep"> | Date | string
@@ -250,6 +266,8 @@ export type ConnectionInvitationStepOrderByWithRelationInput = {
   stateExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   stateUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   connectionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  encryptedAuthorization?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorizationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   problem?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -270,6 +288,8 @@ export type ConnectionInvitationStepWhereUniqueInput = Prisma.AtLeast<{
   stateExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   stateUsedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   connectionKey?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  encryptedAuthorization?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  authorizationExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   problem?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ConnectionInvitationStep"> | Date | string
@@ -286,6 +306,8 @@ export type ConnectionInvitationStepOrderByWithAggregationInput = {
   stateExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   stateUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   connectionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  encryptedAuthorization?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorizationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   problem?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -307,6 +329,8 @@ export type ConnectionInvitationStepScalarWhereWithAggregatesInput = {
   stateExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConnectionInvitationStep"> | Date | string | null
   stateUsedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConnectionInvitationStep"> | Date | string | null
   connectionKey?: Prisma.StringNullableWithAggregatesFilter<"ConnectionInvitationStep"> | string | null
+  encryptedAuthorization?: Prisma.StringNullableWithAggregatesFilter<"ConnectionInvitationStep"> | string | null
+  authorizationExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConnectionInvitationStep"> | Date | string | null
   problem?: Prisma.StringNullableWithAggregatesFilter<"ConnectionInvitationStep"> | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConnectionInvitationStep"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ConnectionInvitationStep"> | Date | string
@@ -321,6 +345,8 @@ export type ConnectionInvitationStepCreateInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -337,6 +363,8 @@ export type ConnectionInvitationStepUncheckedCreateInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -351,6 +379,8 @@ export type ConnectionInvitationStepUpdateInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -367,6 +397,8 @@ export type ConnectionInvitationStepUncheckedUpdateInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +414,8 @@ export type ConnectionInvitationStepCreateManyInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -396,6 +430,8 @@ export type ConnectionInvitationStepUpdateManyMutationInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +447,8 @@ export type ConnectionInvitationStepUncheckedUpdateManyInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -441,6 +479,8 @@ export type ConnectionInvitationStepCountOrderByAggregateInput = {
   stateExpiresAt?: Prisma.SortOrder
   stateUsedAt?: Prisma.SortOrder
   connectionKey?: Prisma.SortOrder
+  encryptedAuthorization?: Prisma.SortOrder
+  authorizationExpiresAt?: Prisma.SortOrder
   problem?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -456,6 +496,8 @@ export type ConnectionInvitationStepMaxOrderByAggregateInput = {
   stateExpiresAt?: Prisma.SortOrder
   stateUsedAt?: Prisma.SortOrder
   connectionKey?: Prisma.SortOrder
+  encryptedAuthorization?: Prisma.SortOrder
+  authorizationExpiresAt?: Prisma.SortOrder
   problem?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -471,6 +513,8 @@ export type ConnectionInvitationStepMinOrderByAggregateInput = {
   stateExpiresAt?: Prisma.SortOrder
   stateUsedAt?: Prisma.SortOrder
   connectionKey?: Prisma.SortOrder
+  encryptedAuthorization?: Prisma.SortOrder
+  authorizationExpiresAt?: Prisma.SortOrder
   problem?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -531,6 +575,8 @@ export type ConnectionInvitationStepCreateWithoutInvitationInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -545,6 +591,8 @@ export type ConnectionInvitationStepUncheckedCreateWithoutInvitationInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -589,6 +637,8 @@ export type ConnectionInvitationStepScalarWhereInput = {
   stateExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   stateUsedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   connectionKey?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  encryptedAuthorization?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
+  authorizationExpiresAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   problem?: Prisma.StringNullableFilter<"ConnectionInvitationStep"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ConnectionInvitationStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ConnectionInvitationStep"> | Date | string
@@ -603,6 +653,8 @@ export type ConnectionInvitationStepCreateManyInvitationInput = {
   stateExpiresAt?: Date | string | null
   stateUsedAt?: Date | string | null
   connectionKey?: string | null
+  encryptedAuthorization?: string | null
+  authorizationExpiresAt?: Date | string | null
   problem?: string | null
   completedAt?: Date | string | null
   createdAt?: Date | string
@@ -617,6 +669,8 @@ export type ConnectionInvitationStepUpdateWithoutInvitationInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +685,8 @@ export type ConnectionInvitationStepUncheckedUpdateWithoutInvitationInput = {
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -645,6 +701,8 @@ export type ConnectionInvitationStepUncheckedUpdateManyWithoutInvitationInput = 
   stateExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stateUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   connectionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAuthorization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorizationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   problem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -662,6 +720,8 @@ export type ConnectionInvitationStepSelect<ExtArgs extends runtime.Types.Extensi
   stateExpiresAt?: boolean
   stateUsedAt?: boolean
   connectionKey?: boolean
+  encryptedAuthorization?: boolean
+  authorizationExpiresAt?: boolean
   problem?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -678,6 +738,8 @@ export type ConnectionInvitationStepSelectCreateManyAndReturn<ExtArgs extends ru
   stateExpiresAt?: boolean
   stateUsedAt?: boolean
   connectionKey?: boolean
+  encryptedAuthorization?: boolean
+  authorizationExpiresAt?: boolean
   problem?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -694,6 +756,8 @@ export type ConnectionInvitationStepSelectUpdateManyAndReturn<ExtArgs extends ru
   stateExpiresAt?: boolean
   stateUsedAt?: boolean
   connectionKey?: boolean
+  encryptedAuthorization?: boolean
+  authorizationExpiresAt?: boolean
   problem?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -710,13 +774,15 @@ export type ConnectionInvitationStepSelectScalar = {
   stateExpiresAt?: boolean
   stateUsedAt?: boolean
   connectionKey?: boolean
+  encryptedAuthorization?: boolean
+  authorizationExpiresAt?: boolean
   problem?: boolean
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConnectionInvitationStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invitationId" | "connector" | "status" | "stateHash" | "stateExpiresAt" | "stateUsedAt" | "connectionKey" | "problem" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["connectionInvitationStep"]>
+export type ConnectionInvitationStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invitationId" | "connector" | "status" | "stateHash" | "stateExpiresAt" | "stateUsedAt" | "connectionKey" | "encryptedAuthorization" | "authorizationExpiresAt" | "problem" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["connectionInvitationStep"]>
 export type ConnectionInvitationStepInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invitation?: boolean | Prisma.ConnectionInvitationDefaultArgs<ExtArgs>
 }
@@ -750,6 +816,11 @@ export type $ConnectionInvitationStepPayload<ExtArgs extends runtime.Types.Exten
      * Tells whether the connection is still the one that this step made.
      */
     connectionKey: string | null
+    /**
+     * The encrypted sign-in and its accounts, from the callback until the accounts are chosen or the request ends.
+     */
+    encryptedAuthorization: string | null
+    authorizationExpiresAt: Date | null
     /**
      * Why the last attempt did not finish, such as "denied".
      */
@@ -1189,6 +1260,8 @@ export interface ConnectionInvitationStepFieldRefs {
   readonly stateExpiresAt: Prisma.FieldRef<"ConnectionInvitationStep", 'DateTime'>
   readonly stateUsedAt: Prisma.FieldRef<"ConnectionInvitationStep", 'DateTime'>
   readonly connectionKey: Prisma.FieldRef<"ConnectionInvitationStep", 'String'>
+  readonly encryptedAuthorization: Prisma.FieldRef<"ConnectionInvitationStep", 'String'>
+  readonly authorizationExpiresAt: Prisma.FieldRef<"ConnectionInvitationStep", 'DateTime'>
   readonly problem: Prisma.FieldRef<"ConnectionInvitationStep", 'String'>
   readonly completedAt: Prisma.FieldRef<"ConnectionInvitationStep", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ConnectionInvitationStep", 'DateTime'>

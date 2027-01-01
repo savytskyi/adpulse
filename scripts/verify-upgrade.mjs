@@ -22,6 +22,7 @@ const additions = [
   '20270107090000_workspace_grants',
   '20270108090000_client_portals',
   '20270109090000_derived_results',
+  '20270111090000_provisional_client_connections',
 ];
 assert.deepEqual(migrations.slice(-additions.length - 1), [predecessor, ...additions],
   'Update the upgrade contract for the new release');
