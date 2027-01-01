@@ -29,7 +29,6 @@ import { tokenEncryptionService } from '../../../lib/tokenEncryption';
 import {
   getPaddleApiBaseUrl,
   isPaidPaddleTransaction,
-  isRefundPaddleAdjustment,
   normalizePaddleCredentials,
   PADDLE_PROVIDER,
   PADDLE_PROVIDER_DB,
@@ -42,6 +41,8 @@ import {
   resolvePaddleLineItemContext,
   resolvePaddlePaymentKind,
   paddleRefundState,
+  readPaddleCashAction,
+  settlePaddleDisputes,
   resolvePaddleTransactionAmount,
   resolvePaddleTransactionOccurredAt,
   verifyPaddleWebhookSignature,
@@ -393,11 +394,13 @@ export class PaddlePaymentService {
     const externalRefundId = normalizeOptionalText(adjustment.id || null, 191);
     const externalPaymentId = normalizeOptionalText(adjustment.transaction_id || null, 191);
     const amount = resolvePaddleAdjustmentAmount(adjustment)?.abs();
-    if (!externalRefundId || !externalPaymentId || !isRefundPaddleAdjustment(adjustment)) return null;
+    const action = readPaddleCashAction(adjustment.action);
+    if (!externalRefundId || !externalPaymentId || !action) return null;
 
     const currency = requirePaymentCurrency(adjustment.currency_code, 'Paddle adjustment currency is required');
     const providerTimestamp = new Date(adjustment.updated_at || '');
     const stateObservedAt = Number.isFinite(providerTimestamp.getTime()) ? providerTimestamp : observedAt;
+    const isDispute = action !== 'refund';
     const state = paddleRefundState(adjustment.status);
     if (!amount?.gt(0) && state === 'SETTLED') throw new BadRequestError('Invalid Paddle refund amount');
 
@@ -417,16 +420,45 @@ export class PaddlePaymentService {
       amount: amount ?? 0,
       currency,
       occurredAt: resolvePaddleAdjustmentOccurredAt(adjustment),
-      state,
+      // A reversal is never money returned to the customer. It restates the chargeback below.
+      state: action.endsWith('_reverse') ? 'CANCELED' : state,
       stateObservedAt,
-      reason: normalizeOptionalText(adjustment.reason || adjustment.action || null, 255),
-      metadata: toNullableJson({ status: adjustment.status, action: adjustment.action, providerAmount: adjustment.totals?.total }),
+      reason: isDispute ? action : normalizeOptionalText(adjustment.reason || adjustment.action || null, 255),
+      metadata: toNullableJson({
+        status: adjustment.status, action: adjustment.action, providerAmount: adjustment.totals?.total,
+        ...(isDispute ? { providerReason: normalizeOptionalText(adjustment.reason, 255) } : {}),
+      }),
       rawPayload: toNullableJson(paymentReportingPayload(adjustment)),
     });
+    if (isDispute) await this.settleDisputes(tx, paymentIntegrationId, externalPaymentId);
     if (payment?.personId) {
       await identityResolutionService.recalculatePersonRevenue(scope.userId, scope.workspaceId, payment.personId, tx);
     }
     return true;
+  }
+
+  /** The caller holds the lock of the payment, so two events of one dispute cannot miss each other. */
+  private async settleDisputes(tx: Prisma.TransactionClient, paymentIntegrationId: string, externalPaymentId: string) {
+    const rows = await tx.paymentRefund.findMany({
+      where: { paymentIntegrationId, externalPaymentId },
+      select: { id: true, amount: true, currency: true, occurredAt: true, state: true, metadata: true },
+    });
+    const states = settlePaddleDisputes(rows);
+    for (const { id, state } of rows) {
+      const settled = states.get(id);
+      if (settled && settled !== state) await tx.paymentRefund.update({ where: { id }, data: { state: settled } });
+    }
+  }
+
+  /** Chargebacks were not imported before. One of a stored payment is taken in whatever its age, so old figures correct themselves. */
+  private async isMissedDispute(connection: PaymentConnection, adjustment: PaddleAdjustment) {
+    const action = readPaddleCashAction(adjustment.action);
+    if (!action || action === 'refund' || !adjustment.id || !adjustment.transaction_id) return false;
+    const [payments, stored] = await Promise.all([
+      prisma.paymentRecord.count({ where: { paymentIntegrationId: connection.id, externalPaymentId: adjustment.transaction_id } }),
+      prisma.paymentRefund.count({ where: { paymentIntegrationId: connection.id, externalRefundId: adjustment.id } }),
+    ]);
+    return payments > 0 && stored === 0;
   }
 
   async connect(scope: PaymentTenantScope, input: PaddleConnectInput) {
@@ -534,7 +566,7 @@ export class PaddlePaymentService {
         signal?.throwIfAborted();
         const occurredAt = resolvePaddleAdjustmentOccurredAt(adjustment);
         const lastUpdate = adjustment.updated_at ? new Date(adjustment.updated_at) : occurredAt;
-        if (!isWithinSyncWindow(occurredAt, fromDate) && !isWithinSyncWindow(lastUpdate, fromDate)) {
+        if (!isWithinSyncWindow(occurredAt, fromDate) && !isWithinSyncWindow(lastUpdate, fromDate) && !await this.isMissedDispute(integration, adjustment)) {
           continue;
         }
 

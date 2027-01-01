@@ -676,6 +676,121 @@ describe('provider to ledger to report on PostgreSQL', () => {
       .map((row) => row.netRevenue.toString())).toEqual(['1200', '-301']);
   });
 
+  describe('Paddle chargebacks', () => {
+    // The shapes follow Paddle's documentation. Which status it gives to a chargeback has not been seen in a live account.
+    const provider = new PaddlePaymentService();
+    const later = (seconds: number) => new Date(nextTimestamp.getTime() + seconds * 1000).toISOString();
+    const transaction = { id: 'txn', currency_code: 'EUR', details: { totals: { total: '10000' } }, status: 'completed', billed_at: timestamp.toISOString(), customer_id: 'ctm' };
+    const adjust = (id: string, action: string, extra: object = {}) => ({
+      id, action, transaction_id: 'txn', currency_code: 'EUR', reason: 'fraud', status: 'approved', created_at: later(0), updated_at: later(0), totals: { total: '10000' }, ...extra,
+    });
+    const chargeback = adjust('adj_cb', 'chargeback');
+    const reversal = adjust('adj_rev', 'chargeback_reverse', { created_at: later(60), updated_at: later(60) });
+    let account: Awaited<ReturnType<typeof integrate>>;
+    let events = 0;
+    const send = (type: string, data: object, id = `event-${events += 1}`) => {
+      const rawBody = JSON.stringify({ event_id: id, event_type: type, data });
+      const now = Math.floor(Date.now() / 1000);
+      return provider.handleWebhook(account.id, rawBody, `ts=${now};h1=${createHmac('sha256', secret).update(`${now}:${rawBody}`).digest('hex')}`);
+    };
+    const pay = () => send('transaction.completed', transaction);
+    const cash = async () => {
+      const { summary } = await reporting.getPaymentsReport(scope, range);
+      return [summary.grossReceived, summary.refunds, summary.netReceived];
+    };
+    const states = async () => Object.fromEntries((await prisma.paymentRefund.findMany({ where: scope })).map((row) => [row.externalRefundId, row.state]));
+    beforeEach(async () => { account = await integrate('PADDLE'); });
+
+    it('lower net once, also in the daily figures and for the person, however often they arrive', async () => {
+      await pay();
+      await send('adjustment.created', chargeback, 'same');
+      await send('adjustment.created', chargeback, 'same');
+      await send('adjustment.updated', chargeback);
+      expect(await cash()).toEqual([100, 100, 0]);
+      expect(await prisma.paymentRefund.findFirstOrThrow({ where: scope })).toMatchObject({ state: 'SETTLED', reason: 'chargeback', metadata: { action: 'chargeback', providerReason: 'fraud' } });
+      await ledger.aggregateForUser(scope, 2, nextTimestamp);
+      const day = await prisma.adPulseDailyPaymentMetric.findFirstOrThrow({ where: { ...scope, netRevenue: { lt: 0 } } });
+      expect([day.chargebacks.toString(), day.netRevenue.toString()]).toEqual(['100', '-100']);
+      const { personId } = await prisma.paymentRecord.findFirstOrThrow({ where: scope });
+      expect((await prisma.person.findUniqueOrThrow({ where: { id: personId! } })).ltvAmount).toBe(0);
+    });
+
+    it.each([
+      ['in order', [chargeback, reversal]],
+      ['the reversal first', [reversal, chargeback]],
+      ['the original marked as reversed, and no reversal', [chargeback, { ...chargeback, status: 'reversed', updated_at: later(60) }]],
+      ['both signals', [chargeback, reversal, { ...chargeback, status: 'reversed', updated_at: later(60) }]],
+      ['the spelling of the documentation of the status', [chargeback, { ...reversal, action: 'chargeback_reversal' }]],
+      ['an old copy of the chargeback last', [chargeback, reversal, chargeback]],
+      ['a newer copy of the chargeback last', [chargeback, reversal, { ...chargeback, updated_at: later(90) }]],
+    ])('count nothing after a won dispute: %s', async (_name, adjustments) => {
+      await pay();
+      for (const adjustment of adjustments) await send('adjustment.updated', adjustment);
+      expect([await cash(), (await states()).adj_cb]).toEqual([[100, 0, 100], 'CANCELED']);
+    });
+
+    it('give the same result when both events arrive at once, before the payment', async () => {
+      await Promise.all([send('adjustment.created', reversal), send('adjustment.created', chargeback), pay()]);
+      expect(await states()).toEqual({ adj_cb: 'CANCELED', adj_rev: 'CANCELED' });
+      expect(await cash()).toEqual([100, 0, 100]);
+    });
+
+    it('wait for the approval of Paddle, in both directions', async () => {
+      await pay();
+      await send('adjustment.created', { ...chargeback, status: 'pending_approval' });
+      expect(await cash()).toEqual([100, 0, 100]);
+      await send('adjustment.updated', { ...chargeback, updated_at: later(10) });
+      await send('adjustment.created', { ...reversal, status: 'pending_approval' });
+      expect(await cash()).toEqual([100, 100, 0]);
+      await send('adjustment.updated', { ...reversal, status: 'rejected', updated_at: later(70) });
+      expect(await cash()).toEqual([100, 100, 0]);
+    });
+
+    it('take back only the amount that a reversal names', async () => {
+      await pay();
+      await send('adjustment.created', { ...chargeback, totals: { total: '3000' } });
+      await send('adjustment.created', adjust('adj_cb2', 'chargeback', { totals: { total: '2000' }, created_at: later(5) }));
+      await send('adjustment.created', { ...reversal, totals: { total: '2000' } });
+      expect(await cash()).toEqual([100, 30, 70]);
+      // Nothing of this amount was charged back, so it is not guessed which one it means.
+      await send('adjustment.created', { ...reversal, id: 'adj_rev2', totals: { total: '1000' } });
+      expect(await cash()).toEqual([100, 30, 70]);
+    });
+
+    it('return the amount of a warning only once, and nothing for a credit', async () => {
+      await pay();
+      await send('adjustment.created', adjust('adj_credit', 'credit'));
+      expect(await cash()).toEqual([100, 0, 100]);
+      await send('adjustment.created', adjust('adj_warning', 'chargeback_warning'));
+      expect(await cash()).toEqual([100, 100, 0]);
+      await send('adjustment.created', { ...chargeback, created_at: later(30), updated_at: later(30) });
+      expect(await cash()).toEqual([100, 100, 0]);
+      await send('adjustment.created', reversal);
+      expect([await cash(), await states()]).toEqual([[100, 0, 100], { adj_cb: 'CANCELED', adj_rev: 'CANCELED', adj_warning: 'CANCELED' }]);
+    });
+
+    it('keep a refund of the same payment apart', async () => {
+      await pay();
+      await send('adjustment.created', adjust('adj_refund', 'refund', { totals: { total: '2500' }, reason: 'chargeback prevention' }));
+      await send('adjustment.created', { ...chargeback, totals: { total: '7500' } });
+      await send('adjustment.created', { ...reversal, totals: { total: '7500' } });
+      expect([await cash(), await states()]).toEqual([[100, 25, 75], { adj_cb: 'CANCELED', adj_rev: 'CANCELED', adj_refund: 'SETTLED' }]);
+    });
+
+    it('of stored payments are caught up by the next sync whatever their age, and others are not', async () => {
+      await pay();
+      const old = new Date(nextTimestamp.getTime() + 86_400_000 * 2);
+      jest.useFakeTimers({ now: new Date(old.getTime() + 86_400_000 * 60), doNotFake: ['hrtime', 'nextTick', 'performance', 'queueMicrotask', 'setImmediate', 'clearImmediate', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] });
+      try {
+        const data = { '/transactions': [], '/adjustments': [chargeback, { ...chargeback, id: 'adj_other', transaction_id: 'never-stored' }, adjust('adj_refund', 'refund')] };
+        jest.spyOn(axios, 'get').mockImplementation(async (url) => ({ data: { data: data[new URL(String(url)).pathname as keyof typeof data], meta: { pagination: { has_more: false } } } }));
+        expect(await provider.syncRecent(scope)).toMatchObject({ storedRefundCount: 1 });
+        expect(await provider.syncRecent(scope)).toMatchObject({ storedRefundCount: 0 });
+      } finally { jest.useRealTimers(); }
+      expect([await states(), await cash()]).toEqual([{ adj_cb: 'SETTLED' }, [100, 100, 0]]);
+    });
+  });
+
   it('does not store an Apple verification that finishes after disconnect', async () => {
     const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
     const persistedKey = privateKey.export({ type: 'pkcs8', format: 'pem' });

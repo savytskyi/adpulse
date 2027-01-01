@@ -137,7 +137,7 @@ export type { FxRateResolution } from './modules/adPulse/money/fxRateService';
 export { convertPaymentAmount, MoneyDecimal, readMoney } from './modules/adPulse/money/paymentMoney';
 export { readPaymentFee } from './modules/adPulse/payments/paymentDailyAggregationService';
 export { paymentReportingService } from './modules/adPulse/payments/paymentReportingService';
-export { paymentProviderSlugs } from './modules/adPulse/payments/paymentTypes';
+export { paymentProviderDbToSlug, paymentProviderSlugs } from './modules/adPulse/payments/paymentTypes';
 export type { PaymentCoverage, PaymentProviderSlug } from './modules/adPulse/payments/paymentTypes';
 export { reportingTimestampFilter } from './modules/adPulse/reportContract/reportCalendar';
 export { hasMissingAdMetrics } from './modules/adPulse/reportContract/reportProvenance';
