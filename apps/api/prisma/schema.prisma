@@ -802,7 +802,7 @@ enum ConnectionInvitationStepStatus {
   COMPLETED
 }
 
-/// One requested connector. The credentials are stored with the connection of the workspace and never here.
+/// One requested connector. The credentials reach the workspace only together with the chosen accounts.
 model ConnectionInvitationStep {
   id             String                         @id @default(uuid())
   invitationId   String
@@ -815,6 +815,9 @@ model ConnectionInvitationStep {
   stateUsedAt    DateTime?
   /// Tells whether the connection is still the one that this step made.
   connectionKey  String?
+  /// The encrypted sign-in and its accounts, from the callback until the accounts are chosen or the request ends.
+  encryptedAuthorization String?
+  authorizationExpiresAt DateTime?
   /// Why the last attempt did not finish, such as "denied".
   problem        String?
   completedAt    DateTime?
@@ -824,6 +827,7 @@ model ConnectionInvitationStep {
   invitation ConnectionInvitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
 
   @@unique([invitationId, connector])
+  @@index([authorizationExpiresAt])
 }
 
 model SubscriptionPlan {
@@ -1224,6 +1228,9 @@ model PlatformConnection {
   /// The daily import normally collects every listed account, so that a later choice has history. With this, it collects only
   /// the chosen ones. For a sign-in of somebody who agreed to nothing more.
   importsSelectedOnly   Boolean                  @default(false)
+  /// With `importsSelectedOnly`, the provider's ids of the accounts that this person chose. No other account is listed,
+  /// selectable or imported, also after a later listing.
+  importedAccountIds    String[]                 @default([])
   status                PlatformConnectionStatus @default(DISCONNECTED)
   lastSyncedAt          DateTime?
   reconnectRequiredAt   DateTime?

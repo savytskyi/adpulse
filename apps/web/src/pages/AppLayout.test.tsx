@@ -445,7 +445,7 @@ describe('AppLayout', () => {
     });
 
     render(
-      <MemoryRouter initialEntries={['/app/settings?workspaceInvite=invite-token']}>
+      <MemoryRouter initialEntries={['/app/settings#workspaceInvite=invite-token']}>
         <Routes>
           <Route element={<AppLayout />} path="/app">
             <Route element={<div>Invite settings route</div>} path="settings" />

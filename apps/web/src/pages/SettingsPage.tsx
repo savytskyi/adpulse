@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { DeleteAccountPanel } from '../components/settings/DeleteAccountPanel';
 import { EmailPanel } from '../components/settings/EmailPanel';
 import { ProfilePanel } from '../components/settings/ProfilePanel';
@@ -18,14 +18,14 @@ import { EMAIL_NOT_CONFIGURED_MESSAGE } from '../components/settings/settingsOpt
 import { SettingsFeedbackToast } from '../components/settings/SettingsFeedbackToast';
 import { useSettingsFeedback } from '../hooks/useSettingsFeedback';
 import { formatRelativeDate } from '../lib/formatters';
+import { readWorkspaceInvitation } from '../lib/workspaceInvitationLink';
 import type { AccessRevocation, WorkspaceSummary } from '../lib/types';
 import { webExtension } from '../webExtension';
 
 export function SettingsPage() {
   const { token } = useAuth();
   const { selectedWorkspace } = useWorkspace();
-  const [searchParams] = useSearchParams();
-  const inviteToken = searchParams.get('workspaceInvite');
+  const inviteToken = readWorkspaceInvitation(useLocation());
   const [hasAcceptedInvitation, setHasAcceptedInvitation] = useState(false);
   const showsSettings = Boolean(!inviteToken && token && selectedWorkspace);
 

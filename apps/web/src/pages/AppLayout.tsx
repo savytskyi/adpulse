@@ -13,6 +13,7 @@ import { useReportRequest } from '../hooks/useReportRequest';
 import { WorkspaceAccessPrompt } from '../components/WorkspaceAccessPrompt';
 import { WorkspaceFeatureAccess, type WorkspaceFeatureAccessState } from '../context/WorkspaceFeatureAccess';
 import { workspaceAccessDeniedEvent } from '../lib/workspaceAccess';
+import { readWorkspaceInvitation } from '../lib/workspaceInvitationLink';
 import { webExtension } from '../webExtension';
 
 const dateRangeTopNavRoutes = [
@@ -54,7 +55,7 @@ function AppLayoutFrame() {
   const location = useLocation();
   const { actionControl, audienceCalculationControl, dateRangeControl, reportAccountFilterControl } = useTopNavControls();
 
-  const isWorkspaceInviteRoute = location.pathname === '/app/settings' && new URLSearchParams(location.search).has('workspaceInvite');
+  const isWorkspaceInviteRoute = readWorkspaceInvitation(location) !== null;
   const isReportsDashboard = location.pathname.startsWith('/app/reports');
   const pageKey = isReportsDashboard ? '/app/reports' : location.pathname;
   const { getWorkspaceAccess, WorkspaceNotice } = webExtension();

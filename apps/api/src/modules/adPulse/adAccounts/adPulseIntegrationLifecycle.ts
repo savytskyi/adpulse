@@ -22,7 +22,6 @@ import {
 import { seedConnectedPlatformReports } from './adPulseReportSeeding';
 import { adDailySyncService } from './adDailySyncService';
 import { assertActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
-import { TokenEncryptionService } from '../../../lib/tokenEncryption';
 import {
   getPlatformDisplayName,
   supportedAdPlatforms,
@@ -33,10 +32,10 @@ import { platformSlugToDb } from '../types';
 import { type AdPulseTenantScope, type AdPulseWorkspaceScope, getTenantUserId, resolveTenantWorkspaceScope, tenantCreate, tenantWhere } from '../workspace/workspaceTenant';
 
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
+import { buildPlatformCredentials } from './platformAuthorization';
 import { disconnectProviderAccess } from '../lifecycle/providerDisconnect';
 import { markPlatformReconnectRequired } from './platformCredentialRefresh';
 
-const tokenEncryptionService = new TokenEncryptionService();
 const telegramService = new TelegramService();
 const INTEGRATION_CALLBACK_PATH = '/app/integrations';
 
@@ -204,11 +203,13 @@ export async function startPlatformConnection(
       status: 'CONNECTED' as const,
       reconnectRequiredAt: null,
       metadata: { source: 'mock' },
+      importsSelectedOnly: false,
+      importedAccountIds: [],
     };
     const now = new Date();
     const candidate = {
       ...tenantCreate(resolvedScope), id: randomUUID(), platform: platformSlugToDb[platform],
-      credentialRevision: 0, accountSyncRevision: 0, importsSelectedOnly: false, createdAt: now, updatedAt: now, lastSyncedAt: null,
+      credentialRevision: 0, accountSyncRevision: 0, createdAt: now, updatedAt: now, lastSyncedAt: null,
       ...previous, ...data,
     };
     const accounts = await listProviderAccounts(candidate);
@@ -285,8 +286,6 @@ export async function completePlatformConnection(
   code: string,
   redirectUri: string,
   state?: string,
-  /** `importsSelectedOnly` selects no account by itself and collects nothing from an account that nobody chose. */
-  { importsSelectedOnly = false }: { importsSelectedOnly?: boolean } = {},
 ) {
   const resolvedScope = await resolveTenantWorkspaceScope(scope);
   await assertMayConnect(resolvedScope, platformValue);
@@ -313,16 +312,8 @@ export async function completePlatformConnection(
   const signal = AbortSignal.timeout(60_000);
   const result = await withProviderSignal(signal, () =>
     awaitProviderRequest(signal, () => provider.connect({ code, redirectUri })));
-  const credentials = {
-    externalUserId: result.externalUserId ?? null,
-    encryptedAccessToken: tokenEncryptionService.encrypt(result.accessToken),
-    encryptedRefreshToken: tokenEncryptionService.encrypt(result.refreshToken),
-    tokenExpiresAt: result.expiresAt,
-    status: 'CONNECTED' as const,
-    metadata: result.metadata as typeof previous.metadata,
-    reconnectRequiredAt: null,
-  };
-  const accounts = await listProviderAccounts({ ...previous, ...credentials });
+  const credentials = buildPlatformCredentials(result);
+  const accounts = await listProviderAccounts({ ...previous, ...credentials, metadata: result.metadata as typeof previous.metadata });
 
   const connection = await workspaceTransaction(resolvedScope.workspaceId, async (tx) => {
     const current = await tx.platformConnection.findUnique({ where });
@@ -337,7 +328,9 @@ export async function completePlatformConnection(
         metadata: toNullableJson(result.metadata),
         credentialRevision: { increment: 1 },
         lastSyncedAt: new Date(),
-        importsSelectedOnly,
+        // Whoever works in the workspace signed in with an account of their own, so an earlier limit is over.
+        importsSelectedOnly: false,
+        importedAccountIds: [],
       },
     });
     await applyAccountListing(tx, saved, accounts);
@@ -346,43 +339,13 @@ export async function completePlatformConnection(
     return saved;
   });
 
-  try {
-    const historySyncResult = await adDailySyncService.syncRecentForConnection(connection.id, AbortSignal.timeout(15_000));
-    logger.info('platform_connection_initial_history_sync_completed', {
-      userId,
-      platform,
-      connectionId: connection.id,
-      processedAccountIds: historySyncResult.processedAccountIds,
-      rowsUpserted: historySyncResult.rowsUpserted,
-      rowsSkipped: historySyncResult.rowsSkipped,
-    });
-  } catch (error) {
-    logger.warn('platform_connection_initial_history_sync_failed', {
-      userId,
-      platform,
-      connectionId: connection.id,
-      error,
-    });
-  }
+  await startPlatformImport(reportingService, resolvedScope, platform, connection.id, { isFirst: previous.status !== 'CONNECTED' });
 
   logger.info('platform_connection_completed', {
     userId,
     platform,
     status: connection.status,
   });
-
-  if (previous.status !== 'CONNECTED') {
-    try {
-        await seedConnectedPlatformReports(reportingService, resolvedScope, platform, connection.id);
-    } catch (error) {
-      logger.warn('platform_connection_report_seed_failed', {
-        userId,
-        platform,
-        connectionId: connection.id,
-        error,
-      });
-    }
-  }
 
   return {
     mode: 'live',
@@ -391,6 +354,48 @@ export async function completePlatformConnection(
       status: connection.status,
     },
   };
+}
+
+/** The first sync and the first reports. The connection is stored, so a failure only leaves them to the scheduled jobs. */
+export async function startPlatformImport(
+  reportingService: ReportingServiceSeedDependency,
+  resolvedScope: AdPulseWorkspaceScope,
+  platform: ReturnType<typeof ensurePlatform>,
+  connectionId: string,
+  { isFirst }: { isFirst: boolean },
+) {
+  const userId = getTenantUserId(resolvedScope);
+  try {
+    const historySyncResult = await adDailySyncService.syncRecentForConnection(connectionId, AbortSignal.timeout(15_000));
+    logger.info('platform_connection_initial_history_sync_completed', {
+      userId,
+      platform,
+      connectionId,
+      processedAccountIds: historySyncResult.processedAccountIds,
+      rowsUpserted: historySyncResult.rowsUpserted,
+      rowsSkipped: historySyncResult.rowsSkipped,
+    });
+  } catch (error) {
+    logger.warn('platform_connection_initial_history_sync_failed', {
+      userId,
+      platform,
+      connectionId,
+      error,
+    });
+  }
+
+  if (isFirst) {
+    try {
+      await seedConnectedPlatformReports(reportingService, resolvedScope, platform, connectionId);
+    } catch (error) {
+      logger.warn('platform_connection_report_seed_failed', {
+        userId,
+        platform,
+        connectionId,
+        error,
+      });
+    }
+  }
 }
 
 export async function selectAccounts(scope: AdPulseTenantScope, platformValue: string, accountIds: string[]) {

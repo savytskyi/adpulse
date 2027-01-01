@@ -322,7 +322,7 @@ export const workspaceSchemas = {
     provider: Joi.string().trim().max(40).required(),
   }),
 
-  invitationTokenParams: Joi.object({
+  invitationToken: Joi.object({
     token: Joi.string().trim().min(16).max(256).required(),
   }),
 

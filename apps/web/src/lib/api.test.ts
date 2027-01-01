@@ -1680,14 +1680,16 @@ describe('api clients', () => {
       workspaceId: 'workspace-1',
     });
     expectJsonRequest(5, {
-      path: '/workspaces/invitations/invite-token',
-      token: 'token-1',
-    });
-    expectJsonRequest(6, {
-      path: '/workspaces/invitations/invite-token/accept',
+      path: '/workspaces/invitations/open',
       method: 'POST',
       token: 'token-1',
-      body: {},
+      body: { token: 'invite-token' },
+    });
+    expectJsonRequest(6, {
+      path: '/workspaces/invitations/accept',
+      method: 'POST',
+      token: 'token-1',
+      body: { token: 'invite-token' },
     });
   });
 

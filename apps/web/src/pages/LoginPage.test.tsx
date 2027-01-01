@@ -213,7 +213,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
 
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/login', state: { from: '/app/settings?workspaceInvite=invite-token' } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/login', state: { from: '/app/settings#workspaceInvite=invite-token' } }]}>
         <Routes>
           <Route element={<LoginPage />} path="/login" />
           <Route element={<FromStateEcho />} path="/register" />
@@ -223,7 +223,7 @@ describe('LoginPage', () => {
 
     await user.click(await screen.findByRole('link', { name: 'Create an account' }));
 
-    expect(await screen.findByText('/app/settings?workspaceInvite=invite-token')).toBeInTheDocument();
+    expect(await screen.findByText('/app/settings#workspaceInvite=invite-token')).toBeInTheDocument();
   });
 
   it('shows the API error and reports it to telemetry when login fails', async () => {

@@ -502,13 +502,17 @@ export const workspaceApi = {
     });
   },
   previewInvitation(token: string, invitationToken: string) {
-    return request<WorkspaceInvitationPreview>(`/workspaces/invitations/${encodeURIComponent(invitationToken)}`, { token });
-  },
-  acceptInvitation(token: string, invitationToken: string) {
-    return request<WorkspaceAccess>(`/workspaces/invitations/${encodeURIComponent(invitationToken)}/accept`, {
+    return request<WorkspaceInvitationPreview>('/workspaces/invitations/open', {
       token,
       method: 'POST',
-      body: {},
+      body: { token: invitationToken },
+    });
+  },
+  acceptInvitation(token: string, invitationToken: string) {
+    return request<WorkspaceAccess>('/workspaces/invitations/accept', {
+      token,
+      method: 'POST',
+      body: { token: invitationToken },
     });
   },
 };

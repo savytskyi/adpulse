@@ -43,6 +43,7 @@ jest.mock('../../lib/database', () => ({
 jest.mock('../../services/emailService', () => ({
   EmailService: jest.fn().mockImplementation(() => ({
     sendWorkspaceInvitationEmail: jest.fn(),
+    isConfigured: () => true,
   })),
 }));
 
@@ -70,6 +71,7 @@ describe('WorkspaceService', () => {
         upsert: jest.fn(),
       },
       workspaceInvitation: {
+        create: mockedPrisma.workspaceInvitation.create,
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
       $queryRaw: jest.fn(),
@@ -500,15 +502,54 @@ describe('WorkspaceService', () => {
       email: 'guest@example.com',
       status: 'PENDING',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { name: 'Client Workspace' },
+      workspace: { name: 'Client Workspace', owner: { isActive: true } },
       invitedByUser: { name: 'Owner', email: 'owner@example.com' },
     } as any);
 
-    await expect(service.previewInvitation({ id: 'guest-1', email: 'Guest@Example.com' } as any, 'token'))
+    await expect(service.previewInvitation({ id: 'guest-1', email: 'Guest@Example.com', emailVerified: true } as any, 'token'))
       .resolves.toEqual(expect.objectContaining({ email: 'guest@example.com', workspaceName: 'Client Workspace' }));
 
     await expect(service.previewInvitation({ id: 'other-1', email: 'other@example.com' } as any, 'token'))
       .rejects.toThrow(ForbiddenError);
+  });
+
+  describe('with an address that nobody confirmed', () => {
+    const guest = { id: 'guest-1', email: 'guest@example.com', emailVerified: false } as any;
+    const deployment = process.env.ADPULSE_DEPLOYMENT;
+    afterEach(() => {
+      if (deployment === undefined) delete process.env.ADPULSE_DEPLOYMENT;
+      else process.env.ADPULSE_DEPLOYMENT = deployment;
+    });
+    beforeEach(() => {
+      mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
+        id: 'invite-1', workspaceId: 'workspace-1', email: 'guest@example.com', status: 'PENDING', role: 'GUEST', expiresAt: new Date(Date.now() + 60_000),
+        workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } }, invitedByUser: { name: 'Owner', email: 'owner@example.com' },
+      } as any);
+    });
+
+    it.each([['hosted', true], ['hosted', false], ['self-hosted', true]])('refuses a guest on a %s server with email %s', async (kind, hasEmail) => {
+      process.env.ADPULSE_DEPLOYMENT = kind;
+      MockedEmailService.mockImplementation(() => ({ isConfigured: () => hasEmail }) as any);
+      await expect(service.previewInvitation(guest, 'token')).rejects.toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
+      await expect(service.acceptInvitation(guest, 'token')).rejects.toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
+      expect(mockedPrisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('opens nothing of an owner whose account is suspended', async () => {
+      const invitation = await (mockedPrisma.workspaceInvitation.findUnique as jest.Mock)();
+      mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({ ...invitation, workspace: { ...invitation.workspace, owner: { isActive: false } } } as any);
+      const confirmed = { ...guest, emailVerified: true };
+      await expect(service.previewInvitation(confirmed, 'token')).rejects.toThrow(NotFoundError);
+      await expect(service.acceptInvitation(confirmed, 'token')).rejects.toThrow(NotFoundError);
+    });
+
+    it('lets a guest in on a self-hosted server that cannot send email', async () => {
+      delete process.env.ADPULSE_DEPLOYMENT;
+      MockedEmailService.mockImplementation(() => ({ isConfigured: () => false }) as any);
+      await expect(service.previewInvitation(guest, 'token')).resolves.toMatchObject({ workspaceName: 'Workspace' });
+      await expect(service.acceptInvitation(guest, 'token')).resolves.toMatchObject({ role: 'GUEST' });
+      await expect(service.acceptInvitation({ ...guest, email: 'other@example.com' }, 'token')).rejects.toThrow(ForbiddenError);
+    });
   });
 
   it('rejects invitation acceptance from a different email address', async () => {
@@ -519,7 +560,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'user-1', email: 'other@example.com' } as any, 'token'))
@@ -534,10 +575,10 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() - 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token'))
+    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
       .rejects.toThrow(BadRequestError);
 
     expect(mockedPrisma.workspaceInvitation.update).toHaveBeenCalledWith({
@@ -554,10 +595,10 @@ describe('WorkspaceService', () => {
       status,
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token'))
+    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
       .rejects.toThrow(NotFoundError);
 
     expect(mockedPrisma.$transaction).not.toHaveBeenCalled();
@@ -569,6 +610,7 @@ describe('WorkspaceService', () => {
     (mockedPrisma.$transaction as jest.Mock).mockImplementationOnce(async (callback: (tx: any) => Promise<unknown>) => callback({
       workspaceInvitation: { updateMany },
       workspaceMember: { upsert },
+      $queryRaw: jest.fn(),
     }));
     mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
       id: 'invite-1',
@@ -577,10 +619,10 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token'))
+    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
       .resolves.toEqual(expect.objectContaining({ id: 'workspace-1', role: 'GUEST', canWrite: false }));
 
     expect(updateMany).toHaveBeenCalledWith({
@@ -605,6 +647,7 @@ describe('WorkspaceService', () => {
     (mockedPrisma.$transaction as jest.Mock).mockImplementationOnce(async (callback: (tx: any) => Promise<unknown>) => callback({
       workspaceInvitation: { updateMany },
       workspaceMember: { upsert },
+      $queryRaw: jest.fn(),
     }));
     mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
       id: 'invite-1',
@@ -613,10 +656,10 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'OWNER',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token'))
+    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
       .resolves.toEqual(expect.objectContaining({ id: 'workspace-1', role: 'GUEST', canWrite: false }));
 
     expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
@@ -631,6 +674,7 @@ describe('WorkspaceService', () => {
     (mockedPrisma.$transaction as jest.Mock).mockImplementationOnce(async (callback: (tx: any) => Promise<unknown>) => callback({
       workspaceInvitation: { updateMany },
       workspaceMember: { upsert },
+      $queryRaw: jest.fn(),
     }));
     mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
       id: 'invite-1',
@@ -639,10 +683,10 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'OWNER',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token');
+    await service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token');
 
     expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
       where: { workspaceId_userId: { workspaceId: 'workspace-1', userId: 'guest-1' } },
@@ -657,6 +701,7 @@ describe('WorkspaceService', () => {
     (mockedPrisma.$transaction as jest.Mock).mockImplementationOnce(async (callback: (tx: any) => Promise<unknown>) => callback({
       workspaceInvitation: { updateMany },
       workspaceMember: { upsert },
+      $queryRaw: jest.fn(),
     }));
     mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
       id: 'invite-1',
@@ -665,10 +710,10 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
-    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com' } as any, 'token'))
+    await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
       .rejects.toThrow(NotFoundError);
 
     expect(upsert).not.toHaveBeenCalled();

@@ -301,24 +301,6 @@ describe('AdAccountsService', () => {
     expect(mockedPrisma.adAccount.update).toHaveBeenCalledWith({ where: { id: 'account-1' }, data: { isSelected: true } });
   });
 
-  it('selects no account of a first connection when the caller asks for a choice', async () => {
-    mockedGetAdsProvider.mockReturnValue({
-      connect: jest.fn().mockResolvedValue({ accessToken: 'token', refreshToken: null, expiresAt: null, metadata: { source: 'live' }, mode: 'live' }),
-      listAdAccounts: jest.fn().mockResolvedValue([{ accountId: 'external-1', accountName: 'Growth', currency: 'EUR', timezone: 'UTC' }]),
-    });
-    mockPendingConnection('META');
-    mockedPrisma.adAccount.findFirst.mockResolvedValue(null as any);
-    mockedPrisma.adAccount.upsert.mockResolvedValue({} as any);
-    mockedPrisma.adAccount.count.mockResolvedValue(0 as any);
-
-    await new AdAccountsService({} as any).completePlatformConnection(
-      testScope, 'meta', 'code-1', 'https://app.example.com/app/integrations?platform=meta', 'state-1', { importsSelectedOnly: true },
-    );
-
-    expect(mockedPrisma.adAccount.upsert).toHaveBeenCalledWith(expect.objectContaining({ create: expect.objectContaining({ isSelected: false }) }));
-    expect(mockedPrisma.adAccount.update).not.toHaveBeenCalled();
-  });
-
   it('preserves unknown provider currency and timezone as null during account sync', async () => {
     mockedGetAdsProvider.mockReturnValue({
       connect: jest.fn().mockResolvedValue({

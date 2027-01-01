@@ -12,7 +12,7 @@
 - A table in which an edition can save results that it calculated from stored payments and ads. This repository writes nothing in it, and deletes the results together with the provider data.
 - A commercial edition can give people outside a workspace access to it, checked on every request, and can add pages for people without a workspace
 - A commercial edition can run a program that serves only a synthetic demo in production mode, after it has checked that the database holds nothing else. `ADPULSE_SYNTHETIC_DEMO` still changes nothing for any other production server.
-- Meta Ads, Instagram and Facebook Pages can be connected in a way that imports only the accounts that somebody has chosen
+- Meta Ads and Instagram can be connected with the sign-in of somebody outside the workspace. The sign-in stays out of the workspace until that person has chosen accounts, and afterwards only these accounts are listed, selected and imported. A migration removes the sign-ins that an earlier version stored without a choice.
 
 - The verification of a release runs the app, the demo seed, the browsers and the PostgreSQL tests without a way to real services, and fails when one of them tries. Exchange rates come from a local test service. See [Verification](docs/verification.md#no-request-to-a-real-service).
 
@@ -21,6 +21,10 @@
 - In hosted mode LinkedIn Ads and YouTube are now off by default too. Each needs its own switch and `ADPULSE_PROVIDER_RETENTION=enforce`, and the server refuses a switch without it. Self-hosted installations keep their rule: the switch alone decides.
 - LinkedIn Ads is no longer offered while it is off. An earlier connection stays visible so that its owner can disconnect it, and it is not synced.
 - Startup warning `provider_off_with_credentials` when credentials exist for a connector that is off
+
+- The link of a workspace invitation carries its token behind `#`, and the app sends it in the body of a request, so no log of a proxy has it. Links that were sent before still work.
+- When the account of an owner is suspended or deleted, guests and everybody else lose access to the workspaces of that owner, and to no others. It returns with the account.
+- A guest needs a confirmed email address to open an invitation. On a self-hosted server without email the invited address is enough, as before.
 
 ### Fixed
 

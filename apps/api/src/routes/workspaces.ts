@@ -23,8 +23,9 @@ const router = express.Router();
 
 router.get('/', authenticate, asyncHandler(listWorkspaces));
 router.post('/', authenticate, validate(workspaceSchemas.createWorkspace), asyncHandler(createWorkspace));
-router.get('/invitations/:token', authenticate, validate(workspaceSchemas.invitationTokenParams, 'params'), asyncHandler(previewWorkspaceInvitation));
-router.post('/invitations/:token/accept', authenticate, validate(workspaceSchemas.invitationTokenParams, 'params'), asyncHandler(acceptWorkspaceInvitation));
+// The token stays in the body. An address ends up in the logs of every proxy.
+router.post('/invitations/open', authenticate, validate(workspaceSchemas.invitationToken), asyncHandler(previewWorkspaceInvitation));
+router.post('/invitations/accept', authenticate, validate(workspaceSchemas.invitationToken), asyncHandler(acceptWorkspaceInvitation));
 
 router.use(authenticate, requireWorkspaceHeader, resolveWorkspace);
 
