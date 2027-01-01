@@ -38,6 +38,11 @@ export interface EntitlementPolicy {
   describeAccess(workspace: WorkspaceRef, options?: AccessCheckOptions): Promise<AccessSummary>;
   /** Which of these workspaces get the scheduled X sync. Its API is paid per request. */
   filterScheduledXSync(workspaces: readonly WorkspaceRef[]): Promise<ReadonlySet<string>>;
+  /**
+   * Runs before `assertDeletable`, outside of any transaction, so it may ask another service what is still running there.
+   * It throws when it cannot find out.
+   */
+  prepareDeletion?(target: { workspaceId: string } | { userId: string }): Promise<void>;
   /** Throws if this account or workspace must not be deleted yet. It runs again inside the deletion transaction. */
   assertDeletable(db: Prisma.TransactionClient, target: { workspaceId: string } | { userId: string }): Promise<void>;
 }

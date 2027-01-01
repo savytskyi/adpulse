@@ -61,9 +61,16 @@ async function removeRemoteWebhooks(workspaces: Array<{ id: string; ownerUserId:
   await Promise.race([cleanup, new Promise<void>((resolve) => { setTimeout(resolve, REMOTE_CLEANUP_TIMEOUT_MS).unref(); })]);
 }
 
+/** Asks the edition before anything is changed. Whatever it has to look up happens here, while no transaction is open. */
+export async function assertDeletable(target: { workspaceId: string } | { userId: string }): Promise<void> {
+  const { entitlements } = serverExtension();
+  await entitlements.prepareDeletion?.(target);
+  await entitlements.assertDeletable(prisma, target);
+}
+
 /** The owner loses access at once. The rows follow in the background, see lifecycleWorker.ts. */
 export async function deleteWorkspace(workspaceId: string, ownerUserId: string): Promise<RevocationResult[]> {
-  await serverExtension().entitlements.assertDeletable(prisma, { workspaceId });
+  await assertDeletable({ workspaceId });
   await removeRemoteWebhooks([{ id: workspaceId, ownerUserId }]);
   const grants = await prisma.$transaction(async (tx) => {
     const workspace = await tx.workspace.findFirst({ where: { id: workspaceId, ownerUserId, deletionRequestedAt: null }, select: { id: true } });
@@ -121,7 +128,7 @@ async function closeAccount(tx: Tx, userId: string, reason: DeletionReason) {
 }
 
 export async function deleteUserAccount(userId: string): Promise<RevocationResult[]> {
-  await serverExtension().entitlements.assertDeletable(prisma, { userId });
+  await assertDeletable({ userId });
   const owned = await prisma.workspace.findMany({
     where: { ownerUserId: userId, deletionRequestedAt: null }, select: { id: true, ownerUserId: true },
   });

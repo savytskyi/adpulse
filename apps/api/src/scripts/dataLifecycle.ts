@@ -9,7 +9,7 @@ import { processExpiredProviderData } from '../modules/adPulse/lifecycle/dataPur
 import {
   exportDeletionLedger, listOpenDeletions, planLedgerReplay, setDeletionHold, unfinishedAccountDeletion, type LedgerEntry,
 } from '../modules/adPulse/lifecycle/deletionLedger';
-import { closeRecordedSubject, replayDeletion } from '../modules/adPulse/workspaceDeletion/workspaceDeletion';
+import { assertDeletable, closeRecordedSubject, replayDeletion } from '../modules/adPulse/workspaceDeletion/workspaceDeletion';
 
 const usage = `Usage: dataLifecycle <command>
   inventory                    Show credentials and data that should no longer be here. Changes nothing.
@@ -47,7 +47,7 @@ async function findHistoricalAccounts() {
   const ready: typeof accounts = [];
   for (const account of accounts) {
     try {
-      await serverExtension().entitlements.assertDeletable(prisma, { userId: account.id });
+      await assertDeletable({ userId: account.id });
       ready.push(account);
     } catch (error) {
       if (!(error instanceof ConflictError)) throw error;

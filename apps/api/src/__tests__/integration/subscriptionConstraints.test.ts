@@ -88,6 +88,36 @@ describe('subscription database constraints', () => {
     expect([await prisma.subscription.count(), await prisma.billingAccount.count()]).toEqual([0, 1]);
   });
 
+  it('refuses a second payer of the other kind, and leaves an existing conflict to a person', async () => {
+    const payer = await prisma.user.create({ data: { name: 'Payer', billingAccount: { create: {} } }, include: { billingAccount: true } });
+    const workspace = await prisma.workspace.create({ data: { name: 'Shared', ownerUserId: payer.id } });
+    const plan = await prisma.subscriptionPlan.create({ data: { name: 'Plan', priceCents: 1000, interval: 'MONTH' } });
+    const coverage = { workspaceId: workspace.id, billingAccountId: payer.billingAccount!.id };
+    const own = { userId: payer.id, workspaceId: workspace.id, planId: plan.id, provider: 'STRIPE' as const, stripeSubscriptionId: 'sub_1' };
+    const isRefused = { code: 'P2002' };
+
+    await prisma.billingAccountWorkspace.create({ data: coverage });
+    await expect(prisma.subscription.create({ data: { ...own, status: 'PAST_DUE' } })).rejects.toMatchObject(isRefused);
+    const { id } = await prisma.subscription.create({ data: { ...own, status: 'EXPIRED' } });
+    await expect(prisma.subscription.update({ where: { id }, data: { status: 'ACTIVE' } })).rejects.toMatchObject(isRefused);
+
+    // A removed workspace is free once its paid time is over.
+    await prisma.billingAccountWorkspace.update({ where: { workspaceId: workspace.id }, data: { endsAt: new Date(Date.now() + 60_000) } });
+    await expect(prisma.subscription.update({ where: { id }, data: { status: 'ACTIVE' } })).rejects.toMatchObject(isRefused);
+    await prisma.billingAccountWorkspace.update({ where: { workspaceId: workspace.id }, data: { endsAt: new Date(Date.now() - 60_000) } });
+    await prisma.subscription.update({ where: { id }, data: { status: 'ACTIVE' } });
+    await expect(prisma.billingAccountWorkspace.update({ where: { workspaceId: workspace.id }, data: { endsAt: null } })).rejects.toMatchObject(isRefused);
+
+    // A conflict from before these triggers: both rows still follow their payer.
+    await prisma.$executeRawUnsafe('ALTER TABLE "BillingAccountWorkspace" DISABLE TRIGGER USER');
+    await prisma.billingAccountWorkspace.update({ where: { workspaceId: workspace.id }, data: { endsAt: null } });
+    await prisma.$executeRawUnsafe('ALTER TABLE "BillingAccountWorkspace" ENABLE TRIGGER USER');
+    await prisma.subscription.update({ where: { id }, data: { status: 'PAST_DUE', currentPeriodEnd: new Date() } });
+    await prisma.billingAccountWorkspace.update({ where: { workspaceId: workspace.id }, data: { activatedAt: new Date() } });
+    await prisma.subscription.update({ where: { id }, data: { status: 'EXPIRED' } });
+    expect(await prisma.billingAccountWorkspace.count({ where: { endsAt: null } })).toBe(1);
+  });
+
   it('keeps every earlier subscription as it was when billing accounts are added', async () => {
     const migrationsDir = path.resolve(__dirname, '../../../prisma/migrations');
     const added = '20270101090000_billing_accounts';
