@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import type { Prisma } from '../../../generated/prisma/client';
 import { BadRequestError } from '../../../middleware/errorHandler';
 import { normalizeOptionalText } from './paymentUtils';
 import { currencyDecimalPlaces, decodePaymentUnits } from '../money/paymentMoney';
@@ -217,9 +218,51 @@ export function isPaidPaddleTransaction(transaction: PaddleTransaction) {
   return status === 'completed' || status === 'paid';
 }
 
-export function isRefundPaddleAdjustment(adjustment: PaddleAdjustment) {
-  const action = normalizeOptionalText(adjustment.action, 80)?.toLowerCase();
-  return action === 'refund';
+const PADDLE_CASH_ACTIONS = ['refund', 'chargeback', 'chargeback_warning', 'chargeback_reverse', 'chargeback_warning_reverse'] as const;
+export type PaddleCashAction = typeof PADDLE_CASH_ACTIONS[number];
+
+/**
+ * The adjustments that move money between the customer and the seller. A credit lowers what a customer owes and returns no
+ * cash, so it is none of them. Paddle's documentation writes both "reverse" and "reversal".
+ */
+export function readPaddleCashAction(action: unknown): PaddleCashAction | null {
+  const name = typeof action === 'string' ? action.trim().toLowerCase().replace(/_reversal$/, '_reverse') : null;
+  return PADDLE_CASH_ACTIONS.find((known) => known === name) ?? null;
+}
+
+export type PaddleDisputeRow = { id: string; amount: Prisma.Decimal; currency: string; occurredAt: Date; state: string; metadata: unknown };
+
+/**
+ * The state of every chargeback row of one transaction. Paddle links a reversal to its chargeback only through the
+ * transaction, so it takes the earliest one of the same amount. A chargeback replaces the warning about it, because the
+ * same money cannot go back twice. The result depends only on the rows, never on the order in which they arrived.
+ */
+export function settlePaddleDisputes(rows: PaddleDisputeRow[]) {
+  const disputes = rows.flatMap((row) => {
+    const { action, status } = (row.metadata ?? {}) as { action?: unknown; status?: unknown };
+    const kind = readPaddleCashAction(action);
+    if (!kind || kind === 'refund') return [];
+    const isReversed = typeof status === 'string' && status.toLowerCase() === 'reversed';
+    return [{ ...row, kind, isReversed, settled: paddleRefundState(typeof status === 'string' ? status : null) }];
+  }).sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime() || (a.id < b.id ? -1 : 1));
+  const states = new Map(disputes.map(({ id, kind, settled }) => [id, kind.endsWith('_reverse') ? 'CANCELED' : settled]));
+  const claimed = new Set<string>();
+  const claim = (row: typeof disputes[number], kind: PaddleCashAction) => {
+    const candidates = disputes.filter((other) => other.kind === kind && !claimed.has(other.id) && (other.isReversed || other.settled === 'SETTLED')
+      && other.currency === row.currency && other.amount.equals(row.amount) && other.occurredAt <= row.occurredAt);
+    // One that Paddle has marked as reversed is the one that the reversal is about.
+    const match = candidates.find(({ isReversed }) => isReversed) ?? candidates[0];
+    if (!match) return;
+    claimed.add(match.id);
+    states.set(match.id, 'CANCELED');
+  };
+  for (const row of disputes) {
+    if (row.settled !== 'SETTLED') continue;
+    if (row.kind === 'chargeback_reverse') claim(row, 'chargeback');
+    if (row.kind === 'chargeback_warning_reverse') claim(row, 'chargeback_warning');
+  }
+  for (const row of disputes) if (row.kind === 'chargeback' && (row.settled === 'SETTLED' || row.isReversed)) claim(row, 'chargeback_warning');
+  return states;
 }
 
 export function resolvePaddleCustomerId(transaction: PaddleTransaction) {
@@ -254,6 +297,8 @@ export function paddleRefundState(status: string | null | undefined) {
     case 'approved': return 'SETTLED';
     case 'pending_approval': return 'PENDING';
     case 'rejected': return 'FAILED';
+    // Set on a chargeback or credit that a later adjustment has reversed.
+    case 'reversed':
     case 'canceled':
     case 'cancelled': return 'CANCELED';
     default: return 'UNKNOWN';
