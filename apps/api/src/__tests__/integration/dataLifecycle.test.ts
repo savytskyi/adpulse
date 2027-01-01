@@ -487,6 +487,7 @@ describe('records of earlier releases', () => {
     // What the Slack removal of an earlier release left.
     await prisma.socialAudienceAuthConnection.create({ data: { userId: current.id, workspaceId: 'current', provider: 'slack', status: 'DISCONNECTED', encryptedRefreshToken: secret('left behind') } });
     const before = await Promise.all(['old', 'charged', 'current'].map(countSecrets));
+    policyCalls.length = 0;
 
     const inventory = await runLifecycleCommand(parseLifecycleArgs(['inventory'])) as Record<string, unknown>;
     expect(inventory).toMatchObject({ deletedAccounts: 1, workspacesOfDeletedAccounts: 1, deletedAccountsWithRunningSubscription: 1 });
@@ -494,8 +495,11 @@ describe('records of earlier releases', () => {
     expect(await runLifecycleCommand(parseLifecycleArgs(['cleanup']))).toMatchObject({ applied: false, scheduledAccounts: 1, clearedDisconnectedRows: 0 });
     await run();
     expect(await Promise.all(['old', 'charged', 'current'].map(countSecrets))).toEqual(before);
+    // Asking may store what it finds, so it belongs to the real run.
+    expect(policyCalls).not.toContain('prepare');
 
     await runLifecycleCommand(parseLifecycleArgs(['cleanup', '--apply']));
+    expect(policyCalls).toContain('prepare');
     expect(await countSecrets('old')).toBe(0);
     await run();
     expect((await prisma.workspace.findMany({ select: { id: true }, orderBy: { id: 'asc' } })).map(({ id }) => id)).toEqual(['charged', 'current']);
