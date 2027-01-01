@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { logger } from '../lib/logger';
 
 import prisma from '../lib/database';
@@ -43,6 +45,7 @@ async function main() {
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void main()
     .catch((error) => {
       logger.error('backfill_purchase_attribution_credits_failed_to_backfill_purchase_attribution_credits', { error: error });

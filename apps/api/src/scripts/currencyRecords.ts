@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { Prisma } from '../generated/prisma/client';
 import prisma from '../lib/database';
 import { logger } from '../lib/logger';
@@ -82,6 +84,7 @@ export async function correctCurrency(id: string, currency: string, apply: boole
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void Promise.resolve()
     .then(() => parseCurrencyArgs(process.argv.slice(2)))
     .then((input): Promise<unknown> => (

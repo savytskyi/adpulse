@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { logger } from '../lib/logger';
 
 import prisma from '../lib/database';
@@ -38,6 +40,7 @@ async function main() {
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void main()
     .catch((error) => {
       logger.error('backfill_ad_pulse_daily_history_failed_to_backfill_ad_pulse_daily_history', { error: error });

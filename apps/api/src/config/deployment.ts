@@ -12,6 +12,17 @@ export function assertDeploymentMode(env: Env = process.env): void {
   if (problem) throw new Error(problem);
 }
 
+/**
+ * The first line of every command in `src/scripts` that an operator runs. It writes the reason itself, because the logger
+ * redacts messages.
+ */
+export function exitOnDeploymentProblem(env: Env = process.env): void {
+  const problem = findDeploymentProblem(env);
+  if (!problem) return;
+  process.stderr.write(`${problem}\n`);
+  process.exit(1);
+}
+
 /** Self-hosted is the default. Only the exact value `hosted` turns the hosted service on. */
 export function isSelfHosted(env: Env = process.env): boolean {
   return env.ADPULSE_DEPLOYMENT?.trim() !== 'hosted';

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
 import { readFileSync } from 'node:fs';
 import prisma from '../lib/database';
 import { logger } from '../lib/logger';

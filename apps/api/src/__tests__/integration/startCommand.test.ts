@@ -51,21 +51,22 @@ async function countingSocket() {
   return { seen, close: () => new Promise<void>((resolve) => { server.close(() => resolve()); }) };
 }
 
-type Options = { args?: string[]; health?: boolean };
-async function start(script: string, database: string, mode: string | undefined, { args = [], health = false }: Options = {}) {
+type Options = { args?: string[]; health?: boolean; env?: NodeJS.ProcessEnv };
+/** `script` is a command of package.json, or a file to run. */
+async function start(script: string, database: string, mode: string | undefined, { args = [], health = false, env = {} }: Options = {}) {
   const proxy = await countingSocket();
   const port = await new Promise<number>((resolve) => {
     const probe = createServer().listen(0, '127.0.0.1', () => { const { port: free } = probe.address() as AddressInfo; probe.close(() => resolve(free)); });
   });
   const origin = `http://localhost:${port}`;
-  const [command, ...rest] = scripts[script]!.split(' ');
+  const [command, ...rest] = (scripts[script] ?? `node ${script}`).split(' ');
   const child = spawn(command === 'node' ? process.execPath : command!, [...rest, ...args], {
     cwd: app, stdio: ['ignore', 'pipe', 'pipe'],
     env: {
       PATH: process.env.PATH, HOME: work, TZ: 'UTC', CHECKPOINT_DISABLE: '1', NODE_OPTIONS: process.env.NODE_OPTIONS, ADPULSE_EGRESS_LOG: process.env.ADPULSE_EGRESS_LOG,
-      NODE_ENV: 'production', DATABASE_URL: urlOf(database, proxy.seen.host), HOST: '127.0.0.1', PORT: String(port), FRONTEND_URL: origin, ADMIN_URL: origin, BACKEND_URL: origin,
+      NODE_ENV: 'production', DATABASE_URL: urlOf(database, proxy.seen.host), PAYMENT_RECONCILIATION_DATABASE_URL: urlOf(database, proxy.seen.host), HOST: '127.0.0.1', PORT: String(port), FRONTEND_URL: origin, ADMIN_URL: origin, BACKEND_URL: origin,
       JWT_SECRET: secret('access'), REFRESH_TOKEN_SECRET: secret('refresh'), AD_PULSE_TOKEN_ENCRYPTION_KEY: secret('tokens'),
-      AD_PULSE_INTERNAL_INGESTION_SECRET: secret('ingestion'), IP_HASH_SALT: secret('addresses'), ...(mode === undefined ? {} : { ADPULSE_DEPLOYMENT: mode }),
+      AD_PULSE_INTERNAL_INGESTION_SECRET: secret('ingestion'), IP_HASH_SALT: secret('addresses'), ...(mode === undefined ? {} : { ADPULSE_DEPLOYMENT: mode }), ...env,
     },
   });
   let output = '';
@@ -138,18 +139,54 @@ describe('a deployment mode that is not one', () => {
     });
   }, 180_000);
 
-  it('stops the operator commands that depend on the mode', async () => {
-    await inGroups<[string, string[], string]>([
-      ['data:lifecycle', ['expire', '--apply'], REASON],
+  describe('in a command that an operator runs', () => {
+    /** With these a command goes on to the database, so that only the mode can stop it before. */
+    const range = ['--workspaceId=w1', '--from=2026-12-01', '--to=2026-12-02'];
+    const payments = ['--workspace=w1', '--owner=u1', '--from=2026-12-01', '--through=2026-12-02'];
+    const commands: Record<string, Options & { reason?: string }> = {
+      backfillAdPulseDailyHistory: {}, backfillAdPulseMetricRows: {}, backfillPurchaseAttributionCredits: { args: ['--status'] },
+      currencyRecords: { args: ['list'] }, dataLifecycle: { args: ['expire', '--apply'] }, deployWithMigrations: {},
       // It never repeats the message of an error.
-      ['account:local', ['create', 'eve@example.test', 'Eve'], 'Account operation failed. Check the command and database configuration.'],
-    ], async ([script, args, reason]) => expectRefusal(reason, script, await start(script, names.older, 'Hosted', { args })));
-  }, 60_000);
+      manageLocalAccount: { args: ['create', 'eve@example.test', 'Eve'], reason: 'Account operation failed. Check the command and database configuration.' },
+      recomputeAttribution: { args: range }, reconcileAdPulsePayments: { args: payments }, seedDemo: { env: { NODE_ENV: 'development' } },
+      seedMockData: { env: { NODE_ENV: 'development' } }, smokeOrganicSocialEndToEnd: { args: ['--workspaceId=w1'] },
+    };
+    /** Other files import these. Alone they do nothing. */
+    const libraries = ['grantRuntimeDatabaseAccess', 'localAccounts', 'releaseMaintenance'];
+    const launch = (name: string, mode: string | undefined) => {
+      const { args, env } = commands[name]!;
+      return start(`dist/scripts/${name}.js`, names.older, mode, { args, env });
+    };
+
+    it('covers every file of the scripts folder', () => {
+      const files = readdirSync(path.join(api, 'src/scripts')).map((file) => path.parse(file).name);
+      expect([...Object.keys(commands), ...libraries].sort()).toEqual(files.sort());
+    });
+
+    it('stops all of them before they open the database', async () => {
+      // All of them in one comparison, so that a failure names every command that went on.
+      const wentOn: object[] = [];
+      await inGroups(Object.keys(commands).flatMap((name) => ['Hosted', 'production'].map((mode) => [name, mode] as const)), async ([name, mode]) => {
+        const { code, connections, output } = await launch(name, mode);
+        const isReasonNamed = output.includes(commands[name]!.reason ?? REASON);
+        if (code !== 1 || connections > 0 || !isReasonNamed) wentOn.push({ name, mode, code, connections, isReasonNamed });
+      });
+      expect(wentOn).toEqual([]);
+    }, 180_000);
+
+    it('lets the ones that only read go on with a valid mode', async () => {
+      await inGroups(['backfillPurchaseAttributionCredits', 'currencyRecords', 'recomputeAttribution'].flatMap((name) => [undefined, 'self-hosted', 'hosted'].map((mode) => [name, mode] as const)), async ([name, mode]) => {
+        const { connections, output } = await launch(name, mode);
+        expect({ name, mode, isUsed: connections > 0, isRefused: output.includes(REASON) }).toEqual({ name, mode, isUsed: true, isRefused: false });
+      });
+    }, 180_000);
+  });
 
   it('is found in the .env file too', async () => {
     writeFileSync(path.join(app, '.env'), 'ADPULSE_DEPLOYMENT=Hosted\n');
     try {
-      await inGroups(['start', 'db:maintain'], async (script) => expectRefusal(REASON, script, await start(script, names.older, undefined)));
+      const scriptNames = ['start', 'db:maintain', 'ad-pulse:backfill-attribution-credits', 'ad-pulse:backfill-metric-rows', 'ad-pulse:recompute-attribution', 'data:currencies', 'data:lifecycle'];
+      await inGroups(scriptNames, async (script) => expectRefusal(REASON, script, await start(script, names.older, undefined)));
     } finally {
       rmSync(path.join(app, '.env'));
     }

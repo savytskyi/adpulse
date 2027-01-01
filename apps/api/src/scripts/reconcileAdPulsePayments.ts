@@ -1,3 +1,5 @@
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { parseArgs } from 'node:util';
 
 async function main() {
@@ -29,6 +31,7 @@ async function main() {
   }
 }
 
+exitOnDeploymentProblem();
 main().catch((error: unknown) => {
   process.stderr.write(`${error instanceof Error ? error.message : 'Payment reconciliation failed'}\n`);
   process.exitCode = 1;

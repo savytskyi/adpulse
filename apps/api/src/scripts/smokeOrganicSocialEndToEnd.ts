@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { logger } from '../lib/logger';
 
 import type { OrganicSocialMetricRow, OrganicSocialProviderSlug } from '../modules/adPulse/organicSocial/organicSocialTypes';
@@ -351,6 +353,7 @@ async function main() {
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void main().catch((error) => {
     logger.error('smoke_organic_social_end_to_end_organic_social_live_smoke_check_failed', { error: error });
     process.exitCode = 1;

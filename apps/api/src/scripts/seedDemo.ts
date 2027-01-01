@@ -1,5 +1,5 @@
 import '../config/loadEnv';
-import { isSelfHosted } from '../config/deployment';
+import { exitOnDeploymentProblem, isSelfHosted } from '../config/deployment';
 import prisma from '../lib/database';
 import { logger } from '../lib/logger';
 import { createLocalAccount } from './localAccounts';
@@ -18,6 +18,7 @@ async function main() {
   await seedMockData();
 }
 
+exitOnDeploymentProblem();
 void main().catch((error: unknown) => {
   logger.error('synthetic_demo_seed_failed', { error });
   process.exitCode = 1;

@@ -1,6 +1,7 @@
 import { resolveDefaultReportDeliveryChannels } from '../modules/adPulse/delivery/reportConfigDefaults';
 import { logger } from '../lib/logger';
 import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import { createHash } from 'node:crypto';
 import { Prisma, type ChangeMarkerType } from '../generated/prisma/client';
 import prisma from '../lib/database';
@@ -1957,5 +1958,6 @@ export async function main(): Promise<void> {
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void main();
 }

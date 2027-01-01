@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import '../config/loadEnv';
+import { exitOnDeploymentProblem } from '../config/deployment';
 import prisma from '../lib/database';
 import { logger } from '../lib/logger';
 import { runWithSchedulerLock, schedulerLockKeys } from '../lib/schedulerLock';
@@ -46,6 +48,7 @@ async function main() {
 }
 
 if (require.main === module) {
+  exitOnDeploymentProblem();
   void main()
     .catch((error) => {
       logger.error('attribution_recomputation_failed', { error });
