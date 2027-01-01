@@ -346,7 +346,7 @@ describe('SettingsPage', () => {
   it('previews and accepts workspace invitations from the settings URL', async () => {
     const user = userEvent.setup();
 
-    renderSettingsPage(['/app/settings?workspaceInvite=invite-token']);
+    renderSettingsPage(['/app/settings#workspaceInvite=invite-token']);
 
     expect(await screen.findByText('Client invited you to Client workspace.')).toBeInTheDocument();
 
@@ -364,7 +364,7 @@ describe('SettingsPage', () => {
     workspaceContextMock.canWrite = false;
     workspaceContextMock.selectedWorkspace = null as any;
 
-    renderSettingsPage(['/app/settings?workspaceInvite=invite-token']);
+    renderSettingsPage(['/app/settings#workspaceInvite=invite-token']);
 
     expect(await screen.findByText('Client invited you to Client workspace.')).toBeInTheDocument();
     expect(adPulseApiMock.getReportConfig).not.toHaveBeenCalled();
@@ -381,7 +381,7 @@ describe('SettingsPage', () => {
   it('shows the accepted invitation once and not again for another workspace', async () => {
     const user = userEvent.setup();
     const page = (
-      <MemoryRouter initialEntries={['/app/settings?workspaceInvite=invite-token']}>
+      <MemoryRouter initialEntries={['/app/settings#workspaceInvite=invite-token']}>
         <SettingsPage />
       </MemoryRouter>
     );
@@ -393,7 +393,7 @@ describe('SettingsPage', () => {
 
     workspaceContextMock.selectedWorkspace = { ...workspaceContextMock.selectedWorkspace, id: 'workspace-3', name: 'Third Workspace' };
     rerender(
-      <MemoryRouter initialEntries={['/app/settings?workspaceInvite=invite-token']}>
+      <MemoryRouter initialEntries={['/app/settings#workspaceInvite=invite-token']}>
         <SettingsPage />
       </MemoryRouter>,
     );
@@ -435,7 +435,7 @@ describe('SettingsPage', () => {
     workspaceContextMock.selectedWorkspace = null as any;
     workspaceContextMock.refreshWorkspaces.mockRejectedValueOnce(new Error('Workspace list failed'));
 
-    renderSettingsPage(['/app/settings?workspaceInvite=invite-token']);
+    renderSettingsPage(['/app/settings#workspaceInvite=invite-token']);
 
     await user.click(await screen.findByRole('button', { name: 'Accept invitation' }));
 

@@ -106,6 +106,12 @@ export interface ServerExtension {
    */
   grantedAccess?(userId: string, workspaceId?: string): Promise<readonly GrantedAccess[]>;
   /**
+   * Throws when somebody must not become a read-only guest of a workspace, for example because this edition gives them a
+   * role that shows less. It is asked when they are invited, and with `userId` when they accept. Both run in the
+   * transaction that stores it, which holds the row of the owner.
+   */
+  assertMayBeGuest?(db: Prisma.TransactionClient, guest: { workspace: WorkspaceRef; email: string; userId?: string }): Promise<void>;
+  /**
    * Sees every request under /api and /r before any route and before the body is parsed. It can only refuse a request,
    * for example in a read-only installation. The checks of the routes still run.
    */

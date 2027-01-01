@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import { workspaceApi } from '../../lib/api';
 import { captureFrontendException } from '../../lib/telemetry';
+import { moveWorkspaceInvitation, removeWorkspaceInvitation } from '../../lib/workspaceInvitationLink';
 import type { WorkspaceInvitationPreview } from '../../lib/types';
 
 export const INVITATION_ACCEPTED_MESSAGE = 'Workspace invitation accepted.';
@@ -14,11 +15,17 @@ export function WorkspaceInvitation({ inviteToken, onAccepted, token }: {
   token: string | null;
 }) {
   const { refreshWorkspaces } = useWorkspace();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [preview, setPreview] = useState<WorkspaceInvitationPreview | null>(null);
   const [isAccepted, setIsAccepted] = useState(false);
   const [isAccepting, setIsAccepting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const moved = moveWorkspaceInvitation(location);
+    if (moved) void navigate(moved, { replace: true });
+  }, [location, navigate]);
 
   useEffect(() => {
     if (!token) return undefined;
@@ -56,9 +63,7 @@ export function WorkspaceInvitation({ inviteToken, onAccepted, token }: {
       }
 
       onAccepted();
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete('workspaceInvite');
-      setSearchParams(nextParams, { replace: true });
+      void navigate(removeWorkspaceInvitation(location), { replace: true });
     } catch (acceptError) {
       captureFrontendException(acceptError, { area: 'settings_workspace_invite_accept' });
       setError(acceptError instanceof Error ? acceptError.message : 'Unable to accept workspace invitation');

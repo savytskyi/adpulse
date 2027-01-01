@@ -97,7 +97,7 @@ describe('RegisterPage', () => {
     authContextMocks.register.mockResolvedValue(undefined);
 
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/register', state: { from: '/app/settings?workspaceInvite=invite-token' } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/register', state: { from: '/app/settings#workspaceInvite=invite-token' } }]}>
         <Routes>
           <Route element={<RegisterPage />} path="/register" />
           <Route element={<div>Invitation settings screen</div>} path="/app/settings" />
@@ -117,7 +117,7 @@ describe('RegisterPage', () => {
     const user = userEvent.setup();
 
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/register', state: { from: '/app/settings?workspaceInvite=invite-token' } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/register', state: { from: '/app/settings#workspaceInvite=invite-token' } }]}>
         <Routes>
           <Route element={<RegisterPage />} path="/register" />
           <Route element={<FromStateEcho />} path="/login" />
@@ -127,7 +127,7 @@ describe('RegisterPage', () => {
 
     await user.click(screen.getByRole('link', { name: 'Sign in' }));
 
-    expect(await screen.findByText('/app/settings?workspaceInvite=invite-token')).toBeInTheDocument();
+    expect(await screen.findByText('/app/settings#workspaceInvite=invite-token')).toBeInTheDocument();
   });
 
   it('shows the auth bootstrap state before rendering the form', () => {

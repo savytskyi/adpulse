@@ -87,9 +87,9 @@ export async function removeWorkspaceMember(req: Request, res: Response): Promis
 }
 
 export async function previewWorkspaceInvitation(req: Request, res: Response): Promise<void> {
-  res.json(await workspaceService.previewInvitation(req.user!, req.params.token));
+  res.json(await workspaceService.previewInvitation(req.user!, req.body.token));
 }
 
 export async function acceptWorkspaceInvitation(req: Request, res: Response): Promise<void> {
-  res.json(await workspaceService.acceptInvitation(req.user!, req.params.token));
+  res.json(await workspaceService.acceptInvitation(req.user!, req.body.token));
 }
