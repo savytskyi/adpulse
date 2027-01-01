@@ -95,8 +95,21 @@ export async function deployWithMigrations({ entry = path.join(backendDir, 'dist
   if (!maintenanceOnly) startApplication(entry);
 }
 
+/**
+ * The start of this repository without an edition. The server refuses hosted mode too, but only after the migrations, and
+ * this build may have been deployed by mistake in place of a commercial edition, on the database of that edition.
+ */
+export async function startCommunity(args: readonly string[]) {
+  dotenv.config({ quiet: true });
+  const { installServerExtension } = await import('../serverExtension');
+  installServerExtension();
+  await deployWithMigrations({ maintenanceOnly: args.includes('--maintenance-only') });
+}
+
 if (require.main === module) {
-  void deployWithMigrations({ maintenanceOnly: process.argv.includes('--maintenance-only') }).catch((error) => {
+  void startCommunity(process.argv).catch((error: unknown) => {
+    // The logger redacts messages. This one names the setting, and the operator needs it.
+    if (error instanceof Error && error.message.startsWith('ADPULSE_DEPLOYMENT')) process.stderr.write(`${error.message}\n`);
     logger.error('deploy_with_migrations_release_maintenance_failed', { error });
     process.exitCode = 1;
   });
