@@ -75,6 +75,7 @@ async function refreshCurrentConnection(snapshot: PlatformCredentialSnapshot, ke
             encryptedAccessToken: tokenEncryptionService.encrypt(refreshed.accessToken),
             encryptedRefreshToken: tokenEncryptionService.encrypt(refreshed.refreshToken),
             tokenExpiresAt: refreshed.expiresAt,
+            ...(refreshed.externalUserId ? { externalUserId: refreshed.externalUserId } : {}),
             metadata: toNullableJson(Object.keys(metadata).length ? metadata : null),
             credentialRevision: { increment: 1 },
             status: 'CONNECTED',

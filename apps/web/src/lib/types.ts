@@ -2618,7 +2618,7 @@ export interface SettingsProfile {
 export interface AccessRevocation {
   provider: string;
   label: string;
-  outcome: 'revoked' | 'shared_grant' | 'manual' | 'failed';
+  outcome: 'revoked' | 'check' | 'manual' | 'failed';
   manualRevocation: string | null;
 }
 

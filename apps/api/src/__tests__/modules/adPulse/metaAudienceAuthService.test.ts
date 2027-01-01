@@ -1,6 +1,7 @@
 const mockPrisma: any = {
   $queryRaw: jest.fn(),
   $transaction: jest.fn(),
+  $executeRaw: jest.fn(),
   socialAudienceAuthConnection: {
     findUnique: jest.fn(),
     findUniqueOrThrow: jest.fn(),

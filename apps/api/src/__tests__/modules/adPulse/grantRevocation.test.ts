@@ -3,14 +3,16 @@ const database = {
   platformConnection: { findMany: jest.fn() },
   socialAudienceAuthConnection: { findMany: jest.fn() },
   organicSocialAuthConnection: { findMany: jest.fn() },
+  connectionInvitationStep: { findMany: jest.fn() },
 };
-jest.mock('../../../lib/database', () => ({ __esModule: true, default: database }));
+const client = { ...database, $executeRaw: jest.fn(), $transaction: jest.fn((work: (tx: unknown) => unknown) => work(client)) };
+jest.mock('../../../lib/database', () => ({ __esModule: true, default: client }));
 jest.mock('../../../lib/logger', () => ({ logger: { warn: jest.fn() } }));
 jest.mock('../../../lib/providerRequests', () => ({ providerAxios: { post: jest.fn(), delete: jest.fn() } }));
 
 import { logger } from '../../../lib/logger';
 import { providerAxios } from '../../../lib/providerRequests';
-import { revokeProviderGrants, type ProviderGrant } from '../../../modules/adPulse/lifecycle/grantRevocation';
+import { endProviderGrants, revokeProviderGrants, type ProviderGrant } from '../../../modules/adPulse/lifecycle/grantRevocation';
 import { tokenEncryptionService } from '../../../lib/tokenEncryption';
 
 const http = jest.mocked(providerAxios);
@@ -34,7 +36,8 @@ beforeEach(() => {
   http.delete.mockResolvedValue({ data: { success: true } } as never);
 });
 
-const outcome = async (value: ProviderGrant) => (await revokeProviderGrants([value]))[0]!;
+const end = async (value: ProviderGrant) => (await endProviderGrants([value]))[0]!;
+const answer = async (value: ProviderGrant) => (await revokeProviderGrants([value]))[0]!;
 
 it.each([
   ['google', 'google:111', 'https://oauth2.googleapis.com/revoke', 'refresh-token'],
@@ -42,41 +45,77 @@ it.each([
   ['x', 'x:organic', 'https://api.x.com/2/oauth2/revoke', 'refresh-token'],
   ['reddit', 'reddit:ads', 'https://www.reddit.com/api/v1/revoke_token', 'refresh-token'],
 ])('revokes the refresh token of %s', async (provider, appId, url, token) => {
-  expect(await outcome(grant(provider, appId))).toMatchObject({ provider, outcome: 'revoked', manualRevocation: null });
+  expect(await end(grant(provider, appId))).toBe('revoked');
   expect(http.post).toHaveBeenCalledWith(url, expect.any(String), expect.objectContaining({ timeout: 5_000 }));
   expect(new URLSearchParams(http.post.mock.calls[0]![1] as string).get('token')).toBe(token);
 });
 
 it('removes the app permissions at Meta without a token in the URL', async () => {
-  expect(await outcome(grant('meta', 'meta:app'))).toMatchObject({ outcome: 'revoked' });
+  expect(await end(grant('meta', 'meta:app'))).toBe('revoked');
   expect(http.delete.mock.calls[0]![0]).toMatch(/\/ext-1\/permissions$/);
   expect(http.delete.mock.calls[0]![0]).not.toContain('token');
 });
 
 it('reads the Slack answer, because Slack reports a failure with status 200', async () => {
   http.post.mockResolvedValueOnce({ data: { ok: false, error: 'ratelimited' } } as never);
-  expect(await outcome(grant('slack', 'slack'))).toMatchObject({ outcome: 'failed' });
+  expect(await end(grant('slack', 'slack'))).toBe('failed');
   http.post.mockResolvedValueOnce({ data: { ok: false, error: 'token_revoked' } } as never);
-  expect(await outcome(grant('slack', 'slack'))).toMatchObject({ outcome: 'revoked' });
+  expect(await end(grant('slack', 'slack'))).toBe('revoked');
 });
 
 it.each([['linkedin', 'linkedin'], ['tiktok', 'tiktok'], ['threads', 'threads:organic']])('tells the person how to revoke %s by hand', async (provider, appId) => {
-  expect(await outcome(grant(provider, appId))).toMatchObject({ outcome: 'manual', manualRevocation: expect.any(String) });
+  expect(await answer(grant(provider, appId))).toMatchObject({ outcome: 'manual', manualRevocation: expect.any(String) });
   expect(http.post).not.toHaveBeenCalled();
 });
 
 it('counts a token that is already invalid as revoked, and any other refusal as failed', async () => {
   http.post.mockRejectedValueOnce(failure(400, { error: 'invalid_token' }));
-  expect(await outcome(grant('google', 'google:111'))).toMatchObject({ outcome: 'revoked' });
+  expect(await end(grant('google', 'google:111'))).toBe('revoked');
   http.post.mockRejectedValueOnce(failure(500, null));
-  expect(await outcome(grant('google', 'google:111'))).toMatchObject({ outcome: 'failed', manualRevocation: expect.any(String) });
+  expect(await end(grant('google', 'google:111'))).toBe('failed');
   expect(JSON.stringify(jest.mocked(logger.warn).mock.calls)).not.toMatch(/access-token|refresh-token/);
 });
 
 it('does not break another live connection of the same person, and fails closed without that list', async () => {
   database.platformConnection.findMany.mockResolvedValue([{ userId: 'u2', externalUserId: 'ext-1', encryptedAccessToken: 'x', encryptedRefreshToken: null, platform: 'META', adAccounts: [] }]);
-  expect(await outcome(grant('meta', 'meta:app'))).toMatchObject({ outcome: 'shared_grant' });
+  expect(await end(grant('meta', 'meta:app'))).toBe('kept');
   database.platformConnection.findMany.mockRejectedValue(new Error('database'));
-  expect(await outcome(grant('meta', 'meta:app'))).toMatchObject({ outcome: 'failed' });
+  expect(await end(grant('meta', 'meta:app'))).toBe('failed');
   expect(http.delete).not.toHaveBeenCalled();
+});
+
+it('gives the same answer whether another connection needs the authorization or not', async () => {
+  const alone = [await answer(grant('meta', 'meta:app')), await answer(grant('google', 'google:111'))];
+  database.platformConnection.findMany.mockResolvedValue(['META', 'GOOGLE'].map((platform) => (
+    { userId: 'u1', externalUserId: null, encryptedAccessToken: 'x', encryptedRefreshToken: null, platform, adAccounts: [] })));
+  expect([await answer(grant('meta', 'meta:app')), await answer(grant('google', 'google:111'))]).toEqual(alone);
+  expect(alone).toEqual(['meta', 'google'].map((provider) => expect.objectContaining({ provider, outcome: 'check', manualRevocation: expect.any(String) })));
+  expect(await answer(grant('x', 'x:organic'))).toMatchObject({ provider: 'x', outcome: 'revoked', manualRevocation: null });
+});
+
+describe('a permission at Meta', () => {
+  const live = (row: object) => database.platformConnection.findMany.mockResolvedValue([
+    { userId: 'u2', externalUserId: null, encryptedAccessToken: 'x', encryptedRefreshToken: null, platform: 'META', adAccounts: [], ...row },
+  ]);
+
+  it('stays while it is not known whose another connection is', async () => {
+    live({});
+    expect(await end(grant('meta_pages', 'meta:app'))).toBe('kept');
+    expect(http.delete).not.toHaveBeenCalled();
+  });
+
+  it('ends when the other connection is of somebody else, also of the same AdPulse user', async () => {
+    live({ userId: 'u1', externalUserId: 'ext-2' });
+    expect(await end(grant('meta_pages', 'meta:app'))).toBe('revoked');
+  });
+
+  it('stays while a sign-in of an invitation cannot be read', async () => {
+    database.connectionInvitationStep.findMany.mockResolvedValue([{ connector: 'meta', encryptedAuthorization: 'unreadable' }]);
+    expect(await end(grant('meta_pages', 'meta:app'))).toBe('kept');
+  });
+
+  it('is not ended when nobody knows whose it was', async () => {
+    expect(await end(grant('meta', 'meta:app', { externalUserId: null }))).toBe('manual');
+    expect(http.delete).not.toHaveBeenCalled();
+  });
 });

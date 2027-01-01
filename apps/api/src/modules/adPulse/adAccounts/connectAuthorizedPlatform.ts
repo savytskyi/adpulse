@@ -1,4 +1,5 @@
 import { BadRequestError, ConflictError } from '../../../middleware/errorHandler';
+import { holdMetaGrant } from '../lifecycle/grantRevocation';
 import { platformSlugToDb } from '../types';
 import { type AdPulseTenantScope, resolveTenantWorkspaceScope, tenantCreate } from '../workspace/workspaceTenant';
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
@@ -30,6 +31,7 @@ export async function connectAuthorizedPlatform(
     const where = { workspaceId_platform: { workspaceId: resolvedScope.workspaceId, platform: platformSlugToDb[platform] } };
     if ((await tx.platformConnection.findUnique({ where }))?.status === 'CONNECTED') throw new ConflictError('This platform is already connected');
     await confirm(tx);
+    if (platform === 'meta') await holdMetaGrant(tx, 'ads', credentials.externalUserId);
     const data = { ...credentials, metadata: toNullableJson(metadata), lastSyncedAt: new Date(), importsSelectedOnly: true, importedAccountIds };
     const saved = await tx.platformConnection.upsert({
       where,

@@ -4,7 +4,7 @@ export const findOpenAccess = (revocations: AccessRevocation[] | undefined) => (
 
 const reasons: Record<AccessRevocation['outcome'], string> = {
   revoked: 'Access was removed.',
-  shared_grant: 'Another connection still uses the same authorization, so it stays active at the provider.',
+  check: 'This provider ends everything that the same person connected to AdPulse together, and AdPulse asks for that only when nothing else needs it. If AdPulse is still listed there, remove it only when nobody needs it any more.',
   manual: 'AdPulse cannot remove the authorization at the provider for you.',
   failed: 'The provider did not confirm that the authorization ended.',
 };

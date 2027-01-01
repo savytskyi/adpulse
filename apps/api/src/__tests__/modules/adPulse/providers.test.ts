@@ -470,6 +470,7 @@ describe('ad pulse providers', () => {
     mockedAxios.get
       .mockResolvedValueOnce({ data: { access_token: 'meta-short-access', expires_in: 3600 } } as any)
       .mockResolvedValueOnce({ data: { access_token: 'meta-long-access', expires_in: 5184000 } } as any)
+      .mockResolvedValueOnce({ data: { id: 'person-1' } } as any)
       .mockResolvedValueOnce({ data: { data: [{ id: '111', name: 'Meta Main', currency: 'EUR', timezone_name: 'UTC' }] } } as any)
       .mockResolvedValueOnce({
         data: {
@@ -499,7 +500,8 @@ describe('ad pulse providers', () => {
 
     const provider = new MetaAdsProvider();
     const connection = await provider.connect({ code: 'code', redirectUri: 'https://app.example.com' });
-    expect(connection.accessToken).toBe('meta-long-access');
+    expect(connection).toMatchObject({ accessToken: 'meta-long-access', externalUserId: 'person-1' });
+    expect(mockedAxios.get).toHaveBeenNthCalledWith(3, 'https://graph.facebook.com/v25.0/me', expect.objectContaining({ params: { access_token: 'meta-long-access', fields: 'id' } }));
     expect(mockedAxios.get).toHaveBeenNthCalledWith(2, 'https://graph.facebook.com/v25.0/oauth/access_token', expect.objectContaining({
       params: expect.objectContaining({
         grant_type: 'fb_exchange_token',
@@ -524,6 +526,27 @@ describe('ad pulse providers', () => {
     await expect(provider.fetchCampaignInsights(context, { accountId: '111', accountName: 'Meta Main' }, { start: '2026-04-10', end: '2026-04-10' })).resolves.toEqual([
       expect.objectContaining({ campaignId: 'camp-1', status: 'PAUSED', conversions: 8, revenue: 520, roas: 4.33 }),
     ]);
+  });
+
+  it('does not connect Meta Ads without the id of the person, and adds a missing one with a refresh', async () => {
+    process.env.AD_PULSE_META_APP_ID = 'meta-app';
+    process.env.AD_PULSE_META_APP_SECRET = 'meta-secret';
+    const token = { data: { access_token: 'meta-long-access', expires_in: 5184000 } } as any;
+    const provider = new MetaAdsProvider();
+    mockedAxios.get.mockResolvedValueOnce(token).mockResolvedValueOnce(token).mockResolvedValueOnce({ data: {} } as any);
+    await expect(provider.connect({ code: 'code', redirectUri: 'https://app.example.com' })).rejects.toThrow('identifier');
+
+    const context = { userId: 'user-1', platform: 'meta' as const, connectionId: 'conn-1', accessToken: 'old', refreshToken: null, expiresAt: new Date(), metadata: null };
+    mockedAxios.get.mockResolvedValueOnce(token).mockResolvedValueOnce({ data: { id: 'person-1' } } as any);
+    await expect(provider.refreshToken(context)).resolves.toMatchObject({ accessToken: 'meta-long-access', externalUserId: 'person-1' });
+    mockedAxios.get.mockResolvedValueOnce(token).mockResolvedValueOnce({ data: {} } as any);
+    const refreshed = await provider.refreshToken(context);
+    expect(refreshed).toMatchObject({ accessToken: 'meta-long-access' });
+    expect(refreshed.externalUserId).toBeUndefined();
+    mockedAxios.get.mockClear();
+    mockedAxios.get.mockResolvedValueOnce(token);
+    await provider.refreshToken({ ...context, externalUserId: 'person-1' });
+    expect(mockedAxios.get).toHaveBeenCalledTimes(1);
   });
 
   it('keeps Meta reporting usable when optional campaign status lookup is denied', async () => {

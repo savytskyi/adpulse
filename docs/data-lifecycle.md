@@ -22,9 +22,16 @@ The ledger row holds an internal ID, the reason and dates. It holds no name, ema
 | Outcome | Meaning |
 | --- | --- |
 | `revoked` | The provider confirmed it, or said that the token was already invalid. |
-| `shared_grant` | Another live connection uses the same authorization. Google ends the authorization of a whole Cloud project, so YouTube and Google Ads need **separate projects** if you want to revoke one alone. |
+| `check` | Meta, Google, Slack and Discord end everything of one person, project or team together. AdPulse asks for that only when nothing else needs it, and the answer does not say whether something does, because that can be a connection of somebody else. |
 | `manual` | LinkedIn, TikTok and Threads have no revocation endpoint that we could verify. |
 | `failed` | No confirmation. The local copy is deleted anyway. |
+
+### One authorization for several connections
+
+- **Meta** ends everything that one person gave one app, in every workspace. AdPulse stores the ID that the app sees for the person who signed in, and asks Meta only when no other connection and no unfinished invitation of that person is left. One whose person is unknown counts as needed. That applies to Meta Ads connections from before the ID was stored: the next refresh of the token adds it, within about 60 days, and an expired token does not count.
+- **Google** ends the authorization of a whole Cloud project, so YouTube and Google Ads need **separate projects** if you want to revoke one alone. Google does not tell AdPulse who signed in. AdPulse compares the AdPulse user and the connected accounts instead.
+
+A sign-in that was made before a revocation and is stored after it does not work any more. The first import says so, and the connection asks to sign in again.
 
 ## Rules per provider
 

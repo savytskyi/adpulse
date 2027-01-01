@@ -18,8 +18,11 @@ const REVOKE_TIMEOUT_MS = 5_000;
 export type RevocationOutcome =
   /** The provider confirmed it, or said that the token was already invalid. */
   | 'revoked'
-  /** Another live connection uses the same authorization, and the provider can only end all of them together. */
-  | 'shared_grant'
+  /**
+   * The provider ends everything of one person or project together. AdPulse asks for that when nothing else needs it, and
+   * never says whether something does, because the other connection can belong to somebody else.
+   */
+  | 'check'
   /** The provider has no endpoint for it, or we could not verify one. */
   | 'manual'
   | 'failed';
@@ -67,6 +70,29 @@ const audienceApps: Record<string, { provider: string; appId: () => string }> = 
   discord: { provider: 'discord', appId: () => 'discord' },
 };
 
+/** Meta ends everything that one person gave one app, in every workspace. So it has to be certain that nobody needs it. */
+const isMeta = (appId: string) => appId.startsWith('meta:');
+
+/**
+ * Sign-ins of an invitation that wait for a choice of accounts. They belong to no connection yet, and a revocation would
+ * end them as well. One that cannot be read counts as a sign-in of an unknown person.
+ */
+async function readUnfinishedMetaSignIns(client: Client): Promise<ProviderGrant[]> {
+  const steps = await client.connectionInvitationStep.findMany({
+    where: { connector: { in: ['meta', 'instagram', 'facebook_page'] }, encryptedAuthorization: { not: null }, authorizationExpiresAt: { gt: new Date() } },
+    select: { connector: true, encryptedAuthorization: true },
+  });
+  return steps.map(({ connector, encryptedAuthorization }) => {
+    let externalUserId: string | null = null;
+    try {
+      const held = JSON.parse(tokenEncryptionService.decrypt(encryptedAuthorization)!) as { externalUserId?: string | null; credentials?: { externalUserId?: string | null } };
+      externalUserId = held.externalUserId ?? held.credentials?.externalUserId ?? null;
+    } catch { /* Unknown, see above. */ }
+    const app = connector === 'meta' ? adPlatformApps.META! : audienceApps.meta!;
+    return { provider: app.provider, appId: app.appId(), userId: '', externalUserId, accountIds: [], encryptedAccessToken: null, encryptedRefreshToken: null };
+  });
+}
+
 /**
  * Reads the live authorizations. Call it in the transaction that clears them, so that the tokens for the revocation
  * are the ones that were removed.
@@ -80,16 +106,21 @@ export async function readProviderGrants(
     { userId: { in: sameAs.map(({ userId }) => userId) } },
     { externalUserId: { in: sameAs.flatMap(({ externalUserId }) => externalUserId || []) } },
   ];
+  const asksMeta = sameAs.some(({ appId }) => isMeta(appId));
+  // Connections from before the identity was stored. The next refresh of a token adds it, and an expired one is over.
+  const unknownAds = asksMeta ? [{ platform: 'META' as const, externalUserId: null, OR: [{ tokenExpiresAt: null }, { tokenExpiresAt: { gt: new Date() } }] }] : [];
+  // A Page token can outlive the sign-in that it came from, so here the date proves nothing.
+  const unknownAudiences = asksMeta ? [{ provider: { in: ['meta', 'meta_messaging', 'whatsapp_messaging'] }, externalUserId: null }] : [];
   const accounts = { some: { externalAccountId: { in: sameAs.flatMap(({ accountIds }) => accountIds) } } };
   const scope = 'sameAs' in filter ? null : { workspaceId: filter.workspaceId };
   const hasToken = { OR: [{ encryptedAccessToken: { not: null } }, { encryptedRefreshToken: { not: null } }] };
   const token = { userId: true, externalUserId: true, encryptedAccessToken: true, encryptedRefreshToken: true } as const;
   const platforms = await client.platformConnection.findMany({
-    where: { AND: [hasToken, scope || { OR: [...people, { adAccounts: accounts }] }] },
+    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAds, { adAccounts: accounts }] }] },
     select: { ...token, platform: true, adAccounts: { select: { externalAccountId: true } } },
   });
   const audiences = await client.socialAudienceAuthConnection.findMany({
-    where: { AND: [hasToken, scope || { OR: [...people, { socialAudienceConnections: accounts }] }] },
+    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAudiences, { socialAudienceConnections: accounts }] }] },
     select: { ...token, provider: true, socialAudienceConnections: { select: { externalAccountId: true } } },
   });
   const organic = await client.organicSocialAuthConnection.findMany({
@@ -108,6 +139,7 @@ export async function readProviderGrants(
       }] : [];
     }),
     ...organic.map(({ provider, ...grant }) => ({ ...grant, provider, appId: `${provider}:organic`, accountIds: [] })),
+    ...(asksMeta ? await readUnfinishedMetaSignIns(client) : []),
   ];
   return 'provider' in filter && filter.provider ? grants.filter(({ provider }) => provider === filter.provider) : grants;
 }
@@ -115,9 +147,10 @@ export async function readProviderGrants(
 /** Providers whose revocation ends every connection of the same person or team with the same app. */
 const endsWholeGrant = (appId: string) => /^(meta|google|slack|discord)(:|$)/.test(appId);
 
-function isSameGrant(grant: ProviderGrant, other: ProviderGrant) {
+function mayBeSameGrant(grant: ProviderGrant, other: ProviderGrant) {
   if (grant.appId !== other.appId) return false;
   if (grant.externalUserId && other.externalUserId) return grant.externalUserId === other.externalUserId;
+  if (isMeta(grant.appId)) return true;
   // Google does not tell us who signed in. The same AdPulse user or a common account is treated as the same person.
   return grant.userId === other.userId || grant.accountIds.some((id) => other.accountIds.includes(id));
 }
@@ -176,8 +209,11 @@ function isAlreadyInvalid(error: unknown) {
   return Boolean(body?.error && typeof body.error === 'object' && (body.error as { code?: unknown }).code === 190);
 }
 
-async function revokeGrant(grant: ProviderGrant, live: ProviderGrant[]): Promise<RevocationOutcome> {
-  if (endsWholeGrant(grant.appId) && live.some((other) => isSameGrant(grant, other))) return 'shared_grant';
+/** What really happened. Only tests and this module see `kept`. */
+type GrantEnd = Exclude<RevocationOutcome, 'check'> | 'kept';
+
+async function revokeGrant(grant: ProviderGrant, live: ProviderGrant[]): Promise<GrantEnd> {
+  if (endsWholeGrant(grant.appId) && live.some((other) => mayBeSameGrant(grant, other))) return 'kept';
   try {
     const access = tokenEncryptionService.decrypt(grant.encryptedAccessToken);
     const refresh = tokenEncryptionService.decrypt(grant.encryptedRefreshToken);
@@ -194,21 +230,58 @@ async function revokeGrant(grant: ProviderGrant, live: ProviderGrant[]): Promise
 }
 
 /**
+ * Everything that stores a sign-in with Meta calls this first, in the same transaction. It waits for a revocation that
+ * runs for this person, and the next one sees the new connection. A sign-in from before a revocation is dead by then, and
+ * the first import says that the person has to sign in again.
+ */
+export async function holdMetaGrant(tx: Prisma.TransactionClient, provider: keyof typeof metaAppIds, externalUserId: string | null | undefined) {
+  if (externalUserId) await lockMetaGrant(tx, `meta:${metaAppIds[provider]!()}`, externalUserId);
+}
+
+const lockMetaGrant = (tx: Prisma.TransactionClient, appId: string, externalUserId: string) => (
+  tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`adpulse.grant:${appId}:${externalUserId}`}, 0))`);
+
+/** Looks for other users of the authorization and ends it. With Meta nobody can store a new connection in between. */
+async function endGrant(grant: ProviderGrant, grants: ProviderGrant[]): Promise<GrantEnd> {
+  try {
+    if (!isMeta(grant.appId) || !grant.externalUserId) return await revokeGrant(grant, await readProviderGrants(prisma, { sameAs: grants }));
+    return await prisma.$transaction(async (tx) => {
+      await lockMetaGrant(tx, grant.appId, grant.externalUserId!);
+      return revokeGrant(grant, await readProviderGrants(tx, { sameAs: [grant] }));
+    }, { maxWait: 10_000, timeout: 4 * REVOKE_TIMEOUT_MS });
+  } catch (error) {
+    // Without the list we cannot rule out that somebody else depends on the authorization.
+    logger.warn('provider_grant_lookup_failed', { provider: grant.provider, error });
+    return 'failed';
+  }
+}
+
+/** The true outcomes, in the order of the grants. Nobody outside the server may see them. */
+export async function endProviderGrants(grants: ProviderGrant[]): Promise<GrantEnd[]> {
+  // The grants of one person wait for each other anyway. Together they need one connection to the database.
+  const queues: ProviderGrant[][] = [];
+  for (const grant of grants) {
+    const queue = isMeta(grant.appId) && grant.externalUserId
+      ? queues.find(([other]) => other!.appId === grant.appId && other!.externalUserId === grant.externalUserId) : undefined;
+    if (queue) queue.push(grant); else queues.push([grant]);
+  }
+  const ends = new Map<ProviderGrant, GrantEnd>();
+  await mapWithConcurrency(queues, 6, async (queue) => {
+    for (const grant of queue) ends.set(grant, await endGrant(grant, grants));
+  });
+  return grants.map((grant) => ends.get(grant)!);
+}
+
+/**
  * Ends authorizations at the providers. Call it after the local copies are cleared and committed: whatever happens here,
  * AdPulse can no longer use them. It never throws.
  */
 export async function revokeProviderGrants(grants: ProviderGrant[]): Promise<RevocationResult[]> {
-  if (!grants.length) return [];
-  let live: ProviderGrant[] | null = null;
-  try {
-    live = await readProviderGrants(prisma, { sameAs: grants });
-  } catch (error) {
-    logger.warn('provider_grant_lookup_failed', { error });
-  }
-  return mapWithConcurrency(grants, 6, async (grant) => {
+  const ends = await endProviderGrants(grants);
+  return grants.map((grant, index) => {
     const policy = findProviderPolicy(grant.provider);
-    // Without the list we cannot rule out that somebody else depends on the authorization.
-    const outcome = live ? await revokeGrant(grant, live) : 'failed';
+    const end = ends[index]!;
+    const outcome = end === 'kept' || (end === 'revoked' && endsWholeGrant(grant.appId)) ? 'check' : end;
     return {
       provider: grant.provider,
       label: policy?.label || grant.provider,

@@ -9,6 +9,7 @@ import { resolveMetaGraphVersion } from '../providers/metaGraphVersion';
 import { ProviderConfigurationError } from '../providers';
 import { assertActiveWorkspaceSubscription } from '../workspace/subscriptionAccess';
 import { assertAllowedRedirectUri, getIntegrationsPageUrl, getPublicBaseUrl } from '../providers/oauthUrls';
+import { holdMetaGrant } from '../lifecycle/grantRevocation';
 import { markAuthReconnectRequired } from '../socialAudience/connectionGuards';
 import { TokenEncryptionService } from '../../../lib/tokenEncryption';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
@@ -483,34 +484,37 @@ export class MetaMessagingAuthService {
       delete nextMetadata.pendingState;
       delete nextMetadata.requestedProvider;
 
-      await prisma.socialAudienceAuthConnection.upsert({
-        where: {
-          workspaceId_provider: {
+      await prisma.$transaction(async (tx) => {
+        await holdMetaGrant(tx, 'meta_messaging', profile.externalUserId);
+        return tx.socialAudienceAuthConnection.upsert({
+          where: {
+            workspaceId_provider: {
+              workspaceId,
+              provider: META_MESSAGING_AUTH_PROVIDER,
+            },
+          },
+          update: {
+            externalUserId: profile.externalUserId,
+            encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
+            encryptedRefreshToken: null,
+            tokenExpiresAt: longLivedToken.expiresAt,
+            status: 'CONNECTED',
+            reconnectRequiredAt: null,
+            metadata: nextMetadata as Prisma.InputJsonValue,
+          },
+          create: {
+            userId,
             workspaceId,
             provider: META_MESSAGING_AUTH_PROVIDER,
+            externalUserId: profile.externalUserId,
+            encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
+            encryptedRefreshToken: null,
+            tokenExpiresAt: longLivedToken.expiresAt,
+            status: 'CONNECTED',
+            metadata: nextMetadata as Prisma.InputJsonValue,
           },
-        },
-        update: {
-          externalUserId: profile.externalUserId,
-          encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
-          encryptedRefreshToken: null,
-          tokenExpiresAt: longLivedToken.expiresAt,
-          status: 'CONNECTED',
-          reconnectRequiredAt: null,
-          metadata: nextMetadata as Prisma.InputJsonValue,
-        },
-        create: {
-          userId,
-          workspaceId,
-          provider: META_MESSAGING_AUTH_PROVIDER,
-          externalUserId: profile.externalUserId,
-          encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
-          encryptedRefreshToken: null,
-          tokenExpiresAt: longLivedToken.expiresAt,
-          status: 'CONNECTED',
-          metadata: nextMetadata as Prisma.InputJsonValue,
-        },
-      });
+        });
+      }, { timeout: 30_000 });
 
       logger.info('meta_messaging_oauth_complete_succeeded', {
         userId,

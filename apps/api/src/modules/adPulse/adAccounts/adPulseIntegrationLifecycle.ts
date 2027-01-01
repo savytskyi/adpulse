@@ -33,6 +33,7 @@ import { type AdPulseTenantScope, type AdPulseWorkspaceScope, getTenantUserId, r
 
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
 import { buildPlatformCredentials } from './platformAuthorization';
+import { holdMetaGrant } from '../lifecycle/grantRevocation';
 import { disconnectProviderAccess } from '../lifecycle/providerDisconnect';
 import { markPlatformReconnectRequired } from './platformCredentialRefresh';
 
@@ -320,6 +321,7 @@ export async function completePlatformConnection(
     if (!current || readMetadata(current.metadata)?.pendingConnectionAttempt !== attempt) {
       throw new BadRequestError('The connection changed while authorization was in progress. Start again.');
     }
+    if (platform === 'meta') await holdMetaGrant(tx, 'ads', credentials.externalUserId);
 
     const saved = await tx.platformConnection.update({
       where: { id: current.id },

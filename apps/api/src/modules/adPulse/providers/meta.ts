@@ -458,7 +458,6 @@ export class MetaAdsProvider extends BaseAdsProvider {
           accessToken: null,
           refreshToken: null,
           expiresAt: shortLivedExpiresAt,
-          externalUserId: response.data?.user_id || undefined,
           metadata: { source: 'live' },
           mode: 'live',
         };
@@ -470,7 +469,7 @@ export class MetaAdsProvider extends BaseAdsProvider {
         accessToken: longLived.accessToken,
         refreshToken: longLived.refreshToken,
         expiresAt: longLived.expiresAt,
-        externalUserId: response.data?.user_id || undefined,
+        externalUserId: await this.fetchUserId(longLived.accessToken),
         metadata: longLived.metadata,
         mode: 'live',
       };
@@ -481,6 +480,12 @@ export class MetaAdsProvider extends BaseAdsProvider {
       throwIfReconnectRequired(error);
       throw error;
     }
+  }
+
+  /** Only the id, which is different in every app. Without it nobody could tell whose permission a disconnect would end. */
+  private async fetchUserId(accessToken: string | null): Promise<string> {
+    const response = await withRetry(() => axios.get(`${this.graphBaseUrl}/me`, { params: { access_token: accessToken, fields: 'id' } }));
+    return requireProviderId(response.data?.id);
   }
 
   async refreshToken(connection: ProviderConnectionContext): Promise<ProviderRefreshResult> {
@@ -497,10 +502,16 @@ export class MetaAdsProvider extends BaseAdsProvider {
     }
 
     try {
-      return {
-        ...await this.exchangeForLongLivedToken(connection.accessToken, connection.expiresAt),
-        metadata: connection.metadata,
-      };
+      const refreshed = await this.exchangeForLongLivedToken(connection.accessToken, connection.expiresAt);
+      let externalUserId: string | undefined;
+      if (!connection.externalUserId) {
+        // For connections from before the id was stored. The import does not need it, so it can wait for the next refresh.
+        externalUserId = await this.fetchUserId(refreshed.accessToken).catch((error: unknown) => {
+          logger.warn('meta_identity_lookup_failed', { connectionId: connection.connectionId, error });
+          return undefined;
+        });
+      }
+      return { ...refreshed, externalUserId, metadata: connection.metadata };
     } catch (error) {
       logger.warn('meta_token_refresh_failed', {
         connectionId: connection.connectionId,

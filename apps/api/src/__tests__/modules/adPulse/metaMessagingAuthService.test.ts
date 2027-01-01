@@ -20,7 +20,7 @@ const mockLogger = {
 
 jest.mock('../../../lib/database', () => ({
   __esModule: true,
-  default: mockPrisma,
+  default: Object.assign(mockPrisma, { $executeRaw: jest.fn(), $transaction: (work: (tx: unknown) => unknown) => work(mockPrisma) }),
 }));
 
 jest.mock('../../../lib/logger', () => ({

@@ -44,7 +44,8 @@ describe('WorkspaceDataPanel', () => {
   it('deletes the workspace only after its exact name, and lists the access that is still open', async () => {
     const user = userEvent.setup();
     api.deleteWorkspace.mockResolvedValue({ revocations: [
-      { provider: 'google', label: 'Google Ads', outcome: 'revoked', manualRevocation: null },
+      { provider: 'reddit', label: 'Reddit Ads', outcome: 'revoked', manualRevocation: null },
+      { provider: 'meta', label: 'Meta Ads', outcome: 'check', manualRevocation: 'Open Business integrations.' },
       { provider: 'linkedin', label: 'LinkedIn', outcome: 'manual', manualRevocation: 'Open Permitted services.' },
     ] });
     render(show());
@@ -57,7 +58,8 @@ describe('WorkspaceDataPanel', () => {
 
     const notice = await screen.findByRole('status');
     expect(within(notice).getByText(/Open Permitted services/)).toBeInTheDocument();
-    expect(notice).not.toHaveTextContent('Google Ads');
+    expect(notice).toHaveTextContent(/Meta Ads:.*only when nobody needs it any more\. Open Business integrations/);
+    expect(notice).not.toHaveTextContent('Reddit Ads');
     expect(api.deleteWorkspace).toHaveBeenCalledWith('t', 'w1', { name: 'Shop', password: 'secret' });
     expect(onDeleted).toHaveBeenCalledTimes(1);
   });

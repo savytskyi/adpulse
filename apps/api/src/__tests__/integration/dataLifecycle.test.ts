@@ -194,8 +194,8 @@ describe('deleting a workspace', () => {
     ]) expect(rows).toEqual([{ workspaceId: 'two' }]);
     await request(app).get('/api/workspaces/current/data').set(await auth(owner, 'one')).expect(403);
     const outcomes = Object.fromEntries(response.body.revocations.map((row: { provider: string; outcome: string }) => [row.provider, row.outcome]));
+    expect(outcomes).toEqual({ meta: 'check', google: 'check', linkedin: 'manual', youtube: 'check', x: 'revoked' });
     // The second workspace of the same person uses the same Google project, so that authorization must stay.
-    expect(outcomes).toEqual({ meta: 'revoked', google: 'shared_grant', linkedin: 'manual', youtube: 'shared_grant', x: 'revoked' });
     expect(revokedTokens()).toEqual(['refresh-one']);
     expect(remove.mock.calls[0][0]).toMatch(/\/fb-one\/permissions$/);
     expect(JSON.stringify(response.body)).not.toMatch(/refresh-|access-/);

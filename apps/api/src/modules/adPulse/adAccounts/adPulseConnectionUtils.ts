@@ -79,7 +79,7 @@ function buildAdAccountMetadata(account: { currency?: string | null; timezone?: 
 
 export type PlatformCredentialSnapshot = Pick<PlatformConnection,
   'id' | 'userId' | 'workspaceId' | 'platform' | 'status' | 'encryptedAccessToken' |
-  'encryptedRefreshToken' | 'tokenExpiresAt' | 'credentialRevision'> & { metadata: unknown };
+  'encryptedRefreshToken' | 'tokenExpiresAt' | 'credentialRevision'> & { metadata: unknown; externalUserId?: string | null };
 
 export function buildConnectionContext(connection: PlatformCredentialSnapshot): ProviderConnectionContext & { credentialRevision: number } {
   return {
@@ -91,6 +91,7 @@ export function buildConnectionContext(connection: PlatformCredentialSnapshot): 
     refreshToken: tokenEncryptionService.decrypt(connection.encryptedRefreshToken),
     expiresAt: connection.tokenExpiresAt,
     metadata: readMetadata(connection.metadata),
+    externalUserId: connection.externalUserId,
   };
 }
 

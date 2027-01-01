@@ -182,6 +182,7 @@ export interface ProviderConnectionContext {
   refreshToken: string | null;
   expiresAt: Date | null;
   metadata: Record<string, unknown> | null;
+  externalUserId?: string | null;
 }
 
 export interface ProviderConnectInput {
@@ -199,6 +200,8 @@ export interface ProviderConnectResult {
 }
 
 export interface ProviderRefreshResult {
+  /** Set only when the connection did not know it before. */
+  externalUserId?: string;
   accessToken: string | null;
   refreshToken: string | null;
   expiresAt: Date | null;

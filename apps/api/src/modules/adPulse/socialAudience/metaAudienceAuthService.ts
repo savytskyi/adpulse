@@ -10,7 +10,7 @@ import { TokenEncryptionService } from '../../../lib/tokenEncryption';
 import type { AdPulseTenantScope } from '../workspace/workspaceTenant';
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
 import type { AuthorizedAccount, ConfirmChoice } from '../adAccounts/platformAuthorization';
-import { revokeProviderGrants } from '../lifecycle/grantRevocation';
+import { holdMetaGrant, revokeProviderGrants } from '../lifecycle/grantRevocation';
 import { socialAudienceProviderSlugToDb } from '../socialAudienceTypes';
 import { assertAllowedRedirectUri, getIntegrationsPageUrl, getPublicBaseUrl } from '../providers/oauthUrls';
 import { metaAudienceAuthScopes } from './authScopes';
@@ -404,6 +404,7 @@ export class MetaAudienceAuthService {
       if (sources.some((source) => source.provider !== dbProvider)) throw new ConflictError('This workspace already uses another Meta sign-in');
       if (current?.status === 'CONNECTED' && sources.length > 0 && sources.every(({ status }) => status === 'CONNECTED')) throw new ConflictError('This provider is already connected');
       await confirm(tx);
+      await holdMetaGrant(tx, 'meta', signIn.externalUserId);
       const importsSelectedOnly = { [provider]: [...new Set(accountIds)] };
       const data = {
         externalUserId: signIn.externalUserId, encryptedAccessToken: this.tokenEncryptionService.encrypt(signIn.accessToken), encryptedRefreshToken: null,
@@ -454,43 +455,46 @@ export class MetaAudienceAuthService {
       // Whoever works in the workspace signed in, so the limit of this provider is over. The one of the other provider stays.
       const { [provider]: _ended, ...importsSelectedOnly } = readImportLimits(metadata);
       const { importsSelectedOnly: _previousLimits, ...metadataWithoutChoice } = metadata;
-      const upsertedAuthConnection = await prisma.socialAudienceAuthConnection.upsert({
-        where: {
-          workspaceId_provider: {
+      const upsertedAuthConnection = await prisma.$transaction(async (tx) => {
+        await holdMetaGrant(tx, 'meta', profile.externalUserId);
+        return tx.socialAudienceAuthConnection.upsert({
+          where: {
+            workspaceId_provider: {
+              workspaceId,
+              provider: META_AUTH_PROVIDER,
+            },
+          },
+          update: {
+            externalUserId: profile.externalUserId,
+            encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
+            encryptedRefreshToken: null,
+            tokenExpiresAt: longLivedToken.expiresAt,
+            status: 'CONNECTED',
+            reconnectRequiredAt: null,
+            metadata: {
+              ...metadataWithoutChoice,
+              source: 'facebook_login_for_business',
+              profileName: profile.name,
+              ...withImportLimits(importsSelectedOnly),
+            } as Prisma.InputJsonValue,
+          },
+          create: {
+            userId,
             workspaceId,
             provider: META_AUTH_PROVIDER,
+            externalUserId: profile.externalUserId,
+            encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
+            encryptedRefreshToken: null,
+            tokenExpiresAt: longLivedToken.expiresAt,
+            status: 'CONNECTED',
+            metadata: {
+              source: 'facebook_login_for_business',
+              profileName: profile.name,
+              ...withImportLimits(importsSelectedOnly),
+            },
           },
-        },
-        update: {
-          externalUserId: profile.externalUserId,
-          encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
-          encryptedRefreshToken: null,
-          tokenExpiresAt: longLivedToken.expiresAt,
-          status: 'CONNECTED',
-          reconnectRequiredAt: null,
-          metadata: {
-            ...metadataWithoutChoice,
-            source: 'facebook_login_for_business',
-            profileName: profile.name,
-            ...withImportLimits(importsSelectedOnly),
-          } as Prisma.InputJsonValue,
-        },
-        create: {
-          userId,
-          workspaceId,
-          provider: META_AUTH_PROVIDER,
-          externalUserId: profile.externalUserId,
-          encryptedAccessToken: this.tokenEncryptionService.encrypt(longLivedToken.accessToken),
-          encryptedRefreshToken: null,
-          tokenExpiresAt: longLivedToken.expiresAt,
-          status: 'CONNECTED',
-          metadata: {
-            source: 'facebook_login_for_business',
-            profileName: profile.name,
-            ...withImportLimits(importsSelectedOnly),
-          },
-        },
-      });
+        });
+      }, { timeout: 30_000 });
 
       await this.clearPendingState(workspaceId);
       await upsertDiscoveredSources({
