@@ -16,7 +16,8 @@
     },
     "defaults": {
       "credentials": "Works as soon as credentials exist. None are included.",
-      "off": "Also needs its switch. Cloud needs active provider retention as well."
+      "off": "Also needs its switch. Cloud needs active provider retention as well.",
+      "none": "Cannot be set up in either edition, with or without credentials."
     }
   },
   "demo": {
@@ -260,7 +261,22 @@
         "The requests have not been compared with a live account.",
         "Uses v3 while Reddit documents v4."
       ],
-      "liveCheck": "Create an app, connect an operator-owned ad account and confirm that v3 accepts it. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account."
+      "liveCheck": "Create an app, connect an operator-owned ad account and confirm that v3 accepts it. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/providers.test.ts",
+          "reclassifies Reddit report auth failures as reconnect required"
+        ],
+        "pagination": [
+          "modules/adPulse/providers.test.ts",
+          "follows Reddit report pagination using the full next_url"
+        ],
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "linkedin",
@@ -300,7 +316,16 @@
         "The requests have not been compared with a live account.",
         "Reporting data may be stored for one year. AdPulse only counts older data until ADPULSE_PROVIDER_RETENTION=enforce."
       ],
-      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then connect a LinkedIn test ad account. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account."
+      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then connect a LinkedIn test ad account. Compare spend, impressions and clicks of three closed days with the provider's own console, in the time zone of the account.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "stripe",
@@ -455,7 +480,19 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Use a Paddle sandbox account with a sandbox API key. Complete and partly refund one transaction. Send the same event twice and confirm one record."
+      "liveCheck": "Use a Paddle sandbox account with a sandbox API key. Complete and partly refund one transaction. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": [
+          "modules/adPulse/paddlePaymentService.test.ts",
+          "verifies and processes Paddle transaction webhooks idempotently"
+        ],
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "apple_iap",
@@ -491,7 +528,19 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Use a sandbox tester and the sandbox notification URL. Buy, refund and request a test notification."
+      "liveCheck": "Use a sandbox tester and the sandbox notification URL. Buy, refund and request a test notification.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": [
+          "modules/adPulse/appleIapPaymentService.test.ts",
+          "treats an already processed Apple notification as a duplicate"
+        ],
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "google_play",
@@ -525,7 +574,16 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Use a license tester and an internal test track with its own Pub/Sub topic. Buy and refund one product."
+      "liveCheck": "Use a license tester and an internal test track with its own Pub/Sub topic. Buy and refund one product.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "wayforpay",
@@ -556,7 +614,22 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Ask WayForPay for a test merchant. Compare one payment and one refund with the merchant account."
+      "liveCheck": "Ask WayForPay for a test merchant. Compare one payment and one refund with the merchant account.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/wayForPayPaymentService.test.ts",
+          "marks WayForPay as reconnect required when credential-based sync fails"
+        ],
+        "pagination": null,
+        "duplicates": [
+          "integration/paymentFinancialWorkflows.test.ts",
+          "stores successful WayForPay cumulative refunds once and excludes in-progress and voided activity"
+        ],
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "instagram",
@@ -662,7 +735,22 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Use an operator-owned test Page. Compare followers and one post with Page insights."
+      "liveCheck": "Use an operator-owned test Page. Compare followers and one post with Page insights.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/metaGraphAdapter.test.ts",
+          "propagates reconnect-required Facebook errors without trying fallback metrics"
+        ],
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "returns partial failure counts when a manual Meta organic sync has one bad selected source"
+        ],
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "threads",
@@ -759,7 +847,22 @@
         "The authorization has to be confirmed every 30 days. AdPulse only counts data past that limit until ADPULSE_PROVIDER_RETENTION=enforce.",
         "Falls back to the Google sign-in credentials when its own are empty."
       ],
-      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then use a separate Google Cloud project and an operator-owned channel, and compare one week with YouTube Studio."
+      "liveCheck": "Set ADPULSE_PROVIDER_RETENTION=enforce first and confirm it in the log. Then use a separate Google Cloud project and an operator-owned channel, and compare one week with YouTube Studio.",
+      "failureCases": {
+        "expiredAccess": [
+          "modules/adPulse/youtubeAudienceService.test.ts",
+          "refreshes expiring YouTube tokens before syncing selected channels"
+        ],
+        "reconnect": [
+          "modules/adPulse/youtubeAudienceService.test.ts",
+          "marks selected channels reconnect-required when the refresh token is revoked"
+        ],
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "x",
@@ -794,7 +897,19 @@
         "The requests have not been compared with a live account.",
         "X charges your developer account for each request."
       ],
-      "liveCheck": "Set a spending limit in the X Developer Console first. Then connect an operator-owned account and compare one post."
+      "liveCheck": "Set a spending limit in the X Developer Console first. Then connect an operator-owned account and compare one post.",
+      "failureCases": {
+        "expiredAccess": [
+          "modules/adPulse/organicSocialSyncService.test.ts",
+          "refreshes expired X tokens before syncing organic metrics"
+        ],
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "reddit_organic",
@@ -828,7 +943,16 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Connect an operator-owned account and compare one post and one comment."
+      "liveCheck": "Connect an operator-owned account and compare one post and one comment.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "telegram",
@@ -921,9 +1045,22 @@
         "scenarios": []
       },
       "limitations": [
-        "The requests have not been compared with a live account."
+        "The requests have not been compared with a live account.",
+        "This counts the members of a community. It does not send reports to Slack."
       ],
-      "liveCheck": "Install the app in an empty Slack workspace, join a channel with a second test member and compare the count."
+      "liveCheck": "Install the app in an empty Slack workspace, join a channel with a second test member and compare the count.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/slackAudienceService.test.ts",
+          "marks Slack auth as reconnect required when refresh has no usable token"
+        ],
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "discord",
@@ -960,7 +1097,19 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Add the bot to an empty test server, join with a second test account and compare the count."
+      "liveCheck": "Add the bot to an empty test server, join with a second test account and compare the count.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": [
+          "modules/adPulse/discordAudienceService.test.ts",
+          "handles Discord Gateway envelopes with member.user and preserves unknown member counts as null"
+        ],
+        "rateLimit": null
+      }
     },
     {
       "key": "facebook_messenger",
@@ -996,7 +1145,16 @@
         "The requests have not been compared with a live account.",
         "Stores personal message data. Check your privacy obligations first."
       ],
-      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record."
+      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "instagram_messaging",
@@ -1032,7 +1190,16 @@
         "The requests have not been compared with a live account.",
         "Stores personal message data. Check your privacy obligations first."
       ],
-      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record."
+      "liveCheck": "Use a test Page and an account with a role in the app and send one message to it from a test account. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "whatsapp_business",
@@ -1068,7 +1235,19 @@
         "The requests have not been compared with a live account.",
         "Stores personal message data. Check your privacy obligations first."
       ],
-      "liveCheck": "Use the free test number of a WhatsApp Business app and send one message to it from a test account. Send the same event twice and confirm one record."
+      "liveCheck": "Use the free test number of a WhatsApp Business app and send one message to it from a test account. Send the same event twice and confirm one record.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": [
+          "modules/adPulse/whatsappMessagingService.test.ts",
+          "uses stable event ids so repeated WhatsApp webhooks dedupe downstream"
+        ],
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "appsflyer",
@@ -1101,7 +1280,19 @@
         "The requests have not been compared with a live account.",
         "Branch, Adjust and Singular are not implemented."
       ],
-      "liveCheck": "Use a test app with registered test devices. Compare installs of one closed day with the AppsFlyer dashboard."
+      "liveCheck": "Use a test app with registered test devices. Compare installs of one closed day with the AppsFlyer dashboard.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": [
+          "modules/adPulse/appsflyerAttributionProvider.test.ts",
+          "marks 401 responses as reconnect-required errors"
+        ],
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "telegram_reports",
@@ -1135,7 +1326,16 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Create a second bot and a chat that contains only you. Send one test report and one scheduled report."
+      "liveCheck": "Create a second bot and a chat that contains only you. Send one test report and one scheduled report.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     },
     {
       "key": "mailgun",
@@ -1169,7 +1369,59 @@
       "limitations": [
         "The requests have not been compared with a live account."
       ],
-      "liveCheck": "Use a Mailgun sandbox domain with your own address as the only authorized recipient. Send a report, a verification and a reset message."
+      "liveCheck": "Use a Mailgun sandbox domain with your own address as the only authorized recipient. Send a report, a verification and a reset message.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
+    },
+    {
+      "key": "slack_reports",
+      "label": "Slack reports",
+      "category": "delivery",
+      "historicalHostedUse": "not_confirmed",
+      "status": "blocked",
+      "defaults": {
+        "community": "none",
+        "cloud": "none"
+      },
+      "switch": null,
+      "credentials": [
+        "AD_PULSE_SLACK_BOT_TOKEN"
+      ],
+      "review": "A way to choose the Slack channel, which no page, route or command has",
+      "apiVersion": null,
+      "retentionPolicy": null,
+      "capabilities": [
+        "Sends to a channel that an earlier version stored"
+      ],
+      "evidence": [
+        "modules/adPulse/deliveryChannels.test.ts",
+        "../modules/adPulse/delivery/slackNotificationService.test.ts"
+      ],
+      "demo": {
+        "seed": null,
+        "scenarios": []
+      },
+      "limitations": [
+        "Nobody can connect a channel for reports. Connecting a Slack community is a different function and does not do it.",
+        "The tests insert the channel themselves. They cover the sending and not the setup."
+      ],
+      "liveCheck": "None possible before a channel can be connected.",
+      "failureCases": {
+        "expiredAccess": null,
+        "reconnect": null,
+        "pagination": null,
+        "duplicates": null,
+        "partialAnswer": null,
+        "zeroOrMissing": null,
+        "rateLimit": null
+      }
     }
   ]
 }

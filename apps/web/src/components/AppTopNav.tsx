@@ -241,6 +241,13 @@ function ReportFilterMultiSelect({
   );
 }
 
+/** The first letters of the first and the last word. Spread, because a letter can take two code units. */
+function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/);
+  const shown = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+  return shown.map((word) => [...word][0] ?? '').join('').toUpperCase();
+}
+
 export function AppTopNav({
   actionControl,
   actions,
@@ -285,8 +292,9 @@ export function AppTopNav({
   const { preference: themePreference, resolvedTheme, setThemePreference } = useThemePreference();
   const userName = user?.name?.trim() || user?.email || 'Account';
   const userEmail = user?.email?.trim() || null;
-  const userInitial = userName.slice(0, 1).toUpperCase();
-  const userPhotoUrl = user?.profilePhotoUrl?.trim() || user?.gravatarUrl || null;
+  // Drawn here. A picture service would learn who signs in.
+  const userInitials = initialsOf(user?.name?.trim() || user?.email?.split('@')[0] || 'Account');
+  const userPhotoUrl = user?.profilePhotoUrl?.trim() || null;
   const accountScopeSummary = buildReportScopeSummary(reportAccountFilterControl);
   const accountScopeBadgeText = buildReportScopeBadgeText(reportAccountFilterControl);
   const workspaceName = selectedWorkspace?.name || (workspacesLoading ? 'Loading workspace...' : 'Select workspace');
@@ -484,7 +492,7 @@ export function AppTopNav({
             {userPhotoUrl ? (
               <img alt="" aria-hidden="true" className="adpulse-user-chip__avatar" src={userPhotoUrl} />
             ) : (
-              <span aria-hidden="true" className="adpulse-user-chip__avatar">{userInitial}</span>
+              <span aria-hidden="true" className="adpulse-user-chip__avatar">{userInitials}</span>
             )}
             <span className="adpulse-user-chip__copy">
               <strong>{userName}</strong>

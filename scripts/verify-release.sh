@@ -175,7 +175,7 @@ SELECT migration_name FROM public."_prisma_migrations"
 WHERE rolled_back_at IS NULL
 ORDER BY migration_name;
 SQL
-  node scripts/verify-upgrade.mjs "$2" "$work/migrations-$1-$2.txt"
+  node scripts/verify-upgrade.mjs "$2" "$work/migrations-$1-$2.txt" || return 1
   unfinished=$(sql "$1" -c 'SELECT count(*) FROM public."_prisma_migrations" WHERE finished_at IS NULL AND rolled_back_at IS NULL')
   [ "$unfinished" = 0 ] || fail "An unfinished migration is present"
 }
@@ -343,17 +343,20 @@ JS
     check_egress dist/index.js deployWithMigrations.js
     ;;
 
-  # Construct a predecessor from restored synthetic demo data.
-  # The optional stale marker intentionally reproduces the audit's negative control.
+  # Construct a predecessor from restored synthetic demo data: the older release, or with "public-main" the schema of the
+  # public main branch. The optional stale marker intentionally reproduces the audit's negative control.
   predecessor)
-    [ "${2:-}" = "" ] || [ "$2" = stale-marker ] || fail "Unknown predecessor option"
+    case "${2:-}" in ''|stale-marker|public-main) ;; *) fail "Unknown predecessor option" ;; esac
     [ -s "$work/demo.dump" ] || fail "Run demo and recovery first"
     create_environment predecessor install $((port + 2))
     compose up -d --wait db
     compose exec -T db pg_restore -U adpulse --role=adpulse_migrate -d adpulse \
       --no-owner --no-privileges --exit-on-error < "$work/demo.dump"
-    keys=$(node scripts/verify-upgrade.mjs keys)
-    sql adpulse -v previous="${keys% *}" -v current="${keys#* }" -v stale="${2:-}" <<'SQL'
+    from=20261228090000_configuration_mutation_safety
+    stale=
+    case "${2:-}" in public-main) from=20261231090000_interrupted_report_runs ;; stale-marker) stale=stale ;; esac
+    keys=$(node scripts/verify-upgrade.mjs keys "$from")
+    sql adpulse -v previous="${keys% *}" -v current="${keys#* }" -v stale="$stale" <<'SQL'
 BEGIN;
 DROP FUNCTION public."refuse_second_workspace_payer"() CASCADE;
 ALTER TABLE public."Subscription" DROP COLUMN "billingAccountId" CASCADE, ALTER COLUMN "workspaceId" SET NOT NULL;
@@ -366,6 +369,14 @@ DROP TABLE public."IncidentNotice", public."IncidentEvent", public."Incident", p
 DROP TYPE public."IncidentStatus", public."IncidentCategory";
 DROP TABLE public."ClientReportShare", public."ClientReport", public."ClientReportProfile", public."ReportBrand";
 DROP TABLE public."SpendBudget", public."MemberDigest", public."OwnerTrial", public."ProviderSyncCompletion", public."BillingAccountWorkspace", public."BillingAccount";
+DELETE FROM public."_prisma_migrations" WHERE migration_name > '20261231090000_interrupted_report_runs';
+UPDATE public."ReleaseMaintenance" SET "releaseKey" = :'previous'
+WHERE "releaseKey" = :'current' AND :'stale' = '';
+COMMIT;
+SQL
+    # Public main has the rest already.
+    [ "$from" = 20261231090000_interrupted_report_runs ] || sql adpulse <<'SQL'
+BEGIN;
 DROP TABLE public."PaymentCoverageWindow", public."ShopifyRedaction";
 DROP INDEX public."AdPulseAttributionTouch_workspaceId_externalSourceId_idx";
 ALTER TABLE public."PaymentIntegration"
@@ -382,12 +393,7 @@ ALTER TABLE public."ReportRun" ALTER COLUMN "status" SET DEFAULT 'PENDING';
 DROP TYPE public."ReportRunStatusWithInterrupted";
 ALTER TABLE public.attributed_conversions ALTER COLUMN revenue_amount TYPE DECIMAL(18, 6);
 ALTER TABLE public.attributed_conversion_credits ALTER COLUMN revenue_amount TYPE DECIMAL(18, 6);
-DELETE FROM public."_prisma_migrations" WHERE migration_name IN (
-  '20261229090000_payment_lifecycle', '20261229100000_shopify_archived_store_lookup',
-  '20261230090000_financial_coverage_and_precision', '20261231090000_interrupted_report_runs', '20270101090000_billing_accounts', '20270102090000_owner_trials', '20270103090000_member_digest', '20270104090000_client_reports', '20270105090000_connection_invitations', '20270106090000_incidents', '20270107090000_spend_budgets', '20270107090000_workspace_costs', '20270107090000_workspace_grants', '20270108090000_client_portals', '20270109090000_derived_results', '20270110090000_single_workspace_payer', '20270111090000_provisional_client_connections'
-);
-UPDATE public."ReleaseMaintenance" SET "releaseKey" = :'previous'
-WHERE "releaseKey" = :'current' AND :'stale' = '';
+DELETE FROM public."_prisma_migrations" WHERE migration_name > '20261228090000_configuration_mutation_safety';
 COMMIT;
 SQL
     report_rows=$(sql adpulse -c 'SELECT count(*) FROM public."ReportCampaignRow"')
@@ -426,9 +432,12 @@ SQL
     [ "$marker" = 0 ] || fail "Inconsistent maintenance marker: target release already recorded in predecessor"
     invalid=$(sql adpulse -c 'SELECT count(*) FROM public."ReleaseMaintenance" WHERE "completedAt" IS NOT NULL AND "remainingPurchases" IS DISTINCT FROM 0')
     [ "$invalid" = 0 ] || fail "Inconsistent maintenance marker: completed maintenance has outstanding work"
-    check_migration_history adpulse before
+    from=$(check_migration_history adpulse before)
+    echo "Upgrading from $from"
+    # Public main has the first four of these columns already.
+    case "$from" in *_interrupted_report_runs) known=4 ;; *) known=0 ;; esac
     columns=$(sql adpulse -c "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'public' AND (table_name, column_name) IN (('PaymentIntegration', 'generation'), ('PaymentRecord', 'shopifyPurchaseId'), ('ReportRun', 'snapshotAdFxKeys'), ('ReportRun', 'schedulerLeaseOwnerId'), ('Subscription', 'billingAccountId'))")
-    [ "$columns" = 0 ] || fail "Unexpected target schema in predecessor"
+    [ "$columns" = "$known" ] || fail "Unexpected target schema in predecessor"
     write_fingerprint adpulse "$work/upgrade-before.txt"
     sql adpulse < scripts/upgrade-report.sql > "$work/report-before.txt"
     compose build migrate app
@@ -461,7 +470,7 @@ SQL
     )
     [ "$marker" = 1 ] || fail "Expected completed release maintenance marker"
     write_fingerprint adpulse "$work/upgrade-after.txt"
-    node scripts/verify-upgrade.mjs changes "$work/upgrade-before.txt" "$work/upgrade-after.txt"
+    node scripts/verify-upgrade.mjs changes "$work/upgrade-before.txt" "$work/upgrade-after.txt" "$from"
     sql adpulse < scripts/upgrade-report.sql > "$work/report-after.txt"
     diff "$work/report-before.txt" "$work/report-after.txt"
     sql adpulse < apps/api/scripts/financial-reporting-inventory.sql > "$work/upgrade-inventory.txt"

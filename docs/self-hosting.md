@@ -40,7 +40,7 @@ Existing bundled volumes and environment files continue to use their existing da
 ## Configuration
 
 - `ADPULSE_DEPLOYMENT` is `self-hosted` unless you set it. `hosted` needs a commercial extension that is not part of this repository, and the server refuses to start without it.
-- Set Mailgun credentials to enable email. Set `VITE_ADPULSE_EMAIL_AUTH_ENABLED=true` before rebuilding the self-hosted UI to show email signup and reset links. Without them, reports can only go to Telegram or Slack, and team invitations cannot be sent. The operator CLI works without email.
+- Set Mailgun credentials to enable email. Set `VITE_ADPULSE_EMAIL_AUTH_ENABLED=true` before rebuilding the self-hosted UI to show email signup and reset links. Without them, reports can only go to Telegram, and team invitations cannot be sent. The operator CLI works without email.
 - AdPulse sends no usage data. Error reports to your own Sentry project are off until you set `ADPULSE_TELEMETRY_ENABLED=true` and `SENTRY_DSN`. For the browser, build React with `VITE_ADPULSE_TELEMETRY_ENABLED=true` and `VITE_SENTRY_DSN`. The reports hold the route, method and status code, and no request data.
 - Configure live connectors individually, using owned apps and workspace credentials. See [provider support](provider-support.md) and [provider onboarding](provider-onboarding.md). LinkedIn Ads and YouTube stay off until you set `ADPULSE_LINKEDIN_ADS_ENABLED=true` or `ADPULSE_YOUTUBE_ENABLED=true`.
 - A signed-in person may make 3,000 API requests in 15 minutes, which is about 150 page loads. People who share an address do not share this limit. Requests without a sign-in count per address, also up to 3,000. `ADPULSE_API_RATE_LIMIT` replaces these numbers. Sign-in has [its own limits](#sign-in-protection).
@@ -112,7 +112,7 @@ Migrations only go forward. To go back, restore the backup and start the previou
 
 1. Read the [changelog](../CHANGELOG.md). Check out the new release.
 2. Stop the app with `sh scripts/self-hosted.sh install stop app` and make a backup.
-3. For the supported immediate predecessor, run `sh scripts/verify-release.sh upgrade adpulse.dump` on a local Docker daemon. The verifier checks the migration history, index, maintenance marker, exact ledger totals and saved report data in a separate project with external egress blocked. Rehearse representative reports, write-lock timing and rollback on a suitably isolated copy before upgrading an installation you depend on. Run `sh scripts/verify-release.sh clean` when you finish.
+3. If your version is the public `main` of late December 2026 (last migration `20261231090000_interrupted_report_runs`) or the release before it (`20261228090000_configuration_mutation_safety`), run `sh scripts/verify-release.sh upgrade adpulse.dump` on a local Docker daemon. The verifier checks the migration history, index, maintenance marker, exact ledger totals and saved report data in a separate project with external egress blocked. Rehearse representative reports, write-lock timing and rollback on a suitably isolated copy before upgrading an installation you depend on. Run `sh scripts/verify-release.sh clean` when you finish.
 4. Run `sh scripts/self-hosted.sh install up -d --build --wait`. The migrations and the attribution backfill run before the app starts. If either fails, the app stays stopped and the step can be repeated.
 5. Recompute older attribution if the changelog asks for it. The tool is in the migration image:
 

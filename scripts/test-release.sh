@@ -74,6 +74,14 @@ node scripts/check-fingerprint.mjs "$scratch/wrong-amount.txt"
 expect_failure 'Unexpected upgrade data changes' node scripts/verify-upgrade.mjs changes \
   "$work/upgrade-before.txt" "$scratch/wrong-amount.txt"
 
+# The version that is public today, which most installations run.
+verify clean upgrade
+verify clean predecessor
+verify predecessor public-main
+# Not through a pipe, which would hide a failure.
+verify upgrade "$work/predecessor.dump" > "$scratch/public-main.log" || { cat "$scratch/public-main.log" >&2; exit 1; }
+grep -Fx 'Upgrading from 20261231090000_interrupted_report_runs' "$scratch/public-main.log"
+
 # Deliberately give Compose an unrelated project, files, profiles, env files and
 # interpolation values. Use only a newly provisioned sentinel and named volumes.
 sentinel_dir=$(mktemp -d "${TMPDIR:-/tmp}/adpulse-sentinel.XXXXXXXX")

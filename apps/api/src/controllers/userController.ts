@@ -1,28 +1,7 @@
 import { Request, Response } from 'express';
-import { createHash } from 'crypto';
-import { isSelfHosted } from '../config/deployment';
 import type { User } from '../generated/prisma/client';
 import prisma from '../lib/database';
 import { captureObservabilityEvent, identifyUserInObservability } from '../lib/observability';
-
-function buildGravatarUrl(email?: string | null, name?: string | null) {
-  const normalizedEmail = email?.trim().toLowerCase();
-
-  // Gravatar would receive a hash of the email address and the name of every signed-in user.
-  if (!normalizedEmail || isSelfHosted()) {
-    return null;
-  }
-
-  const emailHash = createHash('sha256').update(normalizedEmail).digest('hex');
-  const params = new URLSearchParams({ d: 'initials', r: 'g', s: '64' });
-  const normalizedName = name?.trim();
-
-  if (normalizedName) {
-    params.set('name', normalizedName);
-  }
-
-  return `https://gravatar.com/avatar/${emailHash}?${params.toString()}`;
-}
 
 export const returnUserValues = (user: User) => {
   return {
@@ -31,7 +10,6 @@ export const returnUserValues = (user: User) => {
     phoneNumber: user.phoneNumber,
     name: user.name,
     profilePhotoUrl: user.profilePhotoUrl,
-    gravatarUrl: buildGravatarUrl(user.email, user.name),
     appleId: user.appleId,
     googleId: user.googleId,
     facebookId: user.facebookId,

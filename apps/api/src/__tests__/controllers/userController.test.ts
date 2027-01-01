@@ -38,24 +38,14 @@ describe('userController', () => {
     jest.clearAllMocks();
   });
 
-  it('returns the public user shape', () => {
-    process.env.ADPULSE_DEPLOYMENT = 'hosted';
-    const user = returnUserValues(baseUser);
-    delete process.env.ADPULSE_DEPLOYMENT;
-    expect(user).toEqual(expect.objectContaining({
-      id: 'user-1',
-      email: 'alex@example.com',
-      name: 'Alex',
-      gravatarUrl: 'https://gravatar.com/avatar/6db61e6dcbcf2390e4a46af426f26a133a3bee45021422fc7ae86e9136f14110?d=initials&r=g&s=64&name=Alex',
-      isStaff: false,
-    }));
-  });
-
-  it('does not send self-hosted users to Gravatar', () => {
+  it.each(['hosted', 'self-hosted'])('names no picture service for a person without a photo when %s (CORE-03)', (deployment) => {
     const previous = process.env.ADPULSE_DEPLOYMENT;
-    process.env.ADPULSE_DEPLOYMENT = 'self-hosted';
+    process.env.ADPULSE_DEPLOYMENT = deployment;
     try {
-      expect(returnUserValues(baseUser).gravatarUrl).toBeNull();
+      const user = returnUserValues(baseUser);
+      expect(user).toEqual(expect.objectContaining({ id: 'user-1', email: 'alex@example.com', name: 'Alex', profilePhotoUrl: null, isStaff: false }));
+      expect(JSON.stringify(user)).not.toMatch(/gravatar|https?:/i);
+      expect(returnUserValues({ ...baseUser, profilePhotoUrl: 'https://cdn.example.com/alex.png' }).profilePhotoUrl).toBe('https://cdn.example.com/alex.png');
     } finally {
       if (previous === undefined) delete process.env.ADPULSE_DEPLOYMENT;
       else process.env.ADPULSE_DEPLOYMENT = previous;

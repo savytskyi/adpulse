@@ -75,7 +75,7 @@ Track gross receipts, refunds, and net cash by day and provider. Export sales da
 | Messaging | Messenger, Instagram messaging, WhatsApp |
 | Payments | Stripe, Paddle, Shopify, Apple in-app purchases, Google Play, WayForPay |
 | Mobile attribution | AppsFlyer |
-| Report delivery | Telegram, Slack, email via Mailgun |
+| Report delivery | Telegram, email via Mailgun |
 
 ¹ LinkedIn Ads and YouTube are off by default and require provider retention enforcement before enabling.
 

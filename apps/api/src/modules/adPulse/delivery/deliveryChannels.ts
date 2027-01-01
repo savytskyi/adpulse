@@ -123,7 +123,8 @@ export async function validateDeliveryChannels(
     }
 
     blocked.push(channel);
-    reasons.push('Connect Slack before enabling Slack delivery');
+    // Only an earlier version stored such a channel. Connecting a Slack community does not.
+    reasons.push('Reports cannot be sent to Slack in this version. Remove Slack from the delivery channels');
   }
 
   return {

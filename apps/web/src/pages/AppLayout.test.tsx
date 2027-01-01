@@ -563,6 +563,24 @@ describe('AppLayout', () => {
     expect(screen.getByRole('navigation', { name: 'Primary' }).compareDocumentPosition(reconnectBanner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  it.each([
+    ['initials without a photo', { name: 'Test User' }, 'SPAN', 'TU'],
+    ['initials, also when an older server still names Gravatar', { name: 'Test User', gravatarUrl: 'https://gravatar.com/avatar/test-hash' }, 'SPAN', 'TU'],
+    ['the first and the last name', { name: ' ольга  maria Šimić ' }, 'SPAN', 'ОŠ'],
+    ['one letter of an address', { name: '' }, 'SPAN', 'T'],
+    ['the uploaded photo', { name: 'Test User', profilePhotoUrl: 'https://cdn.example.com/test.png' }, 'IMG', ''],
+  ])('shows %s (CORE-03)', (_label, person, tag, text) => {
+    mockUseAuth.mockReturnValue({ user: { id: 'user-1', email: 'test@example.com', profilePhotoUrl: null, emailVerified: true, ...person } });
+    render(
+      <MemoryRouter initialEntries={['/app/insights']}>
+        <Routes><Route element={<AppLayout />} path="/app"><Route element={<div>Insights content</div>} path="insights" /></Route></Routes>
+      </MemoryRouter>,
+    );
+    const avatar = document.querySelector('.adpulse-user-chip__avatar');
+    expect([avatar?.tagName, avatar?.textContent]).toEqual([tag, text]);
+    expect([...document.querySelectorAll('img')].map(({ src }) => src)).toEqual(tag === 'IMG' ? ['https://cdn.example.com/test.png'] : []);
+  });
+
   it('uses the shared top navigation instead of the sidebar for app pages', async () => {
     const user = userEvent.setup();
     mockUseAuth.mockReturnValue({
@@ -571,7 +589,6 @@ describe('AppLayout', () => {
         email: 'test@example.com',
         name: 'Test User',
         profilePhotoUrl: null,
-        gravatarUrl: 'https://gravatar.com/avatar/test-hash?d=initials&r=g&s=64&name=Test+User',
         emailVerified: true,
       },
     });
@@ -595,8 +612,8 @@ describe('AppLayout', () => {
     expect(within(primaryNav).queryByRole('link', { name: 'Billing' })).not.toBeInTheDocument();
     expect(within(primaryNav).queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
     const avatar = document.querySelector('.adpulse-user-chip__avatar');
-    expect(avatar?.tagName).toBe('IMG');
-    expect(avatar).toHaveAttribute('src', 'https://gravatar.com/avatar/test-hash?d=initials&r=g&s=64&name=Test+User');
+    expect(avatar?.tagName).toBe('SPAN');
+    expect(avatar).toHaveTextContent(/^TU$/);
     await user.click(screen.getByRole('button', { name: 'Open account menu' }));
     const accountMenu = screen.getByRole('dialog', { name: 'Account menu' });
     expect(within(accountMenu).getByText('test@example.com')).toBeInTheDocument();

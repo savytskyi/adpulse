@@ -14,6 +14,9 @@
 - A commercial edition can run a program that serves only a synthetic demo in production mode, after it has checked that the database holds nothing else. `ADPULSE_SYNTHETIC_DEMO` still changes nothing for any other production server.
 - Meta Ads and Instagram can be connected with the sign-in of somebody outside the workspace. The sign-in stays out of the workspace until that person has chosen accounts, and afterwards only these accounts are listed, selected and imported. A migration removes the sign-ins that an earlier version stored without a choice.
 
+- [Contribution terms](CONTRIBUTION_TERMS.md): contributions are also licensed under Apache-2.0. [COMMERCIAL.md](COMMERCIAL.md) says whom to ask about other arrangements. The license of this repository is unchanged.
+- The upgrade check accepts the schema of the public `main` branch besides the older release, see [Verification](docs/verification.md#check-a-release)
+- The provider status file names the tested failure cases of every connector, and the page shows the ones without a test
 - The verification of a release runs the app, the demo seed, the browsers and the PostgreSQL tests without a way to real services, and fails when one of them tries. Exchange rates come from a local test service. See [Verification](docs/verification.md#no-request-to-a-real-service).
 
 ### Changed
@@ -28,6 +31,8 @@
 
 ### Fixed
 
+- In hosted mode the app no longer asks Gravatar for a picture. It sent a hash of the email address and the name of everybody without a photo. The app now draws the initials itself, and uploaded photos stay. Self-hosted installations never asked Gravatar.
+- Slack was listed as a way to receive reports, and nobody could connect a channel for it. The documentation and the refusal now say so. Tracking a Slack community is not affected, and a channel that an earlier version stored still gets its reports.
 - A renewal of the Meta sign-in selected Instagram accounts and Facebook Pages again that somebody had deselected. It now keeps the selection.
 - TikTok Ads reports used a request that TikTok refuses. They now follow the published v1.3 rules for method, dimensions, metrics and date ranges. Currency and time zone come from the ad account details, and rate limits and outages are recognized. Revenue from TikTok is missing instead of wrong, because TikTok reports no total conversion value.
 - The Meta Ads version warning was logged without the version and its end date

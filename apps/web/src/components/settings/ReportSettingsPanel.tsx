@@ -58,7 +58,7 @@ export function ReportSettingsPanel({ config, emailUnavailableReason, feedback, 
     )
     : null), [config, latestReport]);
 
-  function setDeliveryChannel(channel: 'email' | 'telegram', isEnabled: boolean) {
+  function setDeliveryChannel(channel: ReportConfig['deliveryChannels'][number], isEnabled: boolean) {
     const otherChannels = config.deliveryChannels.filter((value) => value !== channel);
     onChange({ ...config, deliveryChannels: isEnabled ? [...otherChannels, channel] : otherChannels });
   }
@@ -244,6 +244,13 @@ export function ReportSettingsPanel({ config, emailUnavailableReason, feedback, 
                 />
                 <span>Email</span>
               </label>
+              {/* Nobody can connect a Slack channel for reports. A stored choice has to be removable. */}
+              {config.deliveryChannels.includes('slack') ? (
+                <label className="checkbox-row">
+                  <input checked onChange={() => setDeliveryChannel('slack', false)} type="checkbox" />
+                  <span>Slack</span>
+                </label>
+              ) : null}
             </div>
             <p className="muted-text">{emailUnavailableReason || 'Every report email also includes a one-click link to stop only report emails.'}</p>
           </div>

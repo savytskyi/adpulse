@@ -524,6 +524,23 @@ describe('SettingsPage', () => {
     });
   });
 
+  it('offers no Slack delivery, and lets a stored choice be removed (CORE-02)', async () => {
+    const user = userEvent.setup();
+    const first = renderSettingsPage();
+    await screen.findByRole('checkbox', { name: 'Email' });
+    expect(screen.queryByText(/Slack/)).not.toBeInTheDocument();
+    first.unmount();
+
+    adPulseApiMock.getReportConfig.mockResolvedValueOnce(createReportConfig({ deliveryChannels: ['email', 'slack'] }));
+    renderSettingsPage();
+    const slack = await screen.findByRole('checkbox', { name: 'Slack' });
+    expect(slack).toBeChecked();
+    await user.click(slack);
+    expect(screen.queryByRole('checkbox', { name: 'Slack' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Save report settings' }));
+    await waitFor(() => expect(adPulseApiMock.updateReportConfig).toHaveBeenCalledWith('token-1', expect.objectContaining({ deliveryChannels: ['email'] })));
+  });
+
   it('saves report settings while keeping report delivery controls in settings', async () => {
     const user = userEvent.setup();
 

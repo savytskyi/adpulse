@@ -69,14 +69,21 @@ The `demo` step tries to leave in six ways with a program that hides its errors,
 
 `test-release.sh` uses the idle demo and its recovery dump for a populated synthetic upgrade, with negative controls for SQL failure, invalid fingerprints and inconsistent migration history. It also runs the bundled HTTPS check with conflicting environment variables and proves a separate sentinel installation and its volumes survive cleanup. A passing run cleans up the verification projects.
 
-The payment and reporting upgrade check takes a custom-format dump whose last applied migration is `20261228090000_configuration_mutation_safety`. It applies the 16 later migrations: four for payment lifecycle, archived Shopify store lookup, financial coverage and precision, and interrupted report runs, and 12 for editions, which add tables and columns and make `Subscription.workspaceId` optional.
+The upgrade check takes a custom-format dump of one of two releases and recognizes which one it is by its last applied migration:
+
+| Last migration | Release | Later migrations |
+| --- | --- | --- |
+| `20261231090000_interrupted_report_runs` | Public `main` from the first commit `ad813a1` to `e34f90a` | 13 for editions, which add tables, columns and two triggers, and make `Subscription.workspaceId` optional |
+| `20261228090000_configuration_mutation_safety` | The release before it | 17: also payment lifecycle, archived Shopify store lookup, financial coverage and precision, and interrupted report runs |
+
+`test-release.sh` runs both with the synthetic demo. `npm run test:integration` also upgrades both schemas with a few rows, without Docker, and compares the result with a fresh installation.
 
 ```sh
 sh scripts/verify-release.sh upgrade path/to/older.dump
 sh scripts/verify-release.sh clean
 ```
 
-The check requires that exact predecessor history and verifies the resulting [migration history](../apps/api/prisma/migrations), payment lifecycle and coverage tables, attribution precision, the valid campaign-row index, and the completed maintenance marker. It compares expected row counts, exact ledger totals, and saved report payloads and campaign rows. The restored copy uses an internal Docker network. A synthetic pass establishes behavior on the fixture. A representative production rehearsal also needs isolated data with realistic shapes and scale, migration and write-lock timing, application report comparisons and rollback practice.
+The check requires one of these two histories exactly and verifies the resulting [migration history](../apps/api/prisma/migrations), payment lifecycle and coverage tables, attribution precision, the valid campaign-row index, and the completed maintenance marker. It compares expected row counts, exact ledger totals, and saved report payloads and campaign rows. The restored copy uses an internal Docker network. A synthetic pass establishes behavior on the fixture. A representative production rehearsal also needs isolated data with realistic shapes and scale, migration and write-lock timing, application report comparisons and rollback practice.
 
 ## Make a release
 

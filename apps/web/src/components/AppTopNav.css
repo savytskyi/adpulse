@@ -143,6 +143,7 @@ span.adpulse-user-chip__avatar {
   display: grid;
   place-items: center;
   color: #07111f;
+  font-size: 13px;
   font-weight: 800;
   background: linear-gradient(135deg, #ffd6b0, #e8a486);
 }

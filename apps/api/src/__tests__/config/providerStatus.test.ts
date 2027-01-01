@@ -5,11 +5,12 @@ import { isLinkedInAdsEnabled, isYouTubeEnabled } from '../../config/deployment'
 import { versionedApis } from '../../config/providerVersions';
 import { providerPolicies } from '../../modules/adPulse/lifecycle/retentionPolicies';
 
+const FAILURE_CASES = ['expiredAccess', 'reconnect', 'pagination', 'duplicates', 'partialAnswer', 'zeroOrMissing', 'rateLimit'] as const;
 type Connector = {
-  key: string; label: string; status: string; historicalHostedUse: string;
+  key: string; label: string; category: string; status: string; historicalHostedUse: string;
   defaults: { community: string; cloud: string }; switch: string | null; credentials: string[]; apiVersion: string | null;
   retentionPolicy: string | null; evidence: string[]; demo: { seed: string | null; scenarios: string[] }; liveCheck: string;
-  failureCases?: Record<string, [string, string] | null>;
+  failureCases: Record<(typeof FAILURE_CASES)[number], [string, string] | null>;
   liveVerification?: { date: string; revision: string; apiVersion: string; accountType: string };
 };
 
@@ -65,7 +66,7 @@ it('points to tests that exist', () => {
   for (const { evidence, failureCases } of connectors) {
     expect(evidence.length).toBeGreaterThan(0);
     for (const file of evidence) expect(existsSync(join(root, 'apps/api/src/__tests__', file))).toBe(true);
-    for (const [file, title] of Object.values(failureCases ?? {}).flatMap((entry) => (entry ? [entry] : []))) {
+    for (const [file, title] of Object.values(failureCases).flatMap((entry) => (entry ? [entry] : []))) {
       expect(read(`apps/api/src/__tests__/${file}`)).toContain(`'${title}'`);
     }
   }
@@ -86,12 +87,32 @@ it('lets the demo show exactly what the seed creates', () => {
 it('says the same as the provider support page', () => {
   const page = read('docs/provider-support.md');
   const hosted: Record<string, string> = { in_use: '**In use**', not_confirmed: 'Not confirmed' };
-  const release: Record<string, string> = { simulated: 'Automated tests', disabled: 'Off', live: 'Live' };
+  const release: Record<string, string> = { simulated: 'Automated tests', disabled: 'Off', live: 'Live', blocked: 'Blocked' };
   for (const { label, historicalHostedUse, status: state, demo } of connectors) {
     const row = page.split('\n').find((line) => line.startsWith(`| ${label} | `));
     expect(row?.split(' | ').slice(1, 3)).toEqual([hosted[historicalHostedUse], release[state]]);
     expect(row).toContain(demo.scenarios.length ? '| Synthetic |' : '| No |');
   }
+});
+
+it('names for every connector which failure cases have a test, and the page says the same (CORE-07)', () => {
+  const section = read('docs/provider-support.md').split('## Tested failure cases')[1]!.split('\n## ')[0]!;
+  for (const { key, label, failureCases } of connectors) {
+    expect({ key, cases: Object.keys(failureCases ?? {}) }).toEqual({ key, cases: [...FAILURE_CASES] });
+    const row = section.split('\n').find((line) => line.startsWith(`| ${label} | `));
+    expect({ key, row }).toEqual({ key, row: `| ${[label, ...FAILURE_CASES.map((name) => (failureCases[name] ? 'Tested' : '—'))].join(' | ')} |` });
+  }
+});
+
+it('advertises only report channels that somebody can set up (CORE-02)', () => {
+  const delivery = connectors.filter(({ category }) => category === 'delivery');
+  expect(delivery.map(({ key, status: state }) => [key, state])).toEqual([['telegram_reports', 'simulated'], ['mailgun', 'simulated'], ['slack_reports', 'blocked']]);
+  // Nothing stores a Slack channel for messages. Whoever adds that changes the status, the README and this test together.
+  const created = [...apiSource.matchAll(/notificationChannel\.(?:create|upsert)\w*\(\{[\s\S]{0,600}?type: '(\w+)'/g)].map(([, type]) => type);
+  expect([...new Set(created)]).toEqual(['TELEGRAM']);
+  const row = read('README.md').split('\n').find((line) => line.startsWith('| Report delivery | '))!;
+  expect(row).toBe('| Report delivery | Telegram, email via Mailgun |');
+  expect(find('slack')).toMatchObject({ category: 'community', status: 'simulated' });
 });
 
 it('documents only settings that something reads', () => {

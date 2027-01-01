@@ -13,7 +13,6 @@ export interface FrontendUser {
   phoneNumber?: string | null;
   name: string;
   profilePhotoUrl?: string | null;
-  gravatarUrl?: string | null;
   emailVerified?: boolean;
   isStaff?: boolean;
   preferredCurrency?: string;
