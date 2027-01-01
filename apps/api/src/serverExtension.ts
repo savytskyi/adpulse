@@ -123,6 +123,11 @@ export interface ServerExtension {
   readonly requestGuard?: RequestHandler;
   /** Mounted between the account routes and the reporting routes, in this order. */
   readonly routes?: ReadonlyArray<{ path: `/api/${string}`; router: Router }>;
+  /**
+   * A second address of the health check. Only this edition answers it, so a rollout that waits for it never serves another
+   * build that was deployed by mistake. Like `/health` it has no rate limit.
+   */
+  readonly healthPath?: `/health/${string}`;
   /** Signed webhooks. They get the raw body and the webhook rate limit instead of the general one. */
   readonly rawBodyWebhooks?: readonly `/api/${string}`[];
   readonly telemetry?: ProductTelemetry;

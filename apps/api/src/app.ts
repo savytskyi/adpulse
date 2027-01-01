@@ -1,5 +1,5 @@
 import { requestRoutePrefix } from './lib/requestDiagnostics';
-import express from 'express';
+import express, { type RequestHandler } from 'express';
 import path from 'node:path';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -64,7 +64,7 @@ export async function checkReadiness(): Promise<void> {
 }
 
 export function createApp(options: { readinessCheck?: ReadinessCheck; extension?: ServerExtension } = {}) {
-  const { rawBodyWebhooks = [], requestGuard, routes = [] } = installServerExtension(options.extension);
+  const { healthPath, rawBodyWebhooks = [], requestGuard, routes = [] } = installServerExtension(options.extension);
   const app = express();
   const readinessCheck = options.readinessCheck || checkReadiness;
   // Trust local/private ingress hops so req.ip and rate limiting use the forwarded client IP in containerized deployments.
@@ -174,14 +174,16 @@ export function createApp(options: { readinessCheck?: ReadinessCheck; extension?
     });
   });
 
-  app.get('/health', async (_req, res) => {
+  const answerHealth: RequestHandler = async (_req, res) => {
     try {
       await readinessCheck();
       res.json({ status: 'OK', database: 'OK', timestamp: new Date().toISOString() });
     } catch {
       res.status(503).json({ status: 'ERROR', database: 'ERROR', timestamp: new Date().toISOString() });
     }
-  });
+  };
+  app.get('/health', answerHealth);
+  if (healthPath) app.get(healthPath, answerHealth);
 
   app.use(errorHandler);
   app.use((_req, res) => {

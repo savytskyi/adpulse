@@ -39,17 +39,18 @@ it.each([['public main', PUBLIC_MAIN], ['the release before it', OLDER]])('upgra
   const source = process.env.DATABASE_URL;
   if (!source) throw new Error('Missing disposable database provisioned by npm run test:integration');
   const name = `adpulse_predecessor_${randomUUID().replaceAll('-', '')}`;
-  const url = new URL(source);
-  url.pathname = `/${name}`;
-  const fresh = new Client({ connectionString: source });
-  await fresh.connect();
+  const addressOf = (database: string) => Object.assign(new URL(source), { pathname: `/${database}` }).toString();
+  const url = addressOf(name);
+  const admin = new Client({ connectionString: source });
+  await admin.connect();
   try {
-    await fresh.query(`CREATE DATABASE "${name}"`);
-    const db = new Client({ connectionString: url.toString() });
-    await db.connect();
+    for (const database of [name, `${name}_new`]) await admin.query(`CREATE DATABASE "${database}"`);
+    // Not the database of the other tests: an edition may have prepared that one for its own rules.
+    const [db, fresh] = [name, `${name}_new`].map((database) => new Client({ connectionString: addressOf(database) })) as [Client, Client];
+    await Promise.all([db.connect(), fresh.connect()]);
     try {
       const folders = (await readdir(migrationsDir, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
-      const apply = async (names: string[]) => { for (const folder of names) await db.query(await readFile(path.join(migrationsDir, folder, 'migration.sql'), 'utf8')); };
+      const apply = async (names: string[], target = db) => { for (const folder of names) await target.query(await readFile(path.join(migrationsDir, folder, 'migration.sql'), 'utf8')); };
       expect(folders).toContain(last);
       await apply(folders.filter((folder) => folder <= last));
       await db.query(seed);
@@ -61,16 +62,17 @@ it.each([['public main', PUBLIC_MAIN], ['the release before it', OLDER]])('upgra
       const before = await rows();
       await apply(folders.filter((folder) => folder > last));
       expect(await rows()).toEqual(before);
-      expect(await lines(db, describeSchema)).toEqual((await lines(fresh, describeSchema)).filter((line) => !/^(?:column|constraint|index CREATE UNIQUE INDEX) ?\S*_prisma_migrations/.test(line)));
+      await apply(folders, fresh);
+      expect(await lines(db, describeSchema)).toEqual(await lines(fresh, describeSchema));
     } finally {
-      await db.end();
+      await Promise.all([db.end(), fresh.end()]);
     }
     const difference = spawnSync(process.execPath, ['./node_modules/prisma/build/index.js', 'migrate', 'diff', '--from-config-datasource', '--to-schema', 'prisma/schema.prisma', '--script'], {
-      cwd: api, encoding: 'utf8', env: { ...process.env, DATABASE_URL: url.toString() },
+      cwd: api, encoding: 'utf8', env: { ...process.env, DATABASE_URL: url },
     });
     expect({ status: difference.status, sql: difference.stdout.trim() }).toEqual({ status: 0, sql: KNOWN_DIFFERENCE });
   } finally {
-    await fresh.query(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
-    await fresh.end();
+    for (const database of [name, `${name}_new`]) await admin.query(`DROP DATABASE IF EXISTS "${database}" WITH (FORCE)`);
+    await admin.end();
   }
 }, 120_000);

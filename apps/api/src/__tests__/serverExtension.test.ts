@@ -121,6 +121,25 @@ describe('extension routes', () => {
     expect(seen).toEqual(['/api/auth/register undefined', '/api/auth/capabilities undefined']);
   });
 
+  it('answers a health path of the edition like its own, without a rate limit, and community has no such path (CORE-10)', async () => {
+    const module = load('hosted');
+    const { createApp } = require('../app') as typeof import('../app');
+    let isReady = true;
+    const readinessCheck = () => (isReady ? Promise.resolve() : Promise.reject(new Error('down')));
+    const app = createApp({ readinessCheck, extension: commercial(module, { healthPath: '/health/edition' }) });
+    const { body, headers } = await request(app).get('/health/edition').expect(200);
+    expect(body).toMatchObject({ status: 'OK', database: 'OK' });
+    expect(Object.keys(headers).filter((name) => name.startsWith('x-ratelimit') || name.startsWith('ratelimit'))).toEqual([]);
+    isReady = false;
+    await request(app).get('/health/edition').expect(503);
+    await request(app).get('/health').expect(503);
+
+    load();
+    const community = (require('../app') as typeof import('../app')).createApp({ readinessCheck: () => Promise.resolve() });
+    await request(community).get('/health').expect(200);
+    await request(community).get('/health/edition').expect(404);
+  });
+
   it('mounts the routes of the edition and hands its signed webhooks the raw body', async () => {
     const module = load('hosted');
     const router = express.Router();
