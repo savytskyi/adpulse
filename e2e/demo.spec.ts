@@ -49,6 +49,8 @@ async function setCurrency(page: Page, currency: string) {
   await page.goto('/app/settings');
   const select = page.getByLabel('Preferred currency');
   await expect(select).toBeEnabled();
+  // This line loads later and moves the button down. A click at that moment would miss it.
+  await expect(page.getByText('Report timezone:')).toBeVisible();
   await select.selectOption(currency);
   await page.getByRole('button', { name: 'Save profile' }).click();
   await expect(page.getByText('Profile updated.')).toBeVisible();
