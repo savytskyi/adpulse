@@ -502,7 +502,7 @@ describe('WorkspaceService', () => {
       email: 'guest@example.com',
       status: 'PENDING',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { name: 'Client Workspace' },
+      workspace: { name: 'Client Workspace', owner: { isActive: true } },
       invitedByUser: { name: 'Owner', email: 'owner@example.com' },
     } as any);
 
@@ -523,7 +523,7 @@ describe('WorkspaceService', () => {
     beforeEach(() => {
       mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({
         id: 'invite-1', workspaceId: 'workspace-1', email: 'guest@example.com', status: 'PENDING', role: 'GUEST', expiresAt: new Date(Date.now() + 60_000),
-        workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' }, invitedByUser: { name: 'Owner', email: 'owner@example.com' },
+        workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } }, invitedByUser: { name: 'Owner', email: 'owner@example.com' },
       } as any);
     });
 
@@ -533,6 +533,14 @@ describe('WorkspaceService', () => {
       await expect(service.previewInvitation(guest, 'token')).rejects.toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
       await expect(service.acceptInvitation(guest, 'token')).rejects.toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
       expect(mockedPrisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('opens nothing of an owner whose account is suspended', async () => {
+      const invitation = await (mockedPrisma.workspaceInvitation.findUnique as jest.Mock)();
+      mockedPrisma.workspaceInvitation.findUnique.mockResolvedValue({ ...invitation, workspace: { ...invitation.workspace, owner: { isActive: false } } } as any);
+      const confirmed = { ...guest, emailVerified: true };
+      await expect(service.previewInvitation(confirmed, 'token')).rejects.toThrow(NotFoundError);
+      await expect(service.acceptInvitation(confirmed, 'token')).rejects.toThrow(NotFoundError);
     });
 
     it('lets a guest in on a self-hosted server that cannot send email', async () => {
@@ -552,7 +560,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'user-1', email: 'other@example.com' } as any, 'token'))
@@ -567,7 +575,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() - 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
@@ -587,7 +595,7 @@ describe('WorkspaceService', () => {
       status,
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
@@ -611,7 +619,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
@@ -648,7 +656,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'OWNER',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))
@@ -675,7 +683,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'OWNER',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token');
@@ -702,7 +710,7 @@ describe('WorkspaceService', () => {
       status: 'PENDING',
       role: 'GUEST',
       expiresAt: new Date(Date.now() + 60_000),
-      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1' },
+      workspace: { id: 'workspace-1', name: 'Workspace', ownerUserId: 'owner-1', owner: { isActive: true } },
     } as any);
 
     await expect(service.acceptInvitation({ id: 'guest-1', email: 'guest@example.com', emailVerified: true } as any, 'token'))

@@ -23,6 +23,7 @@
 - Startup warning `provider_off_with_credentials` when credentials exist for a connector that is off
 
 - The link of a workspace invitation carries its token behind `#`, and the app sends it in the body of a request, so no log of a proxy has it. Links that were sent before still work.
+- When the account of an owner is suspended or deleted, guests and everybody else lose access to the workspaces of that owner, and to no others. It returns with the account.
 - A guest needs a confirmed email address to open an invitation. On a self-hosted server without email the invited address is enough, as before.
 
 ### Fixed

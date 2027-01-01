@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Prisma, type User, type WorkspaceRole } from '../generated/prisma/client';
 import prisma from '../lib/database';
 import { isSelfHosted } from '../config/deployment';
+import { isUserAccountActive } from '../utils/userAccountStatus';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../middleware/errorHandler';
 import { normalizeDomainRatingTarget } from '../modules/adPulse/domainRating/domainRatingService';
 import { serverExtension, type GrantedAccess } from '../serverExtension';
@@ -59,6 +60,12 @@ const lockOwner = (tx: Prisma.TransactionClient, ownerUserId: string) => tx.$que
 function isExpired(expiresAt: Date) {
   return expiresAt <= new Date();
 }
+
+/**
+ * A suspended or deleted owner closes their workspaces for everybody, and no others. The data stays, and the access of
+ * guests and staff comes back with the account.
+ */
+const openWorkspace = { owner: { isActive: true, isDeleted: false, status: 'ACTIVE' } } as const;
 
 export type WorkspaceAccess = {
   id: string;
@@ -149,7 +156,7 @@ export class WorkspaceService {
     } as const;
     const [memberships, granted] = await Promise.all([
       prisma.workspaceMember.findMany({
-        where: { userId: user.id },
+        where: { userId: user.id, workspace: openWorkspace },
         include: { workspace: { include } },
         orderBy: { createdAt: 'asc' },
       }),
@@ -159,7 +166,7 @@ export class WorkspaceService {
     const known = new Set(memberships.map(({ workspaceId }) => workspaceId));
     const addedIds = [...grants.keys()].filter((id) => !known.has(id));
     const added = addedIds.length === 0 ? [] : await prisma.workspace.findMany({
-      where: { id: { in: addedIds }, deletionRequestedAt: null }, include, orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      where: { id: { in: addedIds }, deletionRequestedAt: null, ...openWorkspace }, include, orderBy: [{ name: 'asc' }, { id: 'asc' }],
     });
 
     return [...memberships.map(({ workspace }) => workspace), ...added].map((workspace) => {
@@ -226,6 +233,7 @@ export class WorkspaceService {
       where: {
         userId: user.id,
         workspaceId,
+        workspace: openWorkspace,
       },
       include: { workspace: true },
     });
@@ -234,7 +242,7 @@ export class WorkspaceService {
       ? undefined
       : (await this.findGranted(user.id, workspaceId)).find((grant) => grant.workspaceId === workspaceId);
     const workspace = membership?.workspace
-      ?? (granted ? await prisma.workspace.findFirst({ where: { id: workspaceId, deletionRequestedAt: null } }) : null);
+      ?? (granted ? await prisma.workspace.findFirst({ where: { id: workspaceId, deletionRequestedAt: null, ...openWorkspace } }) : null);
 
     if (!workspace) {
       throw new ForbiddenError('Workspace access is required');
@@ -443,10 +451,10 @@ export class WorkspaceService {
   async previewInvitation(user: User, token: string) {
     const invitation = await prisma.workspaceInvitation.findUnique({
       where: { tokenHash: hashToken(token) },
-      include: { workspace: true, invitedByUser: { select: { name: true, email: true } } },
+      include: { workspace: { include: { owner: { select: { isActive: true, isDeleted: true, status: true } } } }, invitedByUser: { select: { name: true, email: true } } },
     });
 
-    if (!invitation || invitation.status !== 'PENDING') {
+    if (!invitation || invitation.status !== 'PENDING' || !isUserAccountActive(invitation.workspace.owner)) {
       throw new NotFoundError('Workspace invitation not found');
     }
 
@@ -476,10 +484,10 @@ export class WorkspaceService {
   async acceptInvitation(user: User, token: string) {
     const invitation = await prisma.workspaceInvitation.findUnique({
       where: { tokenHash: hashToken(token) },
-      include: { workspace: true },
+      include: { workspace: { include: { owner: { select: { isActive: true, isDeleted: true, status: true } } } } },
     });
 
-    if (!invitation || invitation.status !== 'PENDING') {
+    if (!invitation || invitation.status !== 'PENDING' || !isUserAccountActive(invitation.workspace.owner)) {
       throw new NotFoundError('Workspace invitation not found');
     }
 
