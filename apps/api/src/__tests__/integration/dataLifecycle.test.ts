@@ -27,11 +27,19 @@ import { issueAccessToken } from './sessionFixture';
 
 /** Users and workspaces whose deletion the policy of a commercial edition refuses, because a subscription still charges. */
 const stillCharged = new Set<string>();
+/** The payment provider does not answer, so nobody knows whether it still charges. */
+let isProviderDown = false;
+const policyCalls: string[] = [];
 process.env.ADPULSE_DEPLOYMENT = 'hosted';
 installServerExtension({
   entitlements: {
     ...communityExtension.entitlements,
-    assertDeletable: async (_db, target) => {
+    prepareDeletion: async () => {
+      policyCalls.push('prepare');
+      if (isProviderDown) throw new ConflictError('The provider did not answer');
+    },
+    assertDeletable: async (db, target) => {
+      policyCalls.push(db === prisma ? 'check' : 'check in the transaction');
       if (stillCharged.has('userId' in target ? target.userId : target.workspaceId)) throw new ConflictError('Cancel the subscription first');
     },
   },
@@ -216,7 +224,14 @@ describe('deleting a workspace', () => {
     expect(await countSecrets('a')).toBeGreaterThanOrEqual(12);
 
     stillCharged.clear();
+    isProviderDown = true;
+    expect((await send().expect(409)).body.error).toBe('The provider did not answer');
+    await request(app).delete('/api/settings/account').set(headers).send({ password }).expect(409);
+    expect(await countSecrets('a')).toBeGreaterThanOrEqual(12);
+    isProviderDown = false;
+    policyCalls.length = 0;
     const response = await send().expect(200);
+    expect(policyCalls).toEqual(['prepare', 'check', 'check in the transaction']);
     expect(await countSecrets('a')).toBe(0);
     expect(response.body.revocations).toEqual(expect.arrayContaining([expect.objectContaining({ provider: 'google', outcome: 'failed', manualRevocation: expect.any(String) })]));
   });
