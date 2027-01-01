@@ -482,19 +482,21 @@ describe('GET /api/ad-pulse/insights', () => {
   it('stores the calculation of an owner, and never that of a visitor of a demo', async () => {
     const getDailyInsightsSpy = jest.spyOn(InsightsService.prototype, 'getDailyInsights').mockResolvedValue({ insights: [] } as any);
     const isDemo = jest.spyOn(serverExtension, 'isSyntheticDemoServer');
-    const persists = async () => {
+    const keeps = async () => {
       getDailyInsightsSpy.mockClear();
       const response = await request(createApp()).get('/api/ad-pulse/insights?startDate=2026-04-08&endDate=2026-04-08').set('Authorization', 'Bearer test-token');
       expect(response.status).toBe(200);
-      return getDailyInsightsSpy.mock.calls[0][1]?.persistSnapshot;
+      const { persistSnapshot, allowReadMaintenance } = getDailyInsightsSpy.mock.calls[0][1]!;
+      return { persistSnapshot, allowReadMaintenance };
     };
 
     try {
       isDemo.mockReturnValue(false);
-      expect(await persists()).toBe(true);
-      // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the others.
+      expect(await keeps()).toEqual({ persistSnapshot: true, allowReadMaintenance: true });
+      // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the
+      // others, and must not fill in a missing day.
       isDemo.mockReturnValue(true);
-      expect(await persists()).toBe(false);
+      expect(await keeps()).toEqual({ persistSnapshot: false, allowReadMaintenance: false });
     } finally {
       getDailyInsightsSpy.mockRestore();
       isDemo.mockRestore();

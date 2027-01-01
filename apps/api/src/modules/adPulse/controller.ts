@@ -161,6 +161,9 @@ export async function deleteChangeMarker(req: Request, res: Response): Promise<v
 export async function getInsights(req: Request, res: Response): Promise<void> {
   const query = req.query as unknown as InsightsQuery;
   const debug = req.user?.isStaff === true && query.debug === true;
+  // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the others,
+  // and must not fill in a missing day either.
+  const canKeepWhatItReads = req.workspace?.canWrite !== false && !isSyntheticDemoServer();
 
   res.json(
     await insightsService.getDailyInsights(getWorkspaceTenantScope(req), {
@@ -173,9 +176,8 @@ export async function getInsights(req: Request, res: Response): Promise<void> {
       limit: query.limit,
       debug,
       forceFresh: query.forceFresh === true,
-      allowReadMaintenance: req.workspace?.canWrite !== false,
-      // All visitors of a demo read one database. What one of them looks at must not become a stored answer for the others.
-      persistSnapshot: req.workspace?.canWrite !== false && !isSyntheticDemoServer(),
+      allowReadMaintenance: canKeepWhatItReads,
+      persistSnapshot: canKeepWhatItReads,
     }),
   );
 }
