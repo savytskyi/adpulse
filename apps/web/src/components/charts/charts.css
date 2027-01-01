@@ -671,6 +671,7 @@
 }
 
 :root[data-theme='light'] .multi-metric-chart__summary-date span,
+:root[data-theme='light'] .multi-metric-chart__summary-date em,
 :root[data-theme='light'] .multi-metric-chart__summary-item span,
 :root[data-theme='light'] .multi-metric-chart__note {
   color: var(--editorial-muted);

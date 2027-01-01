@@ -232,4 +232,74 @@ describe('light editorial stylesheet theme', () => {
     expect(overrideSection).toContain('linear-gradient(180deg, #fffdf8, #fff3e8 64%, #fffaf3);');
     expect(overrideSection).toContain('linear-gradient(180deg, #fffaf3, rgba(255, 248, 239, 0.84));');
   });
+
+  // Audit 27, UI-01: these kept a colour of the dark theme, or lost their own, and measured 1.15 to 2.40 on light paper.
+  it('gives the chosen Audience tab, the attribution note, the Integrations subtitles and the Insights labels readable text', () => {
+    const luminance = (hex: string) => [1, 3, 5]
+      .map((start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255)
+      .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+    const contrast = (text: string, surface: string) => {
+      const [high, low] = [luminance(text), luminance(surface)].sort((a, b) => b - a);
+      return (high + 0.05) / (low + 0.05);
+    };
+    const token = (name: string) => getRootVariable(`--editorial-${name}`) as string;
+    /** The declarations of the light rule that names this selector, alone or in a list. */
+    const lightRule = (selector: string) => {
+      const rules = [...getOverrideSection().matchAll(/(?:^|\n)((?::root\[data-theme='light'\] [^{}]+?))\s*\{([^}]*)\}/g)]
+        .filter(([, selectors]) => selectors.split(',').map((item) => item.trim()).includes(`:root[data-theme='light'] ${selector}`));
+      return rules.map(([, , declarations]) => declarations).join('\n');
+    };
+
+    // WCAG asks 4.5 for text of this size. The surfaces are the paper, a card and a raised panel.
+    for (const surface of ['paper', 'card', 'raised']) {
+      expect(contrast(token('muted'), token(surface))).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(token('ink'), token(surface))).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast('#fff8ef', token('claret'))).toBeGreaterThanOrEqual(4.5);
+    // What the page showed before: the ink on the claret button, and the text of the dark theme on paper.
+    expect(contrast(token('ink'), token('claret'))).toBeLessThan(3);
+    expect(contrast('#8ea0bc', token('paper'))).toBeLessThan(3);
+    expect(contrast('#d9e4f5', token('paper'))).toBeLessThan(3);
+
+    // The chosen tab keeps the light text of every chosen pill. The rule for the tabs of Audience no longer takes it away.
+    expect(lightRule('.metric-pill.is-active')).toContain('color: #fff8ef;');
+    expect(lightRule('.metric-pill.is-active')).toContain('background: var(--editorial-claret);');
+    expect(lightSelectors).not.toContain('.audience-tab-row .metric-pill');
+    expect(lightRule('.audience-tab-row .metric-pill:not(.is-active)')).toContain('color: var(--editorial-ink);');
+
+    for (const selector of ['.funnel-impact-note__headline', '.funnel-impact-card__headline']) {
+      expect(lightRule(selector)).toContain('color: var(--editorial-ink);');
+    }
+    for (const selector of [
+      '.collapsible-panel__subtitle',
+      '.insights-status-strip__item span',
+      '.insight-command-card__type',
+      '.insight-command-card__metric span',
+      '.funnel-impact-note__close',
+      // Found beside them with the same measurement, 1.12 to 2.52: more labels with the colour of the dark theme.
+      '.action-queue-row__metric-label',
+      '.action-queue-row__metric-trend',
+      '.insight-detail-drawer__block > span',
+      '.insight-detail-drawer__numbers span',
+      '.insight-metric-delta--neutral',
+      '.filter-control__label',
+      '.audience-mini-bar small',
+      '.multi-metric-chart__summary-date em',
+    ]) {
+      expect(lightRule(selector)).toContain('color: var(--editorial-muted);');
+    }
+
+    // The chosen pill of a report chart had the same fault as the chosen tab of Audience.
+    expect(lightSelectors).not.toContain('.business-report-page .metric-pill');
+    expect(lightRule('.business-report-page .metric-pill:not(.is-active)')).toContain('color: var(--editorial-ink);');
+
+    // The gold of the palette marks things. As text on paper it measures under 3, so words get a darker one.
+    expect(contrast(token('gold'), token('paper'))).toBeLessThan(3);
+    for (const selector of ['.metric-card__delta--neutral', '.campaign-pill--warning', '.insight-status-badge--watch']) {
+      expect(lightRule(selector)).toContain('color: #7d5a1a;');
+      expect(lightRule(selector)).not.toContain('color: var(--editorial-gold);');
+    }
+    for (const surface of ['paper', 'card', 'raised']) expect(contrast('#7d5a1a', token(surface))).toBeGreaterThanOrEqual(4.5);
+  });
 });

@@ -927,6 +927,28 @@
   box-shadow: 0 18px 44px rgba(47, 41, 35, 0.06);
 }
 
+:root[data-theme='light'] .funnel-impact-note {
+  border-color: rgba(13, 118, 128, 0.24);
+  background: rgba(13, 118, 128, 0.06);
+}
+
+:root[data-theme='light'] .funnel-impact-note__headline,
+:root[data-theme='light'] .funnel-impact-card__headline {
+  color: var(--editorial-ink);
+}
+
+:root[data-theme='light'] .funnel-impact-note__close {
+  border-color: var(--editorial-border);
+  color: var(--editorial-muted);
+  background: rgba(47, 41, 35, 0.04);
+}
+
+:root[data-theme='light'] .funnel-impact-note__close:hover,
+:root[data-theme='light'] .funnel-impact-note__close:focus-visible {
+  color: var(--editorial-ink);
+  background: rgba(47, 41, 35, 0.1);
+}
+
 :root[data-theme='light'] .funnel-impact-chart__summary-ribbon {
   border-color: var(--editorial-border);
   color: var(--editorial-ink);

@@ -2529,11 +2529,20 @@ select,
 }
 
 :root[data-theme='light'] .metric-card__value-arrow--neutral,
-:root[data-theme='light'] .metric-card__delta--neutral,
-:root[data-theme='light'] .campaign-pill--warning,
 :root[data-theme='light'] .trend-pill--neutral,
 :root[data-theme='light'] .adpulse-delta--neutral {
   color: var(--editorial-gold);
+}
+
+:root[data-theme='light'] .metric-card__delta--neutral,
+:root[data-theme='light'] .campaign-pill--warning,
+:root[data-theme='light'] .insight-status-badge--watch {
+  color: #7d5a1a;
+}
+
+:root[data-theme='light'] .filter-control__label,
+:root[data-theme='light'] .insight-metric-delta--neutral {
+  color: var(--editorial-muted);
 }
 
 :root[data-theme='light'] .campaign-pill--success {

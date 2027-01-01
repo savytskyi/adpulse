@@ -2794,7 +2794,7 @@
   color: var(--editorial-muted);
 }
 
-:root[data-theme='light'] .business-report-page .metric-pill {
+:root[data-theme='light'] .business-report-page .metric-pill:not(.is-active) {
   color: var(--editorial-ink);
 }
 

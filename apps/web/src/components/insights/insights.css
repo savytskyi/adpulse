@@ -1440,6 +1440,13 @@
   color: var(--editorial-ink);
 }
 
+:root[data-theme='light'] .insights-status-strip__item span,
+:root[data-theme='light'] .action-queue-row__metric-label,
+:root[data-theme='light'] .action-queue-row__metric-trend,
+:root[data-theme='light'] .insight-detail-drawer__block > span,
+:root[data-theme='light'] .insight-detail-drawer__numbers span,
+:root[data-theme='light'] .insight-command-card__type,
+:root[data-theme='light'] .insight-command-card__metric span,
 :root[data-theme='light'] .insight-command-card__platform,
 :root[data-theme='light'] .action-queue-row__platform {
   color: var(--editorial-muted);

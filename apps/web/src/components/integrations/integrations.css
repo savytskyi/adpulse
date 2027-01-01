@@ -686,6 +686,10 @@
   fill: var(--editorial-ink);
 }
 
+:root[data-theme='light'] .collapsible-panel__subtitle {
+  color: var(--editorial-muted);
+}
+
 :root[data-theme='light'] .integration-dialog__confirm-button {
   background: rgba(153, 15, 61, 0.1);
 }

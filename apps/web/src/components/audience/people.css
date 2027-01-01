@@ -180,6 +180,10 @@
   box-shadow: none;
 }
 
-:root[data-theme='light'] .audience-tab-row .metric-pill {
+:root[data-theme='light'] .audience-mini-bar small {
+  color: var(--editorial-muted);
+}
+
+:root[data-theme='light'] .audience-tab-row .metric-pill:not(.is-active) {
   color: var(--editorial-ink);
 }
