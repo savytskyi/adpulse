@@ -3,6 +3,9 @@ import { requireWorkspaceOwner, requireWorkspaceWrite } from '../../middleware/w
 import { communityExtension, installServerExtension } from '../../serverExtension';
 import { WorkspaceService } from '../../services/workspaceService';
 
+/** A suspended owner closes the workspace for everybody. */
+const openOwner = { isActive: true, isDeleted: false, status: 'ACTIVE' };
+
 jest.mock('../../lib/database', () => ({
   __esModule: true,
   default: { workspace: { findFirst: jest.fn(), findMany: jest.fn() }, workspaceMember: { findFirst: jest.fn(), findMany: jest.fn() } },
@@ -47,7 +50,7 @@ it('refuses a grant for a workspace that is being deleted', async () => {
   db.workspace.findFirst.mockResolvedValue(null);
   grantedAccess.mockResolvedValue([{ workspaceId: 'client', role: 'X', canWrite: true }]);
   await expect(service.resolveAccess(person, 'client')).rejects.toThrow('Workspace access is required');
-  expect(db.workspace.findFirst).toHaveBeenCalledWith({ where: { id: 'client', deletionRequestedAt: null } });
+  expect(db.workspace.findFirst).toHaveBeenCalledWith({ where: { id: 'client', deletionRequestedAt: null, owner: openOwner } });
 });
 
 it.each([[true, null], [false, null], [true, client], [false, client]] as const)('gives work without ownership (canWrite %s, guest %j)', async (canWrite, membership) => {
@@ -85,5 +88,5 @@ it('lists every workspace once, and the owner stays the owner', async () => {
   expect(list.map(({ id, role, canWrite, grantedRole }) => [id, role, canWrite, grantedRole])).toEqual([
     ['own', 'OWNER', true, undefined], ['client', 'GUEST', true, 'X'], ['added', 'GUEST', true, 'X'],
   ]);
-  expect(db.workspace.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: { in: ['added'] }, deletionRequestedAt: null } }));
+  expect(db.workspace.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: { in: ['added'] }, deletionRequestedAt: null, owner: openOwner } }));
 });
