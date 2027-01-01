@@ -37,8 +37,11 @@ export function parseLifecycleArgs(argv: string[]): LifecycleCommand {
   return { command, values, apply };
 }
 
-/** Accounts that an earlier release deleted in name only: their workspaces and credentials are still here. */
-async function findHistoricalAccounts() {
+/**
+ * Accounts that an earlier release deleted in name only: their workspaces and credentials are still here. Only before a
+ * real deletion the edition looks up what still runs elsewhere, because it may store the answer.
+ */
+async function findHistoricalAccounts(apply: boolean) {
   const accounts = await prisma.user.findMany({
     where: { isDeleted: true, OR: unfinishedAccountDeletion },
     select: { id: true, _count: { select: { ownedWorkspaces: true } } },
@@ -47,7 +50,8 @@ async function findHistoricalAccounts() {
   const ready: typeof accounts = [];
   for (const account of accounts) {
     try {
-      await assertDeletable({ userId: account.id });
+      if (apply) await assertDeletable({ userId: account.id });
+      else await serverExtension().entitlements.assertDeletable(prisma, { userId: account.id });
       ready.push(account);
     } catch (error) {
       if (!(error instanceof ConflictError)) throw error;
@@ -62,7 +66,7 @@ async function findHistoricalAccounts() {
 
 async function readInventory() {
   const [historical, credentials, open, dataRequests] = await Promise.all([
-    findHistoricalAccounts(), listCredentialLeftovers(), listOpenDeletions(),
+    findHistoricalAccounts(false), listCredentialLeftovers(), listOpenDeletions(),
     prisma.paymentWebhookEvent.findMany({ where: { status: 'ACTION_REQUIRED' }, select: { workspaceId: true, createdAt: true, payload: true } }),
   ]);
   const now = new Date();
@@ -79,7 +83,7 @@ async function readInventory() {
 }
 
 async function cleanup(apply: boolean) {
-  const [historical, credentials] = await Promise.all([findHistoricalAccounts(), listCredentialLeftovers()]);
+  const [historical, credentials] = await Promise.all([findHistoricalAccounts(apply), listCredentialLeftovers()]);
   if (apply) {
     for (const subjectId of historical.ids) await closeRecordedSubject('ACCOUNT', subjectId, 'historical_cleanup');
   }
