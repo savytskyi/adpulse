@@ -1,6 +1,6 @@
 import type { Request, RequestHandler, Router } from 'express';
 import type { Prisma } from './generated/prisma/client';
-import { isSelfHosted } from './config/deployment';
+import { assertDeploymentMode, isSelfHosted } from './config/deployment';
 import type { OperatorAlertCandidate } from './modules/adPulse/reportMessages/operatorAlertRules';
 import type { DateRange } from './modules/adPulse/types';
 
@@ -179,6 +179,7 @@ export function installServerExtension(extension: ServerExtension = communityExt
     return installed.active;
   }
 
+  assertDeploymentMode();
   const isCommunity = extension === communityExtension || extension.entitlements === communityEntitlements;
   if (!isSelfHosted() && isCommunity) {
     throw new Error('ADPULSE_DEPLOYMENT=hosted needs the commercial extension, which is not part of this repository. Use ADPULSE_DEPLOYMENT=self-hosted.');

@@ -1,9 +1,10 @@
 import '../config/loadEnv';
-import { isSelfHosted } from '../config/deployment';
+import { assertDeploymentMode, isSelfHosted } from '../config/deployment';
 import prisma from '../lib/database';
 import { createLocalAccount, resetLocalAccountPassword } from './localAccounts';
 
 async function main() {
+  assertDeploymentMode();
   if (!isSelfHosted()) throw new Error('This command requires ADPULSE_DEPLOYMENT=self-hosted');
   const [action, email, name] = process.argv.slice(2);
   if (!email || (action === 'create' && !name) || !['create', 'reset-password'].includes(action)) {

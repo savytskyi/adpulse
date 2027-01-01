@@ -1,4 +1,4 @@
-import { isLinkedInAdsEnabled, isSelfHosted, isYouTubeEnabled, listProvidersOffWithCredentials } from '../../config/deployment';
+import { assertDeploymentMode, findDeploymentProblem, isLinkedInAdsEnabled, isSelfHosted, isYouTubeEnabled, listProvidersOffWithCredentials } from '../../config/deployment';
 import { validateProductionConfig } from '../../config/productionConfig';
 import { YouTubeAudienceService } from '../../modules/adPulse/socialAudience/youtubeService';
 import { isYouTubeConfigured } from '../../modules/adPulse/providers/youtubeApp';
@@ -16,6 +16,19 @@ describe('deployment modes', () => {
     const hosted = { ADPULSE_DEPLOYMENT: 'hosted' };
     expect(isSelfHosted(hosted)).toBe(false);
   });
+
+  it.each([undefined, '', '  ', '\n', 'self-hosted', ' self-hosted ', 'hosted', 'hosted\n'])('accepts the mode %j', (mode) => {
+    expect(findDeploymentProblem({ ADPULSE_DEPLOYMENT: mode })).toBeNull();
+    expect(() => assertDeploymentMode({ ADPULSE_DEPLOYMENT: mode })).not.toThrow();
+    expect(validateProductionConfig({ ADPULSE_DEPLOYMENT: mode }).ok).toBe(true);
+  });
+
+  it.each(['Hosted', 'HOSTED', 'Self-Hosted', 'selfhosted', 'self hosted', 'self-hostd', 'production', 'cloud', 'true', '"hosted"'])(
+    'refuses the mode %j everywhere with the same words', (mode) => {
+      const problem = 'ADPULSE_DEPLOYMENT must be self-hosted or hosted';
+      expect(() => assertDeploymentMode({ ADPULSE_DEPLOYMENT: mode })).toThrow(problem);
+      expect(validateProductionConfig({ ADPULSE_DEPLOYMENT: mode })).toEqual({ ok: false, missing: [], invalid: [problem] });
+    });
 
   it.each([
     ['LinkedIn', isLinkedInAdsEnabled, 'ADPULSE_LINKEDIN_ADS_ENABLED', 'linkedin', { AD_PULSE_LINKEDIN_CLIENT_ID: 'id', AD_PULSE_LINKEDIN_CLIENT_SECRET: 'secret' }],

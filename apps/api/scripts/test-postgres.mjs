@@ -26,6 +26,8 @@ const testEnv = {
   DATABASE_URL: databaseUrl,
   SHADOW_DATABASE_URL: '',
   ADPULSE_TEST_SOCKET: socket,
+  // For tests that compare whole databases with pg_dump.
+  PG_BIN: bin,
   ADPULSE_TEST_CLUSTER: marker,
 };
 

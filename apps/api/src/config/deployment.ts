@@ -1,5 +1,17 @@
 type Env = NodeJS.ProcessEnv;
 
+/** What is wrong with the mode, or null. Without one, or with a blank one, an installation is self-hosted. */
+export function findDeploymentProblem(env: Env = process.env): string | null {
+  const mode = env.ADPULSE_DEPLOYMENT?.trim();
+  return !mode || mode === 'self-hosted' || mode === 'hosted' ? null : 'ADPULSE_DEPLOYMENT must be self-hosted or hosted';
+}
+
+/** Everything that starts, migrates or maintains calls this before it opens the database. `isSelfHosted` would take a misspelled `hosted` for self-hosted. */
+export function assertDeploymentMode(env: Env = process.env): void {
+  const problem = findDeploymentProblem(env);
+  if (problem) throw new Error(problem);
+}
+
 /** Self-hosted is the default. Only the exact value `hosted` turns the hosted service on. */
 export function isSelfHosted(env: Env = process.env): boolean {
   return env.ADPULSE_DEPLOYMENT?.trim() !== 'hosted';

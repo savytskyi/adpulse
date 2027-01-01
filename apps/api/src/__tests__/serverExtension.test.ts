@@ -41,6 +41,12 @@ describe('server extension', () => {
     expect(() => module.installServerExtension({ ...module.communityExtension })).toThrow('needs the commercial extension');
   });
 
+  it.each(['Hosted', 'production', 'self-hostd'])('takes the mode %s neither for hosted nor for self-hosted', (mode) => {
+    const module = load(mode);
+    expect(() => module.serverExtension()).toThrow('ADPULSE_DEPLOYMENT must be self-hosted or hosted');
+    expect(() => module.installServerExtension(commercial(module))).toThrow('ADPULSE_DEPLOYMENT must be self-hosted or hosted');
+  });
+
   it('refuses a commercial extension outside hosted mode', () => {
     const module = load();
     expect(() => module.installServerExtension(commercial(module))).toThrow('needs ADPULSE_DEPLOYMENT=hosted');

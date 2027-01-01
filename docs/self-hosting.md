@@ -39,7 +39,7 @@ Existing bundled volumes and environment files continue to use their existing da
 
 ## Configuration
 
-- `ADPULSE_DEPLOYMENT` is `self-hosted` unless you set it. `hosted` needs a commercial extension that is not part of this repository, and the server refuses to start without it.
+- `ADPULSE_DEPLOYMENT` is `self-hosted` unless you set it. `hosted` needs a commercial extension that is not part of this repository, and the server refuses to start without it. Any other value, also `Hosted`, stops the start and the maintenance before they open the database.
 - Set Mailgun credentials to enable email. Set `VITE_ADPULSE_EMAIL_AUTH_ENABLED=true` before rebuilding the self-hosted UI to show email signup and reset links. Without them, reports can only go to Telegram, and team invitations cannot be sent. The operator CLI works without email.
 - AdPulse sends no usage data. Error reports to your own Sentry project are off until you set `ADPULSE_TELEMETRY_ENABLED=true` and `SENTRY_DSN`. For the browser, build React with `VITE_ADPULSE_TELEMETRY_ENABLED=true` and `VITE_SENTRY_DSN`. The reports hold the route, method and status code, and no request data.
 - Configure live connectors individually, using owned apps and workspace credentials. See [provider support](provider-support.md) and [provider onboarding](provider-onboarding.md). LinkedIn Ads and YouTube stay off until you set `ADPULSE_LINKEDIN_ADS_ENABLED=true` or `ADPULSE_YOUTUBE_ENABLED=true`.

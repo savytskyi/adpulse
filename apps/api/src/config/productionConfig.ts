@@ -1,5 +1,5 @@
 import type { ServerExtension } from '../serverExtension';
-import { isYouTubeEnabled, isLinkedInAdsEnabled, listOptInProblems } from './deployment';
+import { findDeploymentProblem, isYouTubeEnabled, isLinkedInAdsEnabled, listOptInProblems } from './deployment';
 
 type Env = NodeJS.ProcessEnv;
 
@@ -305,10 +305,8 @@ function validateConditionalProviderEnv(env: Env) {
 }
 
 export function validateProductionConfig(env: Env = process.env, extension?: Pick<ServerExtension, 'validateConfig'>) {
-  const deployment = readEnv(env, 'ADPULSE_DEPLOYMENT');
-  if (deployment && deployment !== 'self-hosted' && deployment !== 'hosted') {
-    return { ok: false, missing: [], invalid: ['ADPULSE_DEPLOYMENT must be self-hosted or hosted'] };
-  }
+  const deploymentProblem = findDeploymentProblem(env);
+  if (deploymentProblem) return { ok: false, missing: [], invalid: [deploymentProblem] };
   if (env.NODE_ENV !== 'production') {
     return {
       ok: true,

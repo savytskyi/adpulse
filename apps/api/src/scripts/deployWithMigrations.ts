@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
+import { assertDeploymentMode } from '../config/deployment';
 
 const backendDir = path.resolve(__dirname, '..', '..');
 
@@ -75,6 +76,7 @@ function startApplication(entry: string) {
  */
 export async function deployWithMigrations({ entry = path.join(backendDir, 'dist', 'index.js'), maintenanceOnly = false } = {}) {
   dotenv.config({ quiet: true });
+  assertDeploymentMode();
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required for release maintenance');
   const { runReleaseMaintenance } = await import('./releaseMaintenance');
