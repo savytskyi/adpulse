@@ -63,7 +63,7 @@ async function start(script: string, database: string, mode: string | undefined,
   const child = spawn(command === 'node' ? process.execPath : command!, [...rest, ...args], {
     cwd: app, stdio: ['ignore', 'pipe', 'pipe'],
     env: {
-      PATH: process.env.PATH, HOME: work, TZ: 'UTC', CHECKPOINT_DISABLE: '1', NODE_OPTIONS: process.env.NODE_OPTIONS, ADPULSE_EGRESS_LOG: process.env.ADPULSE_EGRESS_LOG,
+      PATH: `${path.join(app, 'node_modules/.bin')}:${process.env.PATH}`, HOME: work, TZ: 'UTC', CHECKPOINT_DISABLE: '1', NODE_OPTIONS: process.env.NODE_OPTIONS, ADPULSE_EGRESS_LOG: process.env.ADPULSE_EGRESS_LOG,
       NODE_ENV: 'production', DATABASE_URL: urlOf(database, proxy.seen.host), PAYMENT_RECONCILIATION_DATABASE_URL: urlOf(database, proxy.seen.host), HOST: '127.0.0.1', PORT: String(port), FRONTEND_URL: origin, ADMIN_URL: origin, BACKEND_URL: origin,
       JWT_SECRET: secret('access'), REFRESH_TOKEN_SECRET: secret('refresh'), AD_PULSE_TOKEN_ENCRYPTION_KEY: secret('tokens'),
       AD_PULSE_INTERNAL_INGESTION_SECRET: secret('ingestion'), IP_HASH_SALT: secret('addresses'), ...(mode === undefined ? {} : { ADPULSE_DEPLOYMENT: mode }), ...env,
@@ -182,10 +182,28 @@ describe('a deployment mode that is not one', () => {
     }, 180_000);
   });
 
+  // Plain Prisma commands run none of the code above, only prisma.config.ts.
+  const plain = Object.keys(scripts).filter((name) => /^prisma (?!generate)/.test(scripts[name]!));
+
+  it('stops the plain Prisma commands that open a database', async () => {
+    expect(plain.sort()).toEqual(['db:migrate', 'db:migrate:prod', 'db:push', 'db:reset']);
+    const wentOn: object[] = [];
+    await inGroups(plain.flatMap((script) => ['Hosted', 'production'].map((mode) => [script, mode] as const)), async ([script, mode]) => {
+      const { code, connections, output } = await start(script, names.empty, mode);
+      if (code !== 1 || connections > 0 || !output.includes(REASON)) wentOn.push({ script, mode, code, connections, isReasonNamed: output.includes(REASON) });
+    });
+    expect(wentOn).toEqual([]);
+  }, 120_000);
+
+  it('does not stop the generation of the client, which opens no database', async () => {
+    const { code, connections } = await start('db:generate', names.empty, 'Hosted');
+    expect([code, connections]).toEqual([0, 0]);
+  }, 60_000);
+
   it('is found in the .env file too', async () => {
     writeFileSync(path.join(app, '.env'), 'ADPULSE_DEPLOYMENT=Hosted\n');
     try {
-      const scriptNames = ['start', 'db:maintain', 'ad-pulse:backfill-attribution-credits', 'ad-pulse:backfill-metric-rows', 'ad-pulse:recompute-attribution', 'data:currencies', 'data:lifecycle'];
+      const scriptNames = ['start', 'db:maintain', 'ad-pulse:backfill-attribution-credits', 'ad-pulse:backfill-metric-rows', 'ad-pulse:recompute-attribution', 'data:currencies', 'data:lifecycle', 'db:migrate:prod'];
       await inGroups(scriptNames, async (script) => expectRefusal(REASON, script, await start(script, names.older, undefined)));
     } finally {
       rmSync(path.join(app, '.env'));
