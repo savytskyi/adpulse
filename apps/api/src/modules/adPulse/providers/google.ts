@@ -38,6 +38,7 @@ import {
   IncompleteProviderResponseError,
   withRetry,
 } from './internal';
+import { fetchGoogleIdentity, getGoogleAdsClientId } from './googleIdentity';
 
 function readGoogleString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
@@ -161,7 +162,7 @@ export class GoogleAdsProvider extends BaseAdsProvider {
   }
 
   private get clientId(): string {
-    return process.env.AD_PULSE_GOOGLE_ADS_CLIENT_ID || process.env.GOOGLE_CLIENT_ID_WEB || '';
+    return getGoogleAdsClientId();
   }
 
   private get clientSecret(): string {
@@ -238,6 +239,7 @@ export class GoogleAdsProvider extends BaseAdsProvider {
         accessToken: response.data?.access_token || null,
         refreshToken: response.data?.refresh_token || null,
         expiresAt: expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000) : null,
+        externalUserId: await fetchGoogleIdentity(response.data?.access_token) ?? undefined,
         metadata: { source: 'live', tokenType: response.data?.token_type },
         mode: 'live',
       };
@@ -274,6 +276,8 @@ export class GoogleAdsProvider extends BaseAdsProvider {
         accessToken: response.data?.access_token || connection.accessToken,
         refreshToken: connection.refreshToken,
         expiresAt: new Date(Date.now() + safeNumber(response.data?.expires_in || 0) * 1000),
+        // For connections from before the identity was stored.
+        externalUserId: connection.externalUserId ? undefined : await fetchGoogleIdentity(response.data?.access_token) ?? undefined,
         metadata: connection.metadata,
       };
     } catch (error) {

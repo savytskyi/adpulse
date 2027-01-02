@@ -132,3 +132,22 @@ describe('a permission at Meta', () => {
     expect(http.delete).not.toHaveBeenCalled();
   });
 });
+
+describe('an authorization at Google', () => {
+  const nora = { externalUserId: '100000000000000000001' };
+  const live = (externalUserId: string | null) => database.platformConnection.findMany.mockResolvedValue([
+    { userId: 'u2', externalUserId, encryptedAccessToken: null, encryptedRefreshToken: 'x', platform: 'GOOGLE', adAccounts: [] },
+  ]);
+  it.each([
+    ['stays for another connection of the same person', nora.externalUserId, {}, 'kept'],
+    ['ends when the other one is of somebody else', '100000000000000000002', {}, 'revoked'],
+    ['stays while it is not known whose the other one is', null, {}, 'kept'],
+    ['stays while it is not known whose it is', nora.externalUserId, { externalUserId: null }, 'kept'],
+    ['stays while only a channel is known', nora.externalUserId, { externalUserId: 'UC0000000000000000000000' }, 'kept'],
+    ['ends when the other one is in another project', nora.externalUserId, { appId: 'google:222' }, 'revoked'],
+  ])('%s', async (_name, other, extra, expected) => {
+    live(other);
+    expect(await end(grant('google', 'google:', { ...nora, ...extra }))).toBe(expected);
+    expect(http.post).toHaveBeenCalledTimes(expected === 'revoked' ? 1 : 0);
+  });
+});

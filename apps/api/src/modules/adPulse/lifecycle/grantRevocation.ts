@@ -6,6 +6,7 @@ import { logger } from '../../../lib/logger';
 import { providerAxios } from '../../../lib/providerRequests';
 import { resolveMetaGraphVersion } from '../providers/metaGraphVersion';
 import { getDiscordClientId, getDiscordClientSecret } from '../providers/discordApp';
+import { getGoogleAdsClientId, readGoogleIdentity } from '../providers/googleIdentity';
 import { getYouTubeClientId } from '../providers/youtubeApp';
 import { tokenEncryptionService } from '../../../lib/tokenEncryption';
 import { findProviderPolicy } from './retentionPolicies';
@@ -56,7 +57,7 @@ const metaAppIds: Record<string, () => string> = {
 
 const adPlatformApps: Record<string, { provider: string; appId: () => string }> = {
   META: { provider: 'meta', appId: () => `meta:${metaAppIds.ads!()}` },
-  GOOGLE: { provider: 'google', appId: () => `google:${googleProject(env('AD_PULSE_GOOGLE_ADS_CLIENT_ID'))}` },
+  GOOGLE: { provider: 'google', appId: () => `google:${googleProject(getGoogleAdsClientId())}` },
   LINKEDIN: { provider: 'linkedin', appId: () => 'linkedin' },
   TIKTOK: { provider: 'tiktok', appId: () => 'tiktok' },
   REDDIT: { provider: 'reddit', appId: () => 'reddit:ads' },
@@ -72,6 +73,8 @@ const audienceApps: Record<string, { provider: string; appId: () => string }> = 
 
 /** Meta ends everything that one person gave one app, in every workspace. So it has to be certain that nobody needs it. */
 const isMeta = (appId: string) => appId.startsWith('meta:');
+/** Google does the same for one person and one Cloud project, with all of its OAuth clients. */
+const isGoogle = (appId: string) => appId.startsWith('google:');
 
 /**
  * Sign-ins of an invitation that wait for a choice of accounts. They belong to no connection yet, and a revocation would
@@ -111,16 +114,22 @@ export async function readProviderGrants(
   const unknownAds = asksMeta ? [{ platform: 'META' as const, externalUserId: null, OR: [{ tokenExpiresAt: null }, { tokenExpiresAt: { gt: new Date() } }] }] : [];
   // A Page token can outlive the sign-in that it came from, so here the date proves nothing.
   const unknownAudiences = asksMeta ? [{ provider: { in: ['meta', 'meta_messaging', 'whatsapp_messaging'] }, externalUserId: null }] : [];
+  const google = sameAs.filter(({ appId }) => isGoogle(appId));
+  // Older rows do not say whose they are, and one of YouTube can name a channel instead. The next refresh adds the person.
+  const unknownPerson = google.some(({ externalUserId }) => !readGoogleIdentity(externalUserId)) ? {} : { OR: [{ externalUserId: null }, { externalUserId: { startsWith: 'UC' } }] };
+  // Google Ads needs a new sign-in after a refusal. YouTube tries again, so there the status proves nothing.
+  const unknownGoogleAds = google.length ? [{ platform: 'GOOGLE' as const, status: 'CONNECTED' as const, ...unknownPerson }] : [];
+  const unknownYouTube = google.length ? [{ provider: 'youtube', ...unknownPerson }] : [];
   const accounts = { some: { externalAccountId: { in: sameAs.flatMap(({ accountIds }) => accountIds) } } };
   const scope = 'sameAs' in filter ? null : { workspaceId: filter.workspaceId };
   const hasToken = { OR: [{ encryptedAccessToken: { not: null } }, { encryptedRefreshToken: { not: null } }] };
   const token = { userId: true, externalUserId: true, encryptedAccessToken: true, encryptedRefreshToken: true } as const;
   const platforms = await client.platformConnection.findMany({
-    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAds, { adAccounts: accounts }] }] },
+    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAds, ...unknownGoogleAds, { adAccounts: accounts }] }] },
     select: { ...token, platform: true, adAccounts: { select: { externalAccountId: true } } },
   });
   const audiences = await client.socialAudienceAuthConnection.findMany({
-    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAudiences, { socialAudienceConnections: accounts }] }] },
+    where: { AND: [hasToken, scope || { OR: [...people, ...unknownAudiences, ...unknownYouTube, { socialAudienceConnections: accounts }] }] },
     select: { ...token, provider: true, socialAudienceConnections: { select: { externalAccountId: true } } },
   });
   const organic = await client.organicSocialAuthConnection.findMany({
@@ -149,9 +158,11 @@ const endsWholeGrant = (appId: string) => /^(meta|google|slack|discord)(:|$)/.te
 
 function mayBeSameGrant(grant: ProviderGrant, other: ProviderGrant) {
   if (grant.appId !== other.appId) return false;
-  if (grant.externalUserId && other.externalUserId) return grant.externalUserId === other.externalUserId;
-  if (isMeta(grant.appId)) return true;
-  // Google does not tell us who signed in. The same AdPulse user or a common account is treated as the same person.
+  const [person, otherPerson] = isGoogle(grant.appId)
+    ? [readGoogleIdentity(grant.externalUserId), readGoogleIdentity(other.externalUserId)] : [grant.externalUserId, other.externalUserId];
+  if (person && otherPerson) return person === otherPerson;
+  // Neither the AdPulse user nor a common account says who signed in there.
+  if (isMeta(grant.appId) || isGoogle(grant.appId)) return true;
   return grant.userId === other.userId || grant.accountIds.some((id) => other.accountIds.includes(id));
 }
 
@@ -235,18 +246,25 @@ async function revokeGrant(grant: ProviderGrant, live: ProviderGrant[]): Promise
  * the first import says that the person has to sign in again.
  */
 export async function holdMetaGrant(tx: Prisma.TransactionClient, provider: keyof typeof metaAppIds, externalUserId: string | null | undefined) {
-  if (externalUserId) await lockMetaGrant(tx, `meta:${metaAppIds[provider]!()}`, externalUserId);
+  if (externalUserId) await lockPersonGrant(tx, `meta:${metaAppIds[provider]!()}`, externalUserId);
+}
+/** The same for a sign-in with Google, for an ad platform or an audience provider. Other ones have nothing to wait for. */
+export async function holdGoogleGrant(tx: Prisma.TransactionClient, app: 'GOOGLE' | 'youtube', externalUserId: string | null | undefined) {
+  if (externalUserId) await lockPersonGrant(tx, (app === 'GOOGLE' ? adPlatformApps.GOOGLE! : audienceApps.youtube!).appId(), externalUserId);
 }
 
-const lockMetaGrant = (tx: Prisma.TransactionClient, appId: string, externalUserId: string) => (
+const lockPersonGrant = (tx: Prisma.TransactionClient, appId: string, externalUserId: string) => (
   tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`adpulse.grant:${appId}:${externalUserId}`}, 0))`);
 
-/** Looks for other users of the authorization and ends it. With Meta nobody can store a new connection in between. */
+/** With these, a known person has one authorization for everything. Its revocations and new connections take turns. */
+const isOfKnownPerson = ({ appId, externalUserId }: ProviderGrant) => Boolean(externalUserId) && (isMeta(appId) || isGoogle(appId));
+
+/** Looks for other users of the authorization and ends it. Nobody can store a new connection of a known person in between. */
 async function endGrant(grant: ProviderGrant, grants: ProviderGrant[]): Promise<GrantEnd> {
   try {
-    if (!isMeta(grant.appId) || !grant.externalUserId) return await revokeGrant(grant, await readProviderGrants(prisma, { sameAs: grants }));
+    if (!isOfKnownPerson(grant)) return await revokeGrant(grant, await readProviderGrants(prisma, { sameAs: grants }));
     return await prisma.$transaction(async (tx) => {
-      await lockMetaGrant(tx, grant.appId, grant.externalUserId!);
+      await lockPersonGrant(tx, grant.appId, grant.externalUserId!);
       return revokeGrant(grant, await readProviderGrants(tx, { sameAs: [grant] }));
     }, { maxWait: 10_000, timeout: 4 * REVOKE_TIMEOUT_MS });
   } catch (error) {
@@ -261,7 +279,7 @@ export async function endProviderGrants(grants: ProviderGrant[]): Promise<GrantE
   // The grants of one person wait for each other anyway. Together they need one connection to the database.
   const queues: ProviderGrant[][] = [];
   for (const grant of grants) {
-    const queue = isMeta(grant.appId) && grant.externalUserId
+    const queue = isOfKnownPerson(grant)
       ? queues.find(([other]) => other!.appId === grant.appId && other!.externalUserId === grant.externalUserId) : undefined;
     if (queue) queue.push(grant); else queues.push([grant]);
   }

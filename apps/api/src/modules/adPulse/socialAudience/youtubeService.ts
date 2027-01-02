@@ -1,9 +1,11 @@
 import { workspaceTransaction } from '../workspace/workspaceTransaction';
+import { holdGoogleGrant } from '../lifecycle/grantRevocation';
 import { disconnectProviderAccess } from '../lifecycle/providerDisconnect';
 import { runWithSchedulerLock } from '../../../lib/schedulerLock';
 import { readProviderCursor, requireProviderRows, visitProviderPage } from '../../../lib/providerPagination';
 import { storeOAuthState, matchesOAuthState, publicOAuthError } from '../../../utils/oauthState';
 import { providerAxios as axios } from '../../../lib/providerRequests';
+import { fetchGoogleIdentity, readGoogleIdentity } from '../providers/googleIdentity';
 import { Prisma } from '../../../generated/prisma/client';
 import { randomUUID } from 'node:crypto';
 import prisma from '../../../lib/database';
@@ -371,9 +373,11 @@ export class YouTubeAudienceService {
         status: 'CONNECTED' as const,
         reconnectRequiredAt: null,
       };
+      // For connections from before the identity was stored, or with the id of a channel in its place.
+      const identity = readGoogleIdentity(connection.authConnection.externalUserId) ?? await fetchGoogleIdentity(refreshed);
       await workspaceTransaction(connection.workspaceId, async (tx) => {
         signal.throwIfAborted();
-        await this.persistCurrentConnection(tx, connection, data, data);
+        await this.persistCurrentConnection(tx, connection, { ...data, externalUserId: identity }, data);
       });
       Object.assign(connection, data);
       Object.assign(connection.authConnection, data);
@@ -598,14 +602,16 @@ export class YouTubeAudienceService {
       this.fetchGoogleProfile(youtubeAuth.accessToken),
       this.listChannels(youtubeAuth.accessToken),
     ]);
+    const externalUserId = readGoogleIdentity(profile?.sub);
     await workspaceTransaction(workspaceId, async (tx) => {
+      await holdGoogleGrant(tx, 'youtube', externalUserId);
       const persistedRefreshToken = youtubeAuth.refreshToken
         || this.tokenEncryptionService.decrypt(previous.encryptedRefreshToken)
         || null;
       const updated = await tx.socialAudienceAuthConnection.updateMany({
         where: { id: previous.id, metadata: { path: ['pendingConnectionAttempt'], equals: attempt } },
         data: {
-          externalUserId: readString(profile?.sub) || channels[0]?.id || null,
+          externalUserId,
           encryptedAccessToken: this.tokenEncryptionService.encrypt(youtubeAuth.accessToken),
           encryptedRefreshToken: this.tokenEncryptionService.encrypt(persistedRefreshToken),
           tokenExpiresAt: youtubeAuth.tokenExpiresAt,

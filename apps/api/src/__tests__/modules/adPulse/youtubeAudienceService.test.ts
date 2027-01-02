@@ -1,4 +1,5 @@
 const mockPrisma = {
+  $executeRaw: jest.fn(),
   $transaction: jest.fn(),
   socialAudienceAuthConnection: {
     findUnique: jest.fn(),
@@ -147,6 +148,7 @@ describe('YouTubeAudienceService', () => {
       lastSyncedAt: null,
     });
     mockRandomUUID.mockReturnValue('state-1');
+    mockPrisma.$executeRaw.mockResolvedValue(0);
     mockPrisma.$transaction.mockImplementation((task: (tx: typeof mockPrisma) => Promise<unknown>) => task(mockPrisma));
     mockPrisma.socialAudienceAuthConnection.findUnique.mockResolvedValue(null);
     mockPrisma.socialAudienceAuthConnection.upsert.mockResolvedValue({ id: 'auth-youtube-1' });
@@ -470,6 +472,7 @@ describe('YouTubeAudienceService', () => {
       },
     } as any);
     mockedAxios.get
+      .mockResolvedValueOnce({ data: { sub: 'google-user-1' } } as any)
       .mockResolvedValueOnce({
         data: {
           items: [buildChannelResponse({
@@ -499,7 +502,7 @@ describe('YouTubeAudienceService', () => {
     expect(mockedAxios.post).toHaveBeenCalledWith('https://oauth2.googleapis.com/token', expect.stringContaining('refresh_token=auth-refresh-token'), expect.objectContaining({
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     }));
-    expect(mockedAxios.get).toHaveBeenNthCalledWith(1, 'https://www.googleapis.com/youtube/v3/channels', expect.objectContaining({
+    expect(mockedAxios.get).toHaveBeenNthCalledWith(2, 'https://www.googleapis.com/youtube/v3/channels', expect.objectContaining({
       headers: { Authorization: 'Bearer fresh-access-token' },
       params: expect.objectContaining({ id: 'channel-1' }),
     }));
@@ -508,6 +511,8 @@ describe('YouTubeAudienceService', () => {
     const connectionRefreshUpdate = mockPrisma.socialAudienceConnection.updateMany.mock.calls.find(([input]) => input.data.encryptedAccessToken)?.[0] as any;
     expect(tokenEncryptionService.decrypt(authRefreshUpdate.data.encryptedAccessToken)).toBe('fresh-access-token');
     expect(authRefreshUpdate.data.tokenExpiresAt).toEqual(new Date('2026-04-27T12:15:00.000Z'));
+    expect(authRefreshUpdate.data.externalUserId).toBe('google-user-1');
+    expect(connectionRefreshUpdate.data).not.toHaveProperty('externalUserId');
     expect(tokenEncryptionService.decrypt(connectionRefreshUpdate.data.encryptedAccessToken)).toBe('fresh-access-token');
     expect(mockPrisma.socialAudienceDailyMetric.upsert).toHaveBeenCalledWith(expect.objectContaining({
       create: expect.objectContaining({
