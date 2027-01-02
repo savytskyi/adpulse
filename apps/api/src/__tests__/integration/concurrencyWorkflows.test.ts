@@ -225,6 +225,7 @@ describe('concurrency workflows on PostgreSQL', () => {
       entered.resolve();
       return result.promise;
     });
+    jest.spyOn(axios, 'get').mockResolvedValue({ data: { sub: 'late-person' } });
     const service = new YouTubeAudienceService();
     const sync = service.syncSelectedSources(scope);
     const started = await Promise.race([entered.promise.then(() => true), sync.then(() => false)]);
@@ -236,7 +237,7 @@ describe('concurrency workflows on PostgreSQL', () => {
       await sync;
     }
     expect(await prisma.socialAudienceAuthConnection.findUniqueOrThrow({ where: { id: auth.id } }))
-      .toMatchObject({ status: 'DISCONNECTED', encryptedAccessToken: null });
+      .toMatchObject({ status: 'DISCONNECTED', encryptedAccessToken: null, externalUserId: null });
     expect(await prisma.socialAudienceConnection.findUniqueOrThrow({ where: { id: connection.id } }))
       .toMatchObject({ status: 'DISCONNECTED', encryptedAccessToken: null, isSelected: false });
     expect(await prisma.socialAudienceDailyMetric.count()).toBe(0);
