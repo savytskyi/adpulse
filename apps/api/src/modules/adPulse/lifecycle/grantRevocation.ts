@@ -19,8 +19,8 @@ export type RevocationOutcome =
   /** The provider confirmed it, or said that the token was already invalid. */
   | 'revoked'
   /**
-   * The provider ends everything of one person or project together. AdPulse asks for that when nothing else needs it, and
-   * never says whether something does, because the other connection can belong to somebody else.
+   * The provider ends everything of one person or project together. AdPulse asks for that when nothing else needs it. These
+   * providers get no other outcome, also after a failure, because the other connection can belong to somebody else.
    */
   | 'check'
   /** The provider has no endpoint for it, or we could not verify one. */
@@ -281,7 +281,7 @@ export async function revokeProviderGrants(grants: ProviderGrant[]): Promise<Rev
   return grants.map((grant, index) => {
     const policy = findProviderPolicy(grant.provider);
     const end = ends[index]!;
-    const outcome = end === 'kept' || (end === 'revoked' && endsWholeGrant(grant.appId)) ? 'check' : end;
+    const outcome = end === 'kept' || endsWholeGrant(grant.appId) ? 'check' : end;
     return {
       provider: grant.provider,
       label: policy?.label || grant.provider,

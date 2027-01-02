@@ -233,7 +233,7 @@ describe('deleting a workspace', () => {
     const response = await send().expect(200);
     expect(policyCalls).toEqual(['prepare', 'check', 'check in the transaction']);
     expect(await countSecrets('a')).toBe(0);
-    expect(response.body.revocations).toEqual(expect.arrayContaining([expect.objectContaining({ provider: 'google', outcome: 'failed', manualRevocation: expect.any(String) })]));
+    expect(response.body.revocations).toEqual(expect.arrayContaining([expect.objectContaining({ provider: 'google', outcome: 'check', manualRevocation: expect.any(String) })]));
   });
 
   it('refuses a guest', async () => {

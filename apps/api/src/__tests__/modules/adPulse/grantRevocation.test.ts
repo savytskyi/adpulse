@@ -93,6 +93,19 @@ it('gives the same answer whether another connection needs the authorization or 
   expect(await answer(grant('x', 'x:organic'))).toMatchObject({ provider: 'x', outcome: 'revoked', manualRevocation: null });
 });
 
+it.each([
+  ['the provider does not answer', {}],
+  ['nobody knows whose authorization it was', { externalUserId: null }],
+])('gives the same answer also when %s', async (_name, extra) => {
+  http.delete.mockRejectedValue(failure(500, null));
+  http.post.mockRejectedValue(failure(500, null));
+  const both = async () => [await answer(grant('meta', 'meta:app', extra)), await answer(grant('google', 'google:111', extra))];
+  const alone = await both();
+  database.platformConnection.findMany.mockResolvedValue(['META', 'GOOGLE'].map((platform) => (
+    { userId: 'u1', externalUserId: null, encryptedAccessToken: 'x', encryptedRefreshToken: null, platform, adAccounts: [] })));
+  expect(await both()).toEqual(alone);
+});
+
 describe('a permission at Meta', () => {
   const live = (row: object) => database.platformConnection.findMany.mockResolvedValue([
     { userId: 'u2', externalUserId: null, encryptedAccessToken: 'x', encryptedRefreshToken: null, platform: 'META', adAccounts: [], ...row },
