@@ -2390,10 +2390,13 @@ describe('ad pulse providers', () => {
           },
         ],
       } as any);
-    mockedAxios.get.mockResolvedValueOnce({ data: { resourceNames: ['customers/1234567890'] } } as any);
+    mockedAxios.get
+      .mockResolvedValueOnce({ data: { sub: 'google-person-1' } } as any)
+      .mockResolvedValueOnce({ data: { resourceNames: ['customers/1234567890'] } } as any);
 
     const provider = new GoogleAdsProvider();
     const connection = await provider.connect({ code: 'code', redirectUri: 'https://app.example.com' });
+    expect(connection.externalUserId).toBe('google-person-1');
     const context = {
       userId: 'user-1',
       platform: 'google' as const,
